@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { SiteFooter } from "@/components/site-footer";
 import { getDirection, isSupportedLocale, locales } from "@/i18n/locales";
+import { siteUrl } from "@/lib/site-url";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -13,6 +14,8 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
   return {
+    // Resolves the relative canonical/hreflang URLs each page declares.
+    metadataBase: siteUrl,
     title: t("title"),
     description: t("description"),
     // Private development: nothing may be indexed until the public-launch gate.

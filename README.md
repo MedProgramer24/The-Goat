@@ -14,7 +14,7 @@ An independent, evidence-first fan archive of Cristiano Ronaldo's club career.
 
 ## Requirements
 
-- Node.js 24 or later (see `engines` in `package.json`)
+- Node.js 24 (`.nvmrc`; `package.json` `engines` is `^24`; CI uses the latest 24.x)
 - npm
 
 ## Commands
@@ -33,9 +33,13 @@ An independent, evidence-first fan archive of Cristiano Ronaldo's club career.
 
 The first time you run e2e tests, install the browser with `npx playwright install chromium`.
 
+Local servers (`dev`, `start`, and the Playwright test server on port 3100) bind to `127.0.0.1` only, so other machines on the network can't reach them.
+
 ## Localisation
 
-- English is the only launch locale. It is served at `/` (`localePrefix: "as-needed"`).
+- English is the only launch locale. **Every page lives under a locale prefix** (`localePrefix: "always"`): `/en`, `/en/...`. `/` and any unprefixed path redirect (307) to the `/en` equivalent. See spec amendment A-001 in `docs/spec-amendments.md`.
+- Canonical and hreflang URLs come from `src/i18n/alternates.ts`. Each page declares its canonical (`/en/...`), one alternate per locale, and `x-default` (the unprefixed path). Absolute URLs use `SITE_URL`, which defaults to `http://127.0.0.1:3000` until a public domain exists.
+- Internal links must use `Link` from `src/i18n/navigation.ts`, not `next/link`, so they always carry the locale.
 - UI strings live in `src/messages/<locale>.json`. JSX string literals are a lint error.
 - Use logical CSS only (`ms-*`/`me-*`, `start-*`/`end-*`, `text-start`). `dir` is set from the locale, and `ar` is already registered as right-to-left.
 - The locale registry is `src/i18n/locales.ts`.
