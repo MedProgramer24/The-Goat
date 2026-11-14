@@ -6,7 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:logical-css": "node scripts/check-logical-css.mjs src",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "ci": "npm run lint && npm run typecheck && npm run check:logical-css && npm run format:check && npm run test && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -28,5 +35,8 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "5.1.0"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
