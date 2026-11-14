@@ -83,12 +83,21 @@ test.describe("canonical, hreflang and sitemap", () => {
     expect(origins.size).toBe(1);
   });
 
-  test("sitemap lists /en with matching alternates", async ({ request }) => {
+  test("sitemap lists the public pages with matching alternates", async ({ request }) => {
     const res = await request.get("/sitemap.xml");
     expect(res.status()).toBe(200);
     const xml = await res.text();
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-    expect(locs).toEqual(["/en"]);
+    expect(locs).toEqual([
+      "/en",
+      "/en/about",
+      "/en/clubs/sporting-cp",
+      "/en/clubs/manchester-united",
+      "/en/clubs/real-madrid",
+      "/en/clubs/juventus",
+      "/en/clubs/al-nassr",
+    ]);
+    expect(locs.some((p) => p.includes("placeholder") || p.includes("style-lab"))).toBe(false);
     expect(xml).toMatch(/hreflang="en"[^>]*href="[^"]*\/en"/);
     expect(xml).toMatch(/hreflang="x-default"[^>]*href="[^"]*\/"/);
   });

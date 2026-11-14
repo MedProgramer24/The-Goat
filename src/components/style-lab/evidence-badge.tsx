@@ -1,4 +1,5 @@
-export type EvidenceState = "verified" | "corroborated" | "single" | "disputed" | "notRecorded";
+export type EvidenceState =
+  "verified" | "corroborated" | "single" | "disputed" | "notRecorded" | "pending";
 
 /** Icon for each evidence state. Shape carries meaning; colour only reinforces it. */
 function EvidenceIcon({ state }: { state: EvidenceState }) {
@@ -26,6 +27,19 @@ function EvidenceIcon({ state }: { state: EvidenceState }) {
       );
     case "notRecorded":
       return <line x1="3" y1="7" x2="11" y2="7" stroke={muted} strokeWidth="1.5" />;
+    case "pending":
+      // Research not yet audited: dashed outline, never filled.
+      return (
+        <circle
+          cx="7"
+          cy="7"
+          r="5.25"
+          fill="none"
+          stroke={muted}
+          strokeWidth="1.5"
+          strokeDasharray="2.2 2"
+        />
+      );
   }
 }
 

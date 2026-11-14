@@ -84,13 +84,22 @@ export function FloorStrip({
  * The real timeline control: ordinary links, working without JavaScript.
  * Synchronising with a 3D floor is a future progressive enhancement.
  */
-export function TimelineNav({ label, chapters }: { label: string; chapters: TimelineChapter[] }) {
+export function TimelineNav({
+  label,
+  chapters,
+  hrefIsPath = false,
+}: {
+  label: string;
+  chapters: TimelineChapter[];
+  /** When true, `id` is already a full path; otherwise it is an in-page fragment id. */
+  hrefIsPath?: boolean;
+}) {
   return (
     <nav className="sl-timeline" aria-label={label}>
       <ol>
         {chapters.map((c) => (
           <li key={c.id}>
-            <a href={`#${c.id}`} aria-current={c.current ? "step" : undefined}>
+            <a href={hrefIsPath ? c.id : `#${c.id}`} aria-current={c.current ? "step" : undefined}>
               {c.label}
               <small>{c.years}</small>
             </a>

@@ -1,50 +1,286 @@
 /*
- * Style Lab (M3): scoped to .style-lab. Fonts are the unmodified files listed
- * in public/fonts/MANIFEST.json (verified by `npm run check:fonts`).
+ * The Tunnel: shared component styles (sl-*) and site page styles (site-*).
+ * Tokens and @font-face live in src/app/globals.css.
  * Logical properties only (enforced by `npm run check:logical-css`).
  */
 
-@font-face {
-  font-family: "Big Shoulders";
-  src: url("/fonts/bigshoulders/BigShoulders-VF.ttf") format("truetype");
-  font-weight: 100 900;
-  font-display: swap;
+/* ---------- Site chrome ---------- */
+.site-header {
+  border-block-end: 1px solid var(--seam);
+  background: var(--tunnel);
 }
-@font-face {
-  font-family: "IBM Plex Sans";
-  src: url("/fonts/ibmplexsans/IBMPlexSans-VF.ttf") format("truetype");
-  font-weight: 100 700;
-  font-display: swap;
+.site-header-inner {
+  max-inline-size: 1120px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  min-block-size: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  src: url("/fonts/ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
+.site-brand {
+  font: 800 28px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--floodlight);
+  text-decoration: none;
 }
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  src: url("/fonts/ibmplexsansarabic/IBMPlexSansArabic-SemiBold.ttf") format("truetype");
-  font-weight: 600;
-  font-display: swap;
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
 }
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibmplexmono/IBMPlexMono-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 12px;
+  color: var(--chalk);
+  text-decoration: none;
+  font: 600 14px/1 var(--font-text);
+  border-radius: 4px;
 }
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibmplexmono/IBMPlexMono-SemiBold.ttf") format("truetype");
-  font-weight: 600;
-  font-display: swap;
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--floodlight);
+  box-shadow: inset 0 -2px 0 var(--sodium);
 }
-@font-face {
-  font-family: "Noto Kufi Arabic";
-  src: url("/fonts/notokufiarabic/NotoKufiArabic-VF.ttf") format("truetype");
-  font-weight: 100 900;
-  font-display: swap;
+
+.site-wrap {
+  /* Full width inside the flex-column <main>; auto margins alone would shrink it to content. */
+  inline-size: 100%;
+  max-inline-size: 1120px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+.site-section {
+  padding-block: 48px;
+  border-block-end: 1px solid var(--seam);
+}
+.site-eyebrow {
+  font: 600 12px/1 var(--font-data);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--chalk);
+  margin: 0;
+}
+.site-h1 {
+  font: 800 clamp(64px, 14vw, 160px) / 0.85 var(--font-display);
+  text-transform: uppercase;
+  margin-block: 12px 16px;
+}
+.site-h2 {
+  font: 700 clamp(30px, 4vw, 40px) / 1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-block: 0 8px;
+}
+.site-lead {
+  font-size: clamp(18px, 2.2vw, 22px);
+  max-inline-size: 36ch;
+  margin-block: 0 24px;
+}
+.site-note {
+  color: var(--chalk);
+  font-size: 15px;
+  max-inline-size: 70ch;
+}
+.site-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.site-actions + .site-note {
+  margin-block-start: 20px;
+}
+.site-btn {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--seam-strong);
+  color: var(--floodlight);
+  text-decoration: none;
+  font: 600 15px/1 var(--font-text);
+}
+.site-btn-primary {
+  background: var(--sodium);
+  border-color: var(--sodium);
+  color: var(--tunnel);
+}
+.site-btn-primary:focus-visible {
+  outline-color: var(--floodlight);
+}
+
+/* Hero: light builds toward the far end of the tunnel */
+.site-hero {
+  position: relative;
+  padding-block: 64px 48px;
+  border-block-end: 1px solid var(--seam);
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 50%, rgb(226 162 58 / 0.14), transparent 70%),
+    linear-gradient(180deg, var(--tunnel), var(--surface));
+}
+
+/* ---------- Tunnel: doors ---------- */
+.site-doors {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+.door-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--seam);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.door-card svg {
+  inline-size: 100%;
+  block-size: auto;
+  display: block;
+}
+.door-card-title {
+  font: 700 22px/1.1 var(--font-display);
+  text-transform: uppercase;
+  margin: 0;
+}
+.door-card-meta {
+  font: 400 13px/1.4 var(--font-data);
+  color: var(--chalk);
+  margin: 0;
+}
+.door-card a {
+  color: var(--floodlight);
+  text-decoration: none;
+}
+/* The whole card is clickable via the heading link's stretched hit area */
+.door-card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+.door-card:hover,
+.door-card:focus-within {
+  border-color: var(--sodium);
+}
+.door-card a:focus-visible {
+  outline: none;
+}
+.door-card:focus-within {
+  outline: 2px solid var(--sodium);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .door-card {
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .door-card:hover {
+    transform: translateY(-2px);
+  }
+}
+.site-portal {
+  margin-block-start: 16px;
+  border: 1px dashed var(--seam-strong);
+  border-radius: 6px;
+  padding: 16px;
+  text-align: center;
+  color: var(--chalk);
+  background: radial-gradient(ellipse at 50% 0%, rgb(242 239 232 / 0.08), transparent 70%);
+  font: 600 13px/1.4 var(--font-data);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Club page ---------- */
+.club-hero {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(160px, 240px) 1fr;
+  align-items: center;
+  padding-block: 40px;
+  border-block-end: 1px solid var(--seam);
+}
+@media (max-width: 640px) {
+  .club-hero {
+    grid-template-columns: 1fr;
+  }
+  .club-hero svg {
+    max-inline-size: 220px;
+  }
+}
+.club-hero svg {
+  inline-size: 100%;
+  display: block;
+}
+.site-breadcrumb {
+  font: 600 13px/1 var(--font-data);
+  margin-block: 24px 0;
+}
+.site-breadcrumb a {
+  color: var(--chalk);
+}
+.era-nav ul {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.era-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 14px;
+  border: 1px solid var(--seam-strong);
+  border-radius: 4px;
+  color: var(--floodlight);
+  text-decoration: none;
+  background: var(--surface);
+}
+.era-block {
+  scroll-margin-block-start: 16px;
+}
+.era-block + .era-block {
+  margin-block-start: 32px;
+}
+.match-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.match-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 44px;
+  padding-block: 10px;
+  padding-inline: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink);
+  text-decoration: none;
+  background: transparent;
+}
+.match-list a:hover {
+  border-color: var(--sodium-deep);
 }
 
 .style-lab {

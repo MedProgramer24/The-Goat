@@ -20,6 +20,8 @@ export function DoorElevation({ id, title, desc, numerals, clubName, plates, tin
   const descId = `${id}-desc`;
   const numeralText = numerals.join(" · ");
   const plateTop = plates.length === 1 ? 262 : 250;
+  // Fit the stencil inside the 220-unit door face: ~0.62em per condensed capital.
+  const nameSize = Math.min(34, Math.floor(220 / (clubName.length * 0.62)));
 
   return (
     <svg viewBox="0 0 320 520" role="img" aria-labelledby={`${titleId} ${descId}`}>
@@ -70,7 +72,7 @@ export function DoorElevation({ id, title, desc, numerals, clubName, plates, tin
         fill="#F2EFE8"
         fontFamily="var(--font-display)"
         fontWeight="800"
-        fontSize="34"
+        fontSize={nameSize}
         letterSpacing="2"
       >
         {clubName}

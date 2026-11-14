@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { locale as rootLocale } from "next/root-params";
 import { notFound } from "next/navigation";
+import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { getDirection, isSupportedLocale, locales } from "@/i18n/locales";
 import { siteUrl } from "@/lib/site-url";
 import "../globals.css";
+import "@/styles/tunnel.css";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -38,10 +41,14 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
         >
           {t("skipToContent")}
         </a>
-        <main id="main" className="flex flex-1 flex-col">
-          {children}
-        </main>
-        <SiteFooter />
+        {/* Provides the locale to client components such as next-intl's Link. */}
+        <NextIntlClientProvider>
+          <SiteHeader />
+          <main id="main" className="flex flex-1 flex-col">
+            {children}
+          </main>
+          <SiteFooter />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

@@ -14,7 +14,6 @@ import { programmeTokens, tunnelTokens, type Token } from "@/components/style-la
 import { alternatesFor } from "@/i18n/alternates";
 import { defaultLocale, isSupportedLocale } from "@/i18n/locales";
 import { contrastRatio, formatRatio } from "@/lib/contrast";
-import "./style-lab.css";
 
 /**
  * M3 style lab: local-only, placeholder content, static 2D components.

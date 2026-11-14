@@ -7,9 +7,86 @@
     "skipToContent": "Skip to main content",
     "siteName": "GOAT"
   },
+  "Nav": {
+    "label": "Main",
+    "home": "Home",
+    "tunnel": "The Tunnel",
+    "about": "About"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "This door does not exist in the tunnel.",
+    "back": "Back to the tunnel"
+  },
+  "Pending": {
+    "years": "Years pending verification",
+    "plate": "City · Country · pending",
+    "plateLine": "CITY · COUNTRY",
+    "plateYears": "YEARS PENDING",
+    "value": "Pending verification",
+    "badge": "Pending verification",
+    "placeholder": "Placeholder"
+  },
   "Home": {
     "heading": "GOAT",
-    "status": "This site is under construction. No match data has been published yet."
+    "eyebrow": "Independent fan archive",
+    "tagline": "The walk from the dressing room to the pitch, taken once per chapter of a career.",
+    "status": "This site is under construction. No match data has been published yet.",
+    "ctaTunnel": "Walk the tunnel",
+    "ctaAbout": "How the evidence works",
+    "tunnelHeading": "The Tunnel",
+    "tunnelIntro": "Six chapters, five dressing-room doors. One club returns, so its door carries two era plates.",
+    "chapter": "Chapter {n}",
+    "chapters": "Chapters {list}",
+    "returnChapter": "Chapter {n} · return",
+    "openDoor": "Open the {club} door",
+    "doorTitle": "{club} dressing-room door",
+    "doorDesc": "An original steel dressing-room door with a stencilled chapter numeral, the club name and brass era plates. Light in the club's tint shows under the door.",
+    "timelineLabel": "Career timeline",
+    "youAreIn": "Start of the tunnel · Records pending verification",
+    "returnMarker": "return → earlier door",
+    "evidenceHeading": "Evidence first",
+    "evidenceBody": "No records are published yet. When they are, every figure will carry its evidence state, and every disputed fact will show both versions with their sources.",
+    "endPortal": "The pitch: end of the tunnel"
+  },
+  "Club": {
+    "metaTitle": "{club} · GOAT",
+    "breadcrumbHome": "The Tunnel",
+    "heading": "{club}",
+    "chapterLine": "Chapter {n}",
+    "chaptersLine": "Chapters {a} and {b} · one door, two eras",
+    "eraNav": "Eras",
+    "era": "Era {i} · Chapter {n}",
+    "eraReturn": "Era {i} · Chapter {n} (return)",
+    "summaryHeading": "Season summary",
+    "summaryCaption": "Appearances and goals by competition (placeholder)",
+    "colSeason": "Season",
+    "colCompetition": "Competition",
+    "colApps": "Appearances",
+    "colGoals": "Goals",
+    "colEvidence": "Evidence",
+    "matchesHeading": "Matches with a goal",
+    "matchesIntro": "Placeholder entries so the layout can be reviewed. No real matches are listed until the evidence review gate is passed.",
+    "placeholderMatch": "Placeholder match {i}",
+    "backToTunnel": "Back to the tunnel"
+  },
+  "Match": {
+    "metaTitle": "Placeholder match · GOAT",
+    "breadcrumbClub": "Back to {club}",
+    "heading": "Match report (placeholder)",
+    "note": "Programme Mode layout with placeholder values. No real match data."
+  },
+  "About": {
+    "metaTitle": "About · GOAT",
+    "heading": "About GOAT",
+    "intro": "GOAT is an independent, evidence-first fan archive of Cristiano Ronaldo's club career.",
+    "principlesHeading": "Principles",
+    "p1": "No invented data: every fact cites its source, and anything unknown is shown as not recorded.",
+    "p2": "Uncertainty is shown, not hidden: disputed facts show every version with its sources.",
+    "p3": "Real content first: every page works as plain HTML, with the 3D tunnel as an optional layer.",
+    "statesHeading": "Evidence states",
+    "statusHeading": "Current status",
+    "statusBody": "The site is in private development. Historical research is in progress, and no records have been published."
   },
   "Footer": {
     "disclaimer": "GOAT is an independent fan project. It is not affiliated with, endorsed by, or connected to Cristiano Ronaldo, any club, league or competition organiser."
