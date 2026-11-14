@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **Proposal: not adopted.** V8.1 rules remain in force. |
+| **Status** | **Adopted 2026-11-14: O2, O3 and O5 approved; O4 rejected.** Recorded as spec amendment A-002 (`docs/spec-amendments.md`). |
 | **Author** | Claude (for owner review) |
 | **Date** | 2026-11-14 |
 | **Affects** | V8.1 §2.3 (Source `lineage`, effective lineage group), E45, verification (§2.6). EV1–EV3 are unchanged in form. |
@@ -133,14 +133,15 @@ Even in the best secondary-only case, the season status stays `resolved` until p
 | Judgement calls make lineage subjective | Every lineage decision records its quote, locator and confirmer. Statuses are recalculated, never set by hand. |
 | The proposal raises expectations of reaching `reconciled` | Sections 2 and 4 state explicitly that it can't, without primary evidence. |
 
-## 8. Decision requested
+## 8. Decision
 
-For each option, choose **approve** or **reject**:
+Owner decision, 2026-11-14:
 
-- **O2** (documented-compilation lineage)
-- **O3** (publisher-archive lineage)
-- **O5** (show unknown-lineage corroboration)
+| Option | Decision |
+|---|---|
+| O2: documented-compilation lineage | **Approved** |
+| O3: publisher-archive lineage | **Approved** |
+| O5: show unknown-lineage corroboration | **Approved** |
+| O4: disagreement as proof of independence | **Rejected** |
 
-O1 applies automatically for anything not approved. O4 is recommended for rejection.
-
-Nothing in V8.1 changes until you decide.
+The resulting rules are in spec amendment A-002.

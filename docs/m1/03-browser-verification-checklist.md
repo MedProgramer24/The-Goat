@@ -39,6 +39,11 @@ Source page:
   Loaded?  yes / no / blocked / login required / paywall
   Capture file name + SHA-256:
   Does the site say where its data comes from?  (quote it, or "not stated")
+    - Scope of that statement: site-wide / this season / this match
+    - Sources it names (e.g. a newspaper title + date, an official match sheet):
+    - Exact page/location of the statement (URL + section):
+    (Needed for spec amendment A-002 "documented compilation": only a specific,
+     checkable statement naming contemporary or official sources qualifies.)
   Does the page present itself as COMPLETE?  (quote e.g. "all matches", or "no claim")
   Does it mark penalties consistently?  (how: "pen", "(g.p.)", icon... or "no markers seen")
   Does it mark own goals?  (how, or "no markers seen")
@@ -127,8 +132,9 @@ The aim is **contemporary 2002 press** (`contemporary_report`, primary evidence)
    - the same URL with `abola.pt`, `ojogo.pt`, `publico.pt` and `sporting.pt` in place of `record.pt`
 2. **Save each list as a text file** in the evidence folder. Claude can then filter them for article pages.
 3. **Look for snapshots dated close to each lead:** 7–9 Oct, 26–28 Oct, 24–26 Nov and 18–20 Dec 2002. Open any that look like match reports or news articles.
-4. **For every useful snapshot, record the full snapshot URL.** It looks like `http://web.archive.org/web/2002MMDDhhmmss/<original>`. That URL **is** the capture (`third_party_archive`). Also save a PDF as a backup.
-5. **Optional:** the old UEFA line-up page for Sporting vs Inter (14 Aug 2002) has a 2019 snapshot:
+4. **For any contemporary article you find, record which publication it is** (Record, A Bola, O Jogo, Público) and the issue date. Under spec amendment A-002 ("publisher archive"), this is what lets that publication's later retrospectives count as a separate lineage group.
+5. **For every useful snapshot, record the full snapshot URL.** It looks like `http://web.archive.org/web/2002MMDDhhmmss/<original>`. That URL **is** the capture (`third_party_archive`). Also save a PDF as a backup.
+6. **Optional:** the old UEFA line-up page for Sporting vs Inter (14 Aug 2002) has a 2019 snapshot:
    `http://web.archive.org/web/20191019023615/https://www.uefa.com/uefachampionsleague/season=2002/matches/round=1635/match=70011/postmatch/lineups/index.html`
 
    Check whether it shows line-ups and substitution minutes. This page only matters for **appearances**, not goals.
