@@ -13,7 +13,7 @@ export async function ChapterDoorCard({ club }: { club: PlaceholderClub }) {
       : t("chapter", { n: club.chapters[0] });
 
   return (
-    <li className="door-card">
+    <li className="door-card" id={`door-${club.slug}`}>
       <DoorElevation
         id={`door-${club.slug}`}
         title={t("doorTitle", { club: club.name })}

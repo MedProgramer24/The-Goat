@@ -42,10 +42,14 @@ export default async function ClubPage({ params }: PageProps<"/[locale]/clubs/[c
   return (
     <div className="site-wrap">
       <p className="site-breadcrumb">
-        <Link href="/#tunnel">{t("backToTunnel")}</Link>
+        {/* Returns to this club's door: the 3D tunnel faces it as it closes; in 2D, the door card. */}
+        <Link href={`/?door=${club.slug}`}>{t("backToTunnel")}</Link>
       </p>
 
-      <header className="club-hero">
+      <header
+        className="club-hero club-room"
+        style={{ "--club-tint": club.tint } as React.CSSProperties}
+      >
         <DoorElevation
           id={`club-door-${club.slug}`}
           title={th("doorTitle", { club: club.name })}

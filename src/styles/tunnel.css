@@ -710,3 +710,198 @@
     color: #000;
   }
 }
+
+/* ---------- M2: 3D tunnel stage ---------- */
+.tunnel-stage {
+  position: relative;
+}
+/* The runway: native scroll length that drives the camera along the rail. */
+.tunnel-stage[data-mode="3d"] {
+  block-size: 500svh;
+}
+.tunnel-sticky {
+  position: relative;
+}
+.tunnel-stage[data-mode="3d"] .tunnel-sticky {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100svh;
+  overflow: hidden;
+  touch-action: pan-y; /* touch: native vertical scrolling only */
+  cursor: grab;
+}
+.tunnel-stage[data-mode="3d"] .tunnel-sticky:active {
+  cursor: grabbing;
+}
+.tunnel-stage .tunnel-canvas {
+  position: absolute !important;
+  inset: 0;
+}
+.tunnel-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+}
+.tunnel-stage[data-mode="3d"] .tunnel-hero {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.tunnel-stage[data-mode="3d"] .tunnel-hero .site-hero {
+  inline-size: 100%;
+  background: linear-gradient(0deg, rgb(11 12 13 / 0.85), transparent);
+  border: 0;
+  padding-block: 0 140px;
+}
+.tunnel-stage[data-mode="3d"] .tunnel-hero a {
+  pointer-events: auto;
+}
+
+.tunnel-ui {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: 12px 16px 16px;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  background: linear-gradient(0deg, rgb(11 12 13 / 0.8), transparent);
+}
+.tunnel-ui-2d {
+  position: static;
+  background: none;
+  justify-items: start;
+  max-inline-size: 1120px;
+  margin-inline: auto;
+}
+.tunnel-doors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.tunnel-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-block-size: 44px;
+  padding-block: 8px;
+  padding-inline: 14px;
+  border-radius: 4px;
+  border: 1px solid var(--seam-strong);
+  background: rgb(19 21 23 / 0.85);
+  color: var(--floodlight);
+  font: 600 14px/1.2 var(--font-text);
+  cursor: pointer;
+}
+.tunnel-chip span {
+  font: 400 11px/1 var(--font-data);
+  color: var(--chalk);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tunnel-chip[aria-current="location"] {
+  border-color: var(--sodium);
+  box-shadow: inset 0 -3px 0 var(--sodium);
+}
+.tunnel-hint {
+  margin: 0;
+  font: 400 12px/1.4 var(--font-data);
+  color: var(--chalk);
+  text-align: center;
+}
+.tunnel-controls {
+  display: flex;
+  gap: 8px;
+}
+.tunnel-callout {
+  position: absolute;
+  inset-block-start: 22%;
+  max-inline-size: min(340px, 80vw);
+  padding: 16px;
+  border: 1px solid var(--seam-strong);
+  border-radius: 6px;
+  background: rgb(11 12 13 / 0.82);
+  backdrop-filter: blur(4px);
+}
+.tunnel-callout[data-side="start"] {
+  inset-inline-start: 16px;
+}
+.tunnel-callout[data-side="end"] {
+  inset-inline-end: 16px;
+}
+.tunnel-callout-name {
+  font: 800 34px/1 var(--font-display);
+  text-transform: uppercase;
+  margin-block: 6px 4px;
+}
+.tunnel-callout .site-actions {
+  margin-block-start: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tunnel-callout {
+    animation: tunnel-callout-in 0.25s ease-out;
+  }
+}
+@keyframes tunnel-callout-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+/* Door-opening fade into the club's light, then navigation. */
+.tunnel-fade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    color-mix(in srgb, var(--door-tint, #e2a23a) 85%, white),
+    var(--tunnel) 75%
+  );
+}
+
+/* Club page "room" entrance: the door's light settles as you step in. */
+.club-room {
+  position: relative;
+}
+.club-room::before {
+  content: "";
+  position: absolute;
+  inset: -40px -16px 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 80% at 20% 40%,
+    color-mix(in srgb, var(--club-tint, #e2a23a) 30%, transparent),
+    transparent 70%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .club-room::before {
+    animation: club-room-glow 0.45s ease-out;
+  }
+  .club-room > * {
+    animation: club-room-rise 0.35s ease-out;
+  }
+}
+@keyframes club-room-glow {
+  from {
+    opacity: 1;
+    filter: brightness(2.2);
+  }
+}
+@keyframes club-room-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

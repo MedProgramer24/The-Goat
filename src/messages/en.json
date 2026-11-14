@@ -13,6 +13,17 @@
     "tunnel": "The Tunnel",
     "about": "About"
   },
+  "Tunnel": {
+    "navLabel": "Tunnel doors",
+    "hint": "Scroll, swipe or drag to walk · ← → to move between doors · Enter to open",
+    "skipIntro": "Skip intro",
+    "to2d": "2D mode",
+    "to3d": "3D tunnel",
+    "fallback": "The 3D tunnel is unavailable on this device. Every page works below.",
+    "nearAnnouncement": "{door} door ahead",
+    "enter": "Enter",
+    "eraLink": "Era {i} · Chapter {n}"
+  },
   "NotFound": {
     "title": "Page not found",
     "body": "This door does not exist in the tunnel.",
