@@ -1,0 +1,17 @@
+{
+  "Metadata": {
+    "title": "GOAT",
+    "description": "An independent, evidence-first fan archive of Cristiano Ronaldo's club career."
+  },
+  "Layout": {
+    "skipToContent": "Skip to main content",
+    "siteName": "GOAT"
+  },
+  "Home": {
+    "heading": "GOAT",
+    "status": "This site is under construction. No match data has been published yet."
+  },
+  "Footer": {
+    "disclaimer": "GOAT is an independent fan project. It is not affiliated with, endorsed by, or connected to Cristiano Ronaldo, any club, league or competition organiser."
+  }
+}
