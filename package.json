@@ -11,9 +11,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:logical-css": "node scripts/check-logical-css.mjs src",
+    "check:fonts": "node scripts/verify-fonts.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "ci": "npm run lint && npm run typecheck && npm run check:logical-css && npm run format:check && npm run test && npm run build && npm run test:e2e"
+    "ci": "npm run lint && npm run typecheck && npm run check:logical-css && npm run check:fonts && npm run format:check && npm run test && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "next": "16.4.6",

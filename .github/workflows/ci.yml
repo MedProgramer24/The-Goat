@@ -36,6 +36,9 @@ jobs:
       - name: Logical-direction CSS guard
         run: npm run check:logical-css
 
+      - name: Fonts unmodified (manifest hashes)
+        run: npm run check:fonts
+
       - name: Formatting
         run: npm run format:check
 

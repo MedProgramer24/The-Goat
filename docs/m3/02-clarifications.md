@@ -38,7 +38,12 @@ A door communicates its chapter through **six original, factual signals**. None 
 
 ## 2. The floor timeline as navigation, not decoration
 
-The floor timeline is the **same data in two forms**: the inlaid floor in 3D, and a real HTML timeline control that is always present. They stay in sync, so whatever you do in one, you can do in the other.
+The floor timeline is the **same data in two forms**: the inlaid floor in 3D, and a real HTML timeline control that is always present.
+
+**Amended after owner review (2026-11-14):**
+- The HTML timeline is the control. It works **without JavaScript** through ordinary links.
+- Keeping the 3D floor in sync with it is a **progressive enhancement**, applied only when JavaScript and WebGL are available.
+- Full synchronisation is **not** promised without JavaScript.
 
 | Function | In the 3D tunnel | In the HTML timeline (always present) |
 |---|---|---|

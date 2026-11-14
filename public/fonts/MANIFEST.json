@@ -1,0 +1,122 @@
+{
+  "$comment": "Self-hosted font files. Every file is byte-identical to upstream google/fonts at the pinned commit (verified by git blob SHA); only variable-font file names were changed to remove brackets. Never subset, convert or edit these files: IBM Plex carries Reserved Font Name 'Plex' under SIL OFL 1.1. Verified by scripts/verify-fonts.mjs.",
+  "upstream": {
+    "repository": "https://github.com/google/fonts",
+    "commit": "cc39c4c2c304bc368c9b7c311ea2bcc6013299fe",
+    "retrievedAt": "2026-11-14"
+  },
+  "families": [
+    {
+      "family": "Big Shoulders",
+      "licence": "SIL Open Font License 1.1",
+      "copyright": "Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)",
+      "reservedFontName": null,
+      "licenceFile": {
+        "path": "bigshoulders/OFL.txt",
+        "sha256": "fbc746aabf0eb1847dfd92e2efc4596d79fa897d60b8e64062a22f585508fb3f"
+      },
+      "files": [
+        {
+          "path": "bigshoulders/BigShoulders-VF.ttf",
+          "upstreamPath": "ofl/bigshoulders/BigShoulders[opsz,wght].ttf",
+          "version": "Version 2.002",
+          "axes": "opsz 10–72, wght 100–900",
+          "gitBlobSha1": "e26f6dd3335e84ed94227519d08256d526c01124",
+          "sha256": "4b4b24aa6f799aa73cdcd5b6fa840cbcbbb38b81fa9fa82c25126a4530c1ba44"
+        }
+      ]
+    },
+    {
+      "family": "IBM Plex Sans",
+      "licence": "SIL Open Font License 1.1",
+      "copyright": "Copyright © 2017 IBM Corp.",
+      "reservedFontName": "Plex",
+      "licenceFile": {
+        "path": "ibmplexsans/OFL.txt",
+        "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+      },
+      "files": [
+        {
+          "path": "ibmplexsans/IBMPlexSans-VF.ttf",
+          "upstreamPath": "ofl/ibmplexsans/IBMPlexSans[wdth,wght].ttf",
+          "version": "Version 3.201",
+          "axes": "wdth, wght",
+          "gitBlobSha1": "30f837e8b02e8ecddce6cbebc425b1f422392515",
+          "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3"
+        }
+      ]
+    },
+    {
+      "family": "IBM Plex Sans Arabic",
+      "licence": "SIL Open Font License 1.1",
+      "copyright": "Copyright © 2017 IBM Corp.",
+      "reservedFontName": "Plex",
+      "licenceFile": {
+        "path": "ibmplexsansarabic/OFL.txt",
+        "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+      },
+      "files": [
+        {
+          "path": "ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf",
+          "upstreamPath": "ofl/ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf",
+          "version": "Version 1.101",
+          "gitBlobSha1": "e779068718b9801b809605b2bf3067121cce524c",
+          "sha256": "6f611412270a132bbac838da9259d4c68569b4175f3b3b8fa3fa36a30b56dab9"
+        },
+        {
+          "path": "ibmplexsansarabic/IBMPlexSansArabic-SemiBold.ttf",
+          "upstreamPath": "ofl/ibmplexsansarabic/IBMPlexSansArabic-SemiBold.ttf",
+          "version": "Version 1.101",
+          "gitBlobSha1": "f7a7fc87747a9ddabb3557d4a3f4140a7a1460b0",
+          "sha256": "597bd5502e5997be4414e4c9c88834b30ff3784250c84f20bce2b20e53ebd467"
+        }
+      ]
+    },
+    {
+      "family": "IBM Plex Mono",
+      "licence": "SIL Open Font License 1.1",
+      "copyright": "Copyright © 2017 IBM Corp.",
+      "reservedFontName": "Plex",
+      "licenceFile": {
+        "path": "ibmplexmono/OFL.txt",
+        "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+      },
+      "files": [
+        {
+          "path": "ibmplexmono/IBMPlexMono-Regular.ttf",
+          "upstreamPath": "ofl/ibmplexmono/IBMPlexMono-Regular.ttf",
+          "version": "Version 2.3",
+          "gitBlobSha1": "0c9770d5183ba60dc4350d3e011b782a320761ae",
+          "sha256": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46"
+        },
+        {
+          "path": "ibmplexmono/IBMPlexMono-SemiBold.ttf",
+          "upstreamPath": "ofl/ibmplexmono/IBMPlexMono-SemiBold.ttf",
+          "version": "Version 2.3",
+          "gitBlobSha1": "8f8998a139d8f61d3b96bdd3b512fca501a1f6b9",
+          "sha256": "d3c38e55c78f5b0f28009fddba4834ec503278936a5986032424c9bd2d23aa46"
+        }
+      ]
+    },
+    {
+      "family": "Noto Kufi Arabic",
+      "licence": "SIL Open Font License 1.1",
+      "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)",
+      "reservedFontName": null,
+      "licenceFile": {
+        "path": "notokufiarabic/OFL.txt",
+        "sha256": "07fc70bfeb985cc1a87a8587d0a0c80bab11c86c9dc3fd95b6f0cb332f983e96"
+      },
+      "files": [
+        {
+          "path": "notokufiarabic/NotoKufiArabic-VF.ttf",
+          "upstreamPath": "ofl/notokufiarabic/NotoKufiArabic[wght].ttf",
+          "version": "Version 2.109",
+          "axes": "wght",
+          "gitBlobSha1": "9bb606f2ba004955109ea00a883cc23959b8d8e2",
+          "sha256": "494f6b61469d7a02a2d63f0fc4930bb007388d8cfe551de5eb98354e100889f3"
+        }
+      ]
+    }
+  ]
+}
