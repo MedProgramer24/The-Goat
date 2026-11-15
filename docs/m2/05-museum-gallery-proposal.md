@@ -1,6 +1,23 @@
 # M2 — The Ronaldo Museum Gallery (proposal)
 
-**Status:** proposal for owner review (2026-11-15). Nothing implemented.
+## Owner decisions (2026-11-15) — direction approved, build not yet started
+
+| # | Decision | Effect on this proposal |
+|---|---|---|
+| D1 | Each chapter's photographs **lead up to its club door** (chronological walk). | §2 layout as written. |
+| D2 | Opening a photograph **must not change the URL or browser history**. Its info panel opens inside the 3D world; **Esc closes it and restores the previous camera orientation**. | Panel state only. The camera's pose (rail position and look direction) is saved when a frame opens and restored on close. Back/Forward ignore the gallery entirely. |
+| D3 | **No unverified years.** Use the existing pending-verification approach. | Captions show chapter and club. The year slot uses the existing "Years pending verification" treatment until the M1 evidence process verifies it. (§4's "omit" is replaced by "pending".) |
+| D4 | Prepare a **shortlist of freely licensed candidates** with full rights documentation; **download, integrate and display nothing yet**. | See `06-gallery-photo-shortlist.md`. Placeholders stay. |
+
+**Additional conditions:**
+- Preserve the tunnel, rooms, navigation, URLs and camera path.
+- Stay within the draw-call, memory and bundle budgets in §6.
+- **Test the lighting on the Intel HD 520.**
+- The **p95 frame-time regression must not exceed 1 ms.** Because run-to-run variance on this laptop was large (see `04-…results.md`), it is measured as an A/B comparison in one session: baseline build vs gallery build, alternating, 3 runs each, at 1080p and 720p. The median of each set's p95 is compared, and the same comparison is run for the room scenario.
+- **The existing JS-heap growth (+14.8% over 20 cycles) stays an open issue.** It isn't considered resolved because the gallery itself never unloads. The memory cycle is rerun with the gallery in place, and any change is reported.
+- The build starts only after you have reviewed this proposal and the shortlist.
+
+**Status:** direction approved by the owner (2026-11-15, decisions above). Implementation waits for review of this proposal and the photograph shortlist. Nothing implemented.
 **Scope:** the tunnel walls only. Doors, rooms, camera, URLs, history and the loader stay as they are.
 
 ## 1. What the tunnel is today (the constraints)
@@ -66,7 +83,7 @@ All of it uses the existing baked/unlit approach: no real-time lights or shadows
   - the credit and licence line
 
   The camera eases on the rail to face the frame (a small turn, no leaving the rail). Esc closes it. Reduced motion means no camera turn.
-- **History:** opening a frame doesn't change the URL in this step (decision D2). Back, Forward, the tunnel position and room navigation are untouched.
+- **History:** opening a frame never changes the URL or browser history (decision D2). Esc closes the panel and restores the camera orientation from before it opened. Back, Forward, the tunnel position and room navigation are untouched.
 - **Keyboard:** captions are buttons, so the gallery is reachable by Tab. Arrow keys still jump door to door.
 
 ## 4. Authenticity and content rules (built into the data, not just the art)
@@ -79,7 +96,7 @@ A new content file, `src/content/gallery.ts`, holds the exhibit list. It's view 
 
 The rules:
 - **Placeholders are clearly identified.** Each one is a neutral, tinted card at the frame's real proportions, reading "Photograph pending licence" with the chapter number and club. There are no silhouettes, players or anything that could pass for a depiction. They're drawn in the browser, so nothing is downloaded.
-- **Captions show only what's known.** The chapter number and club (structural facts you gave us) always show. A year shows only when `caption.year` is verified; otherwise it's omitted, not marked "pending".
+- **Captions show only what's known.** The chapter number and club (structural facts you gave us) always show. A year shows only when `caption.year` is verified; until then the caption uses the existing "Years pending verification" treatment (decision D3).
 - **No image without a licence record.** A test fails the build if any exhibit has an `image` but no `credit` or `licence`.
 - **No AI images and no copied web images**, in code review and in the data rule above.
 
