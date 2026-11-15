@@ -1,0 +1,399 @@
+"use client";
+
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import * as THREE from "three";
+import { getAnchors, type Anchor } from "./anchors";
+import { anim } from "./anim";
+import { depthAt } from "./bake";
+import { CORRIDOR, DOORS, ROOMS, proximity, railZ, type StationKind } from "./layout";
+import { recordFrame, recordRenderer } from "./perf";
+import type { RoomHandlers, RoomLabels } from "./room";
+import { setAmbience } from "./sound";
+import { world, type Tier } from "./store";
+import { Tunnel, type DoorHandlers, type DoorLabels } from "./tunnel";
+
+/** Rooms are a separate chunk, loaded when the visitor approaches a door with a room. */
+const Room = lazy(() => import("./room"));
+
+export type SceneLabels = { doors: DoorLabels; rooms: Record<string, RoomLabels> };
+export type SceneHandlers = DoorHandlers &
+  Omit<RoomHandlers, "canClick"> & {
+    onReady: () => void;
+    onContextLost: () => void;
+    onContextRestored: () => void;
+  };
+
+const _pos = new THREE.Vector3();
+const _look = new THREE.Vector3();
+const _tPos = new THREE.Vector3();
+const _tLook = new THREE.Vector3();
+const _v = new THREE.Vector3();
+const _a = new THREE.Vector3();
+const _b = new THREE.Vector3();
+
+/** Yaw a look target around the camera position (radians, positive = left). */
+function yawAround(pos: THREE.Vector3, look: THREE.Vector3, yaw: number) {
+  if (!yaw) return look;
+  _v.subVectors(look, pos).applyAxisAngle(THREE.Object3D.DEFAULT_UP, yaw);
+  return look.addVectors(pos, _v);
+}
+
+/** Where the camera wants to be for the current location (no flight). */
+function targetPose(look: { x: number; y: number }) {
+  const s = world.get();
+  if (s.location.kind === "room") {
+    const room = ROOMS[s.location.club];
+    const st = s.station ? room.stations.find((x) => x.id === s.station) : null;
+    const pose = st ? st.pose : room.idle;
+    _tPos.set(...pose.pos);
+    _tLook.set(...pose.look);
+    yawAround(_tPos, _tLook, s.yaw + THREE.MathUtils.degToRad(-5) * look.x);
+    _tLook.y += Math.sin(THREE.MathUtils.degToRad(3) * look.y) * 3;
+    return;
+  }
+  const z = railZ(s.progress);
+  _tPos.set(0, CORRIDOR.eye, z);
+  _tLook.set(0, CORRIDOR.eye - 0.05 + Math.sin(THREE.MathUtils.degToRad(2) * look.y) * 6, z - 6);
+  yawAround(_tPos, _tLook, s.yaw + THREE.MathUtils.degToRad(-4) * look.x);
+}
+
+/** Samples a flight: Catmull-Rom through the path, piecewise-linear look. */
+const curves = new WeakMap<object, THREE.CatmullRomCurve3>();
+function flightPose(out: { pos: THREE.Vector3; look: THREE.Vector3 }) {
+  const f = anim.flight;
+  let curve = curves.get(f.path);
+  if (!curve) {
+    curve = new THREE.CatmullRomCurve3(
+      f.path.map((p) => new THREE.Vector3(...p)),
+      false,
+      "centripetal",
+    );
+    curves.set(f.path, curve);
+  }
+  curve.getPoint(Math.min(1, f.t), out.pos);
+  const n = f.look.length - 1;
+  const x = Math.min(0.9999, f.t) * n;
+  const i = Math.floor(x);
+  const k = x - i;
+  const e = k * k * (3 - 2 * k);
+  _a.set(...f.look[i]);
+  _b.set(...f.look[Math.min(n, i + 1)]);
+  out.look.lerpVectors(_a, _b, e);
+}
+
+/** Camera director + hotspot projector + proximity + ambience, once per rendered frame. */
+function Director() {
+  const size = useThree((s) => s.size);
+  const look = useRef({ x: 0, y: 0 });
+  const snap = useRef(-1);
+  const flightOut = useRef({ pos: new THREE.Vector3(), look: new THREE.Vector3() });
+  const inset = useRef({ x: 0, y: 0 });
+  const rtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
+
+  useFrame((state, dt) => {
+    // The frame state's camera (not a hook value): the director owns its pose.
+    const camera = state.camera as THREE.PerspectiveCamera;
+    const s = world.get();
+    const reduced = s.motion === "reduced";
+    const tx = reduced ? 0 : s.pointer.x;
+    const ty = reduced ? 0 : s.pointer.y;
+    const kl = 1 - Math.exp(-dt * 4);
+    look.current.x += (tx - look.current.x) * kl;
+    look.current.y += (ty - look.current.y) * kl;
+
+    let moving = Math.abs(tx - look.current.x) > 0.002 || Math.abs(ty - look.current.y) > 0.002;
+    if (anim.flight.active) {
+      flightPose(flightOut.current);
+      _pos.copy(flightOut.current.pos);
+      _look.copy(flightOut.current.look);
+      moving = true;
+    } else {
+      targetPose(look.current);
+      if (snap.current !== s.snap || reduced) {
+        snap.current = s.snap;
+        _pos.copy(_tPos);
+        _look.copy(_tLook);
+      } else {
+        const k = 1 - Math.exp(-dt * (s.location.kind === "room" ? 4.5 : 6));
+        moving ||= _pos.distanceToSquared(_tPos) > 1e-5 || _look.distanceToSquared(_tLook) > 1e-5;
+        _pos.lerp(_tPos, k);
+        _look.lerp(_tLook, k);
+      }
+    }
+    // Portrait screens get a wider lens, so a room still reads at a glance.
+    const fov = camera.aspect < 0.8 ? 80 : 62;
+    if (camera.fov !== fov) {
+      camera.fov = fov;
+      camera.updateProjectionMatrix();
+    }
+    camera.position.copy(_pos);
+    camera.lookAt(_look);
+    anim.camera.pos = [_pos.x, _pos.y, _pos.z];
+    anim.camera.look = [_look.x, _look.y, _look.z];
+
+    // Keep the scene centred beside an open panel.
+    const ix = s.inset.x,
+      iy = s.inset.y;
+    if (ix !== inset.current.x || iy !== inset.current.y) {
+      const dx = ix - inset.current.x,
+        dy = iy - inset.current.y;
+      inset.current.x += Math.abs(dx) < 1 || reduced ? dx : dx * (1 - Math.exp(-dt * 6));
+      inset.current.y += Math.abs(dy) < 1 || reduced ? dy : dy * (1 - Math.exp(-dt * 6));
+      moving = true;
+    }
+    if (inset.current.x || inset.current.y) {
+      const sx = rtl ? -inset.current.x : inset.current.x;
+      camera.setViewOffset(
+        size.width,
+        size.height,
+        sx / 2,
+        inset.current.y / 2,
+        size.width,
+        size.height,
+      );
+    } else if (camera.view?.enabled) {
+      camera.clearViewOffset();
+    }
+    camera.updateMatrixWorld();
+
+    // Nearest door (tunnel only) → HUD/announcements (coarse updates).
+    let near: string | null = null;
+    if (s.location.kind === "tunnel" && !s.travelling) {
+      let best = 0.35;
+      for (const d of DOORS) {
+        const p = proximity(_pos.z, d);
+        if (p > best) {
+          best = p;
+          near = d.club.slug;
+        }
+      }
+    }
+    if (near !== s.nearDoor) world.set({ nearDoor: near });
+
+    project(camera, size.width, size.height, rtl);
+    setAmbience(depthAt(_pos.z), s.location.kind === "room");
+
+    if (moving) world.invalidate();
+    recordFrame(dt);
+  });
+  return null;
+}
+
+const _p = new THREE.Vector3();
+const _cam = new THREE.Vector3();
+type Placed = { a: Anchor; x: number; y: number; opacity: number; edge: "" | "l" | "r" };
+const placed: Placed[] = [];
+
+/** Pins registered HTML hotspots to their 3D points. Writes styles only when they change. */
+function project(camera: THREE.Camera, w: number, h: number, rtl: boolean) {
+  const s = world.get();
+  const inRoom = s.location.kind === "room";
+  // Edge pins keep clear of the HUD, the room heading (overview only) and the footer.
+  const mx = 96,
+    myTop = inRoom && !s.station ? 300 : 120,
+    myBottom = 80;
+  // Right-hand pins stay clear of an open side panel.
+  const rightX = w - mx - (rtl ? 0 : s.inset.x);
+  const leftX = mx + (rtl ? s.inset.x : 0);
+  placed.length = 0;
+  for (const a of getAnchors()) {
+    _p.set(...a.point);
+    const dist = _p.distanceTo(camera.position);
+    _cam.copy(_p).applyMatrix4(camera.matrixWorldInverse);
+    const behind = _cam.z > -0.05;
+    _p.project(camera);
+    let x = (_p.x * 0.5 + 0.5) * w;
+    let y = (-_p.y * 0.5 + 0.5) * h;
+    let opacity = 0;
+    let edge: Placed["edge"] = "";
+    if (!s.travelling) {
+      if (a.kind === "door" && !inRoom && !behind)
+        opacity = Math.min(1, Math.max(0, (12 - dist) / 4));
+      else if (a.kind === "label" && !inRoom && !behind)
+        opacity = Math.min(1, Math.max(0, (16 - dist) / 6));
+      else if (a.kind === "station" && inRoom && !(s.station && s.inset.y > 0)) {
+        // (On phones an open station's sheet takes the lower screen; the others wait.)
+        opacity = s.station ? 0.6 : 1;
+        // Stations beside or behind the view stay reachable: pinned to the nearest screen edge.
+        if (behind || x < leftX || x > rightX || y < myTop || y > h - myBottom - s.inset.y) {
+          edge = (behind ? _cam.x < 0 : x < w / 2) ? "l" : "r";
+          x = edge === "l" ? leftX : rightX;
+          const bottom = h - myBottom - s.inset.y;
+          y = behind ? bottom - 40 : Math.min(bottom, Math.max(myTop, y));
+        }
+      }
+    }
+    placed.push({ a, x, y, opacity, edge });
+  }
+  // Pins on the same edge never overlap.
+  for (const side of ["l", "r"] as const) {
+    const pins = placed.filter((p) => p.edge === side).sort((p, q) => p.y - q.y);
+    for (let i = 1; i < pins.length; i++) pins[i].y = Math.max(pins[i].y, pins[i - 1].y + 56);
+    const over = pins.length ? pins[pins.length - 1].y - (h - myBottom) : 0;
+    if (over > 0) for (const p of pins) p.y = Math.max(myTop, p.y - over);
+  }
+  for (const { a, x, y, opacity, edge } of placed) {
+    const hidden = opacity <= 0.02;
+    if (!hidden) {
+      const tf = `translate3d(${Math.round(rtl ? x - w : x)}px, ${Math.round(y)}px, 0) translate(${rtl ? "50%" : "-50%"}, -100%)`;
+      if (a.el.style.transform !== tf) a.el.style.transform = tf;
+    }
+    if ((a.el.dataset.hidden === "1") !== hidden) {
+      if (hidden) a.el.dataset.hidden = "1";
+      else delete a.el.dataset.hidden;
+    }
+    const o = hidden ? "" : opacity.toFixed(2);
+    if (a.el.style.opacity !== o) a.el.style.opacity = o;
+    if ((a.el.dataset.edge ?? "") !== edge) {
+      if (edge) a.el.dataset.edge = edge;
+      else delete a.el.dataset.edge;
+    }
+    if (a.kind === "door") {
+      const isNear = a.key === `door:${s.nearDoor}`;
+      if ((a.el.dataset.near === "1") !== isNear) {
+        if (isNear) a.el.dataset.near = "1";
+        else delete a.el.dataset.near;
+      }
+    }
+  }
+}
+
+const DPR: Record<Tier, number> = { high: 1.5, medium: 1, low: 0.75 };
+
+/** Steps the pixel ratio down if p95 frame time stays above 33 ms (never steps up). */
+function QualityGovernor() {
+  const setDpr = useThree((s) => s.setDpr);
+  const samples = useRef<number[]>([]);
+  const strikes = useRef(0);
+  useFrame((_, dt) => {
+    if (dt > 0.25) return; // gap between demand frames, not a real frame cost
+    // One-off costs (a room's first frame, the intro) are not a steady load.
+    const s = world.get();
+    if (s.travelling || s.intro) return;
+    samples.current.push(dt * 1000);
+    if (samples.current.length < 90) return;
+    const sorted = [...samples.current].sort((a, b) => a - b);
+    samples.current = [];
+    const p95 = sorted[Math.floor(sorted.length * 0.95)];
+    const tier = world.get().tier;
+    // Two slow windows in a row before stepping down.
+    strikes.current = p95 > 33 ? strikes.current + 1 : 0;
+    if (strikes.current >= 2 && tier !== "low") {
+      strikes.current = 0;
+      const next: Tier = tier === "high" ? "medium" : "low";
+      world.set({ tier: next });
+      setDpr(Math.min(window.devicePixelRatio, DPR[next]));
+    }
+  });
+  return null;
+}
+
+function Bridge({ handlers }: { handlers: SceneHandlers }) {
+  const invalidate = useThree((s) => s.invalidate);
+  const gl = useThree((s) => s.gl);
+  const ready = useRef(false);
+  useEffect(() => {
+    world.setInvalidator(invalidate);
+    recordRenderer(gl);
+    const lost = (e: Event) => {
+      e.preventDefault();
+      handlers.onContextLost();
+    };
+    const restored = () => {
+      invalidate();
+      handlers.onContextRestored();
+    };
+    gl.domElement.addEventListener("webglcontextlost", lost);
+    gl.domElement.addEventListener("webglcontextrestored", restored);
+    invalidate();
+    return () => {
+      world.setInvalidator(null);
+      gl.domElement.removeEventListener("webglcontextlost", lost);
+      gl.domElement.removeEventListener("webglcontextrestored", restored);
+    };
+  }, [invalidate, gl, handlers]);
+  useFrame(() => {
+    if (ready.current) return;
+    ready.current = true;
+    // After the first real frame has been drawn.
+    requestAnimationFrame(() => handlers.onReady());
+  });
+  return null;
+}
+
+/** Mounts a room while the visitor is in it, flying to it, or near its door; unmounts it far away. */
+function RoomSlots({ labels, handlers }: { labels: SceneLabels; handlers: RoomHandlers }) {
+  const [mounted, setMounted] = useState<string[]>(() => {
+    const loc = world.get().location;
+    return loc.kind === "room" ? [loc.club] : [];
+  });
+  const last = useRef(mounted.join());
+  useFrame(() => {
+    const s = world.get();
+    const z = anim.camera.pos[2];
+    const want = Object.keys(ROOMS).filter((slug) => {
+      if (s.location.kind === "room" && s.location.club === slug) return true;
+      return Math.abs(z - ROOMS[slug].door.z) < 14;
+    });
+    // At most the tunnel and one room: prefer the room being entered or the nearest.
+    want.sort((a, b) => Math.abs(z - ROOMS[a].door.z) - Math.abs(z - ROOMS[b].door.z));
+    const next = want.slice(0, 1);
+    const key = next.join();
+    if (key !== last.current) {
+      last.current = key;
+      setMounted(next);
+    }
+  });
+  return (
+    <>
+      {mounted.map((slug) => (
+        <Suspense key={slug} fallback={null}>
+          <Room slug={slug} labels={labels.rooms[slug]} handlers={handlers} />
+        </Suspense>
+      ))}
+    </>
+  );
+}
+
+export default function WorldScene({
+  labels,
+  handlers,
+  canClick,
+}: {
+  labels: SceneLabels;
+  handlers: SceneHandlers;
+  canClick: () => boolean;
+}) {
+  const tier = world.get().tier;
+  const [doorHandlers] = useState<DoorHandlers>(() => ({
+    onDoor: (slug) => handlers.onDoor(slug),
+    canClick,
+  }));
+  const [roomHandlers] = useState<RoomHandlers>(() => ({
+    onStation: (id: StationKind) => handlers.onStation(id),
+    onTicket: (slug) => handlers.onTicket(slug),
+    onExit: () => handlers.onExit(),
+    canClick,
+  }));
+  return (
+    <Canvas
+      className="world-canvas"
+      frameloop="demand"
+      dpr={[0.75, Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio, DPR[tier])]}
+      gl={{ antialias: tier !== "low", powerPreference: "high-performance", alpha: false }}
+      camera={{ fov: 62, near: 0.1, far: 90, position: [0, CORRIDOR.eye, 0] }}
+      onCreated={({ scene }) => {
+        scene.background = new THREE.Color("#0b0c0d");
+        scene.fog = new THREE.Fog("#120f0b", 5, 40);
+      }}
+      aria-hidden="true"
+    >
+      <Bridge handlers={handlers} />
+      <Director />
+      <QualityGovernor />
+      <Tunnel labels={labels.doors} handlers={doorHandlers} />
+      <RoomSlots labels={labels} handlers={roomHandlers} />
+    </Canvas>
+  );
+}

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { clubs } from "@/content/placeholder";
+import { ROOMS } from "@/components/world/layout";
 import { alternatesFor } from "@/i18n/alternates";
 import { locales } from "@/i18n/locales";
 import { siteUrl } from "@/lib/site-url";
@@ -7,9 +7,9 @@ import { siteUrl } from "@/lib/site-url";
 /**
  * Locale-independent paths of every public page. Placeholder match pages are
  * deliberately excluded (they are layout scaffolding, not content); the style
- * lab is excluded (internal).
+ * lab is excluded (internal). Clubs appear once their room is built.
  */
-const paths = ["/", "/about", ...clubs.map((c) => `/clubs/${c.slug}`)];
+const paths = ["/", "/about", ...Object.keys(ROOMS).map((slug) => `/clubs/${slug}`)];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const abs = (p: string) => new URL(p, siteUrl).toString();

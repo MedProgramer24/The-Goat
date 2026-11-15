@@ -1,0 +1,57 @@
+import { CORRIDOR, DOORS, RETURN_MARKER, ROOMS, doorAnchor, type Vec3 } from "./layout";
+
+/**
+ * HTML elements pinned to points in the 3D world (door labels, station
+ * hotspots, the tunnel title). The shell registers them from the DOM; the
+ * scene projects them to the screen every rendered frame.
+ */
+export type AnchorKind = "door" | "station" | "label";
+export type Anchor = { el: HTMLElement; point: Vec3; kind: AnchorKind; key: string };
+
+let anchors: Anchor[] = [];
+
+/** World point for a `data-anchor` key: door:<slug>, station:<club>:<id>, title, return, portal. */
+export function anchorPoint(key: string): { point: Vec3; kind: AnchorKind } | null {
+  const [type, a, b] = key.split(":");
+  if (type === "door") {
+    const door = DOORS.find((d) => d.club.slug === a);
+    return door ? { point: doorAnchor(door), kind: "door" } : null;
+  }
+  if (type === "station") {
+    const st = ROOMS[a]?.stations.find((s) => s.id === b);
+    if (!st) return null;
+    // Labels sit just above their board (the exit sign: just below it).
+    const lift = st.id === "exit" ? -0.25 : st.id === "chapter" ? 0.78 : 0.62;
+    return { point: [st.anchor[0], st.anchor[1] + lift, st.anchor[2]], kind: "station" };
+  }
+  if (type === "title") return { point: [0, 2.05, -7], kind: "label" };
+  if (type === "return") return { point: [0, 0.6, RETURN_MARKER.z], kind: "label" };
+  if (type === "portal") return { point: [0, 2.0, CORRIDOR.zEnd + 3], kind: "label" };
+  return null;
+}
+
+export function scanAnchors(root: ParentNode) {
+  const found: Anchor[] = [];
+  root.querySelectorAll<HTMLElement>("[data-anchor]").forEach((el) => {
+    // Skip pages the router keeps mounted but hidden (display: none).
+    if (el.checkVisibility && !el.checkVisibility()) return;
+    const key = el.dataset.anchor!;
+    const p = anchorPoint(key);
+    if (p) found.push({ el, key, ...p });
+  });
+  anchors = found;
+}
+
+export function getAnchors() {
+  return anchors;
+}
+
+export function clearAnchors() {
+  for (const a of anchors) {
+    a.el.style.transform = "";
+    a.el.style.opacity = "";
+    delete a.el.dataset.near;
+    delete a.el.dataset.hidden;
+  }
+  anchors = [];
+}

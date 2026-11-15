@@ -1,0 +1,876 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  Component,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
+import { CONTENT_READY } from "@/components/world-content/content-ready";
+import { clearAnchors, scanAnchors } from "./anchors";
+import { anim, flyIntoRoom, flyOutOfRoom, playIntro, rattleDoor, skipIntro } from "./anim";
+import { detectCapability, type Capability } from "./capability";
+import { WorldHud, type HudStrings, type MenuEntry } from "./hud";
+import { DOORS, ROOMS, doorBySlug, doorProgress, type StationKind } from "./layout";
+import { WorldLoader, type LoaderStrings } from "./loader";
+import { parseLocation, sameLocation, type WorldLocation } from "./location";
+import { playLatch } from "./sound";
+import { world, type WorldState } from "./store";
+import { fontsReady } from "./textures";
+import type { SceneHandlers, SceneLabels } from "./world-scene";
+
+const WorldScene = dynamic(() => import("./world-scene"), { ssr: false });
+
+export type ShellStrings = {
+  hud: HudStrings;
+  loader: LoaderStrings;
+  flowNote: string;
+  lostNote: string;
+  announce: { tunnel: string; room: string; info: string; near: string; station: string };
+  inPreparation: string;
+  stationNames: Record<StationKind, string>;
+  roomNames: Record<string, string>;
+};
+
+export type ShellPaths = {
+  home: string;
+  about: string;
+  club: Record<string, string>;
+  match: Record<string, string>;
+};
+
+type Mode = "pending" | "world" | "flow";
+
+/** Catches render errors in the 3D tree; the world then becomes a readable page. */
+class SceneBoundary extends Component<
+  { onError: () => void; children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onError();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+const noopSubscribe = () => () => {};
+let cachedCap: Capability | null = null;
+/** Runs the capability check once per page load and primes the world store. */
+function clientCap(): Capability {
+  if (!cachedCap) {
+    cachedCap = detectCapability();
+    if (cachedCap.ok) {
+      world.poke({ tier: cachedCap.tier, motion: cachedCap.reducedMotion ? "reduced" : "full" });
+    }
+  }
+  return cachedCap;
+}
+
+function useWorld<T>(select: (s: WorldState) => T, server: T): T {
+  return useSyncExternalStore(
+    world.subscribe,
+    () => select(world.get()),
+    () => server,
+  );
+}
+
+declare global {
+  interface Window {
+    __goatWorld?: () => WorldState & { camera: { pos: number[]; look: number[] }; flying: boolean };
+  }
+}
+function exposeWorld() {
+  window.__goatWorld = () => ({
+    ...world.get(),
+    camera: { pos: [...anim.camera.pos], look: [...anim.camera.look] },
+    flying: anim.flight.active,
+  });
+}
+
+const POSE_KEY = "goat-tunnel-pose";
+const ENTERED_KEY = "goat-entered";
+type Pose = { progress: number; yaw: number };
+
+function savePose() {
+  const s = world.get();
+  if (s.location.kind !== "tunnel") return;
+  try {
+    sessionStorage.setItem(POSE_KEY, JSON.stringify({ progress: s.progress, yaw: s.yaw }));
+  } catch {
+    /* storage unavailable: the pose is kept for this page load only */
+  }
+}
+function loadPose(): Pose | null {
+  try {
+    const raw = sessionStorage.getItem(POSE_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw) as Pose;
+    return typeof p.progress === "number"
+      ? { progress: p.progress, yaw: Number(p.yaw) || 0 }
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The router keeps recently visited pages mounted but hidden (for instant
+ * Back/Forward), so the DOM can hold two copies of a panel: use the shown one.
+ */
+export function isShown(el: Element) {
+  return el.checkVisibility ? el.checkVisibility() : (el as HTMLElement).offsetParent !== null;
+}
+function findShown(root: ParentNode | null | undefined, selector: string) {
+  if (!root) return null;
+  return [...root.querySelectorAll<HTMLElement>(selector)].find(isShown) ?? null;
+}
+
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+const isTyping = (t: EventTarget | null) =>
+  t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+const SCROLLABLE = ".station-panel, .info-panel, .world-menu";
+
+/** CSS (not text) that hides the inactive era's panels in the world. */
+const eraRule = (era: number) =>
+  `[data-mode="world"] [data-era-panel]:not([data-era-panel="${era}"]) { display: none; }`;
+
+function defaultEra(club: string) {
+  const ch = ROOMS[club]?.door.club.chapters ?? [];
+  return ch.length > 1 ? ch[0] : null;
+}
+function stationOrder(club: string): StationKind[] {
+  return ROOMS[club].stations.map((s) => s.id).filter((id) => id !== "exit");
+}
+
+export function WorldShell({
+  children,
+  strings,
+  paths,
+  labels,
+  menu,
+}: {
+  children: ReactNode;
+  strings: ShellStrings;
+  paths: ShellPaths;
+  labels: SceneLabels;
+  menu: MenuEntry[];
+}) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const cap = useSyncExternalStore(noopSubscribe, clientCap, () => null);
+  const [failed, setFailed] = useState<null | "error" | "lost">(null);
+  const mode: Mode = cap === null ? "pending" : !cap.ok || failed ? "flow" : "world";
+  const modeRef = useRef(mode);
+  useEffect(() => {
+    modeRef.current = mode;
+    world.set({ view: mode });
+  }, [mode]);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [fontsOk, setFontsOk] = useState(false);
+  const [loader, setLoader] = useState<"loading" | "ready" | "done">("loading");
+  const needEnter = useRef(false);
+  const [restoring, setRestoring] = useState(false);
+  const lostTimer = useRef<number | null>(null);
+
+  const location = useWorld((s) => s.location, { kind: "tunnel", info: false } as WorldLocation);
+  const station = useWorld((s) => s.station, null);
+  const era = useWorld((s) => s.era, null);
+  const travelling = useWorld((s) => s.travelling, false);
+  const intro = useWorld((s) => s.intro, false);
+  const nearDoor = useWorld((s) => s.nearDoor, null);
+  const announce = useWorld((s) => s.announce, "");
+  const setAnnounce = (text: string) => world.set({ announce: text });
+
+  /**
+   * In-app history mirror (this page load): the entries visited and where we are
+   * in them, so "back to the tunnel" can use the real Back button's entry.
+   */
+  const nav = useRef<{ stack: string[]; idx: number; cameFrom: string | null; popped: boolean }>({
+    stack: [],
+    idx: -1,
+    cameFrom: null,
+    popped: false,
+  });
+  /** After leaving a room via the menu, walk to this door. */
+  const pendingDoor = useRef<string | null>(null);
+
+  useEffect(() => {
+    const onPop = () => {
+      nav.current.popped = true;
+    };
+    // Back/Forward must be known before the router renders the new route. The
+    // Navigation API reports traversals first; popstate (capture) is the fallback.
+    type Nav = EventTarget & { addEventListener: EventTarget["addEventListener"] };
+    const navApi = (window as Window & { navigation?: Nav }).navigation;
+    const onNavigate = (e: Event) => {
+      if ((e as Event & { navigationType?: string }).navigationType === "traverse") onPop();
+    };
+    navApi?.addEventListener("navigate", onNavigate);
+    window.addEventListener("popstate", onPop, true);
+    return () => {
+      navApi?.removeEventListener("navigate", onNavigate);
+      window.removeEventListener("popstate", onPop, true);
+    };
+  }, []);
+
+  const say = useCallback(
+    (loc: WorldLocation) => {
+      if (loc.kind === "room")
+        setAnnounce(strings.announce.room.replace("{club}", strings.roomNames[loc.club]));
+      else setAnnounce(loc.info ? strings.announce.info : strings.announce.tunnel);
+    },
+    [strings],
+  );
+
+  // ---------- URL → world location ----------
+  const placed = useRef(false);
+  useEffect(() => {
+    if (cap === null) return; // wait for the client
+    const next = parseLocation(pathname);
+    const popped = nav.current.popped;
+    const h = nav.current;
+    h.popped = false;
+    if (!popped) {
+      h.stack = [...h.stack.slice(0, h.idx + 1), pathname];
+      h.idx = h.stack.length - 1;
+    } else if (h.stack[h.idx - 1] === pathname) h.idx--;
+    else if (h.stack[h.idx + 1] === pathname) h.idx++;
+    else {
+      h.stack = [pathname];
+      h.idx = 0;
+    }
+    h.cameFrom = h.idx > 0 ? h.stack[h.idx - 1] : null;
+    const s = world.get();
+
+    if (!placed.current) {
+      placed.current = true;
+      if (next.kind === "tunnel") {
+        const slug = new URLSearchParams(window.location.search).get("door");
+        const door = slug ? doorBySlug(slug) : undefined;
+        const pose = door ? { progress: doorProgress(door), yaw: 0 } : loadPose();
+        let entered = false;
+        try {
+          entered = sessionStorage.getItem(ENTERED_KEY) === "1";
+        } catch {
+          /* no storage: ask once per load */
+        }
+        needEnter.current = !entered && !next.info;
+        world.set({
+          location: next,
+          progress: pose?.progress ?? 0,
+          yaw: pose?.yaw ?? 0,
+          snap: s.snap + 1,
+        });
+      } else {
+        const door = ROOMS[next.club].door;
+        world.set({
+          location: next,
+          station: next.match ? "match" : null,
+          era: defaultEra(next.club),
+          progress: doorProgress(door),
+          yaw: 0,
+          snap: s.snap + 1,
+        });
+      }
+      say(next);
+      return;
+    }
+    if (sameLocation(s.location, next)) return;
+    const prev = s.location;
+    const animate = modeRef.current === "world";
+
+    if (prev.kind === "tunnel" && next.kind === "tunnel") {
+      world.set({ location: next });
+    } else if (prev.kind === "tunnel" && next.kind === "room") {
+      savePose();
+      world.set({ location: next, station: null, era: defaultEra(next.club) });
+      const arrive = () => world.set({ station: next.match ? "match" : null });
+      if (animate) {
+        playLatch();
+        flyIntoRoom(next.club, arrive);
+      } else arrive();
+    } else if (prev.kind === "room" && next.kind === "room" && prev.club === next.club) {
+      world.set({
+        location: next,
+        station: next.match ? "match" : prev.match ? "matches" : world.get().station,
+      });
+    } else if (prev.kind === "room" && next.kind === "tunnel") {
+      const door = ROOMS[prev.club].door;
+      const pose = popped ? loadPose() : null;
+      world.set({ location: next, station: null, progress: doorProgress(door), yaw: 0 });
+      const settle = () => {
+        const target = pendingDoor.current ? doorBySlug(pendingDoor.current) : undefined;
+        pendingDoor.current = null;
+        if (target) world.set({ progress: doorProgress(target) });
+        else if (pose) world.set({ progress: pose.progress, yaw: pose.yaw });
+      };
+      if (animate) flyOutOfRoom(prev.club, settle);
+      else settle();
+    } else if (prev.kind === "room" && next.kind === "room") {
+      world.set({ location: next, station: null, era: defaultEra(next.club) });
+      const arrive = () => world.set({ station: next.match ? "match" : null });
+      if (animate)
+        flyOutOfRoom(prev.club, () => {
+          playLatch();
+          flyIntoRoom(next.club, arrive);
+        });
+      else arrive();
+    }
+    if (!animate) world.set({ snap: world.get().snap + 1 });
+    say(next);
+  }, [pathname, cap, say]);
+
+  // Measurement/test hook (?perf=1 only): world state and the camera's pose.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("perf") !== "1") return;
+    exposeWorld();
+  }, []);
+
+  // Keep the tunnel pose in session storage (reload and Back restore it).
+  useEffect(() => {
+    const id = window.setInterval(savePose, 700);
+    window.addEventListener("pagehide", savePose);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener("pagehide", savePose);
+    };
+  }, []);
+
+  // ---------- Actions ----------
+  const followReturn = useCallback(
+    (path: string) => {
+      if (nav.current.cameFrom === path) {
+        nav.current.popped = true;
+        router.back();
+      } else router.push(path);
+    },
+    [router],
+  );
+
+  const panelFor = (id: StationKind) => findShown(rootRef.current, `[data-station-panel="${id}"]`);
+
+  const openStation = useCallback((id: StationKind | null, focus = true) => {
+    const loc = world.get().location;
+    if (loc.kind !== "room" || world.get().travelling) return;
+    world.set({ station: id });
+    if (id && focus) requestAnimationFrame(() => panelFor(id)?.focus({ preventScroll: true }));
+  }, []);
+
+  const stepStation = useCallback(
+    (dir: 1 | -1) => {
+      const s = world.get();
+      if (s.location.kind !== "room" || s.travelling) return;
+      const order = stationOrder(s.location.club);
+      const idx = s.station ? order.indexOf(s.station) : -1;
+      const nextIdx = clamp(idx + dir, -1, order.length - 1);
+      const next = nextIdx < 0 ? null : order[nextIdx];
+      if (next === s.station) return;
+      if (s.location.match && s.station === "match") {
+        followReturn(paths.club[s.location.club]);
+        return;
+      }
+      openStation(next, false);
+      if (next)
+        setAnnounce(strings.announce.station.replace("{station}", strings.stationNames[next]));
+    },
+    [followReturn, openStation, paths, strings],
+  );
+
+  const enterDoor = useCallback(
+    (slug: string) => {
+      const door = doorBySlug(slug);
+      if (!door || world.get().travelling) return;
+      if (door.hasRoom) router.push(paths.club[slug]);
+      else {
+        rattleDoor(slug);
+        setAnnounce(`${door.club.name}: ${strings.inPreparation}`);
+      }
+    },
+    [router, paths, strings],
+  );
+
+  const exitRoom = useCallback(() => followReturn(paths.home), [followReturn, paths]);
+
+  const closeCurrent = useCallback(() => {
+    const s = world.get();
+    if (s.travelling) return;
+    if (s.location.kind === "tunnel") {
+      if (s.location.info) followReturn(paths.home);
+      return;
+    }
+    if (s.station === "match" && s.location.match) followReturn(paths.club[s.location.club]);
+    else if (s.station) {
+      const id = s.station;
+      openStation(null);
+      findShown(rootRef.current, `[data-anchor$=":${id}"] a`)?.focus({ preventScroll: true });
+    } else exitRoom();
+  }, [followReturn, openStation, exitRoom, paths]);
+
+  const walkToDoor = useCallback(
+    (slug: string | null) => {
+      const s = world.get();
+      if (s.location.kind === "room") {
+        pendingDoor.current = slug;
+        followReturn(paths.home);
+        return;
+      }
+      if (s.location.info) router.push(paths.home);
+      const door = slug ? doorBySlug(slug) : undefined;
+      world.set({ progress: door ? doorProgress(door) : 0 });
+    },
+    [followReturn, router, paths],
+  );
+
+  // ---------- Scene ↔ shell ----------
+  const drag = useRef<{
+    x: number;
+    y: number;
+    sx: number;
+    sy: number;
+    moved: boolean;
+    id: number;
+  } | null>(null);
+  const dragMoved = useRef(false);
+  const canClick = useCallback(() => !dragMoved.current && !world.get().travelling, []);
+  const actions = useRef({ enterDoor, openStation, exitRoom, router, paths });
+  useEffect(() => {
+    actions.current = { enterDoor, openStation, exitRoom, router, paths };
+  }, [enterDoor, openStation, exitRoom, router, paths]);
+  const [handlers] = useState<SceneHandlers>(() => ({
+    onDoor: (slug) => actions.current.enterDoor(slug),
+    canClick: () => true,
+    onStation: (id) => actions.current.openStation(id),
+    onTicket: (slug) => actions.current.router.push(actions.current.paths.match[slug]),
+    onExit: () => actions.current.exitRoom(),
+    onReady: () => {
+      // Preload the room chunk once the tunnel is on screen.
+      void import("./room");
+      setLoader((l) => (l === "loading" ? (needEnter.current ? "ready" : "done") : l));
+    },
+    onContextLost: () => {
+      setRestoring(true);
+      if (lostTimer.current) window.clearTimeout(lostTimer.current);
+      lostTimer.current = window.setTimeout(() => setFailed("lost"), 3000);
+    },
+    onContextRestored: () => {
+      setRestoring(false);
+      if (lostTimer.current) window.clearTimeout(lostTimer.current);
+    },
+  }));
+
+  // Fonts first, so canvas text uses the project faces.
+  useEffect(() => {
+    if (mode !== "world" || fontsOk) return;
+    let live = true;
+    fontsReady().then(() => {
+      if (live) setFontsOk(true);
+    });
+    return () => {
+      live = false;
+    };
+  }, [mode, fontsOk]);
+
+  // Hotspot registry follows the DOM.
+  const contentReady = useRef(false);
+  useEffect(() => {
+    const root = rootRef.current?.querySelector("#main");
+    if (mode !== "world" || !root) {
+      clearAnchors();
+      return;
+    }
+    let raf = 0;
+    const rescan = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        scanAnchors(root);
+        world.invalidate();
+      });
+    };
+    // Scan only after the page's panels have hydrated (see ContentReady).
+    if (contentReady.current) rescan();
+    const onReady = () => {
+      contentReady.current = true;
+      rescan();
+    };
+    window.addEventListener(CONTENT_READY, onReady);
+    return () => {
+      window.removeEventListener(CONTENT_READY, onReady);
+      cancelAnimationFrame(raf);
+    };
+  }, [mode, pathname]);
+
+  // The open panel's footprint, so the camera centres the scene beside it.
+  useEffect(() => {
+    if (mode !== "world") return;
+    const measure = () => {
+      const el =
+        location.kind === "room" && station
+          ? panelFor(station)
+          : location.kind === "tunnel" && location.info
+            ? findShown(rootRef.current, "[data-info-panel]")
+            : null;
+      if (!el) return world.set({ inset: { x: 0, y: 0 } });
+      const r = el.getBoundingClientRect();
+      const wide = window.innerWidth >= 900;
+      const rtl = document.documentElement.dir === "rtl";
+      world.set({
+        inset: wide
+          ? { x: Math.max(0, rtl ? r.right : window.innerWidth - r.left), y: 0 }
+          : { x: 0, y: Math.max(0, window.innerHeight - r.top) },
+      });
+    };
+    const raf = requestAnimationFrame(measure);
+    window.addEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", measure);
+    };
+  }, [mode, location, station, pathname]);
+
+  // The loader keeps the world inert until it is dismissed.
+  const loaderVisible = mode === "pending" || (mode === "world" && loader !== "done");
+  useEffect(() => {
+    const main = rootRef.current?.querySelector("#main");
+    const hud = rootRef.current?.querySelector(".world-hud");
+    for (const el of [main, hud]) {
+      if (!el) continue;
+      if (loaderVisible && mode !== "pending") el.setAttribute("inert", "");
+      else el.removeAttribute("inert");
+    }
+  }, [loaderVisible, mode]);
+
+  const enterWorld = useCallback(() => {
+    try {
+      sessionStorage.setItem(ENTERED_KEY, "1");
+    } catch {
+      /* fine */
+    }
+    setLoader("done");
+    if (world.get().motion === "full" && world.get().location.kind === "tunnel") {
+      world.set({ intro: true });
+      playIntro(() => world.set({ intro: false }));
+    }
+    requestAnimationFrame(() =>
+      rootRef.current?.querySelector<HTMLElement>("#main")?.focus({ preventScroll: true }),
+    );
+  }, []);
+
+  // ---------- Input (world mode only) ----------
+  useEffect(() => {
+    if (mode !== "world") return;
+    const root = rootRef.current!;
+    const walk = (metres: number) => {
+      const s = world.get();
+      world.poke({ progress: clamp(s.progress + metres / 82, 0, 1) });
+    };
+    let wheelAcc = 0;
+    let lastStep = 0;
+    const onWheel = (e: WheelEvent) => {
+      if ((e.target as Element).closest?.(SCROLLABLE)) return;
+      const s = world.get();
+      e.preventDefault();
+      if (s.intro) {
+        skipIntro();
+        world.set({ intro: false });
+      }
+      if (s.travelling) return;
+      const dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 600 : 1);
+      if (s.location.kind === "tunnel") {
+        if (!s.location.info) walk(dy * 0.012);
+        return;
+      }
+      wheelAcc += dy;
+      const now = performance.now();
+      if (Math.abs(wheelAcc) > 60 && now - lastStep > 550) {
+        stepStation(wheelAcc > 0 ? 1 : -1);
+        wheelAcc = 0;
+        lastStep = now;
+      }
+    };
+
+    // Doors requested by repeated key presses advance from the target, not the gliding camera.
+    let pending: { p: number; at: number } | null = null;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || isTyping(e.target)) return;
+      const s = world.get();
+      if (loaderVisible) return;
+      if (s.intro && e.key !== "Tab") {
+        skipIntro();
+        world.set({ intro: false });
+      }
+      const onControl = e.target instanceof Element && !!e.target.closest("a,button,summary");
+      if (e.key === "Escape" || (e.key === "Backspace" && !onControl)) {
+        e.preventDefault();
+        closeCurrent();
+        return;
+      }
+      if (s.travelling) return;
+      const fwd = e.key === "ArrowUp" || e.key === "w" || e.key === "W";
+      const back = e.key === "ArrowDown" || e.key === "s" || e.key === "S";
+      if (s.location.kind === "room") {
+        if ((e.target as Element).closest?.(SCROLLABLE) && (fwd || back)) return; // let panels scroll
+        if (e.key === "ArrowRight" || fwd) {
+          e.preventDefault();
+          stepStation(1);
+        } else if (e.key === "ArrowLeft" || back) {
+          e.preventDefault();
+          stepStation(-1);
+        }
+        return;
+      }
+      if (s.location.info) return;
+      if (fwd || back) {
+        e.preventDefault();
+        walk(fwd ? 2.5 : -2.5);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const recent = pending && performance.now() - pending.at < 900;
+        const from = recent ? pending!.p : s.progress;
+        const ps = DOORS.map(doorProgress);
+        const idx =
+          e.key === "ArrowRight"
+            ? ps.findIndex((p) => p > from + 0.01)
+            : (ps
+                .map((p, i) => (p < from - 0.01 ? i : -1))
+                .filter((i) => i >= 0)
+                .pop() ?? -1);
+        const p = idx >= 0 ? ps[idx] : e.key === "ArrowLeft" ? 0 : s.progress;
+        pending = { p, at: performance.now() };
+        world.set({ progress: p, yaw: 0 });
+      } else if ((e.key === "Enter" || e.key === " ") && !onControl && s.nearDoor) {
+        e.preventDefault();
+        enterDoor(s.nearDoor);
+      }
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      dragMoved.current = false;
+      if (
+        e.button !== 0 ||
+        (e.target as Element).closest("a,button,input,select,textarea," + SCROLLABLE)
+      )
+        return;
+      const s = world.get();
+      if (s.intro) {
+        skipIntro();
+        world.set({ intro: false });
+      }
+      drag.current = {
+        x: e.clientX,
+        y: e.clientY,
+        sx: e.clientX,
+        sy: e.clientY,
+        moved: false,
+        id: e.pointerId,
+      };
+    };
+    const onPointerMove = (e: PointerEvent) => {
+      const d = drag.current;
+      const s = world.get();
+      if (!d) {
+        if (e.pointerType === "mouse") {
+          world.poke({
+            pointer: {
+              x: (e.clientX / window.innerWidth) * 2 - 1,
+              y: -((e.clientY / window.innerHeight) * 2 - 1),
+            },
+          });
+        }
+        return;
+      }
+      if (e.pointerId !== d.id) return;
+      const dx = e.clientX - d.x;
+      const dy = e.clientY - d.y;
+      d.x = e.clientX;
+      d.y = e.clientY;
+      if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 6) {
+        d.moved = true;
+        dragMoved.current = true;
+        try {
+          root.setPointerCapture(e.pointerId);
+        } catch {
+          /* pointer already released */
+        }
+      }
+      if (!d.moved || s.travelling) return;
+      const yawLimit = s.location.kind === "room" ? 0.7 : 0.9;
+      const patch: Partial<WorldState> = { yaw: clamp(s.yaw + dx * 0.004, -yawLimit, yawLimit) };
+      if (s.location.kind === "tunnel" && !s.location.info) {
+        // Drag/swipe up walks forward.
+        patch.progress = clamp(
+          s.progress - (dy * (e.pointerType === "mouse" ? 0.03 : 0.045)) / 82,
+          0,
+          1,
+        );
+      }
+      world.poke(patch);
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      const d = drag.current;
+      drag.current = null;
+      if (!d || e.pointerId !== d.id) return;
+      const s = world.get();
+      const dx = e.clientX - d.sx;
+      const dy = e.clientY - d.sy;
+      if (
+        s.location.kind === "room" &&
+        e.pointerType !== "mouse" &&
+        Math.abs(dy) > 50 &&
+        Math.abs(dy) > Math.abs(dx) * 1.3
+      ) {
+        stepStation(dy < 0 ? 1 : -1);
+      }
+    };
+    const onLeave = () => world.poke({ pointer: { x: 0, y: 0 } });
+
+    root.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("keydown", onKey);
+    root.addEventListener("pointerdown", onPointerDown);
+    root.addEventListener("pointermove", onPointerMove);
+    root.addEventListener("pointerup", onPointerUp);
+    root.addEventListener("pointercancel", onPointerUp);
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    return () => {
+      root.removeEventListener("wheel", onWheel);
+      window.removeEventListener("keydown", onKey);
+      root.removeEventListener("pointerdown", onPointerDown);
+      root.removeEventListener("pointermove", onPointerMove);
+      root.removeEventListener("pointerup", onPointerUp);
+      root.removeEventListener("pointercancel", onPointerUp);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+    };
+  }, [mode, loaderVisible, closeCurrent, stepStation, enterDoor]);
+
+  // Delegated clicks on the server-rendered panels (station links, era switch, return links).
+  const onClickCapture = (e: React.MouseEvent) => {
+    const a = (e.target as Element).closest("a");
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.dataset.return !== undefined) {
+      const path = new URL(a.href).pathname;
+      if (nav.current.cameFrom === path) {
+        e.preventDefault();
+        nav.current.popped = true;
+        router.back();
+      }
+      return;
+    }
+    if (mode !== "world") return; // readable layout: ordinary in-page links
+    if (a.dataset.stationLink) {
+      e.preventDefault();
+      openStation(a.dataset.stationLink as StationKind);
+    } else if (a.dataset.stationClose !== undefined) {
+      e.preventDefault();
+      closeCurrent();
+    } else if (a.dataset.eraLink) {
+      e.preventDefault();
+      world.set({ era: Number(a.dataset.eraLink) });
+    } else if (a.dataset.doorLink && world.get().travelling) {
+      e.preventDefault();
+    }
+  };
+
+  // Tabbing to a door hotspot walks the camera to that door.
+  const onFocusCapture = (e: React.FocusEvent) => {
+    if (mode !== "world") return;
+    const li = (e.target as Element).closest<HTMLElement>("[data-anchor^='door:']");
+    const s = world.get();
+    if (!li || s.location.kind !== "tunnel" || s.travelling) return;
+    const door = doorBySlug(li.dataset.anchor!.slice(5));
+    if (door) world.set({ progress: doorProgress(door), yaw: 0 });
+  };
+
+  const near = nearDoor ? doorBySlug(nearDoor) : undefined;
+  const locKind = location.kind === "room" ? "room" : location.info ? "info" : "tunnel";
+  const locationLabel =
+    location.kind === "room"
+      ? strings.hud.locationRoom.replace("{club}", strings.roomNames[location.club])
+      : location.info
+        ? strings.hud.locationInfo
+        : strings.hud.locationTunnel;
+
+  return (
+    <div
+      ref={rootRef}
+      className="world-root"
+      data-mode={mode}
+      data-loc={locKind}
+      data-station={station ?? ""}
+      data-era={era ?? ""}
+      data-travelling={travelling ? "true" : "false"}
+      data-room={location.kind === "room" ? location.club : ""}
+      onClickCapture={onClickCapture}
+      onFocusCapture={onFocusCapture}
+    >
+      {mode === "world" && fontsOk && (
+        <SceneBoundary onError={() => setFailed("error")}>
+          <WorldScene labels={labels} handlers={handlers} canClick={canClick} />
+        </SceneBoundary>
+      )}
+      {mode === "world" && <div className="world-vignette" aria-hidden="true" />}
+
+      {mode === "flow" && (
+        <p className="world-flow-note" role="status">
+          {failed === "lost" ? strings.lostNote : strings.flowNote}
+        </p>
+      )}
+
+      {mode === "world" && era !== null && (
+        // A two-era room shows one era at a time in the world; the readable layout shows both.
+        <style>{eraRule(era)}</style>
+      )}
+
+      {children}
+
+      {mode !== "pending" && (
+        <WorldHud
+          strings={strings.hud}
+          paths={paths}
+          menu={menu}
+          locationLabel={locationLabel}
+          world3d={mode === "world"}
+          coarse={cap?.ok ? cap.coarse : false}
+          intro={intro}
+          onWalkTo={walkToDoor}
+          onSkipIntro={() => {
+            skipIntro();
+            world.set({ intro: false });
+          }}
+        />
+      )}
+
+      {loaderVisible && (
+        <WorldLoader
+          strings={strings.loader}
+          state={mode === "pending" ? "loading" : loader === "ready" ? "ready" : "loading"}
+          progress={mode === "pending" ? 0.1 : !fontsOk ? 0.35 : loader === "ready" ? 1 : 0.7}
+          onEnter={enterWorld}
+        />
+      )}
+      {restoring && mode === "world" && (
+        <p className="world-flow-note" role="status">
+          {strings.loader.loading}
+        </p>
+      )}
+
+      <p className="sr-only" aria-live="polite">
+        {announce}
+      </p>
+      <p className="sr-only" aria-live="polite">
+        {near && location.kind === "tunnel"
+          ? strings.announce.near.replace("{door}", near.club.name)
+          : ""}
+      </p>
+    </div>
+  );
+}

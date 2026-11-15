@@ -2,13 +2,13 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import en from "../../src/messages/en.json" with { type: "json" };
 
-test.describe("home page (scaffold)", () => {
-  test("serves English at /en with correct language and direction", async ({ page }) => {
+test.describe("the tunnel address (/en)", () => {
+  test("serves English with correct language and direction", async ({ page }) => {
     await page.goto("/en");
     const html = page.locator("html");
     await expect(html).toHaveAttribute("lang", "en");
     await expect(html).toHaveAttribute("dir", "ltr");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.Home.heading);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.World.tunnel.title);
   });
 
   test("shows the fan-project disclaimer", async ({ page }) => {
@@ -34,6 +34,7 @@ test.describe("home page (scaffold)", () => {
     // axe runs as an injected script, which cannot execute with JavaScript disabled.
     test.skip(testInfo.project.name === "chromium-no-js", "axe needs JavaScript");
     await page.goto("/en");
+    await page.getByRole("button", { name: en.World.loader.enter }).click();
     const results = await new AxeBuilder({ page }).analyze();
     const blocking = results.violations.filter(
       (v) => v.impact === "serious" || v.impact === "critical",

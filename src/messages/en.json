@@ -13,17 +13,6 @@
     "tunnel": "The Tunnel",
     "about": "About"
   },
-  "Tunnel": {
-    "navLabel": "Tunnel doors",
-    "hint": "Scroll, swipe or drag to walk · ← → to move between doors · Enter to open",
-    "skipIntro": "Skip intro",
-    "to2d": "2D mode",
-    "to3d": "3D tunnel",
-    "fallback": "The 3D tunnel is unavailable on this device. Every page works below.",
-    "nearAnnouncement": "{door} door ahead",
-    "enter": "Enter",
-    "eraLink": "Era {i} · Chapter {n}"
-  },
   "NotFound": {
     "title": "Page not found",
     "body": "This door does not exist in the tunnel.",
@@ -94,7 +83,7 @@
     "principlesHeading": "Principles",
     "p1": "No invented data: every fact cites its source, and anything unknown is shown as not recorded.",
     "p2": "Uncertainty is shown, not hidden: disputed facts show every version with its sources.",
-    "p3": "Real content first: every page works as plain HTML, with the 3D tunnel as an optional layer.",
+    "p3": "Real content first: every panel in the 3D world is ordinary, readable HTML, and the world becomes a readable page wherever 3D is unavailable.",
     "statesHeading": "Evidence states",
     "statusHeading": "Current status",
     "statusBody": "The site is in private development. Historical research is in progress, and no records have been published."
@@ -207,6 +196,105 @@
       "videoNone": "No verified official video available",
       "sources": "Sources",
       "sourcePlaceholder": "Source title (placeholder) · class · accessed date"
+    }
+  },
+  "World": {
+    "loader": {
+      "title": "GOAT",
+      "tagline": "An interactive walk through the club career of Cristiano Ronaldo, one dressing-room door per chapter.",
+      "loading": "Building the tunnel",
+      "ready": "The tunnel is ready",
+      "enter": "Enter the tunnel",
+      "progressLabel": "Loading the 3D world"
+    },
+    "hud": {
+      "home": "GOAT: about this project",
+      "regionLabel": "World controls",
+      "locationTunnel": "The Tunnel",
+      "locationRoom": "{club} dressing room",
+      "locationInfo": "About GOAT",
+      "menu": "Menu",
+      "menuHeading": "Chapters and rooms",
+      "menuTunnel": "The Tunnel entrance",
+      "menuWalkTo": "walk to the door",
+      "sound": "Sound",
+      "help": "Controls",
+      "gyro": "Look with phone",
+      "gyroDenied": "Motion access was not granted.",
+      "skipIntro": "Skip intro",
+      "close": "Close"
+    },
+    "help": {
+      "heading": "Controls",
+      "walk": "Scroll, swipe up or down, drag, or use ↑ ↓ / W S to walk the tunnel.",
+      "doors": "← → move between doors. Enter opens the door ahead. Click or tap a door to enter.",
+      "stations": "Inside a room: scroll, swipe or use ← → to move between stations. Drag to look around.",
+      "esc": "Esc closes a panel, then leads back to the tunnel.",
+      "tab": "Tab reaches every door, station and control."
+    },
+    "announce": {
+      "tunnel": "In the tunnel",
+      "room": "Entered the {club} dressing room",
+      "info": "About GOAT panel open",
+      "near": "{door} door ahead",
+      "station": "{station} open"
+    },
+    "flow": {
+      "note": "The 3D world is unavailable on this device, so it is shown as a readable page.",
+      "lost": "The 3D view stopped working, so the world is now shown as a readable page."
+    },
+    "tunnel": {
+      "title": "The Tunnel",
+      "tagline": "Walk from the dressing rooms toward the pitch. Each door is a chapter of a club career.",
+      "doorsLabel": "Chapter doors",
+      "enter": "Enter",
+      "inPreparation": "Room in preparation",
+      "portal": "The pitch: end of the tunnel",
+      "returnNote": "Chapter 5 is a return: its light leads back to the Manchester United door."
+    },
+    "room": {
+      "heading": "{club} dressing room",
+      "stationsLabel": "Room stations",
+      "close": "Close",
+      "exit": "Back to the tunnel",
+      "stations": {
+        "chapter": "Chapter board",
+        "seasons": "Season board",
+        "stats": "Statistics",
+        "matches": "Match wall",
+        "match": "Match display",
+        "exit": "Back to the tunnel"
+      },
+      "chapterBody": "The story of this chapter will be written from audited sources. Until then, every detail is pending verification.",
+      "eraSwitch": "Choose an era",
+      "seasonsCaption": "Seasons in this chapter (placeholder)",
+      "seasonRow": "Season · pending verification",
+      "statsCaption": "Appearances and goals by competition (placeholder)",
+      "statsEraCaption": "Era {i} · Chapter {n}: appearances and goals (placeholder)",
+      "matchEmpty": "Choose a ticket on the match wall to open a match.",
+      "matchEmptyLink": "Go to the match wall",
+      "matchClose": "Close the match",
+      "openMatch": "Open match"
+    },
+    "boards": {
+      "chapter": "CHAPTER {n}",
+      "chapters": "CHAPTERS {a} · {b}",
+      "era": "ERA {i} · CHAPTER {n}",
+      "pending": "PENDING VERIFICATION",
+      "years": "YEARS PENDING",
+      "seasons": "SEASONS",
+      "seasonLine": "SEASON · PENDING",
+      "stats": "STATISTICS",
+      "apps": "APPS   PENDING",
+      "goals": "GOALS  PENDING",
+      "matchWall": "MATCH WALL",
+      "ticket": "MATCH {i}",
+      "ticketSub": "PLACEHOLDER",
+      "matchDisplay": "MATCH DISPLAY",
+      "selectTicket": "SELECT A TICKET",
+      "openMatch": "PLACEHOLDER MATCH {i}",
+      "exit": "TUNNEL",
+      "inPreparation": "IN PREPARATION"
     }
   }
 }

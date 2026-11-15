@@ -1,6 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { type NextRequest, NextResponse } from "next/server";
-import { clubs, placeholderMatches } from "./content/placeholder";
+import { ROOMS } from "./components/world/layout";
+import { placeholderMatches } from "./content/placeholder";
 import { isSupportedLocale } from "./i18n/locales";
 import { routing } from "./i18n/routing";
 import messages from "./messages/en.json";
@@ -8,9 +9,14 @@ import messages from "./messages/en.json";
 // Next.js 16 renamed Middleware to Proxy. Locale handling is delegated to next-intl.
 const intl = createMiddleware(routing);
 
+// Only built rooms have an address; matches open on a room's match display.
 const known = {
-  clubs: new Set(clubs.map((c) => c.slug)),
-  matches: new Set(placeholderMatches.map((m) => m.slug)),
+  clubs: new Set(Object.keys(ROOMS)),
+  matches: new Set(
+    placeholderMatches
+      .filter((m) => ROOMS[m.club.slug]?.stations.some((s) => s.id === "match"))
+      .map((m) => m.slug),
+  ),
 };
 
 /**

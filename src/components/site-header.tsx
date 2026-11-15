@@ -15,7 +15,7 @@ export async function SiteHeader() {
         <nav className="site-nav" aria-label={t("label")}>
           <ul>
             <li>
-              <Link href="/#tunnel">{t("tunnel")}</Link>
+              <Link href="/">{t("tunnel")}</Link>
             </li>
             <li>
               <Link href="/about">{t("about")}</Link>

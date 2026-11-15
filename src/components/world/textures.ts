@@ -165,6 +165,115 @@ export function glowTexture(): THREE.CanvasTexture {
   return toTexture(c);
 }
 
+export type BoardStyle = "paper" | "chalk" | "led" | "screen" | "sign";
+
+/**
+ * Room board surfaces with text drawn in the project fonts: a painted fixtures
+ * board, a chalk season board, an amber LED statistics unit, a match screen
+ * and a lit exit sign. Text comes from the server (message catalogue).
+ */
+export function boardTexture(
+  style: BoardStyle,
+  title: string,
+  lines: string[] = [],
+  footer = "",
+  w = 1024,
+  h = 576,
+): THREE.CanvasTexture {
+  const [c, g] = canvas(w, h);
+  const bg: Record<BoardStyle, string> = {
+    paper: "#e9e4d8",
+    chalk: "#1f2a24",
+    led: "#0b0c0d",
+    screen: "#0d1512",
+    sign: "#101214",
+  };
+  const fg: Record<BoardStyle, string> = {
+    paper: "#15171a",
+    chalk: "#e8e6dc",
+    led: "#e2a23a",
+    screen: "#cfe8d9",
+    sign: "#f2efe8",
+  };
+  g.fillStyle = bg[style];
+  g.fillRect(0, 0, w, h);
+  // Frame
+  g.strokeStyle = style === "paper" ? "#8a6a2c" : "rgba(242,239,232,0.25)";
+  g.lineWidth = 10;
+  g.strokeRect(5, 5, w - 10, h - 10);
+  if (style === "screen") {
+    // A faint pitch diagram behind the text.
+    g.strokeStyle = "rgba(120,200,150,0.18)";
+    g.lineWidth = 4;
+    g.strokeRect(60, 60, w - 120, h - 120);
+    g.beginPath();
+    g.moveTo(w / 2, 60);
+    g.lineTo(w / 2, h - 60);
+    g.stroke();
+    g.beginPath();
+    g.arc(w / 2, h / 2, 70, 0, Math.PI * 2);
+    g.stroke();
+  }
+  if (style === "led") {
+    // LED dot texture.
+    g.fillStyle = "rgba(226,162,58,0.06)";
+    for (let y = 8; y < h; y += 8) for (let x = 8; x < w; x += 8) g.fillRect(x, y, 3, 3);
+  }
+  g.fillStyle = fg[style];
+  g.textAlign = "left";
+  g.textBaseline = "alphabetic";
+  const pad = 56;
+  let size = style === "sign" ? 150 : 84;
+  const font = (s: number) =>
+    style === "led" || style === "screen"
+      ? `600 ${s}px "IBM Plex Mono", ui-monospace, monospace`
+      : `800 ${s}px "Big Shoulders", "Arial Narrow", sans-serif`;
+  g.font = font(size);
+  while (g.measureText(title).width > w - pad * 2 && size > 30) g.font = font((size -= 4));
+  if (style === "sign") {
+    g.textAlign = "center";
+    g.fillText(title, w / 2, h / 2 + size * 0.35);
+    return toTexture(c);
+  }
+  g.fillText(title, pad, pad + size * 0.8);
+  let y = pad + size + 40;
+  const lineSize = Math.min(44, (h - y - 80) / Math.max(1, lines.length) / 1.35);
+  g.font = `500 ${lineSize}px "IBM Plex Mono", ui-monospace, monospace`;
+  for (const line of lines) {
+    g.fillText(line, pad, y + lineSize);
+    y += lineSize * 1.45;
+  }
+  if (footer) {
+    g.globalAlpha = 0.75;
+    g.font = `500 30px "IBM Plex Mono", ui-monospace, monospace`;
+    g.fillText(footer, pad, h - pad + 10);
+    g.globalAlpha = 1;
+  }
+  return toTexture(c);
+}
+
+/** A paper match ticket for the match wall. */
+export function ticketTexture(label: string, sub: string): THREE.CanvasTexture {
+  const [c, g] = canvas(384, 192);
+  g.fillStyle = "#efe9da";
+  g.fillRect(0, 0, 384, 192);
+  g.strokeStyle = "#8a6a2c";
+  g.setLineDash([10, 8]);
+  g.lineWidth = 4;
+  g.beginPath();
+  g.moveTo(290, 10);
+  g.lineTo(290, 182);
+  g.stroke();
+  g.setLineDash([]);
+  g.fillStyle = "#15171a";
+  g.font = `800 52px "Big Shoulders", "Arial Narrow", sans-serif`;
+  g.fillText(label, 24, 84);
+  g.font = `500 22px "IBM Plex Mono", ui-monospace, monospace`;
+  g.fillStyle = "#50565e";
+  g.fillText(sub, 24, 140);
+  return toTexture(c);
+}
+
 /** Ensures the project fonts are ready before drawing stencils (falls back silently). */
 export async function fontsReady(): Promise<void> {
   try {
