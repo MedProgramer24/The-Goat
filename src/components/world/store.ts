@@ -34,6 +34,10 @@ export type WorldState = {
   /** First-visit intro running. */
   intro: boolean;
   sound: boolean;
+  /** Open gallery exhibit in the tunnel (panel state only: never in the URL or history). */
+  exhibit: string | null;
+  /** The tunnel pose before the exhibit opened; restored when it closes with Esc. */
+  exhibitReturn: { progress: number; yaw: number } | null;
   /** Polite live-region text (location changes, stations, rooms in preparation). */
   announce: string;
 };
@@ -57,6 +61,8 @@ const state: WorldState = {
   intro: false,
   sound: false,
   announce: "",
+  exhibit: null,
+  exhibitReturn: null,
 };
 const listeners = new Set<Listener>();
 let invalidator: (() => void) | null = null;

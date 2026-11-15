@@ -16,7 +16,8 @@ import { clearAnchors, scanAnchors } from "./anchors";
 import { anim, flyIntoRoom, flyOutOfRoom, playIntro, rattleDoor, skipIntro } from "./anim";
 import { detectCapability, type Capability } from "./capability";
 import { WorldHud, type HudStrings, type MenuEntry } from "./hud";
-import { DOORS, ROOMS, doorBySlug, doorProgress, type StationKind } from "./layout";
+import { exhibitViewZ, getExhibit } from "@/content/gallery";
+import { DOORS, ROOMS, doorBySlug, doorProgress, progressForZ, type StationKind } from "./layout";
 import { WorldLoader, type LoaderStrings } from "./loader";
 import { parseLocation, sameLocation, type WorldLocation } from "./location";
 import { playLatch } from "./sound";
@@ -33,6 +34,9 @@ export type ShellStrings = {
   lostNote: string;
   announce: { tunnel: string; room: string; info: string; near: string; station: string };
   inPreparation: string;
+  galleryAnnounce: string;
+  /** Accessible names of the exhibits ("Exhibit 3: Chapter 1 · Sporting CP"). */
+  exhibitNames: Record<string, string>;
   stationNames: Record<StationKind, string>;
   roomNames: Record<string, string>;
 };
@@ -144,6 +148,10 @@ const SCROLLABLE = ".station-panel, .info-panel, .world-menu";
 const eraRule = (era: number) =>
   `[data-mode="world"] [data-era-panel]:not([data-era-panel="${era}"]) { display: none; }`;
 
+/** CSS that shows the open exhibit's panel in the world. */
+const exhibitRule = (id: string) =>
+  `[data-mode="world"] [data-exhibit-panel="${id}"] { display: block; }`;
+
 function defaultEra(club: string) {
   const ch = ROOMS[club]?.door.club.chapters ?? [];
   return ch.length > 1 ? ch[0] : null;
@@ -189,6 +197,7 @@ export function WorldShell({
   const travelling = useWorld((s) => s.travelling, false);
   const intro = useWorld((s) => s.intro, false);
   const nearDoor = useWorld((s) => s.nearDoor, null);
+  const exhibit = useWorld((s) => s.exhibit, null);
   const announce = useWorld((s) => s.announce, "");
   const setAnnounce = (text: string) => world.set({ announce: text });
 
@@ -288,6 +297,8 @@ export function WorldShell({
     }
     if (sameLocation(s.location, next)) return;
     const prev = s.location;
+    // Leaving the tunnel (or opening About) closes an open exhibit; it is never in the URL.
+    if (s.exhibit) world.set({ exhibit: null, exhibitReturn: null });
     const animate = modeRef.current === "world";
 
     if (prev.kind === "tunnel" && next.kind === "tunnel") {
@@ -402,9 +413,47 @@ export function WorldShell({
 
   const exitRoom = useCallback(() => followReturn(paths.home), [followReturn, paths]);
 
+  // ---------- Gallery exhibits: panel state only (no URL, no history entry) ----------
+  const openExhibit = useCallback(
+    (id: string) => {
+      const s = world.get();
+      const x = getExhibit(id);
+      if (!x || s.location.kind !== "tunnel" || s.location.info || s.travelling) return;
+      world.set({
+        exhibit: id,
+        // Keep the pose from before the first exhibit, so Esc returns to where the visitor was.
+        exhibitReturn: s.exhibit ? s.exhibitReturn : { progress: s.progress, yaw: s.yaw },
+        progress: progressForZ(exhibitViewZ(x)),
+        yaw: 0,
+        announce: strings.galleryAnnounce.replace("{exhibit}", strings.exhibitNames[id] ?? id),
+      });
+      requestAnimationFrame(() =>
+        findShown(rootRef.current, `[data-exhibit-panel="${id}"]`)?.focus({ preventScroll: true }),
+      );
+    },
+    [strings],
+  );
+  const closeExhibit = useCallback((restore: boolean) => {
+    const s = world.get();
+    if (!s.exhibit) return;
+    const id = s.exhibit;
+    const r = s.exhibitReturn;
+    world.set({
+      exhibit: null,
+      exhibitReturn: null,
+      ...(restore && r ? { progress: r.progress, yaw: r.yaw } : {}),
+    });
+    if (restore)
+      findShown(rootRef.current, `[data-exhibit-link="${id}"]`)?.focus({ preventScroll: true });
+  }, []);
+
   const closeCurrent = useCallback(() => {
     const s = world.get();
     if (s.travelling) return;
+    if (s.exhibit) {
+      closeExhibit(true);
+      return;
+    }
     if (s.location.kind === "tunnel") {
       if (s.location.info) followReturn(paths.home);
       return;
@@ -415,7 +464,7 @@ export function WorldShell({
       openStation(null);
       findShown(rootRef.current, `[data-anchor$=":${id}"] a`)?.focus({ preventScroll: true });
     } else exitRoom();
-  }, [followReturn, openStation, exitRoom, paths]);
+  }, [followReturn, openStation, exitRoom, paths, closeExhibit]);
 
   const walkToDoor = useCallback(
     (slug: string | null) => {
@@ -443,16 +492,17 @@ export function WorldShell({
   } | null>(null);
   const dragMoved = useRef(false);
   const canClick = useCallback(() => !dragMoved.current && !world.get().travelling, []);
-  const actions = useRef({ enterDoor, openStation, exitRoom, router, paths });
+  const actions = useRef({ enterDoor, openStation, exitRoom, openExhibit, router, paths });
   useEffect(() => {
-    actions.current = { enterDoor, openStation, exitRoom, router, paths };
-  }, [enterDoor, openStation, exitRoom, router, paths]);
+    actions.current = { enterDoor, openStation, exitRoom, openExhibit, router, paths };
+  }, [enterDoor, openStation, exitRoom, openExhibit, router, paths]);
   const [handlers] = useState<SceneHandlers>(() => ({
     onDoor: (slug) => actions.current.enterDoor(slug),
     canClick: () => true,
     onStation: (id) => actions.current.openStation(id),
     onTicket: (slug) => actions.current.router.push(actions.current.paths.match[slug]),
     onExit: () => actions.current.exitRoom(),
+    onExhibit: (id) => actions.current.openExhibit(id),
     onReady: () => {
       // Preload the room chunk once the tunnel is on screen.
       void import("./room");
@@ -517,9 +567,11 @@ export function WorldShell({
       const el =
         location.kind === "room" && station
           ? panelFor(station)
-          : location.kind === "tunnel" && location.info
-            ? findShown(rootRef.current, "[data-info-panel]")
-            : null;
+          : location.kind === "tunnel" && exhibit
+            ? findShown(rootRef.current, `[data-exhibit-panel="${exhibit}"]`)
+            : location.kind === "tunnel" && location.info
+              ? findShown(rootRef.current, "[data-info-panel]")
+              : null;
       if (!el) return world.set({ inset: { x: 0, y: 0 } });
       const r = el.getBoundingClientRect();
       const wide = window.innerWidth >= 900;
@@ -536,7 +588,7 @@ export function WorldShell({
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", measure);
     };
-  }, [mode, location, station, pathname]);
+  }, [mode, location, station, exhibit, pathname]);
 
   // The loader keeps the world inert until it is dismissed.
   const loaderVisible = mode === "pending" || (mode === "world" && loader !== "done");
@@ -571,6 +623,7 @@ export function WorldShell({
     if (mode !== "world") return;
     const root = rootRef.current!;
     const walk = (metres: number) => {
+      closeExhibit(false);
       const s = world.get();
       world.poke({ progress: clamp(s.progress + metres / 82, 0, 1) });
     };
@@ -646,6 +699,7 @@ export function WorldShell({
                 .filter((i) => i >= 0)
                 .pop() ?? -1);
         const p = idx >= 0 ? ps[idx] : e.key === "ArrowLeft" ? 0 : s.progress;
+        closeExhibit(false);
         pending = { p, at: performance.now() };
         world.set({ progress: p, yaw: 0 });
       } else if ((e.key === "Enter" || e.key === " ") && !onControl && s.nearDoor) {
@@ -707,6 +761,10 @@ export function WorldShell({
       const yawLimit = s.location.kind === "room" ? 0.7 : 0.9;
       const patch: Partial<WorldState> = { yaw: clamp(s.yaw + dx * 0.004, -yawLimit, yawLimit) };
       if (s.location.kind === "tunnel" && !s.location.info) {
+        if (s.exhibit) {
+          closeExhibit(false);
+          return;
+        }
         // Drag/swipe up walks forward.
         patch.progress = clamp(
           s.progress - (dy * (e.pointerType === "mouse" ? 0.03 : 0.045)) / 82,
@@ -750,7 +808,7 @@ export function WorldShell({
       root.removeEventListener("pointercancel", onPointerUp);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
-  }, [mode, loaderVisible, closeCurrent, stepStation, enterDoor]);
+  }, [mode, loaderVisible, closeCurrent, stepStation, enterDoor, closeExhibit]);
 
   // Delegated clicks on the server-rendered panels (station links, era switch, return links).
   const onClickCapture = (e: React.MouseEvent) => {
@@ -763,6 +821,17 @@ export function WorldShell({
         nav.current.popped = true;
         router.back();
       }
+      return;
+    }
+    if (a.dataset.exhibitLink) {
+      e.preventDefault(); // never a URL or history change, in any layout
+      if (mode === "world") openExhibit(a.dataset.exhibitLink);
+      else findShown(rootRef.current, `[data-exhibit-panel="${a.dataset.exhibitLink}"]`)?.focus();
+      return;
+    }
+    if (a.dataset.exhibitClose !== undefined) {
+      e.preventDefault();
+      closeExhibit(true);
       return;
     }
     if (mode !== "world") return; // readable layout: ordinary in-page links
@@ -783,6 +852,16 @@ export function WorldShell({
   // Tabbing to a door hotspot walks the camera to that door.
   const onFocusCapture = (e: React.FocusEvent) => {
     if (mode !== "world") return;
+    const cap = (e.target as Element).closest<HTMLElement>("[data-anchor^='exhibit:']");
+    if (cap) {
+      // Keyboard focus only: a mouse click must not move the camera before the pose is saved.
+      if (!(e.target as Element).matches(":focus-visible")) return;
+      const s = world.get();
+      const x = getExhibit(cap.dataset.anchor!.slice(8));
+      if (x && s.location.kind === "tunnel" && !s.exhibit && !s.travelling)
+        world.set({ progress: progressForZ(x.z + 3), yaw: 0 });
+      return;
+    }
     const li = (e.target as Element).closest<HTMLElement>("[data-anchor^='door:']");
     const s = world.get();
     if (!li || s.location.kind !== "tunnel" || s.travelling) return;
@@ -809,6 +888,7 @@ export function WorldShell({
       data-era={era ?? ""}
       data-travelling={travelling ? "true" : "false"}
       data-room={location.kind === "room" ? location.club : ""}
+      data-exhibit={exhibit ?? ""}
       onClickCapture={onClickCapture}
       onFocusCapture={onFocusCapture}
     >
@@ -825,6 +905,7 @@ export function WorldShell({
         </p>
       )}
 
+      {mode === "world" && exhibit && <style>{exhibitRule(exhibit)}</style>}
       {mode === "world" && era !== null && (
         // A two-era room shows one era at a time in the world; the readable layout shows both.
         <style>{eraRule(era)}</style>

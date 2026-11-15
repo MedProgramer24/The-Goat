@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { DOORS } from "@/components/world/layout";
 import { Link } from "@/i18n/navigation";
 import { ContentReady } from "./content-ready";
+import { GalleryContent } from "./gallery-content";
 
 /**
  * The tunnel's in-world interface: real links anchored to the 3D doors. In the
@@ -69,6 +70,7 @@ export async function TunnelContent() {
       <p className="world-note world-anchored" data-anchor="portal">
         {t("portal")}
       </p>
+      <GalleryContent />
       <ContentReady />
     </div>
   );

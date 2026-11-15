@@ -295,6 +295,55 @@
       "openMatch": "PLACEHOLDER MATCH {i}",
       "exit": "TUNNEL",
       "inPreparation": "IN PREPARATION"
+    },
+    "gallery": {
+      "heading": "Gallery",
+      "intro": "Photographs of each chapter lead up to its club's door. Every frame is a placeholder until a photograph with verified usage rights is approved.",
+      "chapterHeading": "{chapter} · {club}",
+      "exhibit": "Exhibit {n}",
+      "placeholderTitle": "Photograph pending licence",
+      "yearPending": "Year pending verification",
+      "open": "{exhibit}: {chapter} · {club}",
+      "panel": {
+        "chapter": "Chapter",
+        "year": "Year",
+        "photograph": "Photograph",
+        "photographPending": "Not yet licensed. This frame shows a placeholder until a photograph with verified usage rights is approved.",
+        "credit": "Credit",
+        "creditNone": "None (placeholder)",
+        "close": "Close",
+        "photographLicensed": "Licensed photograph from Wikimedia Commons.",
+        "author": "Photographer",
+        "licence": "Licence",
+        "source": "Source",
+        "sourceLink": "Wikimedia Commons file page",
+        "changes": "Changes",
+        "changesValue": "Resized for display. Not cropped or edited."
+      },
+      "canvas": {
+        "line1": "PHOTOGRAPH",
+        "line2": "PENDING LICENCE",
+        "chapter": "CHAPTER {n}"
+      },
+      "announce": "{exhibit} open",
+      "pair": "{a} · {b}",
+      "alt": {
+        "ch1-5": "Cristiano Ronaldo's number 28 Sporting CP shirt on display at the Sporting CP museum",
+        "ch2-1": "Cristiano Ronaldo in a Manchester United kit on the pitch",
+        "ch2-5": "Cristiano Ronaldo of Manchester United beside a Chelsea player taking a throw-in",
+        "ch2-6": "Cristiano Ronaldo of Manchester United preparing a free kick, seen from the stands",
+        "ch3-1": "Cristiano Ronaldo in a Real Madrid kit on the pitch",
+        "ch3-3": "Cristiano Ronaldo running with the ball for Real Madrid",
+        "ch3-6": "Cristiano Ronaldo in a Real Madrid kit on the pitch",
+        "ch4-1": "Cristiano Ronaldo in a Juventus kit walking on the pitch",
+        "ch4-3": "Cristiano Ronaldo in a Juventus kit during a match",
+        "ch4-5": "Juventus players, including Cristiano Ronaldo, during a match",
+        "ch5-1": "Cristiano Ronaldo in a Manchester United kit",
+        "ch5-2": "Cristiano Ronaldo and Manchester United team-mates on the pitch",
+        "ch5-3": "Cristiano Ronaldo and Manchester United players during a match",
+        "ch6-1": "The Al Nassr team line-up, including Cristiano Ronaldo",
+        "ch6-2": "Cristiano Ronaldo in an Al Nassr kit drinking from a water bottle"
+      }
     }
   }
 }

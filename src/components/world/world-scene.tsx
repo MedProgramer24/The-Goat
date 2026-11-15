@@ -11,14 +11,20 @@ import { recordFrame, recordRenderer } from "./perf";
 import type { RoomHandlers, RoomLabels } from "./room";
 import { setAmbience } from "./sound";
 import { world, type Tier } from "./store";
+import { Gallery, exhibitView, type GalleryHandlers, type GalleryLabels } from "./gallery";
 import { Tunnel, type DoorHandlers, type DoorLabels } from "./tunnel";
 
 /** Rooms are a separate chunk, loaded when the visitor approaches a door with a room. */
 const Room = lazy(() => import("./room"));
 
-export type SceneLabels = { doors: DoorLabels; rooms: Record<string, RoomLabels> };
+export type SceneLabels = {
+  doors: DoorLabels;
+  rooms: Record<string, RoomLabels>;
+  gallery: GalleryLabels;
+};
 export type SceneHandlers = DoorHandlers &
-  Omit<RoomHandlers, "canClick"> & {
+  Omit<RoomHandlers, "canClick"> &
+  Omit<GalleryHandlers, "canClick"> & {
     onReady: () => void;
     onContextLost: () => void;
     onContextRestored: () => void;
@@ -50,6 +56,13 @@ function targetPose(look: { x: number; y: number }) {
     _tLook.set(...pose.look);
     yawAround(_tPos, _tLook, s.yaw + THREE.MathUtils.degToRad(-5) * look.x);
     _tLook.y += Math.sin(THREE.MathUtils.degToRad(3) * look.y) * 3;
+    return;
+  }
+  // An open exhibit: stand on the rail just before it and face it (no head movement).
+  const view = s.exhibit ? exhibitView(s.exhibit) : null;
+  if (view) {
+    _tPos.set(0, CORRIDOR.eye, Math.min(CORRIDOR.railStart, Math.max(CORRIDOR.railEnd, view.z)));
+    _tLook.set(...view.look);
     return;
   }
   const z = railZ(s.progress);
@@ -182,7 +195,14 @@ function Director() {
 
 const _p = new THREE.Vector3();
 const _cam = new THREE.Vector3();
-type Placed = { a: Anchor; x: number; y: number; opacity: number; edge: "" | "l" | "r" };
+type Placed = {
+  a: Anchor;
+  x: number;
+  y: number;
+  opacity: number;
+  edge: "" | "l" | "r";
+  dist: number;
+};
 const placed: Placed[] = [];
 
 /** Pins registered HTML hotspots to their 3D points. Writes styles only when they change. */
@@ -198,6 +218,11 @@ function project(camera: THREE.Camera, w: number, h: number, rtl: boolean) {
   const leftX = mx + (rtl ? s.inset.x : 0);
   placed.length = 0;
   for (const a of getAnchors()) {
+    // Gallery captions only matter within a few metres; skip the projection maths otherwise.
+    if (a.kind === "exhibit" && Math.abs(a.point[2] - camera.position.z) > 8 && !s.exhibit) {
+      placed.push({ a, x: 0, y: 0, opacity: 0, edge: "", dist: Infinity });
+      continue;
+    }
     _p.set(...a.point);
     const dist = _p.distanceTo(camera.position);
     _cam.copy(_p).applyMatrix4(camera.matrixWorldInverse);
@@ -210,7 +235,19 @@ function project(camera: THREE.Camera, w: number, h: number, rtl: boolean) {
     if (!s.travelling) {
       if (a.kind === "door" && !inRoom && !behind)
         opacity = Math.min(1, Math.max(0, (12 - dist) / 4));
-      else if (a.kind === "label" && !inRoom && !behind)
+      else if (
+        a.kind === "exhibit" &&
+        s.location.kind === "tunnel" &&
+        !s.location.info &&
+        !behind
+      ) {
+        // Captions are quieter than door labels: close range only, and only the open one while reading.
+        opacity = s.exhibit
+          ? a.key === `exhibit:${s.exhibit}`
+            ? 1
+            : 0
+          : Math.min(1, Math.max(0, (5.5 - dist) / 1.5));
+      } else if (a.kind === "label" && !inRoom && !behind)
         opacity = Math.min(1, Math.max(0, (16 - dist) / 6));
       else if (a.kind === "station" && inRoom && !(s.station && s.inset.y > 0)) {
         // (On phones an open station's sheet takes the lower screen; the others wait.)
@@ -224,7 +261,15 @@ function project(camera: THREE.Camera, w: number, h: number, rtl: boolean) {
         }
       }
     }
-    placed.push({ a, x, y, opacity, edge });
+    placed.push({ a, x, y, opacity, edge, dist });
+  }
+  // Gallery captions never overlap: the nearest wins, the others fade (still reachable by Tab).
+  const kept: Placed[] = [];
+  for (const c of placed
+    .filter((q) => q.a.kind === "exhibit" && q.opacity > 0.02)
+    .sort((q, r) => q.dist - r.dist)) {
+    if (kept.some((k) => Math.abs(k.x - c.x) < 170 && Math.abs(k.y - c.y) < 44)) c.opacity = 0;
+    else kept.push(c);
   }
   // Pins on the same edge never overlap.
   for (const side of ["l", "r"] as const) {
@@ -236,7 +281,9 @@ function project(camera: THREE.Camera, w: number, h: number, rtl: boolean) {
   for (const { a, x, y, opacity, edge } of placed) {
     const hidden = opacity <= 0.02;
     if (!hidden) {
-      const tf = `translate3d(${Math.round(rtl ? x - w : x)}px, ${Math.round(y)}px, 0) translate(${rtl ? "50%" : "-50%"}, -100%)`;
+      // Captions hang below their point; every other label sits above it.
+      const ty = a.kind === "exhibit" ? "0" : "-100%";
+      const tf = `translate3d(${Math.round(rtl ? x - w : x)}px, ${Math.round(y)}px, 0) translate(${rtl ? "50%" : "-50%"}, ${ty})`;
       if (a.el.style.transform !== tf) a.el.style.transform = tf;
     }
     if ((a.el.dataset.hidden === "1") !== hidden) {
@@ -376,6 +423,10 @@ export default function WorldScene({
     onExit: () => handlers.onExit(),
     canClick,
   }));
+  const [galleryHandlers] = useState<GalleryHandlers>(() => ({
+    onExhibit: (id) => handlers.onExhibit(id),
+    canClick,
+  }));
   return (
     <Canvas
       className="world-canvas"
@@ -393,6 +444,7 @@ export default function WorldScene({
       <Director />
       <QualityGovernor />
       <Tunnel labels={labels.doors} handlers={doorHandlers} />
+      <Gallery labels={labels.gallery} handlers={galleryHandlers} />
       <RoomSlots labels={labels} handlers={roomHandlers} />
     </Canvas>
   );

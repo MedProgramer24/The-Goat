@@ -5,6 +5,7 @@ import type { MenuEntry } from "@/components/world/hud";
 import type { RoomLabels } from "@/components/world/room";
 import { WorldShell, type ShellPaths, type ShellStrings } from "@/components/world/world-shell";
 import type { SceneLabels } from "@/components/world/world-scene";
+import { exhibitNumber, exhibits } from "@/content/gallery";
 import { clubs, placeholderMatches } from "@/content/placeholder";
 import { defaultLocale, isSupportedLocale } from "@/i18n/locales";
 import { Link, getPathname } from "@/i18n/navigation";
@@ -82,6 +83,17 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
       station: t("announce.station", { station: "{station}" }),
     },
     inPreparation: t("tunnel.inPreparation"),
+    galleryAnnounce: t("gallery.announce", { exhibit: "{exhibit}" }),
+    exhibitNames: Object.fromEntries(
+      exhibits.map((x) => [
+        x.id,
+        t("gallery.open", {
+          exhibit: t("gallery.exhibit", { n: exhibitNumber(x) }),
+          chapter: th("chapter", { n: x.chapter }),
+          club: clubs.find((c) => c.slug === x.club)!.name,
+        }),
+      ]),
+    ),
     stationNames: Object.fromEntries(STATIONS.map((k) => [k, t(`room.stations.${k}`)])) as Record<
       StationKind,
       string
@@ -149,6 +161,23 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
       ]),
     ),
     rooms,
+    // Text painted on the placeholder faces (no photograph is shown).
+    gallery: {
+      line1: t("gallery.canvas.line1"),
+      line2: t("gallery.canvas.line2"),
+      chapter: Object.fromEntries(
+        [...new Set(exhibits.map((x) => x.chapter))].map((n) => {
+          const club = clubs.find((c) => c.slug === exhibits.find((x) => x.chapter === n)!.club)!;
+          return [
+            n,
+            t("gallery.pair", {
+              a: t("gallery.canvas.chapter", { n }),
+              b: club.name.toUpperCase(),
+            }),
+          ];
+        }),
+      ),
+    },
   };
 
   const menu: MenuEntry[] = clubs.map((c) => ({

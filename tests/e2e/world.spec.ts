@@ -21,6 +21,8 @@ type Snap = {
   travelling: boolean;
   flying: boolean;
   announce: string;
+  yaw: number;
+  exhibit: string | null;
   camera: { pos: number[]; look: number[] };
 };
 const snap = (page: Page) =>
@@ -46,12 +48,14 @@ async function settled(page: Page) {
         const b = await snap(page);
         return !b.travelling && !b.flying && near(a.camera.pos, b.camera.pos, 0.002);
       },
-      { timeout: 10_000 },
+      { timeout: 20_000 },
     )
     .toBe(true);
 }
 
 test.describe("the 3D world", () => {
+  // Headless runs use software WebGL (~200 ms per frame on this laptop): allow time to settle.
+  test.describe.configure({ timeout: 60_000 });
   test.beforeEach(({}, testInfo) => {
     test.skip(testInfo.project.name === "chromium-no-js", "the 3D world needs JavaScript");
   });
@@ -83,7 +87,9 @@ test.describe("the 3D world", () => {
     ).toBe(7);
   });
 
-  test("keyboard journey: door → room → stations → back to the same door", async ({ page }) => {
+  test("keyboard journey: door â†’ room â†’ stations â†’ back to the same door", async ({
+    page,
+  }) => {
     await open(page, "/en");
     await page.keyboard.press("ArrowRight");
     await expect.poll(async () => (await snap(page)).nearDoor).toBe("sporting-cp");
@@ -153,7 +159,7 @@ test.describe("the 3D world", () => {
     });
   });
 
-  test("match: ticket → match display; Back closes it, Forward reopens it", async ({ page }) => {
+  test("match: ticket â†’ match display; Back closes it, Forward reopens it", async ({ page }) => {
     await open(page, "/en/clubs/sporting-cp");
     await page.getByRole("link", { name: en.World.room.stations.matches }).focus();
     await page.keyboard.press("Enter");
@@ -257,7 +263,7 @@ test.describe("the 3D world", () => {
     await page.waitForURL(/\/en\/clubs\/sporting-cp/);
     await expect
       .poll(async () => near((await snap(page)).camera.pos, ROOMS["sporting-cp"].idle.pos), {
-        timeout: 1500,
+        timeout: 5000, // instant jump; software WebGL needs a few ~200 ms frames to show it
       })
       .toBe(true);
     await ctx.close();
@@ -291,5 +297,93 @@ test.describe("the 3D world", () => {
   test("the camera eye height is the corridor's", async ({ page }) => {
     await open(page, "/en");
     expect((await snap(page)).camera.pos[1]).toBeCloseTo(CORRIDOR.eye, 1);
+  });
+
+  test("gallery: a mouse click opens an exhibit with no URL or history change; Esc restores the pose", async ({
+    page,
+  }) => {
+    await open(page, "/en");
+    await page.mouse.move(640, 360); // pointer at the centre: no head movement
+    await settled(page);
+    const before = await snap(page);
+    const url = page.url();
+    const length = await page.evaluate(() => history.length);
+
+    // A click on the exhibit (as from the frame): no keyboard focus, so no camera walk first.
+    // Captions are hidden in the 3D view (owner request), so the click is dispatched directly.
+    await page.evaluate(() =>
+      document.querySelector<HTMLElement>('[data-exhibit-link="ch1-1"]')!.click(),
+    );
+    await expect.poll(async () => (await snap(page)).exhibit).toBe("ch1-1");
+    const panel = page.locator('[data-exhibit-panel="ch1-1"]:visible');
+    await expect(panel).toBeVisible();
+    await expect(panel).toBeFocused();
+    await expect(panel).toContainText(en.World.gallery.placeholderTitle);
+    await settled(page);
+    const reading = await snap(page);
+    // The camera stays on the rail and turns to face the frame (right-hand wall).
+    expect(reading.camera.pos[0]).toBeCloseTo(0, 2);
+    expect(reading.camera.look[0]).toBeGreaterThan(1.5);
+    expect(page.url()).toBe(url);
+    expect(await page.evaluate(() => history.length)).toBe(length);
+
+    await page.keyboard.press("Escape");
+    await expect.poll(async () => (await snap(page)).exhibit).toBe(null);
+    // Head movement follows the mouse; put the pointer back where it was before comparing.
+    await page.mouse.move(640, 360);
+    await settled(page);
+    const after = await snap(page);
+    expect(after.progress).toBeCloseTo(before.progress, 4);
+    expect(after.yaw).toBeCloseTo(before.yaw, 4);
+    expect(near(after.camera.pos, before.camera.pos, 0.05)).toBe(true);
+    expect(near(after.camera.look, before.camera.look, 0.1)).toBe(true);
+    expect(page.url()).toBe(url);
+    expect(await page.evaluate(() => history.length)).toBe(length);
+    await expect(page.locator('[data-exhibit-link="ch1-1"]')).toBeFocused();
+  });
+
+  test("gallery: keyboard focus brings a caption into view; walking closes the panel", async ({
+    page,
+  }) => {
+    await open(page, "/en");
+    const link = page.locator('[data-exhibit-link="ch2-5"]');
+    await link.focus();
+    await page.keyboard.press("Enter");
+    await expect.poll(async () => (await snap(page)).exhibit).toBe("ch2-5");
+    await expect(page.locator('[data-exhibit-panel="ch2-5"]:visible')).toBeFocused();
+    await page.mouse.move(640, 300);
+    await page.mouse.wheel(0, 400);
+    await expect.poll(async () => (await snap(page)).exhibit).toBe(null);
+    await expect(page.locator('[data-exhibit-panel="ch2-5"]:visible')).toHaveCount(0);
+  });
+
+  test("gallery: entering a room closes an open exhibit; Back returns with nothing open", async ({
+    page,
+  }) => {
+    await open(page, "/en");
+    await page.locator('[data-exhibit-link="ch1-6"]').focus();
+    await page.keyboard.press("Enter");
+    await expect.poll(async () => (await snap(page)).exhibit).toBe("ch1-6");
+    await page.getByRole("button", { name: en.World.hud.menu }).click();
+    await page
+      .getByRole("navigation", { name: en.World.hud.menuHeading })
+      .getByRole("link", { name: /Sporting CP/ })
+      .click();
+    await page.waitForURL(/\/en\/clubs\/sporting-cp$/);
+    await expect.poll(async () => (await snap(page)).exhibit).toBe(null);
+    await page.goBack();
+    await page.waitForURL(/\/en\?perf=1$/);
+    await settled(page);
+    expect((await snap(page)).exhibit).toBe(null);
+  });
+
+  test("gallery: in the readable layout a caption focuses its panel without changing the URL", async ({
+    page,
+  }) => {
+    await page.goto("/en?3d=off");
+    const url = page.url();
+    await page.locator('[data-exhibit-link="ch3-3"]').click();
+    await expect(page.locator('[data-exhibit-panel="ch3-3"]')).toBeFocused();
+    expect(page.url()).toBe(url);
   });
 });

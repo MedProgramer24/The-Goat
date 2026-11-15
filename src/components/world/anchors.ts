@@ -1,3 +1,4 @@
+import { frameCentreY, frameSize, getExhibit } from "@/content/gallery";
 import { CORRIDOR, DOORS, RETURN_MARKER, ROOMS, doorAnchor, type Vec3 } from "./layout";
 
 /**
@@ -5,7 +6,7 @@ import { CORRIDOR, DOORS, RETURN_MARKER, ROOMS, doorAnchor, type Vec3 } from "./
  * hotspots, the tunnel title). The shell registers them from the DOM; the
  * scene projects them to the screen every rendered frame.
  */
-export type AnchorKind = "door" | "station" | "label";
+export type AnchorKind = "door" | "station" | "label" | "exhibit";
 export type Anchor = { el: HTMLElement; point: Vec3; kind: AnchorKind; key: string };
 
 let anchors: Anchor[] = [];
@@ -23,6 +24,16 @@ export function anchorPoint(key: string): { point: Vec3; kind: AnchorKind } | nu
     // Labels sit just above their board (the exit sign: just below it).
     const lift = st.id === "exit" ? -0.25 : st.id === "chapter" ? 0.78 : 0.62;
     return { point: [st.anchor[0], st.anchor[1] + lift, st.anchor[2]], kind: "station" };
+  }
+  if (type === "exhibit") {
+    const x = getExhibit(a);
+    if (!x) return null;
+    const [, h] = frameSize(x);
+    // Just below the frame, on the corridor side of the wall.
+    return {
+      point: [x.side * (CORRIDOR.width / 2 - 0.06), frameCentreY(x) - h / 2 - 0.05, x.z],
+      kind: "exhibit",
+    };
   }
   if (type === "title") return { point: [0, 2.05, -7], kind: "label" };
   if (type === "return") return { point: [0, 0.6, RETURN_MARKER.z], kind: "label" };

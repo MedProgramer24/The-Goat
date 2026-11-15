@@ -34,9 +34,47 @@ test.describe("world panels (placeholder content)", () => {
     await expect(doors.filter({ hasText: en.World.tunnel.inPreparation })).toHaveCount(3);
   });
 
+  test("the tunnel gallery: 29 exhibits, 15 approved photographs with credits, 14 placeholders", async ({
+    page,
+  }) => {
+    await page.goto("/en?3d=off");
+    const gallery = page.getByRole("region", { name: en.World.gallery.heading });
+    await expect(gallery.locator("[data-exhibit-link]")).toHaveCount(29);
+    await expect(gallery.locator("[data-exhibit-panel]")).toHaveCount(29);
+
+    // Every photograph is a local, approved file with alt text, credit, licence and source links.
+    const photos = gallery.locator("[data-exhibit-panel] img");
+    await expect(photos).toHaveCount(15);
+    for (const img of await photos.all()) {
+      expect(await img.getAttribute("src")).toMatch(/^\/gallery\/ch\d-\d\.jpg$/);
+      expect((await img.getAttribute("alt"))?.length).toBeGreaterThan(10);
+      const panel = img.locator("xpath=ancestor::section[@data-exhibit-panel]");
+      await expect(panel.locator('a[rel~="license"]')).toHaveAttribute(
+        "href",
+        /^https:\/\/creativecommons\.org\/licenses\//,
+      );
+      await expect(
+        panel.getByRole("link", { name: en.World.gallery.panel.sourceLink }),
+      ).toHaveAttribute("href", /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      await expect(panel.locator("figcaption")).toContainText("via Wikimedia Commons");
+    }
+
+    // The remaining frames stay clearly labelled placeholders with no image.
+    const placeholders = gallery.locator("[data-exhibit-panel]:not(:has(img))");
+    await expect(placeholders).toHaveCount(14);
+    for (const panel of await placeholders.all()) {
+      await expect(panel).toContainText(en.World.gallery.placeholderTitle);
+      await expect(panel).toContainText(en.World.gallery.panel.creditNone);
+    }
+    await expect(gallery.locator("picture, video")).toHaveCount(0);
+  });
+
   test("a door leads into its room", async ({ page }) => {
     await page.goto("/en?3d=off");
-    await page.getByRole("link", { name: /Sporting CP/ }).click();
+    await page
+      .getByRole("navigation", { name: en.World.tunnel.doorsLabel })
+      .getByRole("link", { name: /Sporting CP/ })
+      .click();
     await expect(page).toHaveURL(/\/en\/clubs\/sporting-cp(\?|$)/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sporting CP dressing room");
   });
@@ -84,8 +122,15 @@ test.describe("world panels (placeholder content)", () => {
     test(`${path}: no invented years, disclaimer present`, async ({ page }) => {
       const res = await page.goto(path);
       expect(res?.status()).toBe(200);
-      // No year has been verified yet, so none may appear anywhere in the page text.
-      const text = await page.locator("body").evaluate((b) => b.textContent ?? "");
+      // No year has been verified yet, so none may appear anywhere in the page's content,
+      // visible or hidden, including alt text. Script data is excluded: it carries the photo
+      // source links (Commons file names contain dates), which are never displayed.
+      const text = await page.locator("body").evaluate((b) => {
+        const c = b.cloneNode(true) as HTMLElement;
+        c.querySelectorAll("script, style, template").forEach((n) => n.remove());
+        const alts = [...c.querySelectorAll("img")].map((i) => i.alt).join(" ");
+        return `${c.textContent ?? ""} ${alts}`;
+      });
       expect(text).not.toMatch(/\b(19|20)\d{2}\b/);
       await expect(page.getByRole("contentinfo")).toContainText(en.Footer.disclaimer);
     });

@@ -754,3 +754,177 @@ html.js body:has(.world-root[data-mode="world"]) {
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* ---------- Museum gallery ---------- */
+
+.gallery {
+  margin-block: 32px;
+}
+.gallery-chapter-title {
+  margin: 20px 0 8px;
+  color: var(--chalk);
+  font-family: var(--font-data);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.gallery-captions {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  margin: 0;
+}
+.exhibit-caption a {
+  display: grid;
+  gap: 2px;
+  min-block-size: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--seam);
+  color: var(--floodlight);
+  text-decoration: none;
+}
+.exhibit-caption-main {
+  font-size: 13px;
+  font-weight: 600;
+}
+.exhibit-caption-sub {
+  color: var(--chalk);
+  font-family: var(--font-data);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+.exhibit-placeholder {
+  display: grid;
+  place-items: center;
+  max-block-size: 260px;
+  margin-block: 4px 12px;
+  border: 10px solid #24272b;
+  outline: 1px solid var(--seam-strong);
+  background: #1c1f22;
+  color: var(--chalk);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+}
+.exhibit-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  margin: 0;
+}
+.exhibit-facts dt {
+  color: var(--chalk);
+  font: 600 12px/1.8 var(--font-data);
+  text-transform: uppercase;
+}
+.exhibit-facts dd {
+  margin: 0;
+}
+.world-root:not([data-mode="world"]) [data-exhibit-close] {
+  display: none;
+}
+
+/* In the world: the gallery's headings stay for screen readers; captions hang under frames. */
+[data-mode="world"] .gallery {
+  margin: 0;
+}
+[data-mode="world"] .gallery-title,
+[data-mode="world"] .gallery-intro,
+[data-mode="world"] .gallery-chapter-title {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-mode="world"] .exhibit-caption a {
+  min-block-size: 0;
+  padding: 4px 8px;
+  border: 0;
+  border-block-start: 1px solid rgba(201, 162, 90, 0.55);
+  background: rgba(11, 12, 13, 0.55);
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+[data-mode="world"] .exhibit-caption a:hover .exhibit-caption-main {
+  text-decoration: underline;
+}
+[data-mode="world"] .exhibit-caption-main {
+  font-size: 12px;
+}
+[data-mode="world"] .exhibit-caption-sub {
+  font-size: 10px;
+}
+[data-mode="world"] .exhibit-panel {
+  display: none;
+  position: fixed;
+  inset-block: 72px 48px;
+  inset-inline-end: 16px;
+  z-index: 20;
+  inline-size: min(420px, 40vw);
+  margin: 0;
+  overflow: auto;
+  border-color: rgba(242, 239, 232, 0.18);
+  border-block-start: 3px solid var(--brass-light);
+  background: rgba(19, 21, 23, 0.94);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  touch-action: pan-y;
+  user-select: text;
+  animation: world-panel-in 0.28s ease-out;
+}
+@media (max-width: 899px) {
+  [data-mode="world"] .exhibit-panel {
+    inset-block: auto 0;
+    inset-inline: 0;
+    inline-size: auto;
+    max-block-size: 58vh;
+    padding: 16px;
+    border-radius: 10px 10px 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mode="world"] .exhibit-panel {
+    animation: none !important;
+  }
+}
+
+/* 29 captions must not each hold a compositor layer while invisible (HD 520 budget). */
+[data-mode="world"] .exhibit-caption {
+  will-change: auto;
+}
+
+/*
+ * Owner request: no floating title in the tunnel and no captions under the frames.
+ * The tunnel's heading stays for screen readers (the HUD already names the place),
+ * and each caption link stays reachable by Tab, appearing only while it has focus.
+ */
+[data-mode="world"] .tunnel-content > .world-heading,
+[data-mode="world"] .exhibit-caption:not(:focus-within) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.exhibit-photo {
+  margin: 4px 0 12px;
+}
+.exhibit-photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 340px;
+  object-fit: contain;
+  border: 10px solid #e4ddcd;
+  outline: 1px solid var(--seam-strong);
+  background: #e4ddcd;
+}
+.exhibit-photo figcaption {
+  margin-block-start: 6px;
+  color: var(--chalk);
+  font-size: 12px;
+}
