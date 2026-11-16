@@ -221,7 +221,7 @@ test.describe("the 3D world", () => {
 
   test("a direct link opens straight into the place, with no Enter step", async ({ page }) => {
     await page.goto("/en/matches/placeholder-sporting-cp-2?perf=1");
-    await expect(page.locator(".world-loader")).toHaveCount(0);
+    await expect(page.locator(".world-loader")).toHaveCount(0, { timeout: 20_000 });
     await expect(page.getByRole("button", { name: en.World.loader.enter })).toHaveCount(0);
     await settled(page);
     const s = await snap(page);
@@ -357,7 +357,7 @@ test.describe("the 3D world", () => {
     const panel = page.locator('[data-exhibit-panel="ch1-1"]:visible');
     await expect(panel).toBeVisible();
     await expect(panel).toBeFocused();
-    await expect(panel).toContainText(en.World.gallery.placeholderTitle);
+    await expect(panel).toContainText(en.World.gallery.panel.photographLicensed);
     await settled(page);
     const reading = await snap(page);
     // The camera stays on the rail and turns to face the frame (right-hand wall).

@@ -34,7 +34,7 @@ test.describe("world panels (placeholder content)", () => {
     await expect(doors.filter({ hasText: en.World.tunnel.inPreparation })).toHaveCount(3);
   });
 
-  test("the tunnel gallery: 29 exhibits, 15 approved photographs with credits, 14 placeholders", async ({
+  test("the tunnel gallery: 29 exhibits, each an approved photograph with its credit", async ({
     page,
   }) => {
     await page.goto("/en?3d=off");
@@ -44,14 +44,15 @@ test.describe("world panels (placeholder content)", () => {
 
     // Every photograph is a local, approved file with alt text, credit, licence and source links.
     const photos = gallery.locator("[data-exhibit-panel] img");
-    await expect(photos).toHaveCount(15);
+    await expect(photos).toHaveCount(29);
     for (const img of await photos.all()) {
       expect(await img.getAttribute("src")).toMatch(/^\/gallery\/ch\d-\d\.jpg$/);
       expect((await img.getAttribute("alt"))?.length).toBeGreaterThan(10);
       const panel = img.locator("xpath=ancestor::section[@data-exhibit-panel]");
       await expect(panel.locator('a[rel~="license"]')).toHaveAttribute(
         "href",
-        /^https:\/\/creativecommons\.org\/licenses\//,
+        // Creative Commons licences, or Wikimedia Commons' attribution-only licence.
+        /^https:\/\/(creativecommons\.org\/licenses\/|commons\.wikimedia\.org\/wiki\/Template:Attribution$)/,
       );
       await expect(
         panel.getByRole("link", { name: en.World.gallery.panel.sourceLink }),
@@ -59,13 +60,9 @@ test.describe("world panels (placeholder content)", () => {
       await expect(panel.locator("figcaption")).toContainText("via Wikimedia Commons");
     }
 
-    // The remaining frames stay clearly labelled placeholders with no image.
-    const placeholders = gallery.locator("[data-exhibit-panel]:not(:has(img))");
-    await expect(placeholders).toHaveCount(14);
-    for (const panel of await placeholders.all()) {
-      await expect(panel).toContainText(en.World.gallery.placeholderTitle);
-      await expect(panel).toContainText(en.World.gallery.panel.creditNone);
-    }
+    // No frame is left as a placeholder.
+    await expect(gallery.locator("[data-exhibit-panel]:not(:has(img))")).toHaveCount(0);
+    await expect(gallery).not.toContainText(en.World.gallery.placeholderTitle);
     await expect(gallery.locator("picture, video")).toHaveCount(0);
   });
 
@@ -137,6 +134,8 @@ test.describe("world panels (placeholder content)", () => {
 
     test(`${path}: no serious or critical axe violations`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name === "chromium-no-js", "axe needs JavaScript");
+      // The tunnel page carries 29 photo panels; axe needs longer on software WebGL.
+      test.setTimeout(60_000);
       await page.goto(path);
       if (path === "/en") await page.getByRole("button", { name: en.World.loader.enter }).click();
       await expect(page.locator(".world-loader")).toHaveCount(0, { timeout: 20_000 });

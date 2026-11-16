@@ -65,11 +65,176 @@ const e = (
 });
 
 /**
- * Photographs approved by the owner on 2026-11-15 ("recommended set" of the
- * shortlist, 15 files). Resized copies from Wikimedia Commons, not cropped.
+ * Photographs approved by the owner: the shortlist's recommended set (15 files,
+ * 2026-11-15) and a second set filling every remaining frame (14 files, 2026-11-16). Resized copies from Wikimedia Commons, not cropped.
  * Licence, author and source were read from each file's Commons record.
  */
 const APPROVED: Record<string, LicensedImage> = {
+  // Second set (2026-11-16, owner request to fill every frame): ids S/M/R/J/N refer to
+  // the candidate review in docs/m2/07; all freely licensed on Wikimedia Commons.
+  "ch1-1": {
+    shortlistId: "S4",
+    src: "/gallery/ch1-1.jpg",
+    width: 768,
+    height: 1024,
+    author: "Threeohsix",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Inscri%C3%A7%C3%A3o_na_AFL_de_Cristiano_Ronaldo_em_1997-98_no_Museu_Sporting.jpg",
+    attribution: "Photo: Threeohsix · CC BY-SA 4.0 · via Wikimedia Commons",
+  },
+  "ch1-2": {
+    shortlistId: "S1",
+    src: "/gallery/ch1-2.jpg",
+    width: 1024,
+    height: 768,
+    author: "Threeohsix",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:C.Ronaldo_at_Museum_Mundo_Sporting.JPG",
+    attribution: "Photo: Threeohsix · CC BY-SA 4.0 · via Wikimedia Commons",
+  },
+  "ch1-3": {
+    shortlistId: "S3",
+    src: "/gallery/ch1-3.jpg",
+    width: 1024,
+    height: 768,
+    author: "Threeohsix",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Ficha_de_jogador_de_Cristiano_Ronaldo_no_Museu_Sporting.jpg",
+    attribution: "Photo: Threeohsix · CC BY-SA 4.0 · via Wikimedia Commons",
+  },
+  "ch1-4": {
+    shortlistId: "S5",
+    src: "/gallery/ch1-4.jpg",
+    width: 768,
+    height: 1024,
+    author: "Threeohsix",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Sec%C3%A7%C3%A3o_dedicada_a_Cristiano_Ronaldo_no_Museu_Sporting.jpg",
+    attribution: "Photo: Threeohsix · CC BY-SA 4.0 · via Wikimedia Commons",
+  },
+  "ch1-6": {
+    shortlistId: "S2",
+    src: "/gallery/ch1-6.jpg",
+    width: 1024,
+    height: 768,
+    author: "Threeohsix",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Espa%C3%A7o_dedicado_a_Cristiano_Ronaldo_no_Museu_Sporting.jpg",
+    attribution: "Photo: Threeohsix · CC BY-SA 4.0 · via Wikimedia Commons",
+  },
+  "ch2-2": {
+    shortlistId: "M1",
+    src: "/gallery/ch2-2.jpg",
+    width: 683,
+    height: 1025,
+    author: "Photo beople / gowestphoto / Tsutomu Takasu",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_of_Manchester_United,_November_5,_2008.jpg",
+    attribution:
+      "Photo: Photo beople / gowestphoto / Tsutomu Takasu · CC BY 2.0 · via Wikimedia Commons",
+  },
+  "ch2-3": {
+    shortlistId: "M2",
+    src: "/gallery/ch2-3.jpg",
+    width: 819,
+    height: 1024,
+    author: "Paolo Camera",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_~_Manchester_United.jpg",
+    attribution: "Photo: Paolo Camera · CC BY 2.0 · via Wikimedia Commons",
+  },
+  "ch2-4": {
+    shortlistId: "M3",
+    src: "/gallery/ch2-4.jpg",
+    width: 682,
+    height: 1025,
+    author: "Gordon Flood",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Cristiano_Tevez_Anderson.jpg",
+    attribution: "Photo: Gordon Flood · CC BY 2.0 · via Wikimedia Commons",
+  },
+  "ch3-2": {
+    shortlistId: "R1",
+    src: "/gallery/ch3-2.jpg",
+    width: 719,
+    height: 1023,
+    author: "Ruben Ortega",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Cristiano_RonaldoEn_el_Real_Madrid.JPG",
+    attribution: "Photo: Ruben Ortega · CC BY-SA 4.0 · via Wikimedia Commons",
+  },
+  "ch3-4": {
+    shortlistId: "R3",
+    src: "/gallery/ch3-4.jpg",
+    width: 909,
+    height: 1024,
+    author: "Ultraslansi",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Eboue_Ronaldo.JPG",
+    attribution: "Photo: Ultraslansi · CC BY-SA 3.0 · via Wikimedia Commons",
+  },
+  "ch3-5": {
+    shortlistId: "R4",
+    src: "/gallery/ch3-5.jpg",
+    width: 480,
+    height: 1025,
+    author: "Goatling",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo,_2012.JPG",
+    attribution: "Photo: Goatling · CC BY-SA 2.0 · via Wikimedia Commons",
+  },
+  "ch4-2": {
+    shortlistId: "J1",
+    src: "/gallery/ch4-2.jpg",
+    width: 428,
+    height: 1025,
+    author: "IamAlwaysHere (original); Henrymorgan92, FMSky (derivative)",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:CR7_2_11_2019.jpg",
+    attribution:
+      "Photo: IamAlwaysHere (original); Henrymorgan92, FMSky (derivative) · CC BY-SA 4.0 · via Wikimedia Commons",
+  },
+  "ch4-4": {
+    shortlistId: "J3",
+    src: "/gallery/ch4-4.jpg",
+    width: 1024,
+    height: 576,
+    author: "Greger Ravik",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Atl%C3%A9tico_de_Madrid_v_Juventus,_10_August_2019_(5).jpg",
+    attribution: "Photo: Greger Ravik · CC BY 2.0 · via Wikimedia Commons",
+  },
+  "ch6-3": {
+    shortlistId: "N2",
+    src: "/gallery/ch6-3.jpg",
+    width: 867,
+    height: 1170,
+    author: "Mehrdad Esfahani, SNN news agency",
+    licence: "Attribution",
+    licenceUrl: "https://commons.wikimedia.org/wiki/Template:Attribution",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_playing_for_Al_Nassr_FC_against_Persepolis,_September_2023.jpg",
+    attribution: "Photo: Mehrdad Esfahani, SNN news agency · Attribution · via Wikimedia Commons",
+  },
   "ch1-5": {
     shortlistId: "G1",
     src: "/gallery/ch1-5.jpg",
@@ -256,52 +421,52 @@ const R = 1 as const;
 
 export const exhibits: Exhibit[] = [
   // Chapter 1 · Sporting CP — the entrance, leading up to the left-hand door at z −14.
-  e(1, "sporting-cp", 1, R, -2.6, "standard", "portrait"),
-  e(1, "sporting-cp", 2, L, -3.4, "small", "portrait"),
-  e(1, "sporting-cp", 3, L, -4.02, "small", "portrait"),
-  e(1, "sporting-cp", 4, L, -4.64, "small", "portrait"),
-  e(1, "sporting-cp", 5, R, -6.5, "centre", "portrait"),
-  e(1, "sporting-cp", 6, L, -8.6, "standard", "landscape"),
+  e(1, "sporting-cp", 1, R, -2.4, "standard", "portrait"),
+  e(1, "sporting-cp", 2, L, -2.9, "small", "landscape"),
+  e(1, "sporting-cp", 3, L, -3.85, "small", "landscape"),
+  e(1, "sporting-cp", 4, L, -4.7, "small", "portrait"),
+  e(1, "sporting-cp", 5, R, -6.8, "centre", "portrait"),
+  e(1, "sporting-cp", 6, L, -8.8, "standard", "landscape"),
   // Chapter 2 · Manchester United (first era) — up to the right-hand door at z −29.
-  e(2, "manchester-united", 1, R, -17.5, "standard", "landscape"),
-  e(2, "manchester-united", 2, R, -20.6, "small", "portrait"),
-  e(2, "manchester-united", 3, R, -21.22, "small", "portrait"),
-  e(2, "manchester-united", 4, R, -21.84, "small", "portrait"),
+  e(2, "manchester-united", 1, R, -17.2, "standard", "landscape"),
+  e(2, "manchester-united", 2, R, -19.9, "small", "portrait"),
+  e(2, "manchester-united", 3, R, -20.65, "small", "portrait"),
+  e(2, "manchester-united", 4, R, -21.4, "small", "portrait"),
   e(2, "manchester-united", 5, L, -22.5, "centre", "landscape"),
-  e(2, "manchester-united", 6, R, -25.2, "standard", "landscape"),
+  e(2, "manchester-united", 6, R, -25.0, "standard", "landscape"),
   // Chapter 3 · Real Madrid — up to the left-hand door at z −44.
-  e(3, "real-madrid", 1, L, -32.5, "standard", "landscape"),
-  e(3, "real-madrid", 2, L, -34.6, "standard", "portrait"),
+  e(3, "real-madrid", 1, L, -32.4, "standard", "landscape"),
+  e(3, "real-madrid", 2, L, -34.3, "standard", "portrait"),
   e(3, "real-madrid", 3, R, -36.5, "centre", "portrait"),
-  e(3, "real-madrid", 4, L, -38.6, "small", "portrait"),
-  e(3, "real-madrid", 5, L, -39.22, "small", "portrait"),
+  e(3, "real-madrid", 4, L, -38.4, "small", "portrait"),
+  e(3, "real-madrid", 5, L, -39.15, "small", "portrait"),
   e(3, "real-madrid", 6, L, -41.2, "standard", "landscape"),
   // Chapter 4 · Juventus — up to the right-hand door at z −58.
   e(4, "juventus", 1, R, -47.6, "standard", "portrait"),
-  e(4, "juventus", 2, R, -50.6, "small", "portrait"),
+  e(4, "juventus", 2, R, -50.3, "small", "portrait"),
   e(4, "juventus", 3, L, -51.0, "centre", "landscape"),
-  e(4, "juventus", 4, R, -51.22, "small", "portrait"),
-  e(4, "juventus", 5, R, -55.0, "standard", "landscape"),
+  e(4, "juventus", 4, R, -51.15, "small", "landscape"),
+  e(4, "juventus", 5, R, -55.2, "standard", "landscape"),
   // Chapter 5 · Manchester United (return) — a small collection beside the return trace.
-  e(5, "manchester-united", 1, R, -60.6, "standard", "portrait"),
-  e(5, "manchester-united", 2, R, -62.2, "standard", "landscape"),
-  e(5, "manchester-united", 3, R, -63.8, "standard", "landscape"),
+  e(5, "manchester-united", 1, R, -60.4, "standard", "portrait"),
+  e(5, "manchester-united", 2, R, -62.0, "standard", "landscape"),
+  e(5, "manchester-united", 3, R, -63.7, "standard", "landscape"),
   // Chapter 6 · Al Nassr — two before its left-hand door at z −72, the finale after it.
-  e(6, "al-nassr", 1, L, -66.8, "standard", "landscape"),
+  e(6, "al-nassr", 1, L, -66.6, "standard", "landscape"),
   e(6, "al-nassr", 2, L, -68.9, "standard", "landscape"),
-  e(6, "al-nassr", 3, R, -77.0, "centre", "landscape"),
+  e(6, "al-nassr", 3, R, -77.0, "centre", "portrait"),
 ];
 
 /** Outer frame size in metres [width, height]. */
 export function frameSize(x: Pick<Exhibit, "size" | "orientation">): [number, number] {
-  if (x.size === "centre") return x.orientation === "landscape" ? [1.7, 1.15] : [1.15, 1.5];
-  if (x.size === "standard") return x.orientation === "landscape" ? [0.85, 0.64] : [0.64, 0.85];
-  return [0.5, 0.64];
+  if (x.size === "centre") return x.orientation === "landscape" ? [2.1, 1.42] : [1.4, 1.85];
+  if (x.size === "standard") return x.orientation === "landscape" ? [1.06, 0.8] : [0.8, 1.06];
+  return x.orientation === "landscape" ? [0.8, 0.62] : [0.62, 0.8];
 }
 
 /** Height of the frame's centre above the floor (metres). */
 export function frameCentreY(x: Pick<Exhibit, "size">): number {
-  return x.size === "centre" ? 1.62 : 1.58;
+  return x.size === "centre" ? 1.66 : 1.6;
 }
 
 export function getExhibit(id: string): Exhibit | undefined {

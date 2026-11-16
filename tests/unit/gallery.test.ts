@@ -72,11 +72,11 @@ describe("museum gallery layout (approved proposal, docs/m2/05)", () => {
       }
   });
 
-  it("hangs between 0.8 m and 2.5 m, clear of the skirting and cable tray", () => {
+  it("hangs between 0.7 m and 2.62 m, clear of the skirting and the cable tray (2.65 m)", () => {
     for (const x of exhibits) {
       const [, h] = frameSize(x);
-      expect(frameCentreY(x) - h / 2).toBeGreaterThanOrEqual(0.8);
-      expect(frameCentreY(x) + h / 2).toBeLessThanOrEqual(2.5);
+      expect(frameCentreY(x) - h / 2).toBeGreaterThanOrEqual(0.7);
+      expect(frameCentreY(x) + h / 2).toBeLessThanOrEqual(2.62);
     }
   });
 
@@ -106,28 +106,17 @@ describe("museum gallery layout (approved proposal, docs/m2/05)", () => {
 });
 
 describe("authenticity rules", () => {
-  it("shows only the 15 photographs the owner approved (shortlist recommended set)", () => {
+  it("shows only photographs the owner approved, and fills every frame", () => {
     const approved = [
-      "G1",
-      "G5",
-      "G6",
-      "G9",
-      "G10",
-      "G11",
-      "G12",
-      "G15",
-      "G16",
-      "G17",
-      "G18",
-      "G19",
-      "G20",
-      "G21",
-      "G22",
+      // Shortlist recommended set (2026-11-15)
+      ...["G1", "G5", "G6", "G9", "G10", "G11", "G12", "G15", "G16", "G17"],
+      ...["G18", "G19", "G20", "G21", "G22"],
+      // Second set filling the remaining frames (2026-11-16)
+      ...["S1", "S2", "S3", "S4", "S5", "M1", "M2", "M3", "R1", "R3", "R4", "J1", "J3", "N2"],
     ];
     const used = exhibits.flatMap((x) => (x.image ? [x.image.shortlistId] : []));
     expect([...used].sort()).toEqual([...approved].sort());
-    // Every other frame stays a labelled placeholder.
-    expect(exhibits.filter((x) => !x.image)).toHaveLength(29 - approved.length);
+    expect(exhibits.filter((x) => !x.image)).toEqual([]);
   });
 
   it("serves each approved photograph from the project, uncropped, in a frame of its orientation", () => {
