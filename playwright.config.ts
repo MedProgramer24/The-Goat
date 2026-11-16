@@ -6,7 +6,7 @@ const PORT = 3100;
 
 /**
  * E2E runs against the production build (`npm run build` first).
- * Two projects: with JavaScript, and with JavaScript disabled â€” core content
+ * Two projects: with JavaScript, and with JavaScript disabled — core content
  * must be readable without JS (M1 criterion 11).
  */
 export default defineConfig({

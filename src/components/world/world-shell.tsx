@@ -13,7 +13,17 @@ import {
 } from "react";
 import { CONTENT_READY } from "@/components/world-content/content-ready";
 import { clearAnchors, scanAnchors } from "./anchors";
-import { anim, flyIntoRoom, flyOutOfRoom, playIntro, rattleDoor, skipIntro } from "./anim";
+import {
+  anim,
+  flyIntoRoom,
+  flyOutOfRoom,
+  openPortal,
+  playIntro,
+  playPortalArrival,
+  rattleDoor,
+  skipIntro,
+} from "./anim";
+import { portalActive, type PortalPhase } from "./portal-layout";
 import { detectCapability, type Capability } from "./capability";
 import { WorldHud, type HudStrings, type MenuEntry } from "./hud";
 import { exhibitViewZ, getExhibit } from "@/content/gallery";
@@ -186,8 +196,10 @@ export function WorldShell({
 
   const rootRef = useRef<HTMLDivElement>(null);
   const [fontsOk, setFontsOk] = useState(false);
-  const [loader, setLoader] = useState<"loading" | "ready" | "done">("loading");
-  const needEnter = useRef(false);
+  /** "opening" while the portal opens; "done" once dismissed. Otherwise derived from readiness. */
+  const [loader, setLoader] = useState<"pending" | "opening" | "done">("pending");
+  /** Real readiness stages behind the loader's progress indicator. */
+  const [stages, setStages] = useState({ scene: false, rooms: false, portal: false });
   const [restoring, setRestoring] = useState(false);
   const lostTimer = useRef<number | null>(null);
 
@@ -274,8 +286,15 @@ export function WorldShell({
         } catch {
           /* no storage: ask once per load */
         }
-        needEnter.current = !entered && !next.info;
+        const gate = !entered && !next.info;
+        // First tunnel visit with the 3D world: arrive in the portal chamber.
+        const forced = new URLSearchParams(window.location.search).get("portal");
+        const gpu = cap.ok && (!cap.software || forced === "on") && forced !== "off";
+        const portal = gate && modeRef.current === "world" && gpu ? "arrival" : "off";
+        if (portal === "arrival") anim.intro.lights = 0; // the tunnel lights come on as the doors open
         world.set({
+          enterGate: gate,
+          portal,
           location: next,
           progress: pose?.progress ?? 0,
           yaw: pose?.yaw ?? 0,
@@ -297,6 +316,11 @@ export function WorldShell({
     }
     if (sameLocation(s.location, next)) return;
     const prev = s.location;
+    // Leaving the tunnel before the portal opened (e.g. Back): no portal any more.
+    if (portalActive(s.portal)) {
+      anim.intro.lights = 1;
+      world.set({ portal: "off" });
+    }
     // Leaving the tunnel (or opening About) closes an open exhibit; it is never in the URL.
     if (s.exhibit) world.set({ exhibit: null, exhibitReturn: null });
     const animate = modeRef.current === "world";
@@ -492,10 +516,33 @@ export function WorldShell({
   } | null>(null);
   const dragMoved = useRef(false);
   const canClick = useCallback(() => !dragMoved.current && !world.get().travelling, []);
-  const actions = useRef({ enterDoor, openStation, exitRoom, openExhibit, router, paths });
+  /** The portal could not load or render in time: enter the tunnel the plain way. */
+  const portalFallback = useCallback(() => {
+    if (!portalActive(world.get().portal)) return;
+    anim.intro.lights = 1;
+    world.set({ portal: "off", snap: world.get().snap + 1 });
+    setStages((st) => ({ ...st, portal: true }));
+  }, []);
+  const actions = useRef({
+    enterDoor,
+    openStation,
+    exitRoom,
+    openExhibit,
+    router,
+    paths,
+    portalFallback,
+  });
   useEffect(() => {
-    actions.current = { enterDoor, openStation, exitRoom, openExhibit, router, paths };
-  }, [enterDoor, openStation, exitRoom, openExhibit, router, paths]);
+    actions.current = {
+      enterDoor,
+      openStation,
+      exitRoom,
+      openExhibit,
+      router,
+      paths,
+      portalFallback,
+    };
+  }, [enterDoor, openStation, exitRoom, openExhibit, router, paths, portalFallback]);
   const [handlers] = useState<SceneHandlers>(() => ({
     onDoor: (slug) => actions.current.enterDoor(slug),
     canClick: () => true,
@@ -504,10 +551,17 @@ export function WorldShell({
     onExit: () => actions.current.exitRoom(),
     onExhibit: (id) => actions.current.openExhibit(id),
     onReady: () => {
-      // Preload the room chunk once the tunnel is on screen.
-      void import("./room");
-      setLoader((l) => (l === "loading" ? (needEnter.current ? "ready" : "done") : l));
+      setStages((st) => ({ ...st, scene: true }));
+      // Preload the room chunk once the tunnel is on screen (a loading stage of its own).
+      import("./room")
+        .catch(() => undefined)
+        .finally(() => setStages((st) => ({ ...st, rooms: true })));
     },
+    onPortalReady: () => {
+      setStages((st) => ({ ...st, portal: true }));
+      playPortalArrival();
+    },
+    onPortalFailed: () => actions.current.portalFallback(),
     onContextLost: () => {
       setRestoring(true);
       if (lostTimer.current) window.clearTimeout(lostTimer.current);
@@ -590,8 +644,39 @@ export function WorldShell({
     };
   }, [mode, location, station, exhibit, pathname]);
 
+  // Loader state from real readiness: fonts, 3D engine first frame, room code, portal assets.
+  const gate = useWorld((st) => st.enterGate, false);
+  const portal = useWorld((st) => st.portal, "off" as PortalPhase);
+  const portalOk = !portalActive(portal) || stages.portal;
+  const allReady = stages.scene && stages.rooms && portalOk;
+  const loaderState: "loading" | "ready" | "opening" | "done" =
+    loader === "done" || loader === "opening"
+      ? loader
+      : allReady
+        ? gate
+          ? "ready"
+          : "done"
+        : "loading";
+  const loadProgress =
+    mode === "pending"
+      ? 0.04
+      : 0.1 +
+        (fontsOk ? 0.25 : 0) +
+        (stages.scene ? 0.3 : 0) +
+        (stages.rooms ? 0.15 : 0) +
+        (stages.scene && portalOk ? 0.2 : 0);
+
+  // If the portal is not ready in reasonable time, enter the tunnel without it.
+  useEffect(() => {
+    if (portal !== "arrival" || stages.portal) return;
+    // ?portal=on (tests on software WebGL) waits as long as it takes; failures still fall back.
+    if (new URLSearchParams(window.location.search).get("portal") === "on") return;
+    const id = window.setTimeout(portalFallback, 15000);
+    return () => window.clearTimeout(id);
+  }, [portal, stages.portal, portalFallback]);
+
   // The loader keeps the world inert until it is dismissed.
-  const loaderVisible = mode === "pending" || (mode === "world" && loader !== "done");
+  const loaderVisible = mode === "pending" || (mode === "world" && loaderState !== "done");
   useEffect(() => {
     const main = rootRef.current?.querySelector("#main");
     const hud = rootRef.current?.querySelector(".world-hud");
@@ -608,14 +693,32 @@ export function WorldShell({
     } catch {
       /* fine */
     }
-    setLoader("done");
-    if (world.get().motion === "full" && world.get().location.kind === "tunnel") {
-      world.set({ intro: true });
-      playIntro(() => world.set({ intro: false }));
+    const focusMain = () =>
+      requestAnimationFrame(() =>
+        rootRef.current?.querySelector<HTMLElement>("#main")?.focus({ preventScroll: true }),
+      );
+    const full = world.get().motion === "full";
+    const lightsOn = () => {
+      if (full) {
+        world.set({ intro: true });
+        playIntro(() => world.set({ intro: false }));
+      } else anim.intro.lights = 1;
+    };
+    if (world.get().portal === "arrival") {
+      // Phases 3 and 4: the portal opens and the camera flies through into the tunnel.
+      setLoader("opening");
+      world.set({ portal: "opening", enterGate: false });
+      openPortal(() => {
+        world.set({ portal: "done", snap: full ? world.get().snap : world.get().snap + 1 });
+        setLoader("done");
+        focusMain();
+      }, lightsOn);
+      return;
     }
-    requestAnimationFrame(() =>
-      rootRef.current?.querySelector<HTMLElement>("#main")?.focus({ preventScroll: true }),
-    );
+    world.set({ enterGate: false });
+    setLoader("done");
+    if (world.get().location.kind === "tunnel") lightsOn();
+    focusMain();
   }, []);
 
   // ---------- Input (world mode only) ----------
@@ -633,6 +736,7 @@ export function WorldShell({
       if ((e.target as Element).closest?.(SCROLLABLE)) return;
       const s = world.get();
       e.preventDefault();
+      if (portalActive(s.portal)) return; // the camera belongs to the portal sequence
       if (s.intro) {
         skipIntro();
         world.set({ intro: false });
@@ -710,6 +814,7 @@ export function WorldShell({
 
     const onPointerDown = (e: PointerEvent) => {
       dragMoved.current = false;
+      if (portalActive(world.get().portal)) return;
       if (
         e.button !== 0 ||
         (e.target as Element).closest("a,button,input,select,textarea," + SCROLLABLE)
@@ -889,6 +994,7 @@ export function WorldShell({
       data-travelling={travelling ? "true" : "false"}
       data-room={location.kind === "room" ? location.club : ""}
       data-exhibit={exhibit ?? ""}
+      data-portal={portalActive(portal) ? "active" : ""}
       onClickCapture={onClickCapture}
       onFocusCapture={onFocusCapture}
     >
@@ -933,8 +1039,9 @@ export function WorldShell({
       {loaderVisible && (
         <WorldLoader
           strings={strings.loader}
-          state={mode === "pending" ? "loading" : loader === "ready" ? "ready" : "loading"}
-          progress={mode === "pending" ? 0.1 : !fontsOk ? 0.35 : loader === "ready" ? 1 : 0.7}
+          state={mode === "pending" || loaderState === "done" ? "loading" : loaderState}
+          progress={loadProgress}
+          cinematic={mode === "world" && portalActive(portal) && stages.portal}
           onEnter={enterWorld}
         />
       )}

@@ -69,6 +69,7 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
       tagline: t("loader.tagline"),
       loading: t("loader.loading"),
       ready: t("loader.ready"),
+      opening: t("loader.opening"),
       enter: t("loader.enter"),
       progressLabel: t("loader.progressLabel"),
       disclaimer: tf("disclaimer"),

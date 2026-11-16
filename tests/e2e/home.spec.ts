@@ -35,6 +35,7 @@ test.describe("the tunnel address (/en)", () => {
     test.skip(testInfo.project.name === "chromium-no-js", "axe needs JavaScript");
     await page.goto("/en");
     await page.getByRole("button", { name: en.World.loader.enter }).click();
+    await expect(page.locator(".world-loader")).toHaveCount(0, { timeout: 20_000 });
     const results = await new AxeBuilder({ page }).analyze();
     const blocking = results.violations.filter(
       (v) => v.impact === "serious" || v.impact === "critical",

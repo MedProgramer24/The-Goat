@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { locale as rootLocale } from "next/root-params";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { ROOMS } from "@/components/world/layout";
 import { RoomContent } from "@/components/world-content/room-content";
@@ -30,18 +29,18 @@ export async function generateMetadata({
   return { title: t("metaTitle"), alternates: alternatesFor(locale, `/matches/${slug}`) };
 }
 
-async function MatchRoom({ params }: { params: Promise<{ slug: string }> }) {
+/**
+ * The room is rendered in full into the static HTML (every room address is known at
+ * build time), so visitors without JavaScript always get its content. A Suspense
+ * boundary here let the pre-render defer heavy rooms into a hidden, script-revealed
+ * block; opting out of instant-navigation validation keeps the content inline.
+ * Client navigations stay fast: the router prefetches these static pages.
+ */
+export const instant = false;
+
+export default async function MatchPage({ params }: PageProps<"/[locale]/matches/[slug]">) {
   const { slug } = await params;
   const match = roomMatch(slug);
   if (!match) notFound();
   return <RoomContent slug={match.club.slug} match={match.slug} />;
-}
-
-/** The URL is read inside Suspense, so moving between matches stays an instant navigation. */
-export default function MatchPage({ params }: PageProps<"/[locale]/matches/[slug]">) {
-  return (
-    <Suspense>
-      <MatchRoom params={params} />
-    </Suspense>
-  );
 }

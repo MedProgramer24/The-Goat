@@ -202,10 +202,11 @@
     "loader": {
       "title": "GOAT",
       "tagline": "An interactive walk through the club career of Cristiano Ronaldo, one dressing-room door per chapter.",
-      "loading": "Building the tunnel",
-      "ready": "The tunnel is ready",
+      "loading": "Initialising",
+      "ready": "Systems ready",
       "enter": "Enter the tunnel",
-      "progressLabel": "Loading the 3D world"
+      "progressLabel": "Loading the 3D world",
+      "opening": "Opening the gateway"
     },
     "hud": {
       "home": "GOAT: about this project",

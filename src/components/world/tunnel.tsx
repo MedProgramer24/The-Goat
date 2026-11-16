@@ -16,6 +16,7 @@ import {
   proximity,
   type DoorSpec,
 } from "./layout";
+import { portalActive } from "./portal-layout";
 import { world } from "./store";
 import {
   concreteTexture,
@@ -108,12 +109,17 @@ function Corridor() {
       ]),
     [res],
   );
+  // The entrance wall is hidden while the arrival portal stands in its place.
+  const backWall = useRef<THREE.Mesh>(null);
+  useFrame(() => {
+    if (backWall.current) backWall.current.visible = !portalActive(world.get().portal);
+  });
   // The entrance wall faces down the tunnel (towards -z).
   return (
     <group>
       <mesh geometry={res.floor} material={res.floorMat} />
       <mesh geometry={res.ceiling} material={res.wallMat} />
-      <mesh geometry={res.back} material={res.wallMat} />
+      <mesh ref={backWall} geometry={res.back} material={res.wallMat} />
       {res.walls.map((g, i) => (
         <mesh key={i} geometry={g} material={res.wallMat} />
       ))}

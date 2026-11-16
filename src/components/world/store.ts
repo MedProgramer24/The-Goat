@@ -1,5 +1,6 @@
 import type { StationKind } from "./layout";
 import type { WorldLocation } from "./location";
+import type { PortalPhase } from "./portal-layout";
 
 /**
  * Tiny mutable store shared by the canvas (read every frame, no React re-render)
@@ -38,6 +39,10 @@ export type WorldState = {
   exhibit: string | null;
   /** The tunnel pose before the exhibit opened; restored when it closes with Esc. */
   exhibitReturn: { progress: number; yaw: number } | null;
+  /** Arrival portal phase (first tunnel visit of a session). */
+  portal: PortalPhase;
+  /** First tunnel visit of the session: the loader waits for "Enter the tunnel". */
+  enterGate: boolean;
   /** Polite live-region text (location changes, stations, rooms in preparation). */
   announce: string;
 };
@@ -61,6 +66,8 @@ const state: WorldState = {
   intro: false,
   sound: false,
   announce: "",
+  portal: "off",
+  enterGate: false,
   exhibit: null,
   exhibitReturn: null,
 };

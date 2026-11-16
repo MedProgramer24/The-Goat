@@ -1,9 +1,10 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { Component, Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { getAnchors, type Anchor } from "./anchors";
+import { PORTAL, portalActive, portalDistance } from "./portal-layout";
 import { anim } from "./anim";
 import { depthAt } from "./bake";
 import { CORRIDOR, DOORS, ROOMS, proximity, railZ, type StationKind } from "./layout";
@@ -16,6 +17,8 @@ import { Tunnel, type DoorHandlers, type DoorLabels } from "./tunnel";
 
 /** Rooms are a separate chunk, loaded when the visitor approaches a door with a room. */
 const Room = lazy(() => import("./room"));
+/** The arrival portal is its own chunk, loaded only for the first tunnel visit of a session. */
+const Portal = lazy(() => import("./portal"));
 
 export type SceneLabels = {
   doors: DoorLabels;
@@ -28,6 +31,10 @@ export type SceneHandlers = DoorHandlers &
     onReady: () => void;
     onContextLost: () => void;
     onContextRestored: () => void;
+    /** The portal has drawn its first frame (all its assets are on the GPU). */
+    onPortalReady: () => void;
+    /** The portal could not load or render: fall back to the plain tunnel entry. */
+    onPortalFailed: () => void;
   };
 
 const _pos = new THREE.Vector3();
@@ -46,8 +53,17 @@ function yawAround(pos: THREE.Vector3, look: THREE.Vector3, yaw: number) {
 }
 
 /** Where the camera wants to be for the current location (no flight). */
-function targetPose(look: { x: number; y: number }) {
+function targetPose(look: { x: number; y: number }, camera: THREE.PerspectiveCamera) {
   const s = world.get();
+  // Arrival portal: in the chamber, facing the airlock, with a little head movement.
+  if (s.location.kind === "tunnel" && portalActive(s.portal)) {
+    const d = portalDistance(camera.fov, camera.aspect) * anim.portal.dolly;
+    _tPos.set(0, CORRIDOR.eye, PORTAL.z + d);
+    _tLook.set(0, PORTAL.cy, PORTAL.z);
+    yawAround(_tPos, _tLook, THREE.MathUtils.degToRad(-2) * look.x);
+    _tLook.y += Math.sin(THREE.MathUtils.degToRad(1.5) * look.y) * d;
+    return;
+  }
   if (s.location.kind === "room") {
     const room = ROOMS[s.location.club];
     const st = s.station ? room.stations.find((x) => x.id === s.station) : null;
@@ -122,7 +138,7 @@ function Director() {
       _look.copy(flightOut.current.look);
       moving = true;
     } else {
-      targetPose(look.current);
+      targetPose(look.current, camera);
       if (snap.current !== s.snap || reduced) {
         snap.current = s.snap;
         _pos.copy(_tPos);
@@ -369,6 +385,40 @@ function Bridge({ handlers }: { handlers: SceneHandlers }) {
   return null;
 }
 
+/** Contains a portal failure so the rest of the world keeps running. */
+class PortalBoundary extends Component<
+  { onError: () => void; children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onError();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+/** Mounts the arrival chamber while it is in use; unmounting disposes all its GPU resources. */
+function PortalSlot({ handlers }: { handlers: SceneHandlers }) {
+  const [on, setOn] = useState(() => portalActive(world.get().portal));
+  useFrame(() => {
+    const want = portalActive(world.get().portal);
+    if (want !== on) setOn(want);
+  });
+  if (!on) return null;
+  return (
+    <PortalBoundary onError={handlers.onPortalFailed}>
+      <Suspense fallback={null}>
+        <Portal onReady={handlers.onPortalReady} />
+      </Suspense>
+    </PortalBoundary>
+  );
+}
+
 /** Mounts a room while the visitor is in it, flying to it, or near its door; unmounts it far away. */
 function RoomSlots({ labels, handlers }: { labels: SceneLabels; handlers: RoomHandlers }) {
   const [mounted, setMounted] = useState<string[]>(() => {
@@ -446,6 +496,7 @@ export default function WorldScene({
       <Tunnel labels={labels.doors} handlers={doorHandlers} />
       <Gallery labels={labels.gallery} handlers={galleryHandlers} />
       <RoomSlots labels={labels} handlers={roomHandlers} />
+      <PortalSlot handlers={handlers} />
     </Canvas>
   );
 }

@@ -33,7 +33,8 @@ async function open(page: Page, path: string) {
   await expect(page.locator(".world-root")).toHaveAttribute("data-mode", "world");
   const enter = page.getByRole("button", { name: en.World.loader.enter });
   if (path.startsWith("/en") && !/clubs|matches|about/.test(path)) await enter.click();
-  await expect(page.locator(".world-loader")).toHaveCount(0);
+  // First tunnel visit: the arrival portal opens and the camera flies through (a few seconds).
+  await expect(page.locator(".world-loader")).toHaveCount(0, { timeout: 20_000 });
 }
 const near = (a: number[], b: number[], tol = 0.15) =>
   Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < tol;
@@ -67,6 +68,7 @@ test.describe("the 3D world", () => {
     const loader = page.getByRole("dialog");
     await expect(loader).toContainText(en.Footer.disclaimer);
     await page.getByRole("button", { name: en.World.loader.enter }).click();
+    await expect(page.locator(".world-loader")).toHaveCount(0, { timeout: 20_000 });
     await expect(page.locator("canvas")).toHaveCount(1);
     await expect(page.locator(".world-canvas")).toHaveAttribute("aria-hidden", "true");
     await expect(page.getByRole("button", { name: /2D/ })).toHaveCount(0);
@@ -87,9 +89,46 @@ test.describe("the 3D world", () => {
     ).toBe(7);
   });
 
-  test("keyboard journey: door â†’ room â†’ stations â†’ back to the same door", async ({
+  test("arrival portal: real progress, opening on Enter, landing on the tunnel's first pose", async ({
     page,
   }) => {
+    // Headless Chromium renders WebGL in software, where the portal is skipped by design:
+    // force it here (expect slow frames; the sequence runs on wall-clock time).
+    test.setTimeout(120_000);
+    await page.goto("/en?perf=1&portal=on");
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toContainText(en.Footer.disclaimer);
+    const ring = page.getByRole("progressbar", { name: en.World.loader.progressLabel });
+    await expect(ring).toBeVisible();
+    // The button appears only when every loading stage has completed (100%).
+    const enter = page.getByRole("button", { name: en.World.loader.enter });
+    await expect(enter).toBeVisible({ timeout: 60_000 });
+    await expect(ring).toHaveAttribute("aria-valuenow", "100", { timeout: 20_000 });
+    const before = await snap(page);
+    expect((before as unknown as { portal: string }).portal).toBe("arrival");
+    // In the chamber, in front of the tunnel's entrance plane.
+    expect(before.camera.pos[2]).toBeGreaterThan(CORRIDOR.zStart + 2);
+
+    await enter.click();
+    await expect(page.locator(".world-loader")).toHaveCount(0, { timeout: 60_000 });
+    await settled(page);
+    const after = await snap(page);
+    expect((after as unknown as { portal: string }).portal).toBe("done");
+    expect(near(after.camera.pos, [0, CORRIDOR.eye, railZ(0)], 0.02)).toBe(true);
+    expect(after.progress).toBe(0);
+    // The world's controls are back once the portal is done.
+    await expect(page.getByRole("button", { name: en.World.hud.menu })).toBeVisible();
+  });
+
+  test("arrival portal does not return on later visits in the session", async ({ page }) => {
+    await open(page, "/en");
+    await page.reload();
+    await expect(page.getByRole("button", { name: en.World.loader.enter })).toHaveCount(0);
+    await expect(page.locator(".world-loader")).toHaveCount(0, { timeout: 20_000 });
+    expect((await snap(page)) as unknown as { portal: string }).toMatchObject({ portal: "off" });
+  });
+
+  test("keyboard journey: door → room → stations → back to the same door", async ({ page }) => {
     await open(page, "/en");
     await page.keyboard.press("ArrowRight");
     await expect.poll(async () => (await snap(page)).nearDoor).toBe("sporting-cp");
@@ -159,7 +198,7 @@ test.describe("the 3D world", () => {
     });
   });
 
-  test("match: ticket â†’ match display; Back closes it, Forward reopens it", async ({ page }) => {
+  test("match: ticket → match display; Back closes it, Forward reopens it", async ({ page }) => {
     await open(page, "/en/clubs/sporting-cp");
     await page.getByRole("link", { name: en.World.room.stations.matches }).focus();
     await page.keyboard.press("Enter");

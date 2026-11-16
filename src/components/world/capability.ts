@@ -5,7 +5,7 @@ import type { Tier } from "./store";
  * when this fails, the same HTML panels lay themselves out as a readable page.
  */
 export type Capability =
-  | { ok: true; tier: Tier; reducedMotion: boolean; coarse: boolean }
+  | { ok: true; tier: Tier; reducedMotion: boolean; coarse: boolean; software: boolean }
   | { ok: false; reason: "no-webgl2" | "save-data" | "low-memory" | "forced-off" };
 
 export function detectCapability(): Capability {
@@ -22,10 +22,16 @@ export function detectCapability(): Capability {
     return { ok: false, reason: "low-memory" };
   }
 
+  // Software rasterisers (no GPU: virtual machines, disabled acceleration) run the
+  // world but are far too slow for the lit arrival portal.
+  let software = false;
   try {
     const probe = document.createElement("canvas");
     const gl = probe.getContext("webgl2");
     if (!gl) return { ok: false, reason: "no-webgl2" };
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+    software = /swiftshader|llvmpipe|software|basic render/i.test(renderer);
     gl.getExtension("WEBGL_lose_context")?.loseContext();
   } catch {
     return { ok: false, reason: "no-webgl2" };
@@ -35,5 +41,5 @@ export function detectCapability(): Capability {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Desktop starts at medium (the HD 520 target); touch devices start low.
   // The runtime frame monitor only ever steps down from here.
-  return { ok: true, tier: coarse ? "low" : "medium", reducedMotion, coarse };
+  return { ok: true, tier: coarse ? "low" : "medium", reducedMotion, coarse, software };
 }
