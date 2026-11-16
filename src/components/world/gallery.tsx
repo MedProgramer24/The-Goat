@@ -344,14 +344,32 @@ const LOAD = 22;
 const RELEASE = 34;
 
 /**
- * Approved photographs, one plane each, loaded only near the camera (at most a
- * couple of chapters on the GPU) and released when far. Decoding happens off the
- * main thread (ImageBitmap). Until a photo arrives, the plain atlas card shows.
+ * Approved photographs, one plane each, loaded only near the camera (progressive,
+ * chapter by chapter) and released when far.
+ *
+ * Primary path: KTX2 / Basis Universal (UASTC) display copies in /gallery/ktx2/,
+ * transcoded in a web worker to the GPU's own compressed format (BC7 on the Intel
+ * HD 520, ASTC or ETC2 on phones). They upload as compressed blocks with their
+ * mipmaps already built: about a quarter of the GPU memory and far less upload
+ * work than RGBA. The transcoder (/basis/) is fetched only when the first photo
+ * is needed. If KTX2 fails, the photo falls back to its JPEG (decoded and downsized
+ * off the main thread). Uploads are queued: at most one per frame.
  */
+type Slot = { tex: THREE.Texture | null; loading: boolean; failed: boolean; ktx: boolean };
+let ktx2: Promise<import("three/examples/jsm/loaders/KTX2Loader.js").KTX2Loader> | null = null;
+function ktx2Loader(gl: THREE.WebGLRenderer) {
+  ktx2 ??= import("three/examples/jsm/loaders/KTX2Loader.js").then(({ KTX2Loader }) =>
+    new KTX2Loader().setTranscoderPath("/basis/").setWorkerLimit(1).detectSupport(gl),
+  );
+  return ktx2;
+}
+/** Display copy of an approved photo: same id, compressed (the licensed original is unchanged). */
+const ktxUrl = (id: string) => `/gallery/ktx2/${id}.ktx2`;
+
 function Photos({ handlers }: { handlers: GalleryHandlers }) {
   const meshes = useRef<(THREE.Mesh | null)[]>([]);
-  const slots = useRef(
-    PHOTOS.map(() => ({ tex: null as THREE.Texture | null, loading: false, failed: false })),
+  const slots = useRef<Slot[]>(
+    PHOTOS.map(() => ({ tex: null, loading: false, failed: false, ktx: true })),
   );
   const geoms = useMemo(
     () =>
@@ -364,47 +382,75 @@ function Photos({ handlers }: { handlers: GalleryHandlers }) {
       }),
     [],
   );
-  // One loader per photo: the browser decodes AND downsizes off the main thread, so the
-  // GPU upload stays small (the panel still shows the full file).
-  const loaders = useMemo(
-    () =>
-      PHOTOS.map((p) => {
-        const img = p.x.image!;
-        const long = Math.min(p.x.size === "centre" ? 1024 : 768, Math.max(img.width, img.height));
-        const k = long / Math.max(img.width, img.height);
-        const l = new THREE.ImageBitmapLoader();
-        l.setOptions({
-          imageOrientation: "flipY",
-          resizeWidth: Math.round(img.width * k),
-          resizeHeight: Math.round(img.height * k),
-          resizeQuality: "high",
-        });
-        return l;
-      }),
-    [],
-  );
-  /** Decoded photos waiting for upload: at most one goes to the GPU per frame (no spikes). */
-  const ready = useRef<{ i: number; bitmap: ImageBitmap }[]>([]);
+  /** Loaded textures waiting for upload: at most one goes to the GPU per frame (no spikes). */
+  const ready = useRef<{ i: number; tex: THREE.Texture }[]>([]);
   const gl = useThree((st) => st.gl);
   useEffect(() => {
     const all = slots.current;
+    const queued = ready.current;
     return () => {
       disposeAll(geoms);
       for (const sl of all) disposeAll([sl.tex]);
+      for (const q of queued) q.tex.dispose();
     };
   }, [geoms]);
 
+  /** JPEG fallback: decoded and downsized off the main thread, as before. */
+  const loadJpeg = (p: Placed, i: number) => {
+    const img = p.x.image!;
+    const long = Math.min(p.x.size === "centre" ? 1024 : 768, Math.max(img.width, img.height));
+    const k = long / Math.max(img.width, img.height);
+    const l = new THREE.ImageBitmapLoader();
+    l.setOptions({
+      imageOrientation: "flipY",
+      resizeWidth: Math.round(img.width * k),
+      resizeHeight: Math.round(img.height * k),
+      resizeQuality: "high",
+    });
+    l.load(
+      img.src,
+      (bitmap) => {
+        const t = new THREE.Texture(bitmap);
+        t.flipY = false;
+        ready.current.push({ i, tex: t });
+        world.invalidate();
+      },
+      undefined,
+      () => {
+        slots.current[i].loading = false;
+        slots.current[i].failed = true; // the plain card stays
+      },
+    );
+  };
+  const load = (p: Placed, i: number) => {
+    const sl = slots.current[i];
+    sl.loading = true;
+    if (!sl.ktx) return loadJpeg(p, i);
+    ktx2Loader(gl)
+      .then((loader) => loader.loadAsync(ktxUrl(p.x.id)))
+      .then((t) => {
+        // KTX2 rows are stored top-first and compressed data cannot be flipped on upload.
+        t.repeat.set(1, -1);
+        t.offset.set(0, 1);
+        ready.current.push({ i, tex: t });
+        world.invalidate();
+      })
+      .catch(() => {
+        sl.ktx = false;
+        loadJpeg(p, i);
+      });
+  };
+
   const lastZ = useRef(Infinity);
   useFrame(({ camera }) => {
-    // Upload at most one decoded photo this frame.
+    // Upload at most one loaded photo this frame.
     const next = ready.current.shift();
     if (next) {
       const sl = slots.current[next.i];
       const mesh = meshes.current[next.i];
       if (mesh && sl.loading) {
-        const t = new THREE.Texture(next.bitmap);
+        const t = next.tex;
         t.colorSpace = THREE.SRGBColorSpace;
-        t.flipY = false;
         t.anisotropy = 4;
         t.needsUpdate = true;
         gl.initTexture(t);
@@ -414,7 +460,7 @@ function Photos({ handlers }: { handlers: GalleryHandlers }) {
         mat.map = t;
         mat.needsUpdate = true;
         mesh.visible = true;
-      } else next.bitmap.close();
+      } else next.tex.dispose();
       world.invalidate();
     }
     const z = camera.position.z;
@@ -427,27 +473,14 @@ function Photos({ handlers }: { handlers: GalleryHandlers }) {
       if (!mesh) return;
       const d = Math.abs(z - p.x.z);
       const mat = mesh.material as THREE.MeshBasicMaterial;
-      if ((d < LOAD || s.exhibit === p.x.id) && !sl.tex && !sl.loading && !sl.failed) {
-        sl.loading = true;
-        loaders[i].load(
-          p.x.image!.src,
-          (bitmap) => {
-            ready.current.push({ i, bitmap });
-            world.invalidate();
-          },
-          undefined,
-          () => {
-            sl.loading = false;
-            sl.failed = true; // the plain card stays
-          },
-        );
-      } else if (d > RELEASE && sl.tex && s.exhibit !== p.x.id) {
+      if ((d < LOAD || s.exhibit === p.x.id) && !sl.tex && !sl.loading && !sl.failed) load(p, i);
+      else if (d > RELEASE && sl.tex && s.exhibit !== p.x.id) {
         mesh.visible = false;
         mat.map = null;
         mat.needsUpdate = true;
         const img = sl.tex.image as ImageBitmap | undefined;
         sl.tex.dispose();
-        img?.close?.();
+        if (img && typeof img.close === "function") img.close();
         sl.tex = null;
       }
       if (moved || s.exhibit === p.x.id) {
@@ -457,6 +490,20 @@ function Photos({ handlers }: { handlers: GalleryHandlers }) {
         mat.color.setRGB(Math.min(1.1, _c.r), Math.min(1.1, _c.g), Math.min(1.1, _c.b));
       }
     });
+    // Measurement hook (?perf=1): resident photo textures and their approximate GPU bytes.
+    if (typeof window !== "undefined" && window.__goatPerf) {
+      let n = 0;
+      let bytes = 0;
+      for (const sl of slots.current) {
+        if (!sl.tex) continue;
+        n++;
+        const im = sl.tex.image as { width: number; height: number };
+        // Compressed (BC7/ASTC 4x4): 1 byte per pixel; RGBA8: 4. Mipmaps add a third.
+        bytes +=
+          (im.width * im.height * (sl.tex instanceof THREE.CompressedTexture ? 1 : 4) * 4) / 3;
+      }
+      window.__goatPerf.gallery = { photos: n, bytes: Math.round(bytes) };
+    }
   });
 
   return (

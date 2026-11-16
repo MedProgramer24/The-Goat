@@ -9,3 +9,6 @@ package-lock.json
 next-env.d.ts
 # Specification and research notes are hand-formatted.
 docs
+
+# Vendored, byte-identical copy of three.js's Basis transcoder (do not reformat)
+public/basis/

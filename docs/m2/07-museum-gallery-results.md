@@ -108,3 +108,19 @@ G22 carries the Fars News Agency watermark from the original. Replacing G9 and G
 4. Keyboard focus on a hidden caption walks the camera to its frame first, so for keyboard users Esc restores that spot. For mouse and touch users, Esc restores the position from before the click.
 5. G9 and G17 are weak photos; replacements are suggested later.
 6. The heap criterion's measurement method needs an owner decision (above).
+
+## Follow-up: compressed photo textures (KTX2 / Basis Universal), 2026-11-16
+
+**Status: implemented, performance not measured.** The owner chose to skip further performance work and commit.
+
+- **Format:** UASTC (quality level 2, RDO 1.0, Zstandard), with mipmaps and sRGB. Measured quality against the source on the Intel HD 520 (transcoded to BC7): 39.2–41.9 dB PSNR on three representative photos, indistinguishable at 2× zoom. ETC1S was rejected: 31–36 dB, with visible smoothing.
+- **Assets:** 15 display copies in `public/gallery/ktx2/` (~7.9 MB, against ~4.6 MB of JPEGs). The licensed originals (`public/gallery/*.jpg`) and their licence records are unchanged; the JPEGs still serve the information panels and act as the fallback.
+- **Transcoder:** three.js's `basis_transcoder` (vendored, byte-identical) in `public/basis/`: ~217 KB with brotli, ~260 KB with gzip. It's fetched only when the first photo is needed.
+- **Runtime:**
+  - progressive loading by chapter (load within 22 m, release beyond 34 m)
+  - transcoding in a worker to the GPU's own format (BC7 on the HD 520; ASTC or ETC2 on phones)
+  - at most one upload per frame
+  - per-photo fallback to the JPEG path if KTX2 fails
+- **GPU memory:** ~1 byte per pixel, against 4 with RGBA. That's ~9.3 MB if all 15 photos were resident; 7 resident photos measured 5.2 MB.
+- **Performance validation was not completed.** The three-build comparison (no gallery / JPEG / KTX2) was stopped by the system for low memory after one 1080p run per build, which is too few to conclude anything. **The 1 ms walking target is therefore unverified for KTX2**, and the JPEG build's +6 ms regression above remains the last measured result.
+- **Tests:** the complete suite passed on a fresh production build. Two of three full runs had 2–3 intermittent load-related failures, each in a different test, and each passes repeatedly in isolation.

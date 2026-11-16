@@ -9,7 +9,15 @@ export type PerfData = {
   contextLost: number;
   renderer: string;
   tier: string;
-  info: () => { calls: number; triangles: number; geometries: number; textures: number };
+  info: () => {
+    calls: number;
+    triangles: number;
+    geometries: number;
+    textures: number;
+    programs: number;
+  };
+  /** Gallery photos resident on the GPU and their approximate bytes (set by the gallery). */
+  gallery?: { photos: number; bytes: number };
 };
 
 declare global {
@@ -43,6 +51,7 @@ export function recordRenderer(gl: THREE.WebGLRenderer) {
       triangles: gl.info.render.triangles,
       geometries: gl.info.memory.geometries,
       textures: gl.info.memory.textures,
+      programs: gl.info.programs?.length ?? 0,
     }),
   };
   gl.domElement.addEventListener("webglcontextlost", () => {
