@@ -305,7 +305,8 @@
       "withStatus": "{text} ({status})",
       "statsFooter": "APPS: {apps} · GOALS: {goals}",
       "seePanel": "DETAILS AND SOURCES ON THE PANEL",
-      "competitionsLine": "LEAGUE · CUP · EUROPE"
+      "competitionsLine": "LEAGUE · CUP · EUROPE",
+      "championsLeague": "CHAMPIONS LEAGUE"
     },
     "gallery": {
       "heading": "Gallery",

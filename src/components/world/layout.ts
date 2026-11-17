@@ -31,7 +31,7 @@ const club = (slug: string) => clubs.find((c) => c.slug === slug)!;
 export const DOORS: DoorSpec[] = [
   { club: club("sporting-cp"), side: -1, z: -14, hasRoom: true },
   { club: club("manchester-united"), side: 1, z: -29, hasRoom: true },
-  { club: club("real-madrid"), side: -1, z: -44, hasRoom: false },
+  { club: club("real-madrid"), side: -1, z: -44, hasRoom: true },
   { club: club("juventus"), side: 1, z: -58, hasRoom: false },
   { club: club("al-nassr"), side: -1, z: -72, hasRoom: false },
 ];
@@ -143,13 +143,45 @@ const sportingPlaces: Record<StationKind, Place> = {
   exit: { a: [0.06, 2.4, 0], cam: [2.8, 0] },
 };
 
-const legacyPlaces: Record<StationKind, Place> = {
-  chapter: { a: [ROOM.depth - 0.06, 1.75, 0], cam: [3.4, 0] },
-  seasons: { a: [3.0, 1.65, ROOM.halfWidth - 0.06], cam: [3.0, -0.7] },
-  stats: { a: [3.0, 1.8, -ROOM.halfWidth + 0.06], cam: [3.0, 0.7] },
-  matches: { a: [5.4, 1.55, -ROOM.halfWidth + 0.06], cam: [5.4, 0.6] },
-  match: { a: [5.4, 1.6, ROOM.halfWidth - 0.06], cam: [5.4, -0.6] },
-  exit: { a: [0.02, 2.35, 0], cam: [2.6, 0] },
+/**
+ * Manchester United, "the Home Room" (docs/m2/08 §5): 9 × 7 × 3.2 m. A straight section by
+ * the door (brick) opens into a horseshoe apse of radius 3.5 m (oak and open cubbies). The
+ * chapter board stands at the apex; statistics, the match wall and the flat-screen TV use the
+ * brick bays near the door (the bay reserved in the design now holds the match wall).
+ */
+export const UNITED_ROOM: RoomDims = { depth: 9, halfWidth: 3.5, height: 3.2 };
+/** The apse: centre (u) and radius. The straight section runs from the door to its centre. */
+export const UNITED_APSE = { u: 5.5, r: 3.5 } as const;
+const MU = UNITED_ROOM;
+const unitedPlaces: Record<StationKind, Place> = {
+  chapter: { a: [MU.depth - 0.5, 1.8, 0], cam: [5.6, 0] },
+  stats: { a: [1.2, 1.72, -MU.halfWidth + 0.1], cam: [1.2, -1.7] },
+  matches: { a: [3.3, 1.6, -MU.halfWidth + 0.08], cam: [3.3, -1.45] },
+  // A wall-mounted flat screen: the anchor is the picture's face.
+  match: { a: [3.3, 1.68, MU.halfWidth - 0.12], cam: [3.3, 1.5] },
+  seasons: { a: [2.6, 1.68, MU.halfWidth - 0.12], cam: [2.6, 1.5] },
+  exit: { a: [0.06, 2.5, 0], cam: [3.0, 0] },
+};
+
+/**
+ * Real Madrid, "The Hall" (docs/m2/09 §1, owner go-ahead 2026-11-17): a white limestone nave
+ * 10 × 6 m under a segmental barrel vault (walls to 3.0 m, crown 4.2 m), with a two-step dais at
+ * the far end for the chapter slab. Glass match wall and LED ribbon on one side, a screen
+ * recessed in the stone on the other.
+ */
+export const REAL_ROOM: RoomDims = { depth: 10, halfWidth: 3, height: 4.2 };
+/** Where the vault springs from the walls, and the dais (from u, height). */
+export const REAL_HALL = { spring: 3.0, daisFrom: 8.4, daisHeight: 0.3 } as const;
+const RM = REAL_ROOM;
+const realPlaces: Record<StationKind, Place> = {
+  chapter: { a: [RM.depth - 0.62, 2.1, 0], cam: [6.6, 0] },
+  matches: { a: [2.9, 1.6, -RM.halfWidth + 0.08], cam: [2.9, -0.95] },
+  // The LED ribbon runs above the lockers.
+  stats: { a: [6.0, 2.66, -RM.halfWidth + 0.06], cam: [6.0, 0.9] },
+  // A screen recessed in the stone: the anchor is the picture's face.
+  match: { a: [4.1, 1.62, RM.halfWidth - 0.05], cam: [4.1, 1.15] },
+  seasons: { a: [4.1, 1.62, RM.halfWidth - 0.05], cam: [4.1, 1.15] },
+  exit: { a: [0.06, 2.55, 0], cam: [3.2, 0] },
 };
 
 export const ROOMS: Record<string, RoomSpec> = {
@@ -161,9 +193,15 @@ export const ROOMS: Record<string, RoomSpec> = {
   ),
   "manchester-united": buildRoom(
     "manchester-united",
-    ROOM,
-    ["chapter", "stats", "exit"],
-    legacyPlaces,
+    UNITED_ROOM,
+    ["chapter", "stats", "matches", "match", "exit"],
+    unitedPlaces,
+  ),
+  "real-madrid": buildRoom(
+    "real-madrid",
+    REAL_ROOM,
+    ["chapter", "stats", "matches", "match", "exit"],
+    realPlaces,
   ),
 };
 

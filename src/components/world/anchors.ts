@@ -18,6 +18,13 @@ export type Anchor = {
 
 /** The match display's picture (Sporting CP's CRT, docs/m2/08): width and height in metres. */
 export const MATCH_SCREEN: [number, number] = [1.2, 0.9];
+/** Manchester United's wall-mounted flat screen (16:9). */
+export const UNITED_SCREEN: [number, number] = [1.6, 0.9];
+const SCREENS: Record<string, [number, number]> = {
+  "sporting-cp": MATCH_SCREEN,
+  "manchester-united": UNITED_SCREEN,
+  "real-madrid": UNITED_SCREEN,
+};
 
 let anchors: Anchor[] = [];
 
@@ -29,7 +36,7 @@ export function anchorPoint(
   if (type === "screen") {
     // The match display's picture, so a video player can lie exactly on the glass.
     const st = ROOMS[a]?.stations.find((s) => s.id === "match");
-    return st ? { point: st.anchor, kind: "screen", size: MATCH_SCREEN } : null;
+    return st ? { point: st.anchor, kind: "screen", size: SCREENS[a] ?? MATCH_SCREEN } : null;
   }
   if (type === "door") {
     const door = DOORS.find((d) => d.club.slug === a);

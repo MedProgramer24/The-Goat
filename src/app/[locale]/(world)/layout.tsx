@@ -183,6 +183,14 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
           ),
           exit: t("boards.exit"),
         };
+        const titles = career.eras
+          .flatMap((e) => e.moments)
+          .find((m) => m.id === "real-madrid-titles")
+          ?.facts.find((f) => f.label === "Seasons")?.fact;
+        if (titles)
+          labels.niches = titles.value
+            .split(/,\s*/)
+            .map((season) => [season, `${t("boards.championsLeague")} · ${status(titles)}`]);
         return [slug, labels] as const;
       }),
     ),

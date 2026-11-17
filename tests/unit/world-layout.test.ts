@@ -51,8 +51,15 @@ describe("the world map", () => {
     expect(RESERVED_FRAME.z).toBeGreaterThan(CORRIDOR.zEnd);
   });
 
-  it("builds rooms only behind Sporting CP (six stations) and Manchester United (three)", () => {
-    expect(Object.keys(ROOMS)).toEqual(["sporting-cp", "manchester-united"]);
+  it("builds rooms behind Sporting CP (six stations), Manchester United and Real Madrid (five each)", () => {
+    expect(Object.keys(ROOMS)).toEqual(["sporting-cp", "manchester-united", "real-madrid"]);
+    expect(ROOMS["real-madrid"].stations.map((s) => s.id)).toEqual([
+      "chapter",
+      "stats",
+      "matches",
+      "match",
+      "exit",
+    ]);
     expect(ROOMS["sporting-cp"].stations.map((s) => s.id)).toEqual([
       "chapter",
       "seasons",
@@ -61,9 +68,12 @@ describe("the world map", () => {
       "match",
       "exit",
     ]);
+    // The match wall and screen fill the bay reserved in the design (owner, 2026-11-17).
     expect(ROOMS["manchester-united"].stations.map((s) => s.id)).toEqual([
       "chapter",
       "stats",
+      "matches",
+      "match",
       "exit",
     ]);
     for (const d of DOORS) expect(d.hasRoom).toBe(Boolean(ROOMS[d.club.slug]));

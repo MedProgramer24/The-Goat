@@ -127,10 +127,14 @@ export function plateTexture(line1: string, line2: string): THREE.CanvasTexture 
   g.fillStyle = "#f6e7c4";
   g.textAlign = "center";
   g.textBaseline = "middle";
-  g.font = `600 40px "IBM Plex Mono", ui-monospace, monospace`;
-  g.fillText(line1, 256, 58);
-  g.font = `600 46px "IBM Plex Mono", ui-monospace, monospace`;
-  g.fillText(line2, 256, 112);
+  const fit = (text: string, size: number, y: number) => {
+    const f = (n: number) => `600 ${n}px "IBM Plex Mono", ui-monospace, monospace`;
+    g.font = f(size);
+    while (g.measureText(text).width > 470 && size > 16) g.font = f((size -= 1));
+    g.fillText(text, 256, y);
+  };
+  fit(line1, 40, 58);
+  fit(line2, 46, 112);
   return toTexture(c);
 }
 
@@ -178,7 +182,23 @@ export type BoardStyle =
   /** A cork pin board with its title on a pinned card. */
   | "cork"
   /** A cream enamel sign with dark green lettering. */
-  | "enamel";
+  | "enamel"
+  /** An honours board: dark timber, gold-leaf lettering, values in a right-hand column. */
+  | "honours"
+  /** A timber board in a brass frame with cream lettering. */
+  | "timber"
+  /** A notice board in deep red baize with its title on a brass plate. */
+  | "baize"
+  /** An engraved brass plate. */
+  | "brass"
+  /** A white marble slab with gold lettering. */
+  | "marble"
+  /** An LED ribbon board: one long line of light, figures and their status. */
+  | "ribbon"
+  /** A frosted, backlit glass panel. */
+  | "glass"
+  /** Gold lettering on pale stone. */
+  | "stone";
 
 /**
  * Room board surfaces with text drawn in the project fonts: a painted fixtures
@@ -204,6 +224,14 @@ export function boardTexture(
     crt: "#0b1410",
     cork: "#a87848",
     enamel: "#efe8d4",
+    honours: "#2b1a0f",
+    timber: "#3a2516",
+    baize: "#6e1418",
+    brass: "#b08a46",
+    marble: "#eeece8",
+    ribbon: "#07080a",
+    glass: "#e9eef2",
+    stone: "#ddd6c6",
   };
   const fg: Record<BoardStyle, string> = {
     paper: "#15171a",
@@ -215,10 +243,106 @@ export function boardTexture(
     crt: "#d6f0de",
     cork: "#15171a",
     enamel: "#1d4a33",
+    honours: "#e2c068",
+    timber: "#f1e6cc",
+    baize: "#2a1a0e",
+    brass: "#2a1d0c",
+    marble: "#6e5218",
+    ribbon: "#f2f6ff",
+    glass: "#1b2430",
+    stone: "#a8843c",
   };
   g.fillStyle = bg[style];
   g.fillRect(0, 0, w, h);
   if (style === "flip") return flipBoard(c, g, w, h, title, lines, footer);
+  if (style === "honours") return honoursBoard(c, g, w, h, title, lines, footer);
+  if (style === "ribbon") return ribbonBoard(c, g, w, h, title, lines, footer);
+  if (style === "marble" || style === "stone" || style === "glass") {
+    // Veins (marble), grain (stone) or a frosted glow (glass), then a fine gold or steel edge.
+    const r = rng(style === "marble" ? 241 : style === "stone" ? 251 : 257);
+    if (style === "glass") {
+      const glow = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.6);
+      glow.addColorStop(0, "rgba(255,255,255,0.9)");
+      glow.addColorStop(1, "rgba(200,212,224,0.6)");
+      g.fillStyle = glow;
+      g.fillRect(0, 0, w, h);
+    } else
+      for (let i = 0; i < (style === "marble" ? 7 : 300); i++) {
+        if (style === "marble") {
+          g.strokeStyle = `rgba(150,150,155,${0.12 + r() * 0.15})`;
+          g.lineWidth = 1 + r() * 2;
+          g.beginPath();
+          let x = r() * w,
+            y = 0;
+          g.moveTo(x, y);
+          while (y < h) {
+            x += (r() - 0.5) * 60;
+            y += 20 + r() * 40;
+            g.lineTo(x, y);
+          }
+          g.stroke();
+        } else {
+          g.fillStyle = `rgba(${r() < 0.5 ? "150,140,120" : "255,250,235"},${0.06 + r() * 0.06})`;
+          g.fillRect(r() * w, r() * h, 2 + r() * 4, 1 + r() * 3);
+        }
+      }
+    g.strokeStyle = style === "glass" ? "rgba(120,135,150,0.7)" : "#c2a15a";
+    g.lineWidth = style === "glass" ? 6 : 10;
+    g.strokeRect(5, 5, w - 10, h - 10);
+  }
+  if (style === "stone" || style === "glass") {
+    // Single-line signage (exit, the match wall's title) centred; the tickets sit below on glass.
+    g.fillStyle = fg[style];
+    g.textAlign = "center";
+    let size = style === "stone" ? Math.min(110, h * 0.5) : 70;
+    const f = (n: number) => `800 ${n}px "Big Shoulders", "Arial Narrow", sans-serif`;
+    g.font = f(size);
+    while (g.measureText(title).width > w - 90 && size > 30) g.font = f((size -= 4));
+    g.fillText(title, w / 2, style === "stone" ? h / 2 + size * 0.35 : 110);
+    if (style === "glass") g.fillRect(w * 0.35, 130, w * 0.3, 3);
+    return toTexture(c);
+  }
+  if (style === "baize" || style === "brass" || style === "timber") {
+    // Felt / brass / timber grain.
+    const r = rng(style === "baize" ? 211 : style === "brass" ? 223 : 227);
+    for (let i = 0; i < (w * h) / 50; i++) {
+      g.fillStyle =
+        style === "brass"
+          ? `rgba(${r() < 0.5 ? "255,240,190" : "60,40,10"},${0.05 + r() * 0.06})`
+          : style === "baize"
+            ? `rgba(${r() < 0.5 ? "0,0,0" : "180,60,60"},${0.06 + r() * 0.06})`
+            : `rgba(${r() < 0.5 ? "10,5,2" : "120,80,45"},${0.06 + r() * 0.08})`;
+      if (style === "timber") g.fillRect(0, r() * h, w, 1 + r() * 2);
+      else g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2);
+    }
+    // Brass frame (baize, timber) or bevelled edge (brass).
+    g.strokeStyle = style === "brass" ? "rgba(60,40,10,0.6)" : "#b08a46";
+    g.lineWidth = style === "brass" ? 8 : 18;
+    g.strokeRect(9, 9, w - 18, h - 18);
+  }
+  if (style === "baize") {
+    // The title on a brass plate; the tickets are pinned below it.
+    g.fillStyle = "#b08a46";
+    g.fillRect(w * 0.22, 40, w * 0.56, 96);
+    g.strokeStyle = "#6e5422";
+    g.lineWidth = 4;
+    g.strokeRect(w * 0.22, 40, w * 0.56, 96);
+    g.fillStyle = fg.baize;
+    g.textAlign = "center";
+    g.font = `800 62px "Big Shoulders", "Arial Narrow", sans-serif`;
+    g.fillText(title, w / 2, 110);
+    return toTexture(c);
+  }
+  if (style === "brass") {
+    g.fillStyle = fg.brass;
+    g.textAlign = "center";
+    let size = Math.min(110, h * 0.5);
+    const f = (n: number) => `800 ${n}px "Big Shoulders", "Arial Narrow", sans-serif`;
+    g.font = f(size);
+    while (g.measureText(title).width > w - 90 && size > 30) g.font = f((size -= 4));
+    g.fillText(title, w / 2, h / 2 + size * 0.35);
+    return toTexture(c);
+  }
   if (style === "cork") {
     // Cork speckle, then the title on a pinned white card.
     const r = rng(43);
@@ -287,6 +411,7 @@ export function boardTexture(
   g.textBaseline = "alphabetic";
   const pad = 56;
   let size = style === "sign" ? 150 : 84;
+  if (style === "timber") g.fillStyle = fg.timber;
   const font = (s: number) =>
     style === "led" || style === "screen" || style === "crt"
       ? `600 ${s}px "IBM Plex Mono", ui-monospace, monospace`
@@ -666,4 +791,268 @@ export function canvasBagTexture(): THREE.CanvasTexture {
   g.fillStyle = "rgba(180,180,170,0.35)";
   g.fillRect(0, 30, 64, 3);
   return toTexture(c, [1, 1]);
+}
+
+// ---------- Manchester United, "the Home Room" (docs/m2/08 §5). No club emblems or marks. ----------
+
+/** Red brick in stretcher bond with recessed mortar. 4 courses × 2 bricks per repeat (use 0.5 m). */
+export function brickTexture(): THREE.CanvasTexture {
+  const [c, g] = canvas(256, 256);
+  g.fillStyle = "#4a3a33";
+  g.fillRect(0, 0, 256, 256);
+  const r = rng(91);
+  const course = 64;
+  for (let row = 0; row < 4; row++) {
+    const offset = row % 2 ? 64 : 0;
+    for (let i = -1; i < 3; i++) {
+      const x = i * 128 + offset;
+      const v = r();
+      const base = [112 + v * 34, 58 + v * 16, 44 + v * 12];
+      g.fillStyle = `rgb(${base[0] | 0},${base[1] | 0},${base[2] | 0})`;
+      g.fillRect(x + 3, row * course + 3, 122, course - 6);
+      for (let k = 0; k < 40; k++) {
+        g.fillStyle = `rgba(${r() < 0.5 ? "0,0,0" : "255,220,200"},${0.04 + r() * 0.06})`;
+        g.fillRect(
+          x + 3 + r() * 118,
+          row * course + 3 + r() * (course - 8),
+          2 + r() * 4,
+          1 + r() * 3,
+        );
+      }
+    }
+  }
+  return toTexture(c, [1, 1]);
+}
+
+/** Dark oak panelling: tall raised panels with rails (one panel per repeat; use 0.6 m wide). */
+export function oakPanelTexture(): THREE.CanvasTexture {
+  const [c, g] = canvas(128, 256);
+  const r = rng(73);
+  g.fillStyle = "#5a3a22";
+  g.fillRect(0, 0, 128, 256);
+  for (let i = 0; i < 220; i++) {
+    g.fillStyle = `rgba(${r() < 0.5 ? "20,10,4" : "110,70,40"},${0.08 + r() * 0.1})`;
+    g.fillRect(r() * 128, 0, 1 + r() * 2, 256);
+  }
+  // Raised panel with a lighter bevel, then the stile (frame) around it.
+  g.strokeStyle = "rgba(0,0,0,0.5)";
+  g.lineWidth = 6;
+  g.strokeRect(14, 16, 100, 224);
+  g.strokeStyle = "rgba(160,110,60,0.28)";
+  g.lineWidth = 2;
+  g.strokeRect(19, 21, 90, 214);
+  return toTexture(c, [1, 1]);
+}
+
+/** Deep red carpet: dense fibre noise. */
+export function carpetTexture(): THREE.CanvasTexture {
+  const [c, g] = canvas(128, 128);
+  noiseFill(g, 128, 128, [104, 18, 22], 26, 101);
+  return toTexture(c, [1, 1]);
+}
+
+/** Charcoal carpet for the border band and the floor inlay. */
+export function charcoalCarpetTexture(): THREE.CanvasTexture {
+  const [c, g] = canvas(128, 128);
+  noiseFill(g, 128, 128, [40, 38, 40], 18, 103);
+  return toTexture(c, [1, 1]);
+}
+
+/** Red leather upholstery with buttoned tufting. */
+export function leatherTexture(): THREE.CanvasTexture {
+  const [c, g] = canvas(128, 128);
+  noiseFill(g, 128, 128, [122, 26, 28], 14, 107);
+  g.fillStyle = "rgba(20,0,0,0.55)";
+  for (const [x, y] of [
+    [32, 32],
+    [96, 32],
+    [64, 96],
+    [0, 96],
+    [128, 96],
+  ]) {
+    g.beginPath();
+    g.arc(x, y, 3, 0, Math.PI * 2);
+    g.fill();
+  }
+  return toTexture(c, [1, 1]);
+}
+
+/** A simplified kit in Manchester United's colours: plain red, a darker collar. Blank back. */
+export function redShirtTexture(): THREE.CanvasTexture {
+  const [c, g] = canvas(256, 256);
+  noiseFill(g, 256, 256, [178, 22, 30], 10, 109);
+  g.fillStyle = "#7a0e14";
+  g.beginPath();
+  g.moveTo(102, 0);
+  g.lineTo(128, 30);
+  g.lineTo(154, 0);
+  g.closePath();
+  g.fill();
+  return toTexture(c);
+}
+
+/**
+ * An honours board: the title in gold leaf across the top, then one row per line. A line
+ * "LABEL   VALUE" (two or more spaces) shows the label on the left and the value on the right,
+ * both in gold, joined by a dotted leader.
+ */
+function honoursBoard(
+  c: HTMLCanvasElement,
+  g: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  title: string,
+  lines: string[],
+  footer: string,
+) {
+  const r = rng(229);
+  for (let i = 0; i < 300; i++) {
+    g.fillStyle = `rgba(${r() < 0.5 ? "0,0,0" : "120,80,45"},${0.05 + r() * 0.06})`;
+    g.fillRect(0, r() * h, w, 1 + r() * 2);
+  }
+  g.strokeStyle = "#b08a46";
+  g.lineWidth = 14;
+  g.strokeRect(7, 7, w - 14, h - 14);
+  g.strokeStyle = "rgba(226,192,104,0.45)";
+  g.lineWidth = 2;
+  g.strokeRect(26, 26, w - 52, h - 52);
+  const gold = "#e2c068";
+  g.fillStyle = gold;
+  g.textAlign = "center";
+  g.font = `800 ${Math.round(h * 0.15)}px "Big Shoulders", "Arial Narrow", sans-serif`;
+  g.fillText(title, w / 2, h * 0.22);
+  g.fillRect(w * 0.3, h * 0.27, w * 0.4, 3);
+  const rowH = Math.min(110, (h * 0.55) / Math.max(1, lines.length));
+  lines.forEach((line, i) => {
+    const [label, value = ""] = line.split(/\s{2,}/);
+    const y = h * 0.42 + i * rowH;
+    g.font = `700 ${Math.round(rowH * 0.5)}px "Big Shoulders", "Arial Narrow", sans-serif`;
+    g.textAlign = "left";
+    g.fillStyle = gold;
+    g.fillText(label, 70, y);
+    g.textAlign = "right";
+    g.fillText(value, w - 70, y);
+    const lw = g.measureText(value).width;
+    g.textAlign = "left";
+    g.fillStyle = "rgba(226,192,104,0.5)";
+    for (let x = 70 + g.measureText(label).width + 20; x < w - 90 - lw; x += 18)
+      g.fillRect(x, y - 6, 4, 4);
+  });
+  if (footer) {
+    g.textAlign = "center";
+    g.fillStyle = "rgba(226,192,104,0.75)";
+    g.font = `500 26px "IBM Plex Mono", ui-monospace, monospace`;
+    g.fillText(footer, w / 2, h - 40);
+  }
+  return toTexture(c);
+}
+
+// ---------- Real Madrid, "The Hall" (docs/m2/09 §1). No club emblems or marks. ----------
+
+/** Pale limestone ashlar: large blocks with fine joints (2 courses × 2 blocks per repeat; use 1.2 m). */
+export function limestoneTexture(): THREE.CanvasTexture {
+  const [c, g] = canvas(256, 256);
+  g.fillStyle = "#cfc8b8";
+  g.fillRect(0, 0, 256, 256);
+  const r = rng(131);
+  for (let row = 0; row < 2; row++) {
+    const offset = row % 2 ? 64 : 0;
+    for (let i = -1; i < 3; i++) {
+      const x = i * 128 + offset;
+      const v = 222 + Math.floor((r() - 0.5) * 14);
+      g.fillStyle = `rgb(${v},${v - 4},${v - 14})`;
+      g.fillRect(x + 2, row * 128 + 2, 124, 124);
+      for (let k = 0; k < 120; k++) {
+        g.fillStyle = `rgba(${r() < 0.5 ? "150,140,120" : "255,252,240"},${0.05 + r() * 0.08})`;
+        g.fillRect(x + 2 + r() * 122, row * 128 + 2 + r() * 122, 1 + r() * 3, 1 + r() * 2);
+      }
+    }
+  }
+  return toTexture(c, [1, 1]);
+}
+
+/** Polished white marble with soft grey veins. */
+export function marbleTexture(): THREE.CanvasTexture {
+  const [c, g] = canvas(256, 256);
+  noiseFill(g, 256, 256, [238, 236, 232], 6, 137);
+  const r = rng(139);
+  for (let i = 0; i < 9; i++) {
+    g.strokeStyle = `rgba(150,150,155,${0.12 + r() * 0.18})`;
+    g.lineWidth = 0.6 + r() * 1.6;
+    g.beginPath();
+    let x = r() * 256,
+      y = 0;
+    g.moveTo(x, y);
+    while (y < 256) {
+      x += (r() - 0.5) * 30;
+      y += 10 + r() * 20;
+      g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+  return toTexture(c, [1, 1]);
+}
+
+/** A white lacquered locker door with a thin gold edge, a gold pull and a blank brass plate. */
+export function whiteLockerTexture(): THREE.CanvasTexture {
+  const [c, g] = canvas(128, 512);
+  const grad = g.createLinearGradient(0, 0, 128, 0);
+  grad.addColorStop(0, "#f4f3ef");
+  grad.addColorStop(0.5, "#ffffff");
+  grad.addColorStop(1, "#ecebe6");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 128, 512);
+  g.strokeStyle = "#c2a15a";
+  g.lineWidth = 3;
+  g.strokeRect(6, 6, 116, 500);
+  g.fillStyle = "#c2a15a";
+  g.fillRect(104, 210, 6, 90);
+  g.fillStyle = "#b08a46";
+  g.fillRect(40, 70, 48, 22);
+  return toTexture(c);
+}
+
+/** A simplified kit in Real Madrid's colours: plain white, a pale grey collar. Blank back. */
+export function whiteShirtTexture(): THREE.CanvasTexture {
+  const [c, g] = canvas(256, 256);
+  noiseFill(g, 256, 256, [244, 244, 242], 6, 149);
+  g.fillStyle = "#c9c9c6";
+  g.beginPath();
+  g.moveTo(102, 0);
+  g.lineTo(128, 30);
+  g.lineTo(154, 0);
+  g.closePath();
+  g.fill();
+  return toTexture(c);
+}
+
+/**
+ * An LED ribbon board: the title, then every line, joined in one long row of light, with the
+ * footer (the evidence status) after it. Sized for a wide, short panel.
+ */
+function ribbonBoard(
+  c: HTMLCanvasElement,
+  g: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  title: string,
+  lines: string[],
+  footer: string,
+) {
+  g.fillStyle = "rgba(255,255,255,0.05)";
+  for (let y = 6; y < h; y += 8) for (let x = 6; x < w; x += 8) g.fillRect(x, y, 3, 3);
+  const text = [title, ...lines.map((l) => l.replace(/\s{2,}/g, " ")), footer]
+    .filter(Boolean)
+    .join("   ·   ");
+  let size = h * 0.5;
+  const f = (n: number) => `600 ${n}px "IBM Plex Mono", ui-monospace, monospace`;
+  g.font = f(size);
+  while (g.measureText(text).width > w - 60 && size > 18) g.font = f((size -= 1));
+  g.fillStyle = "#f2f6ff";
+  g.shadowColor = "rgba(160,190,255,0.8)";
+  g.shadowBlur = 12;
+  g.textAlign = "center";
+  g.fillText(text, w / 2, h / 2 + size * 0.35);
+  g.shadowBlur = 0;
+  return toTexture(c);
 }

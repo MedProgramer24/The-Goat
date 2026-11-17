@@ -418,6 +418,258 @@ export const sources: Record<string, Source> = Object.fromEntries(
         group: "press:sky-sports",
         contemporary: true,
       },
+
+      // Manchester United match wall (2026-11-17)
+      {
+        id: "mufc-first-goal",
+        publisher: "Manchester United",
+        title: "Goal of the Day: Ronaldo's first for United (headline as read)",
+        url: "https://www.manutd.com/en/news/detail/goal-of-the-day-cristiano-ronaldo-first-goal-v-portsmouth",
+        date: "2026-11-17",
+        group: "club:manchester-united",
+        official: true,
+        note: "Only the headline loaded; the article body is rendered in the browser. Date is the read date.",
+      },
+      {
+        id: "mufc-spurs-report",
+        publisher: "Manchester United",
+        title: "Report: United 3 Tottenham 2 (headline as read)",
+        url: "https://www.manutd.com/en/news/detail/match-report-united-v-spurs-march-12-2022",
+        date: "2022-03-12",
+        group: "club:manchester-united",
+        official: true,
+        note: "Only the headline loaded; the article body is rendered in the browser.",
+      },
+      {
+        id: "sky-newcastle-2008",
+        publisher: "Sky Sports",
+        title: "Ronaldo hits Toon for six",
+        url: "https://www.skysports.com/football/news/3042007/ronaldo-hits-toon-for-six",
+        date: "2008-01-12",
+        group: "press:sky-sports",
+        contemporary: true,
+      },
+      {
+        id: "afp-porto-2009",
+        publisher: "AFP (Taipei Times)",
+        title: "Ronaldo puts United into semis",
+        url: "https://www.taipeitimes.com/News/sport/archives/2009/04/17/2003441290",
+        date: "2009-04-17",
+        group: "press:afp",
+        contemporary: true,
+      },
+      {
+        id: "sky-arsenal-2009",
+        publisher: "Sky Sports",
+        title: "United cruise into final (Arsenal v Man Utd, 5 May 2009)",
+        url: "https://www.skysports.com/football/arsenal-vs-man-utd/19027",
+        date: "2009-05-05",
+        group: "press:sky-sports",
+        contemporary: true,
+      },
+      {
+        id: "espn-newcastle-2021",
+        publisher: "ESPN",
+        title: "Cristiano Ronaldo scores two on Manchester United return",
+        url: "https://www.espn.com/soccer/report/_/gameId/606004",
+        date: "2021-09-11",
+        group: "press:espn",
+        contemporary: true,
+        note: "Page shows an update timestamp of 17 May 2023; the match date is in its title.",
+      },
+      {
+        id: "sky-tottenham-2022",
+        publisher: "Sky Sports",
+        title:
+          "Manchester United 3-2 Tottenham: Cristiano Ronaldo's hat-trick lifts Ralf Rangnick's side up to fourth",
+        url: "https://www.skysports.com/football/news/11661/12562474/manchester-united-3-2-tottenham-cristiano-ronaldo-s-hat-trick-lifts-ralf-rangnick-s-side-up-to-fourth",
+        date: "2022-03-13",
+        group: "press:sky-sports",
+        contemporary: true,
+      },
+      {
+        id: "wikipedia-mu-0304",
+        publisher: "Wikipedia",
+        title: "2003–04 Manchester United F.C. season (match results)",
+        url: "https://en.wikipedia.org/wiki/2003%E2%80%9304_Manchester_United_F.C._season",
+        date: "2026-11-17",
+        group: "unknown-secondary",
+      },
+      {
+        id: "wikipedia-mu-0708",
+        publisher: "Wikipedia",
+        title: "2007–08 Manchester United F.C. season (match results)",
+        url: "https://en.wikipedia.org/wiki/2007%E2%80%9308_Manchester_United_F.C._season",
+        date: "2026-11-17",
+        group: "unknown-secondary",
+      },
+      {
+        id: "wikipedia-mu-0809",
+        publisher: "Wikipedia",
+        title: "2008–09 Manchester United F.C. season (match results)",
+        url: "https://en.wikipedia.org/wiki/2008%E2%80%9309_Manchester_United_F.C._season",
+        date: "2026-11-17",
+        group: "unknown-secondary",
+      },
+      {
+        id: "wikipedia-mu-2122",
+        publisher: "Wikipedia",
+        title: "2021–22 Manchester United F.C. season (match results)",
+        url: "https://en.wikipedia.org/wiki/2021%E2%80%9322_Manchester_United_F.C._season",
+        date: "2026-11-17",
+        group: "unknown-secondary",
+      },
+      {
+        id: "wikipedia-fa-cup-final-2004",
+        publisher: "Wikipedia",
+        title: "2004 FA Cup final",
+        url: "https://en.wikipedia.org/wiki/2004_FA_Cup_final",
+        date: "2026-11-17",
+        group: "unknown-secondary",
+      },
+      {
+        id: "wikipedia-ucl-final-2008",
+        publisher: "Wikipedia",
+        title: "2008 UEFA Champions League final",
+        url: "https://en.wikipedia.org/wiki/2008_UEFA_Champions_League_final",
+        date: "2026-11-17",
+        group: "unknown-secondary",
+      },
+      // Real Madrid match wall (2026-11-17)
+      {
+        id: "uefa-first-madrid-goal",
+        publisher: "UEFA",
+        title: "Snap shot: Ronaldo gets off the mark for Madrid",
+        url: "https://uefa.com/uefachampionsleague/news/0226-0e9217cd3353-c10fa0625f0b-1000--snap-shot-ronaldo-gets-off-the-mark-for-madrid",
+        date: "2015-10-18",
+        group: "org:uefa",
+        official: true,
+      },
+      {
+        id: "espn-deportivo-2009",
+        publisher: "ESPN",
+        title: "Real Madrid 3-2 Deportivo (Aug 29, 2009): match sheet",
+        url: "https://www.espn.com/soccer/report/_/gameId/275652",
+        date: "2009-08-29",
+        group: "press:espn",
+        note: "Score sheet only (no story); the match date is in the page title.",
+      },
+      {
+        id: "uefa-copa-final-2011",
+        publisher: "UEFA",
+        title: "Ronaldo heads Madrid to Copa del Rey glory",
+        url: "https://www.uefa.com/insideuefa/news/newsid=1622110.html",
+        date: "2011-04-20",
+        group: "org:uefa",
+        official: true,
+        contemporary: true,
+      },
+      {
+        id: "rte-clasico-2012",
+        publisher: "RTÉ",
+        title: "Barcelona 1-2 Real Madrid",
+        url: "https://www.rte.ie/sport/soccer/2012/0421/317771-barcelona-v-real-madrid/",
+        date: "2012-04-21",
+        group: "press:rte",
+        contemporary: true,
+      },
+      {
+        id: "uefa-malmo-2015",
+        publisher: "UEFA",
+        title: "Ronaldo rampant as Madrid put eight past Malmö",
+        url: "https://www.uefa.com/uefachampionsleague/news/0228-0e92cb1b045d-13a834dc2ded-1000--ronaldo-rampant-as-madrid-put-eight-past-malmo",
+        date: "2015-12-08",
+        group: "org:uefa",
+        official: true,
+        contemporary: true,
+      },
+      {
+        id: "espn-wolfsburg-2016",
+        publisher: "ESPN (PA Sport)",
+        title: "Cristiano Ronaldo hat trick carries Real Madrid past Wolfsburg into semifinals",
+        url: "https://www.espn.co.uk/football/report/_/gameId/446395",
+        date: "2016-04-12",
+        group: "press:espn",
+        note: "Shows an update timestamp of 17 May 2023; the match date is in its title.",
+      },
+      {
+        id: "laliga-wolfsburg-2016",
+        publisher: "LaLiga",
+        title: "Cristiano Ronaldo fires Real Madrid into the Champions League semi-finals",
+        url: "https://www.laliga.com/en-ES/news/cristiano-ronaldo-fires-real-madrid-into-the-champions-league-semi-finals",
+        date: "2016-04-13",
+        group: "org:laliga",
+        official: true,
+        contemporary: true,
+      },
+      {
+        id: "uefa-juventus-2018",
+        publisher: "UEFA",
+        title: "Ronaldo brilliance puts Madrid in charge against Juventus",
+        url: "https://www.uefa.com/uefachampionsleague/match/2021701--juventus-vs-real-madrid/postmatch/report/",
+        date: "2018-04-03",
+        group: "org:uefa",
+        official: true,
+        contemporary: true,
+      },
+      {
+        id: "si-juventus-2018",
+        publisher: "Sports Illustrated",
+        title:
+          "Juventus 0-3 Real Madrid: Ronaldo Stunner All But Secures Semi-Final Spot for Los Blancos",
+        url: "https://www.si.com/soccer/2018/04/03/juventus-0-3-real-madrid-ronaldo-stunner-all-secures-semi-final-spot-los-blancos",
+        date: "2018-04-03",
+        group: "press:sports-illustrated",
+        contemporary: true,
+      },
+      {
+        id: "wikipedia-rm-0910",
+        publisher: "Wikipedia",
+        title: "2009–10 Real Madrid CF season (match results)",
+        url: "https://en.wikipedia.org/wiki/2009%E2%80%9310_Real_Madrid_CF_season",
+        date: "2026-11-17",
+        group: "unknown-secondary",
+      },
+      {
+        id: "wikipedia-rm-1516",
+        publisher: "Wikipedia",
+        title: "2015–16 Real Madrid CF season (match results)",
+        url: "https://en.wikipedia.org/wiki/2015%E2%80%9316_Real_Madrid_CF_season",
+        date: "2026-11-17",
+        group: "unknown-secondary",
+      },
+      {
+        id: "wikipedia-rm-1617",
+        publisher: "Wikipedia",
+        title: "2016–17 Real Madrid CF season (match results)",
+        url: "https://en.wikipedia.org/wiki/2016%E2%80%9317_Real_Madrid_CF_season",
+        date: "2026-11-17",
+        group: "unknown-secondary",
+      },
+      {
+        id: "wikipedia-rm-1718",
+        publisher: "Wikipedia",
+        title: "2017–18 Real Madrid CF season (match results)",
+        url: "https://en.wikipedia.org/wiki/2017%E2%80%9318_Real_Madrid_CF_season",
+        date: "2026-11-17",
+        group: "unknown-secondary",
+      },
+      {
+        id: "wikipedia-copa-final-2011",
+        publisher: "Wikipedia",
+        title: "2011 Copa del Rey final",
+        url: "https://en.wikipedia.org/wiki/2011_Copa_del_Rey_final",
+        date: "2026-11-17",
+        group: "unknown-secondary",
+      },
+      {
+        id: "wikipedia-ucl-final-2014",
+        publisher: "Wikipedia",
+        title: "2014 UEFA Champions League final",
+        url: "https://en.wikipedia.org/wiki/2014_UEFA_Champions_League_final",
+        date: "2026-11-17",
+        group: "unknown-secondary",
+      },
     ] satisfies Omit<Source, "read">[]
   ).map((s) => [s.id, { ...s, read: READ }]),
 );
@@ -455,6 +707,20 @@ const EVERY_GOAL = {
   channelUrl: "https://www.youtube.com/@EveryRonaldoGoal",
   checked: "2026-11-17",
 };
+const MU_VIDEO = (
+  youtubeId: string,
+  label: string,
+  title: string,
+  channel: string,
+  handle: string,
+): GoalVideo => ({
+  youtubeId,
+  label,
+  title,
+  channel,
+  channelUrl: `https://www.youtube.com/@${handle}`,
+  checked: "2026-11-17",
+});
 const WIKI = "wikipedia-career";
 const SPORTING_ALL = ["wikipedia-career", "record-2019"];
 const MU2 = ["wikipedia-career", "mufcinfo"];
@@ -780,6 +1046,54 @@ export const careers: ClubCareer[] = [
             ],
           },
           {
+            id: "2003-11-01-manchester-united-portsmouth",
+            page: true,
+            date: single("2003-11-01", ["wikipedia-mu-0304"]),
+            title: "Manchester United 3–0 Portsmouth",
+            competition: "Premier League",
+            videos: [
+              MU_VIDEO(
+                "ucBoG2v3fTY",
+                "Goal",
+                "Ronaldo's HISTORIC first goal in the Premier League.",
+                "Premier League",
+                "premierleague",
+              ),
+            ],
+            facts: [
+              { label: "Goal", fact: single("80th minute", ["wikipedia-mu-0304"]) },
+              {
+                label: "Milestone",
+                fact: single("His first goal for Manchester United", ["mufc-first-goal"]),
+              },
+              { label: "Result", fact: single("3–0", ["wikipedia-mu-0304"]) },
+            ],
+          },
+          {
+            id: "2004-05-22-manchester-united-millwall",
+            page: true,
+            date: single("2004-05-22", ["wikipedia-fa-cup-final-2004"]),
+            title: "Manchester United 3–0 Millwall",
+            competition: "FA Cup final",
+            venue: "Millennium Stadium, Cardiff",
+            videos: [
+              MU_VIDEO(
+                "Z0HeZVP4p4M",
+                "Goal",
+                "Happy Birthday Ronaldo! Watch his goal for Manchester United vs Millwall 2004 FA Cup Final",
+                "The Emirates FA Cup",
+                "thefacup",
+              ),
+            ],
+            facts: [
+              {
+                label: "Goal",
+                fact: single("A header, 44th minute", ["wikipedia-fa-cup-final-2004"]),
+              },
+              { label: "Result", fact: single("3–0", ["wikipedia-fa-cup-final-2004"]) },
+            ],
+          },
+          {
             id: "2007-08-season",
             date: single("2007–08", MU2),
             title: "The 2007–08 season",
@@ -790,19 +1104,152 @@ export const careers: ClubCareer[] = [
             ],
           },
           {
-            id: "2008-ucl-final",
-            date: single("2007–08 final", ["uefa-third-final", "uefa-five-titles"]),
+            id: "2008-01-12-manchester-united-newcastle",
+            page: true,
+            date: cross("2008-01-12", ["sky-newcastle-2008", "wikipedia-mu-0708"]),
+            title: "Manchester United 6–0 Newcastle United",
+            competition: "Premier League",
+            venue: "Old Trafford",
+            videos: [
+              MU_VIDEO(
+                "k_1zhVm2FKc",
+                "Hat-trick",
+                "Classics | Goals Galore as Ronaldo hat-trick sinks Newcastle | Manchester United v Newcastle (07/08)",
+                "Manchester United",
+                "manutd",
+              ),
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("Hat-trick", ["sky-newcastle-2008", "wikipedia-mu-0708"]),
+              },
+              { label: "Minutes", fact: single("49', 70', 88'", ["wikipedia-mu-0708"]) },
+              {
+                label: "Milestone",
+                fact: single("His first hat-trick in England", ["sky-newcastle-2008"]),
+              },
+              { label: "Result", fact: cross("6–0", ["sky-newcastle-2008", "wikipedia-mu-0708"]) },
+            ],
+          },
+          {
+            id: "2008-05-21-manchester-united-chelsea",
+            page: true,
+            date: single("2008-05-21", ["wikipedia-ucl-final-2008", "wikipedia-mu-0708"]),
             title: "Manchester United 1–1 Chelsea, won on penalties",
             competition: "UEFA Champions League final",
-            venue: "Moscow",
+            venue: "Luzhniki Stadium, Moscow",
+            videos: [
+              MU_VIDEO(
+                "m47Wd-U4Br8",
+                "Header",
+                "50 Great UCL Moments: Ronaldo's Beautiful Header vs. Chelsea in 2008 UCL Final | CBS Sports Golazo",
+                "CBS Sports Golazo",
+                "cbssportsgolazo",
+              ),
+            ],
             facts: [
               {
                 label: "Goal",
-                fact: single("Scored in the final; missed in the shoot-out", ["uefa-third-final"]),
+                fact: cross("Scored in the final", [
+                  "uefa-third-final",
+                  "wikipedia-ucl-final-2008",
+                ]),
+              },
+              {
+                label: "How",
+                fact: single("A header from a Wes Brown cross", ["wikipedia-ucl-final-2008"]),
+              },
+              {
+                label: "Goal minute",
+                fact: ongoing(
+                  "Sources disagree",
+                  "Two pages of the same encyclopedia give different minutes.",
+                  [
+                    { value: "26'", sources: ["wikipedia-ucl-final-2008"] },
+                    { value: "25'", sources: ["wikipedia-mu-0708"] },
+                  ],
+                ),
+              },
+              {
+                label: "Shoot-out",
+                fact: cross("Missed his kick; United won the shoot-out", [
+                  "uefa-third-final",
+                  "wikipedia-ucl-final-2008",
+                ]),
               },
               {
                 label: "Title",
                 fact: single("His first Champions League title", ["uefa-five-titles"]),
+              },
+            ],
+          },
+          {
+            id: "2009-04-15-porto-manchester-united",
+            page: true,
+            date: single("2009-04-15", ["wikipedia-mu-0809"]),
+            title: "Porto 0–1 Manchester United",
+            competition: "UEFA Champions League quarter-final, second leg",
+            venue: "Estádio do Dragão, Porto",
+            videos: [
+              MU_VIDEO(
+                "7H56QszsqsI",
+                "Goal",
+                "50 Great UCL Moments: Ronaldo's Insane Strike Against Porto in 2009 | CBS Sports Golazo",
+                "CBS Sports Golazo",
+                "cbssportsgolazo",
+              ),
+            ],
+            facts: [
+              {
+                label: "Goal",
+                fact: cross("Sixth minute", ["afp-porto-2009", "wikipedia-mu-0809"]),
+              },
+              {
+                label: "Strike",
+                fact: single("From about 35 metres into the top corner", ["afp-porto-2009"]),
+              },
+              {
+                label: "Result",
+                fact: cross("0–1, United through 3–2 on aggregate", [
+                  "afp-porto-2009",
+                  "wikipedia-mu-0809",
+                ]),
+              },
+            ],
+          },
+          {
+            id: "2009-05-05-arsenal-manchester-united",
+            page: true,
+            date: cross("2009-05-05", ["sky-arsenal-2009", "wikipedia-mu-0809"]),
+            title: "Arsenal 1–3 Manchester United",
+            competition: "UEFA Champions League semi-final, second leg",
+            venue: "Emirates Stadium",
+            videos: [
+              MU_VIDEO(
+                "wN4LReYiG6o",
+                "Free-kick",
+                "Cristiano Ronaldo Free Kick Man UTD vs Arsenal 05 05 2009 HD",
+                "Jake Brereton",
+                "jakebrereton1977",
+              ),
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("Two goals", ["sky-arsenal-2009", "wikipedia-mu-0809"]),
+              },
+              { label: "Minutes", fact: single("11' and 61'", ["wikipedia-mu-0809"]) },
+              {
+                label: "First goal",
+                fact: single("A free-kick from distance", ["sky-arsenal-2009"]),
+              },
+              {
+                label: "Result",
+                fact: cross("1–3, United through 4–1 on aggregate", [
+                  "sky-arsenal-2009",
+                  "wikipedia-mu-0809",
+                ]),
               },
             ],
           },
@@ -827,6 +1274,77 @@ export const careers: ClubCareer[] = [
           row("UEFA Europa League", single("6", MU2), single("2", MU2)),
         ],
         moments: [
+          {
+            id: "2021-09-11-manchester-united-newcastle",
+            page: true,
+            date: cross("2021-09-11", ["espn-newcastle-2021", "wikipedia-mu-2122"]),
+            title: "Manchester United 4–1 Newcastle United",
+            competition: "Premier League",
+            venue: "Old Trafford",
+            videos: [
+              MU_VIDEO(
+                "Ahnby2vUlxM",
+                "Both goals",
+                "Cristiano Ronaldo RETURNS! 🏟️🐐 | Man Utd 4-1 Newcastle",
+                "Manchester United",
+                "manutd",
+              ),
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("Two goals, 45+2' and 62'", [
+                  "espn-newcastle-2021",
+                  "wikipedia-mu-2122",
+                ]),
+              },
+              {
+                label: "Milestone",
+                fact: single("Scored twice on his return to Manchester United", [
+                  "espn-newcastle-2021",
+                ]),
+              },
+              { label: "Result", fact: cross("4–1", ["espn-newcastle-2021", "wikipedia-mu-2122"]) },
+            ],
+          },
+          {
+            id: "2022-03-12-manchester-united-tottenham",
+            page: true,
+            date: cross("2022-03-12", ["mufc-spurs-report", "wikipedia-mu-2122"]),
+            title: "Manchester United 3–2 Tottenham Hotspur",
+            competition: "Premier League",
+            venue: "Old Trafford",
+            videos: [
+              MU_VIDEO(
+                "AmHsd9NG_fs",
+                "Hat-trick",
+                "Ronaldo hat-trick seals vital win! | Manchester United 3-2 Tottenham | Highlights | Premier League",
+                "Manchester United",
+                "manutd",
+              ),
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("Hat-trick", ["sky-tottenham-2022", "wikipedia-mu-2122"]),
+              },
+              { label: "Minutes", fact: single("12', 38', 81'", ["wikipedia-mu-2122"]) },
+              {
+                label: "Milestone",
+                fact: single("His first hat-trick since returning to the club", [
+                  "sky-tottenham-2022",
+                ]),
+              },
+              {
+                label: "Result",
+                fact: cross("3–2", [
+                  "sky-tottenham-2022",
+                  "mufc-spurs-report",
+                  "wikipedia-mu-2122",
+                ]),
+              },
+            ],
+          },
           {
             id: "2022-11-22-manchester-united-departure",
             date: cross("2022-11-22", ["mufc-statement-2022", "sky-2022"]),
@@ -882,6 +1400,116 @@ export const careers: ClubCareer[] = [
         ],
         moments: [
           {
+            id: "2009-08-29-real-madrid-deportivo",
+            page: true,
+            date: cross("2009-08-29", [
+              "uefa-first-madrid-goal",
+              "espn-deportivo-2009",
+              "wikipedia-rm-0910",
+            ]),
+            title: "Real Madrid 3–2 Deportivo La Coruña",
+            competition: "La Liga",
+            venue: "Santiago Bernabéu",
+            videos: [
+              {
+                youtubeId: "0h24SqApTpY",
+                label: "Goal",
+                title:
+                  "Cristiano Ronaldo's First Goal for Real Madrid! | #Ronaldo #cr7 #RealMadrid #FootballHistory #shorts",
+                channel: "UR • Cristiano edits ",
+                channelUrl: "https://www.youtube.com/@Ronaldoedits7g",
+                checked: "2026-11-17",
+              },
+            ],
+            facts: [
+              {
+                label: "Milestone",
+                fact: single("His first goal for Real Madrid", ["uefa-first-madrid-goal"]),
+              },
+              {
+                label: "Goal",
+                fact: cross("A penalty", [
+                  "uefa-first-madrid-goal",
+                  "espn-deportivo-2009",
+                  "wikipedia-rm-0910",
+                ]),
+              },
+              {
+                label: "Goal minute",
+                fact: ongoing("Sources disagree", "Three sources record three different minutes.", [
+                  { value: "48'", sources: ["uefa-first-madrid-goal"] },
+                  { value: "35'", sources: ["espn-deportivo-2009"] },
+                  { value: "34'", sources: ["wikipedia-rm-0910"] },
+                ]),
+              },
+              { label: "Result", fact: cross("3–2", ["espn-deportivo-2009", "wikipedia-rm-0910"]) },
+            ],
+          },
+          {
+            id: "2011-04-20-barcelona-real-madrid",
+            page: true,
+            date: single("2011-04-20", ["wikipedia-copa-final-2011"]),
+            title: "Barcelona 0–1 Real Madrid (after extra time)",
+            competition: "Copa del Rey final",
+            venue: "Mestalla, Valencia",
+            videos: [
+              {
+                youtubeId: "e-Wnj-brmNA",
+                label: "Header",
+                title: "Final Copa del Rey 2011 gol de Cristiano Ronaldo HD",
+                channel: "Eduardo Martínez Nicolás",
+                channelUrl: "https://www.youtube.com/@edumn1",
+                checked: "2026-11-17",
+              },
+            ],
+            facts: [
+              {
+                label: "Goal",
+                fact: cross("A header in extra time, the only goal", [
+                  "uefa-copa-final-2011",
+                  "wikipedia-copa-final-2011",
+                ]),
+              },
+              { label: "Minute", fact: single("103'", ["wikipedia-copa-final-2011"]) },
+              {
+                label: "Trophy",
+                fact: single("Real Madrid's first Copa del Rey since 1993", [
+                  "uefa-copa-final-2011",
+                ]),
+              },
+              {
+                label: "Result",
+                fact: cross("0–1 after extra time", [
+                  "uefa-copa-final-2011",
+                  "wikipedia-copa-final-2011",
+                ]),
+              },
+            ],
+          },
+          {
+            id: "2012-04-21-barcelona-real-madrid",
+            page: true,
+            date: single("2012-04-21", ["rte-clasico-2012"]),
+            title: "Barcelona 1–2 Real Madrid",
+            competition: "La Liga",
+            venue: "Camp Nou",
+            videos: [
+              {
+                youtubeId: "im1PAjGSRlc",
+                label: "Winning goal",
+                title:
+                  "RONALDO HUMILIATE BARCELONA| The day Ronaldo did the first Calma calma celebration",
+                channel: "W.B.F.C",
+                channelUrl: "https://www.youtube.com/@W.B.F.C",
+                checked: "2026-11-17",
+              },
+            ],
+            facts: [
+              { label: "Goal", fact: single("The winner, 73rd minute", ["rte-clasico-2012"]) },
+              { label: "Result", fact: single("1–2", ["rte-clasico-2012"]) },
+            ],
+          },
+          {
             id: "2013-14-ucl-season",
             date: cross("2013–14", ["uefa-ucl-ronaldo", "uefa-records", WIKI]),
             title: "17 goals in one Champions League season",
@@ -894,29 +1522,202 @@ export const careers: ClubCareer[] = [
             ],
           },
           {
-            id: "2014-ucl-final",
-            date: single("2013–14 final", ["uefa-third-final", "uefa-five-titles"]),
+            id: "2014-05-24-real-madrid-atletico-madrid",
+            page: true,
+            date: single("2014-05-24", ["wikipedia-ucl-final-2014"]),
             title: "Real Madrid 4–1 Atlético Madrid (after extra time)",
             competition: "UEFA Champions League final",
-            venue: "Lisbon",
-            facts: [{ label: "Goal", fact: single("A late penalty", ["uefa-third-final"]) }],
+            venue: "Estádio da Luz, Lisbon",
+            videos: [
+              {
+                youtubeId: "1561oKABYh4",
+                label: "Penalty",
+                title:
+                  "Cristiano Ronaldo Penalty Kick - Real Madrid 4 x 1 Atletico Madrid - 24/05/2014",
+                channel: "MustachePlayer",
+                channelUrl: "https://www.youtube.com/@MustachePlayer",
+                checked: "2026-11-17",
+              },
+            ],
+            facts: [
+              { label: "Goal", fact: single("A late penalty", ["uefa-third-final"]) },
+              {
+                label: "Result",
+                fact: cross("4–1 after extra time", [
+                  "uefa-third-final",
+                  "wikipedia-ucl-final-2014",
+                ]),
+              },
+              {
+                label: "Title",
+                fact: single("Champions League winner, 2013–14", ["uefa-five-titles"]),
+              },
+            ],
           },
           {
-            id: "2017-ucl-final",
-            date: single("2016–17 final", ["uefa-cardiff", "uefa-third-final"]),
-            title: "Real Madrid 4–1 Juventus",
-            competition: "UEFA Champions League final",
-            venue: "National Stadium of Wales, Cardiff",
+            id: "2015-12-08-real-madrid-malmo",
+            page: true,
+            date: cross("2015-12-08", ["uefa-malmo-2015", "wikipedia-rm-1516"]),
+            title: "Real Madrid 8–0 Malmö FF",
+            competition: "UEFA Champions League, group stage",
+            venue: "Santiago Bernabéu",
+            videos: [
+              {
+                youtubeId: "E8NRxxSovo8",
+                label: "Four goals",
+                title: "Real Madrid vs Malmo 8-0 all goals and highlights 08.12.15 HD",
+                channel: "BAT TV",
+                channelUrl: "https://www.youtube.com/@battv2628",
+                checked: "2026-11-17",
+              },
+            ],
             facts: [
               {
                 label: "Goals",
-                fact: single("Two, the first in the 20th minute", ["uefa-cardiff"]),
+                fact: cross("Four goals", ["uefa-malmo-2015", "wikipedia-rm-1516"]),
               },
+              { label: "Minutes", fact: single("39', 47', 50', 59'", ["wikipedia-rm-1516"]) },
+              {
+                label: "Record",
+                fact: single(
+                  "The first player to reach double figures in a Champions League group stage (11 goals)",
+                  ["uefa-malmo-2015"],
+                ),
+              },
+              { label: "Result", fact: cross("8–0", ["uefa-malmo-2015", "wikipedia-rm-1516"]) },
+            ],
+          },
+          {
+            id: "2016-04-12-real-madrid-wolfsburg",
+            page: true,
+            date: cross("2016-04-12", [
+              "espn-wolfsburg-2016",
+              "laliga-wolfsburg-2016",
+              "wikipedia-rm-1516",
+            ]),
+            title: "Real Madrid 3–0 VfL Wolfsburg",
+            competition: "UEFA Champions League quarter-final, second leg",
+            venue: "Santiago Bernabéu",
+            videos: [
+              {
+                youtubeId: "EFEcZBvKlY0",
+                label: "Hat-trick",
+                title: "Ronaldo's EPIC Hat-Trick vs. Wolfsburg (2016) | Real Madrid UCL Highlight",
+                channel: "Goal Stream",
+                channelUrl: "https://www.youtube.com/@GoalStream-7",
+                checked: "2026-11-17",
+              },
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("Hat-trick", [
+                  "espn-wolfsburg-2016",
+                  "laliga-wolfsburg-2016",
+                  "wikipedia-rm-1516",
+                ]),
+              },
+              {
+                label: "Minutes",
+                fact: cross(
+                  "15', 17', 77'",
+                  ["espn-wolfsburg-2016", "wikipedia-rm-1516"],
+                  "ESPN's report text places the first goal in the 16th minute.",
+                ),
+              },
+              {
+                label: "Third goal",
+                fact: cross("A free-kick through the wall", [
+                  "espn-wolfsburg-2016",
+                  "laliga-wolfsburg-2016",
+                ]),
+              },
+              {
+                label: "Result",
+                fact: cross("3–0, Real Madrid through 3–2 on aggregate", [
+                  "espn-wolfsburg-2016",
+                  "laliga-wolfsburg-2016",
+                  "wikipedia-rm-1516",
+                ]),
+              },
+              {
+                label: "Milestone",
+                fact: single("His fifth Champions League hat-trick", ["espn-wolfsburg-2016"]),
+              },
+            ],
+          },
+          {
+            id: "2017-06-03-juventus-real-madrid",
+            page: true,
+            date: single("2017-06-03", ["wikipedia-rm-1617"]),
+            title: "Juventus 1–4 Real Madrid",
+            competition: "UEFA Champions League final",
+            venue: "National Stadium of Wales, Cardiff",
+            videos: [
+              {
+                youtubeId: "9BdwQC6fKKU",
+                label: "Highlights",
+                title:
+                  "Real Madrid's Dominance: UCL Final 2017 Clash Against Juventus 4-1 | Extended Highlights & Goals 🔥",
+                channel: "GoalGlory Classics",
+                channelUrl: "https://www.youtube.com/@GoalGloryClassics",
+                checked: "2026-11-17",
+              },
+            ],
+            facts: [
+              { label: "Goals", fact: cross("Two goals", ["uefa-cardiff", "wikipedia-rm-1617"]) },
+              {
+                label: "First goal",
+                fact: cross("20th minute", ["uefa-cardiff", "wikipedia-rm-1617"]),
+              },
+              { label: "Minutes", fact: single("20' and 64'", ["wikipedia-rm-1617"]) },
               {
                 label: "Record",
                 fact: single("First player to score in three Champions League finals", [
                   "uefa-third-final",
                 ]),
+              },
+            ],
+          },
+          {
+            id: "2018-04-03-juventus-real-madrid",
+            page: true,
+            date: cross("2018-04-03", ["uefa-juventus-2018", "wikipedia-rm-1718"]),
+            title: "Juventus 0–3 Real Madrid",
+            competition: "UEFA Champions League quarter-final, first leg",
+            venue: "Allianz Stadium, Turin",
+            videos: [
+              {
+                youtubeId: "T2EcMiEywE8",
+                label: "Overhead kick",
+                title:
+                  "50 Great UCL Moments: Ronaldo's 2018 Bicycle Kick | Real Madrid vs. Juventus | CBS Sports Golazo",
+                channel: "CBS Sports Golazo",
+                channelUrl: "https://www.youtube.com/@cbssportsgolazo",
+                checked: "2026-11-17",
+              },
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("Two goals", [
+                  "uefa-juventus-2018",
+                  "si-juventus-2018",
+                  "wikipedia-rm-1718",
+                ]),
+              },
+              {
+                label: "Second goal",
+                fact: cross(
+                  "An overhead kick, just after the hour",
+                  ["uefa-juventus-2018", "si-juventus-2018"],
+                  "Sports Illustrated calls it a bicycle kick.",
+                ),
+              },
+              { label: "Minutes", fact: single("3' and 64'", ["wikipedia-rm-1718"]) },
+              {
+                label: "Result",
+                fact: cross("0–3", ["uefa-juventus-2018", "si-juventus-2018", "wikipedia-rm-1718"]),
               },
             ],
           },

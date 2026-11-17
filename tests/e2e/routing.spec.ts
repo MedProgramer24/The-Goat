@@ -88,12 +88,13 @@ test.describe("canonical, hreflang and sitemap", () => {
     expect(res.status()).toBe(200);
     const xml = await res.text();
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-    // Clubs appear once their room is built (slice: Sporting CP and Manchester United).
+    // Clubs appear once their room is built (Sporting CP, Manchester United, Real Madrid).
     expect(locs).toEqual([
       "/en",
       "/en/about",
       "/en/clubs/sporting-cp",
       "/en/clubs/manchester-united",
+      "/en/clubs/real-madrid",
     ]);
     expect(locs.some((p) => p.includes("placeholder") || p.includes("style-lab"))).toBe(false);
     expect(xml).toMatch(/hreflang="en"[^>]*href="[^"]*\/en"/);

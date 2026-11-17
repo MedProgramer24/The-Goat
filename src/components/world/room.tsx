@@ -14,11 +14,19 @@ import {
   type StationKind,
   type Vec3,
 } from "./layout";
-import { MATCH_SCREEN } from "./anchors";
+import { MATCH_SCREEN, UNITED_SCREEN } from "./anchors";
 import { FACE_OF, faceAngle, type Face } from "./room-kit";
 import { buildSportingRoom } from "./room-sporting";
+import { buildUnitedRoom, UNITED_WINGS, wingCentre } from "./room-united";
+import { buildRealRoom } from "./room-real";
 import { world } from "./store";
-import { boardTexture, concreteTexture, ticketTexture, type BoardStyle } from "./textures";
+import {
+  boardTexture,
+  concreteTexture,
+  ticketTexture,
+  type BoardStyle,
+  glowTexture,
+} from "./textures";
 
 /**
  * A club dressing room behind its tunnel door (lazy-loaded chunk). It exists
@@ -35,6 +43,8 @@ export type RoomLabels = {
   matchIdle?: BoardText;
   matchOpen?: Record<string, BoardText>;
   exit: string;
+  /** Real Madrid's title niches: [season, status line] for each, from the sourced record. */
+  niches?: [string, string][];
 };
 
 export type RoomHandlers = {
@@ -255,6 +265,26 @@ const SPORTING_DISPLAYS: Record<StationKind, Display> = {
   exit: { style: "enamel", size: [0.74, 0.26], px: [512, 180] },
 };
 
+/** Manchester United's displays (docs/m2/08 §5): timber and brass, gold leaf, red baize, a flat screen. */
+const UNITED_DISPLAYS: Record<StationKind, Display> = {
+  chapter: { style: "timber", size: [2.2, 1.24] },
+  seasons: { style: "timber", size: [1, 1] },
+  stats: { style: "honours", size: [1.4, 1.1], px: [1024, 800] },
+  matches: { style: "baize", size: [1.7, 1.0] },
+  match: { style: "screen", size: UNITED_SCREEN },
+  exit: { style: "brass", size: [0.74, 0.26], px: [512, 180] },
+};
+
+/** Real Madrid's displays (docs/m2/09 §1): marble and gold, an LED ribbon, backlit glass, stone. */
+const REAL_DISPLAYS: Record<StationKind, Display> = {
+  chapter: { style: "marble", size: [2.2, 1.24] },
+  seasons: { style: "marble", size: [1, 1] },
+  stats: { style: "ribbon", size: [3.4, 0.5], px: [2048, 300] },
+  matches: { style: "glass", size: [1.9, 1.1] },
+  match: { style: "screen", size: UNITED_SCREEN },
+  exit: { style: "stone", size: [0.74, 0.26], px: [512, 180] },
+};
+
 /** One board per station, with its texture(s) drawn from the room labels. */
 function roomBoards(
   spec: RoomSpec,
@@ -379,13 +409,20 @@ function Tickets({
   angle,
   handlers,
   pins = false,
+  pinColor = "#b8322a",
 }: {
   wall: NonNullable<RoomLabels["matchWall"]>;
   pos: Vec3;
   angle: number;
   handlers: RoomHandlers;
   pins?: boolean;
+  pinColor?: string;
 }) {
+  const cols = wall.tickets.length > 6 ? 4 : 3;
+  const spacing = cols === 4 ? 0.4 : 0.5;
+  const tw = cols === 4 ? 0.38 : 0.44;
+  const tx = (i: number) => (-(cols - 1) / 2 + (i % cols)) * spacing;
+  const ty = (i: number) => 0.12 - Math.floor(i / cols) * 0.32;
   const tex = useMemo(() => wall.tickets.map((t) => ticketTexture(t.label, t.sub)), [wall]);
   useEffect(() => () => disposeAll(tex), [tex]);
   return (
@@ -393,7 +430,7 @@ function Tickets({
       {wall.tickets.map((t, i) => (
         <mesh
           key={t.slug}
-          position={[-0.42 + (i % 3) * 0.5, 0.12 - Math.floor(i / 3) * 0.32, 0.012]}
+          position={[tx(i), ty(i), 0.012]}
           rotation={[0, 0, (i % 2 ? -1 : 1) * 0.05]}
           onClick={(e) => {
             e.stopPropagation();
@@ -407,18 +444,15 @@ function Tickets({
             document.body.style.cursor = "";
           }}
         >
-          <planeGeometry args={[0.44, 0.22]} />
+          <planeGeometry args={[tw, tw / 2]} />
           <meshBasicMaterial map={tex[i]} />
         </mesh>
       ))}
       {pins &&
         wall.tickets.map((t, i) => (
-          <mesh
-            key={`pin-${t.slug}`}
-            position={[-0.42 + (i % 3) * 0.5, 0.21 - Math.floor(i / 3) * 0.32, 0.03]}
-          >
+          <mesh key={`pin-${t.slug}`} position={[tx(i), ty(i) + 0.09, 0.03]}>
             <sphereGeometry args={[0.018, 10, 8]} />
-            <meshBasicMaterial color="#b8322a" />
+            <meshBasicMaterial color={pinColor} />
           </mesh>
         ))}
     </group>
@@ -432,12 +466,14 @@ function Stations({
   handlers,
   displays,
   pins,
+  pinColor,
 }: {
   spec: RoomSpec;
   labels: RoomLabels;
   handlers: RoomHandlers;
   displays: Record<StationKind, Display>;
   pins: boolean;
+  pinColor?: string;
 }) {
   const boards = useMemo(() => roomBoards(spec, labels, displays), [spec, labels, displays]);
   useEffect(() => () => disposeAll(boards.flatMap((b) => b.textures)), [boards]);
@@ -466,6 +502,7 @@ function Stations({
           angle={faceAngle("vMinus", s)}
           handlers={handlers}
           pins={pins}
+          pinColor={pinColor}
         />
       )}
     </>
@@ -492,7 +529,114 @@ function SportingRoom({ labels, handlers }: { labels: RoomLabels; handlers: Room
   );
 }
 
-/** The original room (Manchester United until its redesign stage). */
+/**
+ * The era wings: a warm pool of light on the carpet in front of the wing of the chosen era
+ * (Chapter 2 on one side of the horseshoe, Chapter 5 on the other). Additive, no real-time light.
+ */
+function EraWings({ slug }: { slug: string }) {
+  const door = ROOMS[slug].door;
+  const tex = useMemo(() => glowTexture(), []);
+  useEffect(() => () => tex.dispose(), [tex]);
+  const mats = useRef<(THREE.MeshBasicMaterial | null)[]>([]);
+  const level = useRef(UNITED_WINGS.map(() => 0));
+  useFrame((_, dt) => {
+    const era = world.get().era ?? UNITED_WINGS[0].chapter;
+    let moving = false;
+    UNITED_WINGS.forEach((w, i) => {
+      const target = w.chapter === era ? 0.55 : 0.1;
+      const cur = level.current[i];
+      const next =
+        Math.abs(target - cur) < 0.005 ? target : cur + (target - cur) * (1 - Math.exp(-dt * 5));
+      if (next !== target) moving = true;
+      level.current[i] = next;
+      const m = mats.current[i];
+      if (m) m.opacity = next;
+    });
+    if (moving) world.invalidate();
+  });
+  return (
+    <>
+      {UNITED_WINGS.map((w, i) => {
+        const [u, v] = wingCentre(w.sign);
+        return (
+          <mesh
+            key={w.chapter}
+            position={roomPoint(door, u, 0.012, v)}
+            rotation={[-Math.PI / 2, 0, 0]}
+          >
+            <planeGeometry args={[2.6, 2.6]} />
+            <meshBasicMaterial
+              ref={(m) => {
+                mats.current[i] = m;
+              }}
+              map={tex}
+              color="#ffb766"
+              transparent
+              opacity={0.1}
+              blending={THREE.AdditiveBlending}
+              depthWrite={false}
+              toneMapped={false}
+            />
+          </mesh>
+        );
+      })}
+    </>
+  );
+}
+
+/** Manchester United, the Home Room (docs/m2/08 §5). */
+function UnitedRoom({ labels, handlers }: { labels: RoomLabels; handlers: RoomHandlers }) {
+  const plaques = useMemo(
+    () =>
+      Object.fromEntries(
+        UNITED_WINGS.map((w) => [
+          w.chapter,
+          [labels.chapter[w.chapter].title, labels.chapter[w.chapter].lines[1] ?? ""],
+        ]),
+      ) as Record<number, [string, string]>,
+    [labels],
+  );
+  const built = useMemo(() => buildUnitedRoom(plaques), [plaques]);
+  useEffect(() => () => built.dispose(), [built]);
+  return (
+    <group>
+      {built.meshes.map((m, i) => (
+        <mesh key={i} geometry={m.geometry} material={m.material} />
+      ))}
+      <EraWings slug="manchester-united" />
+      <Stations
+        spec={ROOMS["manchester-united"]}
+        labels={labels}
+        handlers={handlers}
+        displays={UNITED_DISPLAYS}
+        pins
+        pinColor="#c9a25a"
+      />
+    </group>
+  );
+}
+
+/** Real Madrid, the Hall (docs/m2/09 §1). */
+function RealRoom({ labels, handlers }: { labels: RoomLabels; handlers: RoomHandlers }) {
+  const built = useMemo(() => buildRealRoom(labels.niches ?? []), [labels]);
+  useEffect(() => () => built.dispose(), [built]);
+  return (
+    <group>
+      {built.meshes.map((m, i) => (
+        <mesh key={i} geometry={m.geometry} material={m.material} />
+      ))}
+      <Stations
+        spec={ROOMS["real-madrid"]}
+        labels={labels}
+        handlers={handlers}
+        displays={REAL_DISPLAYS}
+        pins={false}
+      />
+    </group>
+  );
+}
+
+/** The original room (kept for clubs whose room is not built yet). */
 function LegacyRoom({
   slug,
   labels,
@@ -534,6 +678,8 @@ export default function Room({
   handlers: RoomHandlers;
 }) {
   if (slug === "sporting-cp") return <SportingRoom labels={labels} handlers={handlers} />;
+  if (slug === "manchester-united") return <UnitedRoom labels={labels} handlers={handlers} />;
+  if (slug === "real-madrid") return <RealRoom labels={labels} handlers={handlers} />;
   return <LegacyRoom slug={slug} labels={labels} handlers={handlers} />;
 }
 

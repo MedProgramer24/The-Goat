@@ -32,11 +32,12 @@ test.describe("world panels (placeholder content)", () => {
     // Built rooms are links; the others say so instead of linking anywhere (their record
     // sections hold source links, which are not door links).
     const links = doors.locator(":scope > a.door-hotspot-body");
-    await expect(links).toHaveCount(2);
-    await expect(doors.locator(":scope > div.door-hotspot-body")).toHaveCount(3);
+    await expect(links).toHaveCount(3);
+    await expect(doors.locator(":scope > div.door-hotspot-body")).toHaveCount(2);
     expect(await links.nth(0).getAttribute("href")).toBe("/en/clubs/sporting-cp");
     expect(await links.nth(1).getAttribute("href")).toBe("/en/clubs/manchester-united");
-    await expect(doors.filter({ hasText: en.World.tunnel.inPreparation })).toHaveCount(3);
+    expect(await links.nth(2).getAttribute("href")).toBe("/en/clubs/real-madrid");
+    await expect(doors.filter({ hasText: en.World.tunnel.inPreparation })).toHaveCount(2);
   });
 
   test("the tunnel gallery: 29 exhibits, each an approved photograph with its credit", async ({
@@ -131,7 +132,7 @@ test.describe("world panels (placeholder content)", () => {
   test("unknown places and rooms not yet built return 404", async ({ request }) => {
     for (const path of [
       "/en/clubs/not-a-club",
-      "/en/clubs/real-madrid",
+      "/en/clubs/juventus",
       "/en/matches/not-a-match",
       "/en/matches/placeholder-sporting-cp-1",
       // Matches without a goal of his are chapter moments, not match pages.

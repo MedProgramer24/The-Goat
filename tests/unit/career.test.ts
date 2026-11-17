@@ -9,6 +9,7 @@ import {
   type ClubCareer,
 } from "@/content/career";
 import { clubs } from "@/content/placeholder";
+import { ROOMS } from "@/components/world/layout";
 
 /** Owner-approved figures (docs/research/01-sourced-figures-report.md, 2026-11-16). */
 describe("career record", () => {
@@ -74,14 +75,18 @@ describe("career record", () => {
       }
   });
 
-  it("gives match pages unique, dated slugs (Sporting CP's match wall)", () => {
+  it("gives match pages unique, dated slugs, only in rooms with a match display", () => {
     const slugs = matchPages.map((m) => m.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const m of matchPages) {
       expect(m.slug).toMatch(/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/);
       expect(m.slug.startsWith(m.moment.date.value)).toBe(true);
     }
-    expect(matchPages.every((m) => m.club === "sporting-cp")).toBe(true);
+    for (const m of matchPages)
+      expect(
+        ROOMS[m.club]?.stations.some((st) => st.id === "match"),
+        m.slug,
+      ).toBe(true);
   });
 
   it("rejects broken records (one fixture per rule)", () => {
@@ -107,13 +112,36 @@ describe("career record", () => {
     expect(validateCareer([nassr]).join()).toMatch(/"as of" date/);
   });
 
-  it("gives every Sporting CP match in which he scored its goal video, credited to the uploader", () => {
+  it("gives every match on a match wall its goal video, credited to the uploader", () => {
     const scoring = matchPages.filter((m) => m.moment.facts.some((f) => /goal/i.test(f.label)));
-    expect(scoring.map((m) => m.slug)).toEqual([
+    const wall = (club: string) => scoring.filter((m) => m.club === club).map((m) => m.slug);
+    expect(wall("sporting-cp")).toEqual([
       "2002-10-07-sporting-cp-moreirense",
       "2002-10-26-boavista-sporting-cp",
       "2002-11-24-sporting-cp-estarreja",
       "2002-12-18-sporting-cp-oliveira-do-hospital",
+    ]);
+    // Manchester United: a curated wall (docs/research/02), both eras.
+    expect(wall("manchester-united")).toEqual([
+      "2003-11-01-manchester-united-portsmouth",
+      "2004-05-22-manchester-united-millwall",
+      "2008-01-12-manchester-united-newcastle",
+      "2008-05-21-manchester-united-chelsea",
+      "2009-04-15-porto-manchester-united",
+      "2009-05-05-arsenal-manchester-united",
+      "2021-09-11-manchester-united-newcastle",
+      "2022-03-12-manchester-united-tottenham",
+    ]);
+    // Real Madrid: a curated wall (docs/research/03).
+    expect(wall("real-madrid")).toEqual([
+      "2009-08-29-real-madrid-deportivo",
+      "2011-04-20-barcelona-real-madrid",
+      "2012-04-21-barcelona-real-madrid",
+      "2014-05-24-real-madrid-atletico-madrid",
+      "2015-12-08-real-madrid-malmo",
+      "2016-04-12-real-madrid-wolfsburg",
+      "2017-06-03-juventus-real-madrid",
+      "2018-04-03-juventus-real-madrid",
     ]);
     for (const m of scoring) {
       expect(m.moment.videos?.length, m.slug).toBeGreaterThan(0);

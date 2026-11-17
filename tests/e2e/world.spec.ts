@@ -250,6 +250,41 @@ test.describe("the 3D world", () => {
     expect(srcs.filter((x) => x.includes("youtube"))).toEqual([]);
   });
 
+  test("era switch: the highlight follows the chosen era, also after Back and Forward", async ({
+    page,
+  }) => {
+    const current = () =>
+      page.locator("[data-era-link]").evaluateAll((as) =>
+        as
+          .filter((a) => (a as HTMLElement).checkVisibility())
+          .map((a) => `${a.getAttribute("data-era-link")}:${a.getAttribute("aria-current") ?? "-"}`)
+          .join(" "),
+      );
+    const choose = async (n: 2 | 5) => {
+      await page.locator(`[data-era-link="${n}"]`).filter({ visible: true }).click();
+      await expect.poll(current).toBe(n === 5 ? "2:- 5:true" : "2:true 5:-");
+    };
+    await open(page, "/en/clubs/manchester-united");
+    await page.getByRole("link", { name: en.World.room.stations.chapter }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".world-root")).toHaveAttribute("data-station", "chapter");
+    await choose(5);
+    await choose(2);
+    // Leave for the tunnel, then Back: the router hides the room page and shows it again,
+    // and the switch still follows.
+    await page.keyboard.press("Escape"); // closes the chapter board
+    await page.keyboard.press("Escape"); // leaves the room
+    await page.waitForURL(/\/en(\?|$)/);
+    await settled(page);
+    await page.goBack();
+    await page.waitForURL(/\/en\/clubs\/manchester-united/);
+    await settled(page);
+    await page.getByRole("link", { name: en.World.room.stations.chapter }).focus();
+    await page.keyboard.press("Enter");
+    await choose(5);
+    await choose(2);
+  });
+
   test("a direct link opens straight into the place, with no Enter step", async ({ page }) => {
     await page.goto("/en/matches/2002-10-07-sporting-cp-moreirense?perf=1");
     await expect(page.locator(".world-loader")).toHaveCount(0, { timeout: 20_000 });
