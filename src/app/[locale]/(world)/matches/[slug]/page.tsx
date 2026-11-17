@@ -4,18 +4,18 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ROOMS } from "@/components/world/layout";
 import { RoomContent } from "@/components/world-content/room-content";
-import { getPlaceholderMatch, placeholderMatches } from "@/content/placeholder";
+import { getMatchPage, matchPages } from "@/content/career";
 import { alternatesFor } from "@/i18n/alternates";
 import { defaultLocale, isSupportedLocale } from "@/i18n/locales";
 
 /** Matches are opened on the match display inside a built room (slice: Sporting CP). */
 function roomMatch(slug: string) {
-  const m = getPlaceholderMatch(slug);
-  return m && ROOMS[m.club.slug]?.stations.some((s) => s.id === "match") ? m : undefined;
+  const m = getMatchPage(slug);
+  return m && ROOMS[m.club]?.stations.some((s) => s.id === "match") ? m : undefined;
 }
 
 export function generateStaticParams() {
-  return placeholderMatches.filter((m) => roomMatch(m.slug)).map((m) => ({ slug: m.slug }));
+  return matchPages.filter((m) => roomMatch(m.slug)).map((m) => ({ slug: m.slug }));
 }
 
 export async function generateMetadata({
@@ -26,7 +26,11 @@ export async function generateMetadata({
   const requested = await rootLocale();
   const locale = isSupportedLocale(requested) ? requested : defaultLocale;
   const t = await getTranslations("Match");
-  return { title: t("metaTitle"), alternates: alternatesFor(locale, `/matches/${slug}`) };
+  const m = roomMatch(slug)!;
+  return {
+    title: t("metaTitle", { match: m.moment.title }),
+    alternates: alternatesFor(locale, `/matches/${slug}`),
+  };
 }
 
 /**
@@ -42,5 +46,5 @@ export default async function MatchPage({ params }: PageProps<"/[locale]/matches
   const { slug } = await params;
   const match = roomMatch(slug);
   if (!match) notFound();
-  return <RoomContent slug={match.club.slug} match={match.slug} />;
+  return <RoomContent slug={match.club} match={match.slug} />;
 }

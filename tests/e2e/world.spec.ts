@@ -205,22 +205,53 @@ test.describe("the 3D world", () => {
     const panel = page.locator('[data-station-panel="matches"]:visible');
     await expect(panel).toBeVisible();
     await panel.locator(".ticket").first().click();
-    await page.waitForURL(/\/en\/matches\/placeholder-sporting-cp-1$/);
+    await page.waitForURL(/\/en\/matches\/2002-10-07-sporting-cp-moreirense$/);
     await expect(page.locator(".world-root")).toHaveAttribute("data-station", "match");
     await expect(page.locator('[data-station-panel="match"]:visible')).toContainText(
-      en.StyleLab.programme.title,
+      "Sporting CP 3–0 Moreirense",
     );
 
     await page.goBack();
     await page.waitForURL(/\/en\/clubs\/sporting-cp\?perf=1$/);
     await expect(page.locator(".world-root")).toHaveAttribute("data-station", "matches");
     await page.goForward();
-    await page.waitForURL(/\/en\/matches\/placeholder-sporting-cp-1$/);
+    await page.waitForURL(/\/en\/matches\/2002-10-07-sporting-cp-moreirense$/);
     await expect(page.locator(".world-root")).toHaveAttribute("data-station", "match");
   });
 
+  test("goal video: plays on the match TV only after Play; leaving the match silences it", async ({
+    page,
+  }) => {
+    await page.goto("/en/matches/2002-10-07-sporting-cp-moreirense?perf=1");
+    await expect(page.locator(".world-loader")).toHaveCount(0, { timeout: 20_000 });
+    await settled(page);
+    // The TV shows once the camera has arrived at the match display (slow software WebGL).
+    const tv = page.locator(".goal-player-tv:not([data-hidden])");
+    await expect(tv).toHaveCount(1, { timeout: 20_000 });
+    // Nothing is loaded from YouTube before the visitor asks for it.
+    await expect(page.locator("iframe")).toHaveCount(0);
+    await tv.getByRole("button", { name: /Play: First goal/ }).click();
+    await expect(tv.locator("iframe")).toHaveAttribute(
+      "src",
+      /^https:\/\/www\.youtube-nocookie\.com\/embed\/7Qmiz-nboRo\?/,
+    );
+    await tv.getByRole("button", { name: "Both goals" }).click();
+    await expect(tv.locator("iframe")).toHaveAttribute("src", /\/embed\/bn4Am4HZcMg\?/);
+    // Leaving the match silences the video on the visitor's click, before the router hides
+    // the page (which it keeps mounted for Back). Checked once, as soon as the address changed.
+    await page
+      .locator('[data-station-panel="match"]:visible')
+      .getByRole("link", { name: en.World.room.matchClose })
+      .click();
+    await page.waitForURL(/\/en\/clubs\/sporting-cp/);
+    const srcs = await page
+      .locator("iframe")
+      .evaluateAll((f) => f.map((x) => (x as HTMLIFrameElement).src));
+    expect(srcs.filter((x) => x.includes("youtube"))).toEqual([]);
+  });
+
   test("a direct link opens straight into the place, with no Enter step", async ({ page }) => {
-    await page.goto("/en/matches/placeholder-sporting-cp-2?perf=1");
+    await page.goto("/en/matches/2002-10-07-sporting-cp-moreirense?perf=1");
     await expect(page.locator(".world-loader")).toHaveCount(0, { timeout: 20_000 });
     await expect(page.getByRole("button", { name: en.World.loader.enter })).toHaveCount(0);
     await settled(page);
@@ -228,7 +259,7 @@ test.describe("the 3D world", () => {
     expect(s.location).toEqual({
       kind: "room",
       club: "sporting-cp",
-      match: "placeholder-sporting-cp-2",
+      match: "2002-10-07-sporting-cp-moreirense",
     });
     expect(s.station).toBe("match");
     const pose = ROOMS["sporting-cp"].stations.find((x) => x.id === "match")!.pose;

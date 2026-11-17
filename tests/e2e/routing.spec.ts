@@ -102,9 +102,10 @@ test.describe("canonical, hreflang and sitemap", () => {
 
   test("every internal link on the page carries the locale prefix", async ({ page }) => {
     await page.goto("/en");
-    const hrefs = await Promise.all(
-      (await page.locator("a[href]").all()).map((a) => a.getAttribute("href")),
-    );
+    // One call for every link: the page lists a few hundred source links.
+    const hrefs = await page
+      .locator("a[href]")
+      .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
     for (const href of hrefs) {
       if (!href || href.startsWith("#") || /^[a-z]+:/i.test(href)) continue; // fragment / absolute
       expect(href, `internal link without locale: ${href}`).toMatch(/^\/en(\/|$|#|\?)/);

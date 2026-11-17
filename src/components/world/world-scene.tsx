@@ -221,6 +221,58 @@ type Placed = {
 };
 const placed: Placed[] = [];
 
+const _corner = new THREE.Vector3();
+
+/**
+ * Lays a "screen" element (the goal video player) exactly over the match display's picture:
+ * the bounding box of its four projected corners. Shown only while that display is open.
+ * The picture hangs on a side wall, so it spans the world x axis and y.
+ */
+function placeScreen(a: Anchor, camera: THREE.Camera, w: number, h: number, rtl: boolean) {
+  const s = world.get();
+  const [sw, sh] = a.size ?? [0, 0];
+  let x0 = Infinity,
+    y0 = Infinity,
+    x1 = -Infinity,
+    y1 = -Infinity;
+  _cam.set(...a.point).applyMatrix4(camera.matrixWorldInverse);
+  for (const [dx, dy] of [
+    [-1, -1],
+    [1, -1],
+    [-1, 1],
+    [1, 1],
+  ]) {
+    _corner.set(a.point[0] + (dx * sw) / 2, a.point[1] + (dy * sh) / 2, a.point[2]).project(camera);
+    const x = (_corner.x * 0.5 + 0.5) * w;
+    const y = (-_corner.y * 0.5 + 0.5) * h;
+    x0 = Math.min(x0, x);
+    x1 = Math.max(x1, x);
+    y0 = Math.min(y0, y);
+    y1 = Math.max(y1, y);
+  }
+  const shown =
+    s.location.kind === "room" &&
+    s.station === "match" &&
+    !s.travelling &&
+    _cam.z < -0.05 &&
+    // On phones an open station's sheet covers the lower screen: the TV waits.
+    s.inset.y === 0;
+  const width = Math.round(x1 - x0);
+  const height = Math.round(y1 - y0);
+  const tf = `translate3d(${Math.round(rtl ? x0 + width - w : x0)}px, ${Math.round(y0)}px, 0)`;
+  if (shown) {
+    if (a.el.style.transform !== tf) a.el.style.transform = tf;
+    if (a.el.style.width !== `${width}px`) a.el.style.width = `${width}px`;
+    if (a.el.style.height !== `${height}px`) a.el.style.height = `${height}px`;
+  }
+  if ((a.el.dataset.hidden === "1") === shown) {
+    if (shown) delete a.el.dataset.hidden;
+    else a.el.dataset.hidden = "1";
+  }
+  const o = shown ? "1" : "";
+  if (a.el.style.opacity !== o) a.el.style.opacity = o;
+}
+
 /** Pins registered HTML hotspots to their 3D points. Writes styles only when they change. */
 function project(camera: THREE.Camera, w: number, h: number, rtl: boolean) {
   const s = world.get();
@@ -234,6 +286,10 @@ function project(camera: THREE.Camera, w: number, h: number, rtl: boolean) {
   const leftX = mx + (rtl ? s.inset.x : 0);
   placed.length = 0;
   for (const a of getAnchors()) {
+    if (a.kind === "screen") {
+      placeScreen(a, camera, w, h, rtl);
+      continue;
+    }
     // Gallery captions only matter within a few metres; skip the projection maths otherwise.
     if (a.kind === "exhibit" && Math.abs(a.point[2] - camera.position.z) > 8 && !s.exhibit) {
       placed.push({ a, x: 0, y: 0, opacity: 0, edge: "", dist: Infinity });

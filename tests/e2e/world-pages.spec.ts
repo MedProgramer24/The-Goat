@@ -11,13 +11,16 @@ const PAGES = [
   "/en/about",
   "/en/clubs/sporting-cp",
   "/en/clubs/manchester-united",
-  "/en/matches/placeholder-sporting-cp-1",
+  "/en/matches/2002-10-07-sporting-cp-moreirense",
 ];
 
 test.describe("world panels (placeholder content)", () => {
   test("the tunnel lists all five doors in career order", async ({ page }) => {
     await page.goto("/en?3d=off");
-    const doors = page.getByRole("navigation", { name: en.World.tunnel.doorsLabel }).locator("li");
+    // The doors themselves (their records contain lists of their own).
+    const doors = page
+      .getByRole("navigation", { name: en.World.tunnel.doorsLabel })
+      .locator(":scope > ol > li");
     await expect(doors).toHaveCount(5);
     await expect(doors.locator(".door-hotspot-name")).toHaveText([
       "Sporting CP",
@@ -26,9 +29,11 @@ test.describe("world panels (placeholder content)", () => {
       "Juventus",
       "Al Nassr",
     ]);
-    // Built rooms are links; the others say so instead of linking anywhere.
-    const links = doors.getByRole("link");
+    // Built rooms are links; the others say so instead of linking anywhere (their record
+    // sections hold source links, which are not door links).
+    const links = doors.locator(":scope > a.door-hotspot-body");
     await expect(links).toHaveCount(2);
+    await expect(doors.locator(":scope > div.door-hotspot-body")).toHaveCount(3);
     expect(await links.nth(0).getAttribute("href")).toBe("/en/clubs/sporting-cp");
     expect(await links.nth(1).getAttribute("href")).toBe("/en/clubs/manchester-united");
     await expect(doors.filter({ hasText: en.World.tunnel.inPreparation })).toHaveCount(3);
@@ -98,10 +103,29 @@ test.describe("world panels (placeholder content)", () => {
   test("a ticket on the match wall opens the match display", async ({ page }) => {
     await page.goto("/en/clubs/sporting-cp?3d=off");
     await page.locator("[data-station-panel=matches] .ticket").first().click();
-    await expect(page).toHaveURL(/\/en\/matches\/placeholder-sporting-cp-1$/);
-    const panel = page.locator("[data-station-panel=match]");
-    await expect(panel.getByRole("heading", { level: 2 })).toHaveText("Placeholder match 1");
-    await expect(panel.getByRole("heading", { name: en.StyleLab.programme.title })).toBeVisible();
+    await expect(page).toHaveURL(/\/en\/matches\/2002-10-07-sporting-cp-moreirense$/);
+    const panel = page.getByRole("region", { name: "Sporting CP 3–0 Moreirense" });
+    await expect(panel.getByRole("heading", { level: 2 })).toHaveText("Sporting CP 3–0 Moreirense");
+    await expect(panel).toContainText("Two goals");
+  });
+
+  test("a scoring match lists its goal videos with credits; the player loads only on Play", async ({
+    page,
+  }, testInfo) => {
+    await page.goto("/en/matches/2002-10-26-boavista-sporting-cp?3d=off");
+    const section = page.getByRole("region", { name: en.World.goals.heading });
+    await expect(section).toContainText("uploaded by Cronologia CR7");
+    await expect(section.getByRole("link", { name: en.World.goals.watch })).toHaveAttribute(
+      "href",
+      "https://www.youtube.com/watch?v=UkVP1gO9VQw",
+    );
+    await expect(page.locator("iframe")).toHaveCount(0);
+    if (testInfo.project.name === "chromium-no-js") return; // the link above is the no-JS path
+    await section.getByRole("button", { name: /Play: Winning goal/ }).click();
+    await expect(section.locator("iframe")).toHaveAttribute(
+      "src",
+      /^https:\/\/www\.youtube-nocookie\.com\/embed\/UkVP1gO9VQw\?/,
+    );
   });
 
   test("unknown places and rooms not yet built return 404", async ({ request }) => {
@@ -109,26 +133,43 @@ test.describe("world panels (placeholder content)", () => {
       "/en/clubs/not-a-club",
       "/en/clubs/real-madrid",
       "/en/matches/not-a-match",
-      "/en/matches/placeholder-juventus-1",
+      "/en/matches/placeholder-sporting-cp-1",
+      // Matches without a goal of his are chapter moments, not match pages.
+      "/en/matches/2002-08-14-sporting-cp-inter",
+      "/en/matches/2014-ucl-final",
     ]) {
       expect((await request.get(path)).status(), path).toBe(404);
     }
   });
 
   for (const path of PAGES) {
-    test(`${path}: no invented years, disclaimer present`, async ({ page }) => {
+    test(`${path}: every figure carries its evidence status and sources; disclaimer present`, async ({
+      page,
+    }) => {
       const res = await page.goto(path);
       expect(res?.status()).toBe(200);
-      // No year has been verified yet, so none may appear anywhere in the page's content,
-      // visible or hidden, including alt text. Script data is excluded: it carries the photo
-      // source links (Commons file names contain dates), which are never displayed.
-      const text = await page.locator("body").evaluate((b) => {
-        const c = b.cloneNode(true) as HTMLElement;
-        c.querySelectorAll("script, style, template").forEach((n) => n.remove());
-        const alts = [...c.querySelectorAll("img")].map((i) => i.alt).join(" ");
-        return `${c.textContent ?? ""} ${alts}`;
-      });
-      expect(text).not.toMatch(/\b(19|20)\d{2}\b/);
+      // Owner rule (2026-11-16): figures come only from the sourced career record, each
+      // with a status badge; nothing is left "pending verification" where data exists.
+      await expect(page.locator("main")).not.toContainText("Years pending verification");
+      const facts = page.locator("main [data-fact]");
+      if (path !== "/en/about") expect(await facts.count()).toBeGreaterThan(0);
+      // Read in one call (the tunnel page has dozens of figures and hundreds of source links).
+      const report = await page.locator("main").evaluate((main) => ({
+        facts: [...main.querySelectorAll("[data-fact]")].map((f) => ({
+          status: f.getAttribute("data-status"),
+          badges: f.querySelectorAll(":scope > .sl-badge").length,
+        })),
+        refs: [...main.querySelectorAll(".fact-refs a")].map((a) => {
+          const id = a.getAttribute("href")!.slice(1);
+          return { id, targets: main.ownerDocument.querySelectorAll(`[id="${id}"]`).length };
+        }),
+      }));
+      for (const f of report.facts) {
+        expect(f.badges).toBe(1);
+        expect(["cross-checked", "single", "ongoing"]).toContain(f.status);
+      }
+      // Every source reference points at exactly one entry of a source list on the page.
+      for (const r of report.refs) expect(r.targets, r.id).toBe(1);
       await expect(page.getByRole("contentinfo")).toContainText(en.Footer.disclaimer);
     });
 

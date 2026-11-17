@@ -81,6 +81,37 @@ export function roomLight(lamp: Vec3, tint: THREE.Color): LightFn {
   };
 }
 
+export type RigLight = { p: Vec3; color: THREE.Color; power: number; reach: number };
+
+/**
+ * A precomputed multi-light rig for a room (docs/m2/08): an ambient colour plus point
+ * lights with a soft falloff, then a shading term (corner and under-bench darkening).
+ * Still evaluated once per vertex; nothing is lit in real time.
+ */
+export function lightRig(
+  ambient: THREE.Color,
+  lights: RigLight[],
+  shade?: (x: number, y: number, z: number) => number,
+  max = 1.12,
+): LightFn {
+  return (x, y, z, out) => {
+    let r = ambient.r,
+      g = ambient.g,
+      b = ambient.b;
+    for (const L of lights) {
+      const dx = x - L.p[0],
+        dy = y - L.p[1],
+        dz = z - L.p[2];
+      const k = L.power / (1 + (dx * dx + dy * dy + dz * dz) / (L.reach * L.reach));
+      r += L.color.r * k;
+      g += L.color.g * k;
+      b += L.color.b * k;
+    }
+    const s = shade ? shade(x, y, z) : 1;
+    return out.setRGB(Math.min(max, r * s), Math.min(max, g * s), Math.min(max, b * s));
+  };
+}
+
 /** Planar UVs in metres, so textures tile at a constant physical scale. */
 export function metreUVs(
   geom: THREE.BufferGeometry,

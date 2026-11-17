@@ -1,4 +1,4 @@
-import { getPlaceholderMatch } from "@/content/placeholder";
+import { getMatchPage } from "@/content/career";
 import { ROOMS } from "./layout";
 
 /** Where the visitor is in the world, derived from the URL (the single source of truth). */
@@ -12,8 +12,8 @@ export function parseLocation(pathname: string): WorldLocation {
     return { kind: "room", club: parts[1], match: null };
   }
   if (parts[0] === "matches" && parts[1]) {
-    const m = getPlaceholderMatch(parts[1]);
-    if (m && ROOMS[m.club.slug]) return { kind: "room", club: m.club.slug, match: m.slug };
+    const m = getMatchPage(parts[1]);
+    if (m && ROOMS[m.club]) return { kind: "room", club: m.club, match: m.slug };
   }
   return { kind: "tunnel", info: parts[0] === "about" };
 }

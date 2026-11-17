@@ -71,7 +71,7 @@
     "backToTunnel": "Back to the tunnel"
   },
   "Match": {
-    "metaTitle": "Placeholder match · GOAT",
+    "metaTitle": "{match} · GOAT",
     "breadcrumbClub": "Back to {club}",
     "heading": "Match report (placeholder)",
     "note": "Programme Mode layout with placeholder values. No real match data."
@@ -295,7 +295,17 @@
       "selectTicket": "SELECT A TICKET",
       "openMatch": "PLACEHOLDER MATCH {i}",
       "exit": "TUNNEL",
-      "inPreparation": "IN PREPARATION"
+      "inPreparation": "IN PREPARATION",
+      "status": {
+        "crossChecked": "CROSS-CHECKED",
+        "single": "SINGLE SOURCE",
+        "ongoing": "RESEARCH ONGOING"
+      },
+      "figures": "{apps} APPS · {goals} GOALS",
+      "withStatus": "{text} ({status})",
+      "statsFooter": "APPS: {apps} · GOALS: {goals}",
+      "seePanel": "DETAILS AND SOURCES ON THE PANEL",
+      "competitionsLine": "LEAGUE · CUP · EUROPE"
     },
     "gallery": {
       "heading": "Gallery",
@@ -359,6 +369,53 @@
         "ch4-4": "Cristiano Ronaldo in a Juventus kit, number 7, during a match",
         "ch6-3": "Cristiano Ronaldo running in an Al Nassr kit"
       }
+    },
+    "evidence": {
+      "crossChecked": "Cross-checked",
+      "single": "Single source",
+      "singleFrom": "Single source · {who}",
+      "ongoing": "Research ongoing",
+      "official": "official",
+      "unknownLineage": "unknown lineage",
+      "contemporary": "published at the time",
+      "sources": "Sources",
+      "sourceRef": "Source {n}",
+      "published": "Published {date}",
+      "read": "read {date}",
+      "asOf": "As of {date}",
+      "captured": "Archived copy; capture hash recorded",
+      "claims": "Values recorded by the sources",
+      "scope": "Official competitive first-team matches only. A figure is cross-checked when two independent sources agree; secondary sources that do not document where their figures come from count together as one source.",
+      "sourcesCount": "Sources ({n})"
+    },
+    "career": {
+      "years": "Years",
+      "apps": "{n} apps",
+      "goals": "{n} goals",
+      "appearances": "Appearances",
+      "goalsLabel": "Goals",
+      "competition": "Competition",
+      "total": "Total, all competitions",
+      "bothSpells": "Both spells together",
+      "keyMoments": "Important matches and moments",
+      "record": "Record and sources",
+      "season": "Season",
+      "competitions": "Competitions",
+      "statsCaption": "Appearances and goals by competition",
+      "statsEraCaption": "Era {i} · Chapter {n}: appearances and goals by competition",
+      "combinedCaption": "Both spells: appearances and goals by competition",
+      "seasonsCaption": "Seasons in this chapter",
+      "matchesIntro": "Matches in which he scored. Choose one to watch his goal on the TV; each fact shows its evidence status and sources.",
+      "matchEmpty": "Choose a ticket on the match wall to open a match."
+    },
+    "goals": {
+      "heading": "Goal videos",
+      "play": "Play: {goal}",
+      "frame": "Goal video: {title}",
+      "choose": "Choose a goal",
+      "credit": "{title} · uploaded by {channel}",
+      "watch": "Watch on YouTube",
+      "note": "Goal videos are embedded from public YouTube uploads and credited to their uploaders; GOAT does not host them. They illustrate the match and are not evidence for any figure."
     }
   }
 }

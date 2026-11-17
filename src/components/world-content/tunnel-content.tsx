@@ -1,8 +1,26 @@
 import { getTranslations } from "next-intl/server";
 import { DOORS } from "@/components/world/layout";
+import { careerOf, type Era } from "@/content/career";
 import { Link } from "@/i18n/navigation";
 import { ContentReady } from "./content-ready";
+import { FactView } from "./evidence";
 import { GalleryContent } from "./gallery-content";
+
+/**
+ * A door's label: the years of each era with their evidence status. Appearances, goals and
+ * matches are shown inside the rooms only (owner decision, 2026-11-17).
+ */
+async function DoorYears({ eras }: { eras: Era[] }) {
+  return (
+    <span className="door-hotspot-meta door-figures">
+      {eras.map((e) => (
+        <span key={e.chapter} className="door-figure-line">
+          <FactView fact={e.years} compact />
+        </span>
+      ))}
+    </span>
+  );
+}
 
 /**
  * The tunnel's in-world interface: real links anchored to the 3D doors. In the
@@ -11,7 +29,6 @@ import { GalleryContent } from "./gallery-content";
 export async function TunnelContent() {
   const t = await getTranslations("World.tunnel");
   const th = await getTranslations("Home");
-  const tp = await getTranslations("Pending");
 
   return (
     <div className="tunnel-content">
@@ -24,18 +41,15 @@ export async function TunnelContent() {
       <nav aria-label={t("doorsLabel")}>
         <ol className="hotspots door-hotspots">
           {DOORS.map(({ club, hasRoom }) => {
+            const career = careerOf(club.slug)!;
             const chapterLabel =
               club.chapters.length > 1
                 ? th("chapters", { list: club.chapters.join(" · ") })
                 : th("chapter", { n: club.chapters[0] });
-            const body = (
+            const head = (
               <>
                 <span className="door-hotspot-chapter">{chapterLabel}</span>
                 <strong className="door-hotspot-name">{club.name}</strong>
-                <span className="door-hotspot-meta">{tp("years")}</span>
-                <span className="door-hotspot-cta">
-                  {hasRoom ? t("enter") : t("inPreparation")}
-                </span>
               </>
             );
             return (
@@ -51,11 +65,15 @@ export async function TunnelContent() {
                     className="door-hotspot-body"
                     data-door-link={club.slug}
                   >
-                    {body}
+                    {head}
+                    <DoorYears eras={career.eras} />
+                    <span className="door-hotspot-cta">{t("enter")}</span>
                   </Link>
                 ) : (
                   <div className="door-hotspot-body" data-in-preparation="">
-                    {body}
+                    {head}
+                    <DoorYears eras={career.eras} />
+                    <span className="door-hotspot-cta">{t("inPreparation")}</span>
                   </div>
                 )}
               </li>

@@ -33,6 +33,8 @@ test.describe("the tunnel address (/en)", () => {
   test("has no serious or critical axe violations", async ({ page }, testInfo) => {
     // axe runs as an injected script, which cannot execute with JavaScript disabled.
     test.skip(testInfo.project.name === "chromium-no-js", "axe needs JavaScript");
+    // The tunnel page carries the gallery panels and every club record; axe needs longer.
+    test.setTimeout(60_000);
     await page.goto("/en");
     await page.getByRole("button", { name: en.World.loader.enter }).click();
     await expect(page.locator(".world-loader")).toHaveCount(0, { timeout: 20_000 });

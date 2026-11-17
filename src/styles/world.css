@@ -693,7 +693,8 @@ html.js body:has(.world-root[data-mode="world"]) {
 }
 /* Away from a door its label is compact; the full text stays in the accessible name. */
 [data-mode="world"] .door-hotspot:not([data-near]):not(:focus-within) .door-hotspot-meta,
-[data-mode="world"] .door-hotspot:not([data-near]):not(:focus-within) .door-hotspot-cta {
+[data-mode="world"] .door-hotspot:not([data-near]):not(:focus-within) .door-hotspot-cta,
+[data-mode="world"] .door-hotspot:not([data-near]):not(:focus-within) .door-record {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -1048,4 +1049,274 @@ html.js body:has(.world-root[data-mode="world"]) {
   margin-block-start: 6px;
   color: var(--chalk);
   font-size: 12px;
+}
+
+/* ---------- Career record: figures with evidence status and sources (docs/research/01) ---------- */
+.fact {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+}
+.fact-value {
+  font-variant-numeric: tabular-nums;
+}
+.fact .sl-badge {
+  font-size: 11px;
+}
+.sl-badge[data-compact] {
+  padding: 2px;
+  border: 0;
+  background: none;
+}
+.fact-refs {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 10px;
+  line-height: 1;
+}
+.fact-refs a {
+  min-inline-size: 14px;
+  color: var(--chalk);
+  text-align: center;
+}
+.fact-asof,
+.fact-note {
+  flex-basis: 100%;
+  color: var(--chalk);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: start;
+  text-transform: none;
+}
+.fact-claims {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+.fact-claim {
+  padding-inline-start: 8px;
+  border-inline-start: 2px solid var(--seam-strong);
+}
+.fact-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.fact-list > div {
+  display: grid;
+  grid-template-columns: minmax(96px, 30%) 1fr;
+  gap: 12px;
+}
+.fact-list dt {
+  color: var(--chalk);
+  font-family: var(--font-data);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.fact-list dd {
+  margin: 0;
+}
+.fact-list-headline dd {
+  font-size: 18px;
+  font-weight: 700;
+}
+.moment-heading {
+  margin-block-start: 12px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  text-transform: uppercase;
+}
+.moment {
+  display: grid;
+  gap: 6px;
+  padding-block: 10px;
+  border-block-start: 1px solid var(--seam);
+}
+.moment-title {
+  margin: 0;
+  font-size: 17px;
+}
+.moment-meta {
+  margin: 0;
+  color: var(--chalk);
+  font-size: 13px;
+}
+.career-table td .fact {
+  justify-content: flex-end;
+}
+.career-total th,
+.career-total td {
+  border-block-start: 2px solid var(--seam-strong);
+  font-weight: 700;
+}
+.fact-sources {
+  margin-block-start: 12px;
+  font-size: 13px;
+}
+.fact-sources summary {
+  cursor: pointer;
+  font-family: var(--font-data);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.fact-sources ol {
+  display: grid;
+  gap: 6px;
+  margin-block-start: 8px;
+  padding-inline-start: 24px;
+}
+.fact-sources li:target {
+  outline: 2px solid var(--sodium);
+  outline-offset: 2px;
+}
+.source-publisher {
+  font-weight: 700;
+}
+.source-meta {
+  color: var(--chalk);
+}
+.ticket-title {
+  flex: 1 1 auto;
+}
+.ticket-meta {
+  font-family: var(--font-data);
+  font-size: 12px;
+  font-weight: 500;
+}
+/* Door cards: years, appearances and goals per era, each with a status icon. */
+.door-figures {
+  display: grid;
+  gap: 2px;
+  text-transform: none;
+}
+.door-figure-line,
+.door-figure {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+}
+.door-figure-sep {
+  opacity: 0.6;
+}
+.door-record {
+  margin-block-start: 6px;
+}
+.door-record summary {
+  cursor: pointer;
+  color: var(--sodium);
+  font-family: var(--font-data);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.door-record-body {
+  display: grid;
+  gap: 8px;
+  max-block-size: min(56vh, 520px);
+  overflow: auto;
+  padding-block: 8px;
+  padding-inline-end: 6px;
+}
+[data-mode="world"] .door-record[open] {
+  inline-size: min(520px, 86vw);
+}
+
+/* ---------- Goal videos (embedded YouTube uploads, loaded only on play) ---------- */
+.goal-player-screen {
+  position: relative;
+  overflow: hidden;
+  background: #050807;
+}
+.goal-player-inline .goal-player-screen {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--seam);
+}
+.goal-player-screen iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+.goal-player-play {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 44px;
+  padding: 8px;
+  border: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(207, 232, 217, 0.12), rgba(0, 0, 0, 0.55));
+  color: #d6f0de;
+  cursor: pointer;
+  font-family: var(--font-data);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.goal-player-play:hover .goal-player-icon,
+.goal-player-play:focus-visible .goal-player-icon {
+  background: var(--sodium);
+}
+.goal-player-icon {
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: 50%;
+  background: rgba(214, 240, 222, 0.85);
+  clip-path: polygon(30% 22%, 30% 78%, 78% 50%);
+}
+.goal-player-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-start: 6px;
+}
+.goal-player-choice button {
+  min-block-size: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--seam-strong);
+  background: rgba(11, 12, 13, 0.8);
+  color: var(--chalk);
+  cursor: pointer;
+  font-family: var(--font-data);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.goal-player-choice button[aria-pressed="true"] {
+  border-color: var(--sodium);
+  color: var(--sodium);
+}
+.goal-credits {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+/* The TV variant exists only in the 3D world; the panel keeps the inline player for reading. */
+.goal-player-tv {
+  display: none;
+}
+[data-mode="world"] .goal-player-tv {
+  display: block;
+  z-index: 1;
+}
+[data-mode="world"] .goal-player-tv .goal-player-screen {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 6%/8%;
+}
+[data-mode="world"] .goal-player-tv .goal-player-choice {
+  position: absolute;
+  inset-block-start: calc(100% + 10px);
+  inset-inline-start: 0;
+  inline-size: max-content;
+}
+[data-mode="world"] .goal-videos .goal-player-inline {
+  display: none;
 }

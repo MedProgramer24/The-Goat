@@ -43,13 +43,27 @@ function EvidenceIcon({ state }: { state: EvidenceState }) {
   }
 }
 
-export function EvidenceBadge({ state, label }: { state: EvidenceState; label: string }) {
+export function EvidenceBadge({
+  state,
+  label,
+  compact = false,
+}: {
+  state: EvidenceState;
+  label: string;
+  /** Icon only: the label stays readable by assistive technology and as a tooltip. */
+  compact?: boolean;
+}) {
   return (
-    <span className="sl-badge" data-state={state}>
+    <span
+      className="sl-badge"
+      data-state={state}
+      data-compact={compact ? "" : undefined}
+      title={compact ? label : undefined}
+    >
       <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false">
         <EvidenceIcon state={state} />
       </svg>
-      {label}
+      {compact ? <span className="sr-only">{label}</span> : label}
     </span>
   );
 }

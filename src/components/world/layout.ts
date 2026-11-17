@@ -66,7 +66,11 @@ export function doorBySlug(slug: string): DoorSpec | undefined {
 
 // ---------- Rooms ----------
 
-export const ROOM = { depth: 7, halfWidth: 2.5, height: 3.0 } as const;
+/** A room's inner size in metres: depth from the door wall, half its width, ceiling height. */
+export type RoomDims = { depth: number; halfWidth: number; height: number };
+
+/** The original shared box. Manchester United keeps it until its own redesign stage. */
+export const ROOM: RoomDims = { depth: 7, halfWidth: 2.5, height: 3.0 };
 
 /** Room-local coordinates → world: u = metres into the room from the door wall, v = along the tunnel axis. */
 export function roomPoint(door: DoorSpec, u: number, y: number, v: number): Vec3 {
@@ -77,57 +81,90 @@ export type StationKind = "chapter" | "seasons" | "stats" | "matches" | "match" 
 
 export type StationSpec = {
   id: StationKind;
-  /** Where the HTML hotspot label is anchored. */
+  /** Where the HTML hotspot label is anchored (the centre of the station's display face). */
   anchor: Vec3;
   /** Camera pose when this station is open. */
   pose: { pos: Vec3; look: Vec3 };
 };
 
-export type RoomSpec = { door: DoorSpec; stations: StationSpec[]; idle: { pos: Vec3; look: Vec3 } };
+export type RoomSpec = {
+  door: DoorSpec;
+  dims: RoomDims;
+  stations: StationSpec[];
+  idle: { pos: Vec3; look: Vec3 };
+};
 
-function station(
-  door: DoorSpec,
-  id: StationKind,
-  au: number,
-  ay: number,
-  av: number,
-  cu: number,
-  cv: number,
-): StationSpec {
-  const anchor = roomPoint(door, au, ay, av);
-  return { id, anchor, pose: { pos: roomPoint(door, cu, CORRIDOR.eye, cv), look: anchor } };
-}
+/** Station placement in room-local terms: anchor (u, y, v) and camera (u, v) at eye height. */
+type Place = { a: [number, number, number]; cam: [number, number] };
 
-function buildRoom(slug: string, kinds: StationKind[]): RoomSpec {
+function buildRoom(
+  slug: string,
+  dims: RoomDims,
+  kinds: StationKind[],
+  places: Partial<Record<StationKind, Place>>,
+): RoomSpec {
   const door = doorBySlug(slug)!;
-  const all: Record<StationKind, StationSpec> = {
-    chapter: station(door, "chapter", ROOM.depth - 0.06, 1.75, 0, 3.4, 0),
-    seasons: station(door, "seasons", 3.0, 1.65, ROOM.halfWidth - 0.06, 3.0, -0.7),
-    stats: station(door, "stats", 3.0, 1.8, -ROOM.halfWidth + 0.06, 3.0, 0.7),
-    matches: station(door, "matches", 5.4, 1.55, -ROOM.halfWidth + 0.06, 5.4, 0.6),
-    match: station(door, "match", 5.4, 1.6, ROOM.halfWidth - 0.06, 5.4, -0.6),
-    exit: station(door, "exit", 0.02, 2.35, 0, 2.6, 0),
-  };
+  const stations = kinds.map((id) => {
+    const { a, cam } = places[id]!;
+    const anchor = roomPoint(door, a[0], a[1], a[2]);
+    return {
+      id,
+      anchor,
+      pose: { pos: roomPoint(door, cam[0], CORRIDOR.eye, cam[1]), look: anchor },
+    };
+  });
   return {
     door,
-    stations: kinds.map((k) => all[k]),
+    dims,
+    stations,
     idle: {
       pos: roomPoint(door, 0.9, CORRIDOR.eye, 0),
-      look: roomPoint(door, ROOM.depth, 1.45, 0),
+      look: roomPoint(door, dims.depth, 1.45, 0),
     },
   };
 }
 
+/**
+ * Sporting CP, "the Academy Room" (docs/m2/08 §4): 7.5 × 6 × 3 m. Displays sit in bays
+ * between the locker runs; the chapter board is on the back wall in a tile frame.
+ */
+export const SPORTING_ROOM: RoomDims = { depth: 7.5, halfWidth: 3, height: 3 };
+export const SPORTING_BAYS = { near: 3.2, far: 5.5 } as const;
+const SP = SPORTING_ROOM;
+const sportingPlaces: Record<StationKind, Place> = {
+  // Camera distances (owner request, 2026-11-17): each display fills most of the free view.
+  chapter: { a: [SP.depth - 0.07, 1.72, 0], cam: [4.5, 0] },
+  seasons: { a: [SPORTING_BAYS.near, 1.62, SP.halfWidth - 0.08], cam: [SPORTING_BAYS.near, 1.0] },
+  stats: { a: [SPORTING_BAYS.near, 1.66, -SP.halfWidth + 0.1], cam: [SPORTING_BAYS.near, -1.1] },
+  matches: { a: [SPORTING_BAYS.far, 1.55, -SP.halfWidth + 0.08], cam: [SPORTING_BAYS.far, -0.9] },
+  // The TV stands out from the wall on its bracket: the anchor is the picture's face.
+  match: { a: [SPORTING_BAYS.far, 1.62, SP.halfWidth - 0.72], cam: [SPORTING_BAYS.far, 0.63] },
+  // Clear of the tunnel wall plane (u = 0) so its backing plate never shows through it.
+  exit: { a: [0.06, 2.4, 0], cam: [2.8, 0] },
+};
+
+const legacyPlaces: Record<StationKind, Place> = {
+  chapter: { a: [ROOM.depth - 0.06, 1.75, 0], cam: [3.4, 0] },
+  seasons: { a: [3.0, 1.65, ROOM.halfWidth - 0.06], cam: [3.0, -0.7] },
+  stats: { a: [3.0, 1.8, -ROOM.halfWidth + 0.06], cam: [3.0, 0.7] },
+  matches: { a: [5.4, 1.55, -ROOM.halfWidth + 0.06], cam: [5.4, 0.6] },
+  match: { a: [5.4, 1.6, ROOM.halfWidth - 0.06], cam: [5.4, -0.6] },
+  exit: { a: [0.02, 2.35, 0], cam: [2.6, 0] },
+};
+
 export const ROOMS: Record<string, RoomSpec> = {
-  "sporting-cp": buildRoom("sporting-cp", [
-    "chapter",
-    "seasons",
-    "stats",
-    "matches",
-    "match",
-    "exit",
-  ]),
-  "manchester-united": buildRoom("manchester-united", ["chapter", "stats", "exit"]),
+  "sporting-cp": buildRoom(
+    "sporting-cp",
+    SPORTING_ROOM,
+    ["chapter", "seasons", "stats", "matches", "match", "exit"],
+    sportingPlaces,
+  ),
+  "manchester-united": buildRoom(
+    "manchester-united",
+    ROOM,
+    ["chapter", "stats", "exit"],
+    legacyPlaces,
+  ),
 };
 
 /** Camera path from the tunnel rail through a door into the room (for the walk-in flight). */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chapters, clubs, getClub, placeholderMatches } from "@/content/placeholder";
+import { chapters, clubs, getClub } from "@/content/placeholder";
 
 describe("view placeholder content", () => {
   it("has five clubs and six chapters in order, with one return", () => {
@@ -10,8 +10,8 @@ describe("view placeholder content", () => {
     ]);
   });
 
-  it("contains no historical facts (years, cities, statistics)", () => {
-    const serialised = JSON.stringify({ clubs, placeholderMatches });
+  it("contains no historical facts: those live in the sourced career record", () => {
+    const serialised = JSON.stringify({ clubs });
     expect(serialised).not.toMatch(/\b(19|20)\d{2}\b/);
     for (const club of clubs)
       expect(Object.keys(club).sort()).toEqual(["chapters", "name", "slug", "tint"]);

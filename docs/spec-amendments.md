@@ -92,3 +92,28 @@ Disagreement between two sources is **not** evidence that they're independent.
 - **`reconciled` still needs primary support (EV3).** That is unchanged.
 
 **Approved by:** project owner, 2026-11-14.
+
+---
+
+## A-003 — Sourced figures shown now, with visible evidence status (2026-11-16)
+
+**Source:** owner decision on the research report `docs/research/01-sourced-figures-report.md` (option 2: "sourced figures now", all five clubs).
+
+**Amends:** the presentation rule that no figure appears before the evidence review gate. Evidence standards (V8.1, A-002 lineage groups, CRR) are **unchanged**; only what may be shown, and how, changes.
+
+**Change:**
+
+- Figures from the approved report are displayed now: in the rooms, on the 3D boards and door plates, and on the tunnel door cards.
+- Every figure shows one of three statuses, decided by A-002 lineage groups:
+  - **Cross-checked:** the same value from two or more independent groups.
+  - **Single source:** one group only. The label names the source and says whether it is official or of unknown lineage.
+  - **Research ongoing:** no reliable source read, or sources disagree. Every disagreeing value is shown with its own sources.
+- A single source is never labelled verified or cross-checked. Figures of the ongoing Al Nassr career carry an "as of" date.
+- Every figure links to its sources (publisher, title, URL, publication date, read date, archive hash where held).
+- Scope: official competitive first-team matches only. Appearances include substitute appearances; starts and substitute appearances are not split unless a source prints the split.
+
+**Enforcement:** `validateCareer()` runs when `src/content/career.ts` loads, so the build fails if a figure has no registered source, or if its status is not supported by the lineage groups of its sources. Unit tests add one failing fixture per rule; end-to-end tests check that every displayed figure carries a status badge and resolvable source links.
+
+**Not changed:** the evidence review gate still governs the M1 dataset and schema (`docs/m1/04-research-plan.md`). "Verified" and "reconciled" remain reserved for that process.
+
+**Approved by:** project owner, 2026-11-16.

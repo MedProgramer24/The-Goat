@@ -2,9 +2,9 @@
  * VIEW PLACEHOLDER CONTENT, not the M1 data schema (which is not frozen).
  *
  * Only structural, owner-provided facts appear here: the five clubs and their
- * chapter order come from the project brief. Years, cities, statistics and
- * matches are deliberately absent. They are research items, and the UI shows
- * them as "pending verification" until audited data replaces this file.
+ * chapter order come from the project brief. Years, statistics and matches are
+ * not here: they come from the sourced career record (src/content/career.ts),
+ * where every figure carries its sources and evidence status.
  */
 
 export type ClubSlug =
@@ -39,11 +39,4 @@ export function getClub(slug: string): PlaceholderClub | undefined {
   return clubs.find((c) => c.slug === slug);
 }
 
-/** Placeholder match slugs per club, so the match view can be built and tested. */
-export const placeholderMatches = clubs.flatMap((club) =>
-  [1, 2].map((i) => ({ slug: `placeholder-${club.slug}-${i}`, club, index: i })),
-);
-
-export function getPlaceholderMatch(slug: string) {
-  return placeholderMatches.find((m) => m.slug === slug);
-}
+// Matches and statistics live in the sourced career record (src/content/career.ts).

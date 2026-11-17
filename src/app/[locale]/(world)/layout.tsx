@@ -6,7 +6,9 @@ import type { RoomLabels } from "@/components/world/room";
 import { WorldShell, type ShellPaths, type ShellStrings } from "@/components/world/world-shell";
 import type { SceneLabels } from "@/components/world/world-scene";
 import { exhibitNumber, exhibits } from "@/content/gallery";
-import { clubs, placeholderMatches } from "@/content/placeholder";
+import { careerOf, matchPages, type Fact, type Status } from "@/content/career";
+import { formatWhen } from "@/components/world-content/evidence";
+import { clubs } from "@/content/placeholder";
 import { defaultLocale, isSupportedLocale } from "@/i18n/locales";
 import { Link, getPathname } from "@/i18n/navigation";
 
@@ -22,7 +24,6 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
   const locale = isSupportedLocale(requested) ? requested : defaultLocale;
   const t = await getTranslations("World");
   const th = await getTranslations("Home");
-  const tp = await getTranslations("Pending");
   const tf = await getTranslations("Footer");
   const tl = await getTranslations("Layout");
   const path = (href: string) => getPathname({ locale, href });
@@ -31,7 +32,7 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
     home: path("/"),
     about: path("/about"),
     club: Object.fromEntries(Object.keys(ROOMS).map((slug) => [slug, path(`/clubs/${slug}`)])),
-    match: Object.fromEntries(placeholderMatches.map((m) => [m.slug, path(`/matches/${m.slug}`)])),
+    match: Object.fromEntries(matchPages.map((m) => [m.slug, path(`/matches/${m.slug}`)])),
   };
 
   const chapterLabel = (ch: number[]) =>
@@ -102,54 +103,93 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
     roomNames: Object.fromEntries(clubs.map((c) => [c.slug, c.name])),
   };
 
-  // Text painted onto 3D surfaces (doors and room boards). Placeholders only.
-  const pending = t("boards.pending");
+  // Text painted onto 3D surfaces (doors and room boards), from the sourced career record.
+  // Every figure painted in the world carries its evidence status (owner rule, 2026-11-16).
+  const STATUS_KEY: Record<Status, "crossChecked" | "single" | "ongoing"> = {
+    "cross-checked": "crossChecked",
+    single: "single",
+    ongoing: "ongoing",
+  };
+  const status = (f: Fact) => t(`boards.status.${STATUS_KEY[f.status]}`);
+  const up = (x: string) => x.toUpperCase();
+  const withStatus = (text: string, f: Fact) =>
+    t("boards.withStatus", { text: up(text), status: status(f) });
   const rooms: Record<string, RoomLabels> = Object.fromEntries(
-    Object.keys(ROOMS).map((slug) => {
-      const club = clubs.find((c) => c.slug === slug)!;
-      const twoEras = club.chapters.length > 1;
-      const matches = placeholderMatches.filter((m) => m.club.slug === slug);
-      const labels: RoomLabels = {
-        chapter: Object.fromEntries(
-          club.chapters.map((n, i) => [
-            n,
-            {
-              title: twoEras ? t("boards.era", { i: i + 1, n }) : t("boards.chapter", { n }),
-              lines: [club.name.toUpperCase(), tp("plateLine"), t("boards.years")],
-              footer: pending,
-            },
-          ]),
-        ),
-        seasons: { title: t("boards.seasons"), lines: [t("boards.seasonLine")], footer: pending },
-        stats: {
-          title: t("boards.stats"),
-          lines: [t("boards.apps"), t("boards.goals")],
-          footer: pending,
-        },
-        matchWall: {
-          title: t("boards.matchWall"),
-          tickets: matches.map((m) => ({
-            slug: m.slug,
-            label: t("boards.ticket", { i: m.index }),
-            sub: t("boards.ticketSub"),
-          })),
-        },
-        matchIdle: { title: t("boards.matchDisplay"), lines: [t("boards.selectTicket")] },
-        matchOpen: Object.fromEntries(
-          matches.map((m) => [
-            m.slug,
-            {
-              title: t("boards.matchDisplay"),
-              lines: [t("boards.openMatch", { i: m.index })],
-              footer: pending,
-            },
-          ]),
-        ),
-        exit: t("boards.exit"),
-      };
-      return [slug, labels];
-    }),
+    await Promise.all(
+      Object.keys(ROOMS).map(async (slug) => {
+        const club = clubs.find((c) => c.slug === slug)!;
+        const career = careerOf(slug)!;
+        const twoEras = career.eras.length > 1;
+        const pages = career.eras.flatMap((e) => e.moments.filter((m) => m.page));
+        const total = career.combined ?? career.eras[0];
+        const labels: RoomLabels = {
+          chapter: Object.fromEntries(
+            career.eras.map((e, i) => [
+              e.chapter,
+              {
+                title: twoEras
+                  ? t("boards.era", { i: i + 1, n: e.chapter })
+                  : t("boards.chapter", { n: e.chapter }),
+                lines: [
+                  club.name.toUpperCase(),
+                  withStatus(e.years.value, e.years),
+                  t("boards.figures", { apps: e.apps.value, goals: e.goals.value }),
+                ],
+                footer: t("boards.statsFooter", { apps: status(e.apps), goals: status(e.goals) }),
+              },
+            ]),
+          ),
+          seasons: {
+            title: t("boards.seasons"),
+            lines: career.eras.map((e) => withStatus(e.years.value, e.years)),
+            footer: t("boards.competitionsLine"),
+          },
+          stats: {
+            title: t("boards.stats"),
+            lines: [`APPS   ${total.apps.value}`, `GOALS   ${total.goals.value}`],
+            footer: t("boards.statsFooter", {
+              apps: status(total.apps),
+              goals: status(total.goals),
+            }),
+          },
+          matchWall: {
+            title: t("boards.matchWall"),
+            tickets: await Promise.all(
+              pages.map(async (m) => ({
+                slug: m.id,
+                label: up(await formatWhen(m.date.value)),
+                sub: up(m.title),
+              })),
+            ),
+          },
+          matchIdle: { title: t("boards.matchDisplay"), lines: [t("boards.selectTicket")] },
+          matchOpen: Object.fromEntries(
+            await Promise.all(
+              pages.map(async (m) => [
+                m.id,
+                {
+                  title: up(m.title),
+                  lines: [
+                    up(await formatWhen(m.date.value)),
+                    up(m.competition),
+                    ...m.facts
+                      .slice(0, 2)
+                      .map((f) => withStatus(`${f.label}: ${f.fact.value}`, f.fact)),
+                  ],
+                  footer: t("boards.seePanel"),
+                },
+              ]),
+            ),
+          ),
+          exit: t("boards.exit"),
+        };
+        return [slug, labels] as const;
+      }),
+    ),
   );
+  // Door plates: the era's years and their evidence status.
+  const plates = (slug: string) =>
+    careerOf(slug)!.eras.map((e) => [up(e.years.value), status(e.years)] as [string, string]);
   const labels: SceneLabels = {
     doors: Object.fromEntries(
       clubs.map((c) => [
@@ -157,7 +197,7 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
         {
           numerals: c.chapters.join(" · "),
           name: c.name.toUpperCase(),
-          plates: c.chapters.map(() => [tp("plateLine"), tp("plateYears")] as [string, string]),
+          plates: plates(c.slug),
         },
       ]),
     ),

@@ -6,14 +6,31 @@ import { CORRIDOR, DOORS, RETURN_MARKER, ROOMS, doorAnchor, type Vec3 } from "./
  * hotspots, the tunnel title). The shell registers them from the DOM; the
  * scene projects them to the screen every rendered frame.
  */
-export type AnchorKind = "door" | "station" | "label" | "exhibit";
-export type Anchor = { el: HTMLElement; point: Vec3; kind: AnchorKind; key: string };
+export type AnchorKind = "door" | "station" | "label" | "exhibit" | "screen";
+export type Anchor = {
+  el: HTMLElement;
+  point: Vec3;
+  kind: AnchorKind;
+  key: string;
+  /** "screen" anchors: the picture size in metres, laid out along the wall (x) and up (y). */
+  size?: [number, number];
+};
+
+/** The match display's picture (Sporting CP's CRT, docs/m2/08): width and height in metres. */
+export const MATCH_SCREEN: [number, number] = [1.2, 0.9];
 
 let anchors: Anchor[] = [];
 
 /** World point for a `data-anchor` key: door:<slug>, station:<club>:<id>, title, return, portal. */
-export function anchorPoint(key: string): { point: Vec3; kind: AnchorKind } | null {
+export function anchorPoint(
+  key: string,
+): { point: Vec3; kind: AnchorKind; size?: [number, number] } | null {
   const [type, a, b] = key.split(":");
+  if (type === "screen") {
+    // The match display's picture, so a video player can lie exactly on the glass.
+    const st = ROOMS[a]?.stations.find((s) => s.id === "match");
+    return st ? { point: st.anchor, kind: "screen", size: MATCH_SCREEN } : null;
+  }
   if (type === "door") {
     const door = DOORS.find((d) => d.club.slug === a);
     return door ? { point: doorAnchor(door), kind: "door" } : null;

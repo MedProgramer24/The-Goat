@@ -6,7 +6,6 @@ import {
   DOOR_APPROACH,
   RESERVED_FRAME,
   RETURN_MARKER,
-  ROOM,
   ROOMS,
   doorBySlug,
   doorProgress,
@@ -72,16 +71,16 @@ describe("the world map", () => {
 
   it("keeps every room's stations and camera poses inside the room", () => {
     for (const room of Object.values(ROOMS)) {
-      const { door } = room;
+      const { door, dims } = room;
       const inside = ([x, y, z]: number[], margin = 0) => {
         const u = door.side * x - CORRIDOR.width / 2;
         const v = z - door.z;
         return (
           u >= -margin &&
-          u <= ROOM.depth + margin &&
-          Math.abs(v) <= ROOM.halfWidth + margin &&
+          u <= dims.depth + margin &&
+          Math.abs(v) <= dims.halfWidth + margin &&
           y > 0 &&
-          y < ROOM.height
+          y < dims.height
         );
       };
       for (const s of room.stations) {
@@ -98,7 +97,9 @@ describe("the world map", () => {
       for (let j = i + 1; j < rooms.length; j++) {
         const a = rooms[i].door,
           b = rooms[j].door;
-        const apart = a.side !== b.side || Math.abs(a.z - b.z) > ROOM.halfWidth * 2;
+        const apart =
+          a.side !== b.side ||
+          Math.abs(a.z - b.z) > rooms[i].dims.halfWidth + rooms[j].dims.halfWidth;
         expect(apart).toBe(true);
       }
   });
@@ -131,10 +132,10 @@ describe("URL → world location", () => {
       club: "sporting-cp",
       match: null,
     });
-    expect(parseLocation("/en/matches/placeholder-sporting-cp-2")).toEqual({
+    expect(parseLocation("/en/matches/2002-10-07-sporting-cp-moreirense")).toEqual({
       kind: "room",
       club: "sporting-cp",
-      match: "placeholder-sporting-cp-2",
+      match: "2002-10-07-sporting-cp-moreirense",
     });
   });
 
@@ -148,7 +149,7 @@ describe("URL → world location", () => {
     expect(
       sameLocation(
         parseLocation("/en/clubs/sporting-cp"),
-        parseLocation("/en/matches/placeholder-sporting-cp-1"),
+        parseLocation("/en/matches/2002-10-26-boavista-sporting-cp"),
       ),
     ).toBe(false);
   });
