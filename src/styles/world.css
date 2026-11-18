@@ -1465,3 +1465,20 @@ html.js body:has(.world-root[data-mode="world"]) {
 .goal-none {
   margin-block-start: 12px;
 }
+
+/* Archive goal videos: what kind of upload plays (goal clip, or a match video from the goal). */
+.goal-player-kind {
+  display: block;
+  font-family: var(--font-data);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+  text-transform: none;
+}
+.goal-player-play .goal-player-kind {
+  margin-block-start: 2px;
+}
+.goal-player-choice .goal-player-kind {
+  font-size: 10px;
+}

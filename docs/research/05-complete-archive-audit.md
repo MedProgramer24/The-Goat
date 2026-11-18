@@ -87,7 +87,7 @@ Not usable from this machine: Transfermarkt, worldfootball.net, FBref, zerozero,
 - Both are Wikipedia, so neither settles it. The archive shows the 8 matched goals with an "as of 17 Nov 2026" date, and the season total is flagged "Research ongoing: 8 (season page) v 9 (career table)" until an official Saudi Pro League or AFC page can be read.
 - The season continues, so this archive will need batch updates.
 
-**Investigation (2026-11-18): the missing goal is identified, not resolved.**
+**Investigation (2026-11-18): the missing goal is identified. Resolved the same day on the Saudi Pro League's own match record (own goal by Andrei Girotto) with the owner's approval: see `docs/research/06-evidence-batch-01-al-nassr.md`. The history below is kept as recorded.**
 
 - **The goal:** Al Faisaly 1–3 Al Nassr, Saudi Pro League matchday 11, 23 Oct 2026. The 49th-minute goal made it 2–0: a João Félix free kick that deflected in off Al Faisaly defender Andrei Girotto.
 - **What the sources say:**

@@ -95,7 +95,10 @@ export async function MatchArchive({ club, current }: { club: string; current: s
                     <span className="archive-date">{day(m.date)}</span>
                     <span className="archive-title">{m.title}</span>
                     <span className="archive-meta">
-                      {m.competition} · {m.counted ? t("goals", { n: m.goals }) : t("disputed")}
+                      {m.competition} ·{" "}
+                      {m.counted
+                        ? t("goals", { n: m.goals })
+                        : t(m.outcome === "notHis" ? "notHis" : "disputed")}
                       {m.featured && ` · ${t("featured")}`}
                       {m.minuteDisputes > 0 && ` · ${t("minutesDisputed")}`}
                     </span>

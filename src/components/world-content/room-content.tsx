@@ -1,12 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import { ROOMS } from "@/components/world/layout";
-import { careerOf, type Era, type Fact, type Moment, type Row } from "@/content/career";
+import { careerOf, matchPages, type Era, type Fact, type Moment, type Row } from "@/content/career";
 import { getAnyMatchPage } from "@/content/match-archive";
 import { getClub } from "@/content/placeholder";
 import { Link } from "@/i18n/navigation";
 import { EraSwitch } from "./era-switch";
 import { FactView, formatWhen, refsFor, SourceList, type Refs } from "./evidence";
 import { GoalPlayer, type GoalPlayerStrings } from "./goal-player";
+import { videoKind } from "./video-kind";
 import { Station } from "./station";
 import { ContentReady } from "./content-ready";
 import { MatchArchive } from "./match-archive";
@@ -137,6 +138,8 @@ export async function RoomContent({ slug, match }: { slug: string; match: string
     play: tg("play", { goal: "{goal}" }),
     frame: tg("frame", { title: "{title}" }),
     choose: tg("choose"),
+    clip: tg("clip"),
+    matchFrom: tg("matchFrom", { time: "{time}" }),
   };
   const twoEras = career.eras.length > 1;
   const pages = career.eras.flatMap((e) => e.moments.filter((m) => m.page));
@@ -353,6 +356,13 @@ export async function RoomContent({ slug, match }: { slug: string; match: string
             <>
               <MomentView m={current} refs={matchRefs} titled={false} />
               {!current.videos?.length && <p className="site-note goal-none">{tg("none")}</p>}
+              {/* Archive matches: some goals can have a video while others have none yet. */}
+              {!!current.videos?.length &&
+                !matchPages.some((p) => p.slug === match) &&
+                current.videos.length <
+                  current.facts.filter((f) => /^Goal( \d+)?$/.test(f.label)).length && (
+                  <p className="site-note goal-none">{tg("partial")}</p>
+                )}
               {current.videos && (
                 <section className="goal-videos" aria-labelledby="goal-videos-title">
                   <h3 id="goal-videos-title" className="moment-heading">
@@ -361,11 +371,12 @@ export async function RoomContent({ slug, match }: { slug: string; match: string
                   <GoalPlayer videos={current.videos} strings={goalStrings} variant="inline" />
                   <ul className="goal-credits">
                     {current.videos.map((v) => (
-                      <li key={v.youtubeId}>
-                        <strong>{v.label}</strong>{" "}
+                      <li key={`${v.youtubeId}@${v.start ?? 0}`} data-video-kind={v.kind}>
+                        <strong>{v.label}</strong>
+                        {videoKind(v, goalStrings) && ` · ${videoKind(v, goalStrings)}`}{" "}
                         {tg("credit", { title: v.title, channel: v.channel })}{" "}
                         <a
-                          href={`https://www.youtube.com/watch?v=${v.youtubeId}`}
+                          href={`https://www.youtube.com/watch?v=${v.youtubeId}${v.start ? `&t=${v.start}s` : ""}`}
                           rel="noopener"
                           target="_blank"
                         >

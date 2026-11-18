@@ -13,11 +13,27 @@
  * - single: Wikipedia's season page only (named on every such figure);
  * - ongoing: the sources disagree (both values shown), or the record is disputed.
  */
-import { careerOf, factErrors, matchPages, sources, type Fact, type Moment } from "./career";
+import {
+  careerOf,
+  factErrors,
+  matchPages,
+  sources,
+  videoErrors,
+  type Fact,
+  type GoalVideo,
+  type Moment,
+} from "./career";
 import alNassr from "./archive/al-nassr.json";
 import juventus from "./archive/juventus.json";
 import manchesterUnited from "./archive/manchester-united.json";
 import realMadrid from "./archive/real-madrid.json";
+import archiveVideos from "./archive/videos.json";
+
+/**
+ * Goal videos for archive matches, by match page (video batches: each upload plays when
+ * embedded and its goal was seen by eye; docs/research/videos/). Featured matches keep their own.
+ */
+const VIDEOS = archiveVideos as Record<string, GoalVideo[]>;
 
 type ArchiveGoal = {
   minute: string;
@@ -51,8 +67,8 @@ const DATA: Record<string, ArchiveRow[]> = {
   juventus: juventus as ArchiveRow[],
   "al-nassr": [
     ...(alNassr as ArchiveRow[]),
-    // Found by the 2026–27 count investigation (2026-11-18); the season page records it as an
-    // own goal, so the extraction has no row for it. Listed as a dispute, not counted.
+    // Found by the 2026–27 count investigation (2026-11-18): first credited to him, then recorded
+    // as an own goal (evidence batch 1, owner approval 2026-11-18). Listed with its history.
     {
       slug: "2026-10-23-al-nassr-al-faisaly",
       season: "2026–27",
@@ -63,14 +79,24 @@ const DATA: Record<string, ArchiveRow[]> = {
       away: "Al-Nassr",
       score: "1–3",
       goals: [],
-      status: "ongoing",
+      status: "cross-checked",
       wiki: "wiki-al-nassr-2026-27",
+      official: "spl-match-al-faisaly-2026",
     } satisfies ArchiveRow,
   ].sort((a, b) => a.date.localeCompare(b.date)),
 };
 
-/** Goals whose attribution the sources dispute: listed, both sides shown, never counted. */
-const DISPUTES: Record<string, { note: string; claims: { value: string; sources: string[] }[] }> = {
+/**
+ * Goals whose attribution the sources dispute: listed, both sides shown, never counted. A
+ * dispute settled by stronger evidence keeps its page and its history, with the outcome.
+ */
+type Dispute = {
+  note: string;
+  claims: { value: string; sources: string[] }[];
+  /** Settled: the attribution the evidence supports, and why. */
+  resolved?: { value: string; sources: string[]; note: string };
+};
+const DISPUTES: Record<string, Dispute> = {
   "2010-09-19-real-madrid-real-sociedad": {
     note: "Disputed attribution: Marca credits Ronaldo; La Liga and UEFA credit Pepe (74'), as do Wikipedia's season page and its career table. Not counted in his 450 Real Madrid goals unless new evidence resolves it.",
     claims: [
@@ -82,7 +108,12 @@ const DISPUTES: Record<string, { note: string; claims: { value: string; sources:
     ],
   },
   "2026-10-23-al-nassr-al-faisaly": {
-    note: "Disputed attribution of the 49th-minute goal (2–0): the Saudi Pro League credits Ronaldo; Opta and Wikipedia's season page record an own goal by Andrei Girotto. This is the difference between 8 and 9 goals in 2026–27. The league's credit is known from ESPN's report; the league's own record has not been read yet. Not counted in the confirmed total.",
+    note: "Disputed attribution of the 49th-minute goal (2–0): the Saudi Pro League credited Ronaldo on the day; Opta and Wikipedia's season page record an own goal by Andrei Girotto.",
+    resolved: {
+      value: "0: the 2–0 is an own goal by Andrei Girotto",
+      sources: ["spl-match-al-faisaly-2026", "wiki-al-nassr-2026-27"],
+      note: "Correction (18 Nov 2026). On the day, the referee's report and the Saudi Pro League credited Ronaldo with the 49th-minute goal from João Félix's free kick (ESPN, 23 Oct 2026), and it was presented as his 982nd career goal. The league's match centre now records it as an own goal by Andrei Girotto, Opta records the same, and the league's current statistics exclude it (Yahoo Sports, 28 Oct 2026). His header in the 52nd minute was ruled out by VAR. Not counted: Al Nassr 137 goals, 8 in 2026–27.",
+    },
     claims: [
       {
         value: "1: the Saudi Pro League credits him (reported by ESPN)",
@@ -99,21 +130,11 @@ const DISPUTES: Record<string, { note: string; claims: { value: string; sources:
 /** Season-level evidence notes (shown with the season in the archive). */
 export const seasonNotes: Record<string, Fact> = {
   "al-nassr|2026–27": {
-    value: "8 or 9 goals",
-    status: "ongoing",
-    sources: ["wiki-al-nassr-2026-27", "wikipedia-career", "espn-al-faisaly-2026"],
+    value: "8 goals",
+    status: "single",
+    sources: ["wiki-al-nassr-2026-27"],
     asOf: "2026-11-17",
-    note: "The season page lists 8 goals (7 league, 1 AFC Champions League); the career table gives 9 as of 29 Oct 2026. The difference is one disputed goal: Al Faisaly 1–3 Al Nassr, 23 Oct 2026, 49', credited to him by the Saudi Pro League (per ESPN) and recorded as an own goal by Opta and the season page. Not resolved.",
-    claims: [
-      {
-        value: "8 (the 23 Oct goal as an own goal)",
-        sources: ["wiki-al-nassr-2026-27", "espn-al-faisaly-2026"],
-      },
-      {
-        value: "9 (the 23 Oct goal credited to him)",
-        sources: ["wikipedia-career", "espn-al-faisaly-2026"],
-      },
-    ],
+    note: "7 league, 1 AFC Champions League Elite. Corrected from 9 (Wikipedia's career table, 29 Oct 2026), which still counts the 2–0 at Al Faisaly on 23 Oct; the Saudi Pro League now records that goal as an own goal (see that match).",
   },
 };
 
@@ -155,16 +176,33 @@ function toMoment(r: ArchiveRow): Moment {
     );
   } else {
     const d = DISPUTES[r.slug];
-    facts.push({
-      label: "His goals",
-      fact: {
-        value: "0 or 1",
-        status: "ongoing",
-        sources: [...new Set(d.claims.flatMap((c) => c.sources))],
-        note: d.note,
-        claims: d.claims,
-      },
-    });
+    const all = [...new Set(d.claims.flatMap((c) => c.sources))];
+    if (d.resolved) {
+      facts.push({
+        label: "His goals",
+        fact: {
+          value: d.resolved.value,
+          status: "cross-checked",
+          sources: d.resolved.sources,
+          note: d.resolved.note,
+        },
+      });
+      // The disagreement stays on the page as history: what each source recorded.
+      facts.push({
+        label: "Earlier attribution",
+        fact: {
+          value: "credited to Ronaldo on the day; corrected to an own goal",
+          status: "ongoing",
+          sources: all,
+          note: `Settled; kept as the record of the disagreement. ${d.note}`,
+          claims: d.claims,
+        },
+      });
+    } else
+      facts.push({
+        label: "His goals",
+        fact: { value: "0 or 1", status: "ongoing", sources: all, note: d.note, claims: d.claims },
+      });
   }
   const round = roundLabel(r.round);
   return {
@@ -174,6 +212,7 @@ function toMoment(r: ArchiveRow): Moment {
     title: `${r.home} ${r.score} ${r.away}${r.aet ? " (after extra time)" : ""}`,
     competition: round ? `${r.competition}, ${round}` : r.competition,
     facts,
+    ...(VIDEOS[r.slug] ? { videos: VIDEOS[r.slug] } : {}),
   };
 }
 
@@ -190,6 +229,8 @@ export type ArchiveEntry = {
   featured: boolean;
   /** Counted in the confirmed totals (false for a disputed goal). */
   counted: boolean;
+  /** A goal-less row: still disputed, or settled as not his (e.g. an own goal). */
+  outcome?: "disputed" | "notHis";
   /** Minutes on which the sources disagree. */
   minuteDisputes: number;
   /** The official source that cross-checks it (UEFA, Premier League), if any. */
@@ -213,6 +254,7 @@ export function archiveFor(club: string): ArchiveEntry[] {
       status: r.status,
       featured: Boolean(f),
       counted: r.goals.length > 0,
+      outcome: r.goals.length ? undefined : DISPUTES[r.slug]?.resolved ? "notHis" : "disputed",
       minuteDisputes: r.goals.filter((g) => g.status === "ongoing").length,
       officialPublisher:
         r.official && r.status === "cross-checked" ? sources[r.official]?.publisher : undefined,
@@ -249,8 +291,13 @@ export function validateArchive(): string[] {
     for (const r of rows) {
       const where = `archive ${r.slug}`;
       if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date)) errors.push(`${where}: date must be ISO`);
-      if (!r.goals.length && (r.status !== "ongoing" || !DISPUTES[r.slug]))
+      if (
+        !r.goals.length &&
+        (!DISPUTES[r.slug] || (!DISPUTES[r.slug].resolved && r.status !== "ongoing"))
+      )
         errors.push(`${where}: a match without his goal must be a documented dispute`);
+      if (!r.goals.length && DISPUTES[r.slug]?.resolved && r.status !== "cross-checked")
+        errors.push(`${where}: a settled dispute must rest on the official record`);
       if (r.status === "cross-checked" && !r.official)
         errors.push(`${where}: cross-checked needs the official match data`);
     }
@@ -261,6 +308,14 @@ export function validateArchive(): string[] {
       errors.push(...factErrors(`archive ${p.slug} ${f.label}`, f.fact));
   }
   for (const [k, f] of Object.entries(seasonNotes)) errors.push(...factErrors(`season ${k}`, f));
+  for (const [slug, videos] of Object.entries(VIDEOS)) {
+    const page = archivePages.find((p) => p.slug === slug);
+    if (!page)
+      errors.push(`videos: ${slug} is not an archive match page (featured matches keep their own)`);
+    errors.push(...videoErrors(`videos ${slug}`, videos));
+    const goals = page?.moment.facts.filter((f) => /^Goal( \d+)?$/.test(f.label)).length ?? 0;
+    if (videos.length > goals) errors.push(`videos: ${slug} has more videos than goals`);
+  }
   return errors;
 }
 

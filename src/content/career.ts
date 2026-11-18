@@ -70,6 +70,13 @@ export type GoalVideo = {
   channelUrl: string;
   /** When GOAT checked the upload exists and plays when embedded on another site (ISO). */
   checked: string;
+  /**
+   * What the upload is (complete archive, owner decision 2026-11-18): a clip of this goal, or a
+   * longer match video in which the goal was found by eye. Featured videos predate the field.
+   */
+  kind?: "goal-clip" | "match-video";
+  /** For a match video: where playback starts (seconds), just before the verified goal. */
+  start?: number;
 };
 
 export type Moment = {
@@ -219,6 +226,17 @@ const recordSources: Record<string, Source> = Object.fromEntries(
         date: "2026-08-29",
         group: "org:saudi-pro-league",
         official: true,
+      },
+      {
+        // Read 2026-11-18 (evidence batch 1: docs/research/06-evidence-batch-01-al-nassr.md).
+        id: "spl-match-al-faisaly-2026",
+        publisher: "Saudi Pro League",
+        title: "Al Faisaly vs Al Nassr, match centre commentary",
+        url: "https://www.spl.com.sa/en/match/4e9242db67254b5891d7929681bde699/al-faisaly-vs-al-nassr/commentary",
+        date: "2026-10-23",
+        group: "org:saudi-pro-league",
+        official: true,
+        note: "49': own goal by Andrei Girotto; 52': Ronaldo's header ruled out by VAR",
       },
       // Clubs (official)
       {
@@ -675,6 +693,17 @@ const recordSources: Record<string, Source> = Object.fromEntries(
         note: "Reports that the Saudi Pro League credits Ronaldo and that Opta records an own goal",
       },
       {
+        // Read 2026-11-18 (evidence batch 1). States AI assistance and human editing.
+        id: "yahoo-al-faisaly-2026",
+        publisher: "Yahoo Sports (Gameday Chatter)",
+        title:
+          "Cristiano Ronaldo's disputed goal is reclassified as Al Nassr keep Saudi Pro League title hopes alive",
+        url: "https://sports.yahoo.com/articles/cristiano-ronaldo-disputed-goal-reclassified-193000402.html",
+        date: "2026-10-28",
+        group: "press:yahoo",
+        note: "Reports the league's initial credit to Ronaldo and its current statistics excluding the goal",
+      },
+      {
         id: "wikipedia-ucl-final-2014",
         publisher: "Wikipedia",
         title: "2014 UEFA Champions League final",
@@ -718,6 +747,13 @@ const ongoing = (value: string, note: string, claims: Claim[]): Fact => ({
   claims,
 });
 const row = (competition: string, apps: Fact, goals: Fact): Row => ({ competition, apps, goals });
+
+/** Al Nassr's goals, counted match by match from the season pages (the complete archive). */
+const NASSR_SEASONS = ["2022-23", "2023-24", "2024-25", "2025-26", "2026-27"].map(
+  (x) => `wiki-al-nassr-${x}`,
+);
+const NASSR_CORRECTION =
+  "Corrected on 18 Nov 2026 from 138 (110 league), the career table's figure as of 29 Oct 2026. The difference is the 2–0 at Al Faisaly on 23 Oct 2026: first credited to Ronaldo by the league, it is recorded as an own goal by Andrei Girotto in the Saudi Pro League's match centre and by Opta; his header in the 52nd minute was ruled out by VAR.";
 
 const CRONOLOGIA = {
   channel: "Cronologia CR7",
@@ -1843,7 +1879,10 @@ export const careers: ClubCareer[] = [
         chapter: 6,
         years: single("2022–present", [WIKI]),
         apps: { ...single("160", [WIKI]), asOf: "2026-10-29" },
-        goals: { ...single("138", [WIKI]), asOf: "2026-10-29" },
+        goals: {
+          ...single("137", NASSR_SEASONS, NASSR_CORRECTION),
+          asOf: "2026-11-17",
+        },
         rows: [
           row(
             "Saudi Pro League",
@@ -1857,11 +1896,11 @@ export const careers: ClubCareer[] = [
             },
             {
               ...single(
-                "110",
-                [WIKI],
-                "The league's own report gives 104 goals as of 28 Aug 2026.",
+                "109",
+                NASSR_SEASONS,
+                `${NASSR_CORRECTION} The league's own report gave 104 goals as of 28 Aug 2026.`,
               ),
-              asOf: "2026-10-29",
+              asOf: "2026-11-17",
             },
           ),
           row(
@@ -2011,15 +2050,26 @@ export function validateCareer(list: ClubCareer[] = careers, registry = sources)
   }
   for (const c of list)
     for (const e of c.eras)
-      for (const m of e.moments)
-        for (const v of m.videos ?? []) {
-          if (!/^[\w-]{11}$/.test(v.youtubeId))
-            errors.push(`${m.id}: bad YouTube id ${v.youtubeId}`);
-          if (!/^https:\/\/www\.youtube\.com\/@/.test(v.channelUrl))
-            errors.push(`${m.id}: video channel URL must be a YouTube channel`);
-          if (!v.title || !v.channel || !/^\d{4}-\d{2}-\d{2}$/.test(v.checked))
-            errors.push(`${m.id}: video credit incomplete`);
-        }
+      for (const m of e.moments) errors.push(...videoErrors(m.id, m.videos ?? []));
+  return errors;
+}
+
+/** The rules every embedded goal video follows (featured matches and the archive). */
+export function videoErrors(where: string, videos: GoalVideo[]): string[] {
+  const errors: string[] = [];
+  for (const v of videos) {
+    if (!/^[\w-]{11}$/.test(v.youtubeId)) errors.push(`${where}: bad YouTube id ${v.youtubeId}`);
+    if (!/^https:\/\/www\.youtube\.com\/@/.test(v.channelUrl))
+      errors.push(`${where}: video channel URL must be a YouTube channel`);
+    if (!v.title || !v.channel || !/^\d{4}-\d{2}-\d{2}$/.test(v.checked))
+      errors.push(`${where}: video credit incomplete`);
+    if (v.kind !== undefined && v.kind !== "goal-clip" && v.kind !== "match-video")
+      errors.push(`${where}: unknown video kind ${v.kind}`);
+    if (v.start !== undefined && !(Number.isInteger(v.start) && v.start > 0))
+      errors.push(`${where}: a start time is a whole number of seconds`);
+    if (v.kind === "match-video" && v.start === undefined)
+      errors.push(`${where}: a match video starts at the verified goal`);
+  }
   return errors;
 }
 

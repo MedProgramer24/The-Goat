@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchPages, sources } from "@/content/career";
+import { careerOf, matchPages, sources } from "@/content/career";
 import {
   allMatchPages,
   archiveFor,
@@ -56,8 +56,10 @@ describe("match archive", () => {
     for (const p of allMatchPages.filter((m) => !matchPages.includes(m))) {
       for (const f of [p.moment.date, ...p.moment.facts.map((x) => x.fact)]) {
         const publishers = new Set(f.sources.map((id) => sources[id].publisher));
+        // Cross-checked always includes a competition organiser's own record (UEFA, the
+        // Premier League, the Saudi Pro League), never Wikipedia alone.
         if (f.status === "cross-checked")
-          expect([...publishers].some((x) => x === "UEFA" || x === "Premier League")).toBe(true);
+          expect(f.sources.some((id) => sources[id].official)).toBe(true);
         if (f.status === "single") expect([...publishers]).toEqual(["Wikipedia"]);
       }
       // Scoring matches only (the disputed 2010 goal is not one).
@@ -96,18 +98,86 @@ describe("match archive", () => {
     expect(archiveFor("real-madrid").find((x) => x.date === "2010-09-19")?.counted).toBe(false);
   });
 
-  it("keeps the Al Nassr 2026–27 count under research (8 v 9), not resolved", () => {
-    const note = seasonNotes["al-nassr|2026–27"];
-    expect(note.status).toBe("ongoing");
-    expect(note.claims?.map((c) => c.value.split(" ")[0])).toEqual(["8", "9"]);
-    const goal = getAnyMatchPage("2026-10-23-al-nassr-al-faisaly")!.moment.facts.find(
-      (f) => f.label === "His goals",
-    )!.fact;
-    expect(goal.status).toBe("ongoing");
-    expect(archiveFor("al-nassr").find((m) => m.date === "2026-10-23")?.counted).toBe(false);
+  it("settles the Al Faisaly 2026 goal as an own goal, keeping its history (owner approval)", () => {
+    const facts = getAnyMatchPage("2026-10-23-al-nassr-al-faisaly")!.moment.facts;
+    const goal = facts.find((f) => f.label === "His goals")!.fact;
+    // Settled on the league's own record plus an independent source.
+    expect(goal.status).toBe("cross-checked");
+    expect(goal.value).toMatch(/own goal by Andrei Girotto/);
+    expect(goal.sources.map((id) => sources[id].group)).toContain("org:saudi-pro-league");
+    expect(goal.note).toMatch(/credited Ronaldo/);
+    // The disagreement stays on the page, with both values and their sources.
+    const history = facts.find((f) => f.label === "Earlier attribution")!.fact;
+    expect(history.claims).toHaveLength(2);
+    const entry = archiveFor("al-nassr").find((m) => m.date === "2026-10-23");
+    expect(entry?.counted).toBe(false);
+    expect(entry?.outcome).toBe("notHis");
+    // Season 8 goals; Al Nassr 137 (league 109).
+    expect(seasonNotes["al-nassr|2026–27"].value).toBe("8 goals");
+    const nassr = careerOf("al-nassr")!.eras[0];
+    expect(nassr.goals.value).toBe("137");
+    expect(nassr.rows.find((r) => r.competition === "Saudi Pro League")!.goals.value).toBe("109");
   });
 
   it("passes the evidence rules", () => {
     expect(validateArchive()).toEqual([]);
+  });
+});
+
+describe("goal videos, batch 1 (owner approval 2026-11-18)", () => {
+  const archive = allMatchPages.filter((m) => !matchPages.includes(m));
+  const videos = archive.flatMap((m) => (m.moment.videos ?? []).map((v) => ({ slug: m.slug, v })));
+
+  it("integrates exactly the 22 verified entries (13 goal clips, 9 match videos) on 18 pages", () => {
+    expect(videos).toHaveLength(22);
+    expect(new Set(videos.map((x) => x.slug)).size).toBe(18);
+    expect(videos.filter((x) => x.v.kind === "goal-clip")).toHaveLength(13);
+    expect(videos.filter((x) => x.v.kind === "match-video")).toHaveLength(9);
+  });
+
+  it("starts every match video at its verified goal; goal clips start at the beginning", () => {
+    const starts = Object.fromEntries(
+      videos
+        .filter((x) => x.v.kind === "match-video")
+        .map((x) => [`${x.slug} ${x.v.label}`, x.v.start]),
+    );
+    expect(starts).toEqual({
+      "2009-09-30-real-madrid-marseille Goal 1, 58'": 232,
+      "2009-09-30-real-madrid-marseille Goal 2, 64'": 334,
+      "2009-12-05-real-madrid-almeria Goal 1, 84'": 24,
+      "2010-02-13-real-madrid-xerez Goal 1, 69'": 465,
+      "2010-02-13-real-madrid-xerez Goal 2, 71'": 522,
+      "2010-02-27-real-madrid-tenerife Goal 1, 80'": 314,
+      "2010-04-04-real-madrid-racing-santander Goal 1, 22'": 54,
+      "2010-05-02-real-madrid-osasuna Goal 1, 25'": 242,
+      "2010-05-02-real-madrid-osasuna Goal 2, 89'": 750,
+    });
+    for (const x of videos.filter((y) => y.v.kind === "goal-clip"))
+      expect(x.v.start, x.slug).toBeUndefined();
+  });
+
+  it("leaves out unconfirmed and blocked uploads", () => {
+    const ids = new Set(videos.map((x) => x.v.youtubeId));
+    // Played, but the goal could not be seen (fan recordings, a fan feature, scorer unclear).
+    for (const id of ["7eWfKNBOoyQ", "2o0FMrUgSCE", "IQ45Eac_2KE", "qxQKPsrIzNU"])
+      expect(ids.has(id), id).toBe(false);
+    // Matches whose every candidate is blocked from embedding stay listed, without a video.
+    for (const slug of [
+      "2009-09-12-real-madrid-espanyol",
+      "2010-01-24-real-madrid-malaga",
+      "2010-03-25-real-madrid-getafe",
+      "2010-04-18-real-madrid-valencia",
+    ]) {
+      const page = getAnyMatchPage(slug)!;
+      expect(page.moment.videos, slug).toBeUndefined();
+      expect(page.moment.facts.some((f) => /^Goal/.test(f.label))).toBe(true);
+    }
+  });
+
+  it("keeps the 21 featured videos exactly as committed", () => {
+    const now = matchPages.flatMap((m) => m.moment.videos ?? []);
+    const before = featuredBefore.flatMap((m) => m.moment.videos ?? []);
+    expect(before).toHaveLength(21);
+    expect(JSON.parse(JSON.stringify(now))).toEqual(before);
   });
 });

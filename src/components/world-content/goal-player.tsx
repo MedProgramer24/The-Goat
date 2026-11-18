@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { GoalVideo } from "@/content/career";
+import { videoKind, type VideoKindStrings } from "./video-kind";
 
-export type GoalPlayerStrings = {
+export type GoalPlayerStrings = VideoKindStrings & {
   /** "Play the goal" / "Play: {goal}" */
   play: string;
   /** Accessible name of the video frame: "Goal video: {title}" */
@@ -12,8 +13,12 @@ export type GoalPlayerStrings = {
   choose: string;
 };
 
-const embed = (id: string) =>
-  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+/** A video entry is unique by upload and start (one match video can show two goals). */
+const keyOf = (v: GoalVideo) => `${v.youtubeId}@${v.start ?? 0}`;
+
+/** Match videos start at the verified goal (`start`, seconds). */
+const embed = (id: string, start?: number) =>
+  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1${start ? `&start=${start}` : ""}`;
 
 /**
  * Goal video player. Nothing loads from YouTube until the visitor presses play
@@ -90,8 +95,8 @@ export function GoalPlayer({
       <div className="goal-player-screen">
         {playing ? (
           <iframe
-            key={v.youtubeId}
-            src={embed(v.youtubeId)}
+            key={keyOf(v)}
+            src={embed(v.youtubeId, v.start)}
             title={strings.frame.replace("{title}", v.title)}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
@@ -101,6 +106,9 @@ export function GoalPlayer({
           <button type="button" className="goal-player-play" onClick={() => setPlaying(true)}>
             <span className="goal-player-icon" aria-hidden="true" />
             <span>{label(v)}</span>
+            {videoKind(v, strings) && (
+              <span className="goal-player-kind">{videoKind(v, strings)}</span>
+            )}
           </button>
         )}
       </div>
@@ -108,7 +116,7 @@ export function GoalPlayer({
         <div className="goal-player-choice" role="group" aria-label={strings.choose}>
           {videos.map((x, i) => (
             <button
-              key={x.youtubeId}
+              key={keyOf(x)}
               type="button"
               aria-pressed={i === index}
               onClick={() => {
@@ -117,6 +125,9 @@ export function GoalPlayer({
               }}
             >
               {x.label}
+              {videoKind(x, strings) && (
+                <span className="goal-player-kind">{videoKind(x, strings)}</span>
+              )}
             </button>
           ))}
         </div>

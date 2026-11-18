@@ -176,6 +176,56 @@ test.describe("world panels (placeholder content)", () => {
     await expect(goal.locator(".fact-claim")).toHaveText([/52'/, /51'/]);
   });
 
+  test("archive goal videos: match videos start at the verified goal; clips start at the beginning", async ({
+    page,
+  }, testInfo) => {
+    // Xerez 0–3 Real Madrid, 2010: one match video for both goals, each from its own moment.
+    await page.goto("/en/matches/2010-02-13-real-madrid-xerez?3d=off");
+    const section = page.getByRole("region", { name: en.World.goals.heading });
+    const credits = section.locator(".goal-credits li");
+    await expect(credits).toHaveCount(2);
+    await expect(credits.nth(0)).toContainText("Match video, from 7:45");
+    await expect(credits.nth(1)).toContainText("Match video, from 8:42");
+    await expect(credits.nth(1).getByRole("link", { name: en.World.goals.watch })).toHaveAttribute(
+      "href",
+      "https://www.youtube.com/watch?v=_Wkwk53fFD0&t=522s",
+    );
+    await expect(page.locator("iframe")).toHaveCount(0);
+    if (testInfo.project.name !== "chromium-no-js") {
+      await section.getByRole("button", { name: /Goal 2, 71'/ }).click();
+      await expect(section.locator("iframe")).toHaveAttribute(
+        "src",
+        /\/embed\/_Wkwk53fFD0\?.*&start=522$/,
+      );
+    }
+
+    // Lyon 2010: a goal clip, played from its start.
+    await page.goto("/en/matches/2010-03-10-real-madrid-lyon?3d=off");
+    const clip = page.getByRole("region", { name: en.World.goals.heading });
+    await expect(clip.locator(".goal-credits li")).toContainText("Goal clip");
+    if (testInfo.project.name !== "chromium-no-js") {
+      await clip.getByRole("button", { name: /Play: Goal 1, 6'/ }).click();
+      await expect(clip.locator("iframe")).toHaveAttribute(
+        "src",
+        /\/embed\/HU2pMjo6oJQ\?[^&]*&rel=0&playsinline=1$/,
+      );
+    }
+
+    // Mallorca 1–4 Real Madrid: a video for one of his three goals; the others stay listed.
+    await page.goto("/en/matches/2010-05-05-real-madrid-mallorca?3d=off");
+    await expect(page.locator("[data-station-panel=match]")).toContainText(en.World.goals.partial);
+    await expect(page.locator(".goal-credits li")).toHaveCount(1);
+
+    // A match whose every upload is blocked from embedding: listed, with the no-video note.
+    await page.goto("/en/matches/2010-01-24-real-madrid-malaga?3d=off");
+    await expect(page.locator("[data-station-panel=match]")).toContainText(en.World.goals.none);
+
+    // Featured matches keep their videos exactly as before (no kind labels).
+    await page.goto("/en/matches/2018-04-03-juventus-real-madrid?3d=off");
+    await expect(page.locator(".goal-credits li")).not.toHaveCount(0);
+    await expect(page.locator(".goal-player-kind")).toHaveCount(0);
+  });
+
   test("unknown places and rooms not yet built return 404", async ({ request }) => {
     for (const path of [
       "/en/clubs/not-a-club",
