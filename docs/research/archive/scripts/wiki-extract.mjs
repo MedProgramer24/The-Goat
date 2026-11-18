@@ -143,7 +143,10 @@ function fromBoxes(text, ctx) {
     let depth = 0,
       j = i;
     for (; j < text.length; j++) {
-      if (text.startsWith("{{", j)) (depth++, j++);
+      if (text.startsWith("{{", j)) {
+        depth++;
+        j++;
+      }
       else if (text.startsWith("}}", j)) {
         depth--;
         j++;

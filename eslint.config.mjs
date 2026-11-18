@@ -23,6 +23,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "playwright-report/**",
     "test-results/**",
+    // Vendored, minified decoder copied from three.js (KTX2 gallery textures); not our code.
+    "public/basis/**",
   ]),
 ]);
 

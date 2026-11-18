@@ -81,7 +81,10 @@ for (const r of rows) {
   const k = `${r.club} ${r.season}`;
   tally[k] ??= { matches: 0, goals: 0, own: 0 };
   tally[k].matches++;
-  for (const g of r.goals) g.type === "OWN_GOAL" ? tally[k].own++ : tally[k].goals++;
+  for (const g of r.goals) {
+    if (g.type === "OWN_GOAL") tally[k].own++;
+    else tally[k].goals++;
+  }
 }
 console.table(tally);
 const types = new Set(rows.flatMap((r) => r.goals.map((g) => g.type)));

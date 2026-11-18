@@ -9,7 +9,6 @@ for (const f of fs.readdirSync(`${dir}/raw`).filter((x) => x.startsWith("fixture
   for (const fx of JSON.parse(fs.readFileSync(`${dir}/raw/${f}`)).content) {
     const d = JSON.parse(fs.readFileSync(`${dir}/raw/fixture-${fx.id}.json`));
     const ev = (d.events ?? []).filter((e) => e.personId === 2522 && ["G", "P", "O"].includes(e.type));
-    const types = new Set((d.events ?? []).map((e) => e.type));
     if (!ev.length) continue;
     const [h, a] = d.teams;
     const goals = ev.map((e) => ({ minute: e.clock?.label?.replace(/'00$/, "").replace(/'(\d+)$/, ""), type: e.type }));
