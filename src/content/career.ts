@@ -13,6 +13,7 @@
  * source, or a status its sources do not support, fails the build.
  * Scope: official competitive first-team matches only (no friendlies, B team or Portugal).
  */
+import archiveSources from "./archive/sources.json";
 import type { ClubSlug } from "./placeholder";
 
 export type Group = `org:${string}` | `club:${string}` | `press:${string}` | "unknown-secondary";
@@ -111,7 +112,7 @@ const uefaEvents = (id: number) =>
 
 // ---------- Sources ----------
 
-export const sources: Record<string, Source> = Object.fromEntries(
+const recordSources: Record<string, Source> = Object.fromEntries(
   (
     [
       // Competition organisers (official)
@@ -663,6 +664,17 @@ export const sources: Record<string, Source> = Object.fromEntries(
         group: "unknown-secondary",
       },
       {
+        // Read 2026-11-18 for the Al Nassr 2026–27 goal-count investigation (match archive).
+        id: "espn-al-faisaly-2026",
+        publisher: "ESPN",
+        title: "Cristiano Ronaldo claims disputed goal in Al Nassr win over Al Faisaly",
+        url: "https://www.espn.com/soccer/story/_/id/50258631/cristiano-ronaldo-portugal-al-nassr-goal-saudi-pro-league",
+        date: "2026-10-23",
+        group: "press:espn",
+        contemporary: true,
+        note: "Reports that the Saudi Pro League credits Ronaldo and that Opta records an own goal",
+      },
+      {
         id: "wikipedia-ucl-final-2014",
         publisher: "Wikipedia",
         title: "2014 UEFA Champions League final",
@@ -673,6 +685,16 @@ export const sources: Record<string, Source> = Object.fromEntries(
     ] satisfies Omit<Source, "read">[]
   ).map((s) => [s.id, { ...s, read: READ }]),
 );
+
+/**
+ * Every registered source: the curated record above, plus the sources of the complete
+ * scoring-match archive (Wikipedia season pages at pinned revisions; UEFA and Premier League
+ * match data), generated with the archive (docs/research/05-complete-archive-audit.md).
+ */
+export const sources: Record<string, Source> = {
+  ...recordSources,
+  ...Object.fromEntries((archiveSources as Source[]).map((s) => [s.id, s])),
+};
 
 // ---------- Helpers ----------
 
@@ -1950,6 +1972,27 @@ export function allFacts(list: ClubCareer[] = careers): { where: string; fact: F
   return out;
 }
 
+/** The evidence rules for one figure (shared by the career record and the match archive). */
+export function factErrors(where: string, fact: Fact, registry = sources): string[] {
+  const errors: string[] = [];
+  if (fact.sources.length === 0) errors.push(`${where}: no source`);
+  for (const id of fact.sources) if (!registry[id]) errors.push(`${where}: unknown source "${id}"`);
+  const groups = new Set(fact.sources.map((id) => registry[id]?.group).filter(Boolean));
+  if (fact.status === "cross-checked" && groups.size < 2)
+    errors.push(`${where}: cross-checked needs two independent groups`);
+  if (fact.status === "single" && groups.size !== 1)
+    errors.push(`${where}: single source must rest on exactly one group (has ${groups.size})`);
+  if (fact.status === "ongoing" && !fact.note)
+    errors.push(`${where}: research ongoing needs a note`);
+  if (fact.claims) {
+    if (fact.claims.length < 2) errors.push(`${where}: a disagreement lists at least two values`);
+    for (const c of fact.claims)
+      for (const id of c.sources)
+        if (!fact.sources.includes(id)) errors.push(`${where}: claim source ${id} missing`);
+  }
+  return errors;
+}
+
 export function validateCareer(list: ClubCareer[] = careers, registry = sources): string[] {
   const errors: string[] = [];
   for (const s of Object.values(registry)) {
@@ -1957,22 +2000,7 @@ export function validateCareer(list: ClubCareer[] = careers, registry = sources)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date)) errors.push(`source ${s.id}: date must be ISO`);
   }
   for (const { where, fact } of allFacts(list)) {
-    if (fact.sources.length === 0) errors.push(`${where}: no source`);
-    for (const id of fact.sources)
-      if (!registry[id]) errors.push(`${where}: unknown source "${id}"`);
-    const groups = new Set(fact.sources.map((id) => registry[id]?.group).filter(Boolean));
-    if (fact.status === "cross-checked" && groups.size < 2)
-      errors.push(`${where}: cross-checked needs two independent groups`);
-    if (fact.status === "single" && groups.size !== 1)
-      errors.push(`${where}: single source must rest on exactly one group (has ${groups.size})`);
-    if (fact.status === "ongoing" && !fact.note)
-      errors.push(`${where}: research ongoing needs a note`);
-    if (fact.claims) {
-      if (fact.claims.length < 2) errors.push(`${where}: a disagreement lists at least two values`);
-      for (const c of fact.claims)
-        for (const id of c.sources)
-          if (!fact.sources.includes(id)) errors.push(`${where}: claim source ${id} missing`);
-    }
+    errors.push(...factErrors(where, fact, registry));
     if (
       where.startsWith("al-nassr") &&
       /apps|goals/.test(where) &&

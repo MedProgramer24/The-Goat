@@ -1,0 +1,7009 @@
+[
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2009-08-29",
+  "competition": "La Liga",
+  "round": "1",
+  "home": "Real Madrid",
+  "away": "Deportivo La Coruña",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "34",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": true
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2009-09-12",
+  "competition": "La Liga",
+  "round": "2",
+  "home": "Espanyol",
+  "away": "Real Madrid",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "90",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2009-09-15",
+  "competition": "UEFA Champions League",
+  "round": "1",
+  "home": "Zürich",
+  "away": "Real Madrid",
+  "score": "2–5",
+  "goals": [
+   {
+    "minute": "27",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "89",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2000376/",
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2009-09-20",
+  "competition": "La Liga",
+  "round": "3",
+  "home": "Real Madrid",
+  "away": "Xerez",
+  "score": "5–0",
+  "goals": [
+   {
+    "minute": "1",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "75",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2009-09-23",
+  "competition": "La Liga",
+  "round": "4",
+  "home": "Villarreal",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "2",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2009-09-30",
+  "competition": "UEFA Champions League",
+  "round": "2",
+  "home": "Real Madrid",
+  "away": "Marseille",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "58",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "64",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2000385/",
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2009-12-05",
+  "competition": "La Liga",
+  "round": "13",
+  "home": "Real Madrid",
+  "away": "Almería",
+  "score": "4–2",
+  "goals": [
+   {
+    "minute": "84",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2009-12-08",
+  "competition": "UEFA Champions League",
+  "round": "6",
+  "home": "Marseille",
+  "away": "Real Madrid",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "5",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "80",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2000457/",
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2009-12-20",
+  "competition": "La Liga",
+  "round": "15",
+  "home": "Real Madrid",
+  "away": "Zaragoza",
+  "score": "6–0",
+  "goals": [
+   {
+    "minute": "50",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-01-24",
+  "competition": "La Liga",
+  "round": "19",
+  "home": "Real Madrid",
+  "away": "Málaga",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "35",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "38",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-02-13",
+  "competition": "La Liga",
+  "round": "22",
+  "home": "Xerez",
+  "away": "Real Madrid",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "69",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "71",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-02-21",
+  "competition": "La Liga",
+  "round": "23",
+  "home": "Real Madrid",
+  "away": "Villarreal",
+  "score": "6–2",
+  "goals": [
+   {
+    "minute": "17",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-02-27",
+  "competition": "La Liga",
+  "round": "24",
+  "home": "Tenerife",
+  "away": "Real Madrid",
+  "score": "1–5",
+  "goals": [
+   {
+    "minute": "80",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-03-06",
+  "competition": "La Liga",
+  "round": "25",
+  "home": "Real Madrid",
+  "away": "Sevilla",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "60",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-03-10",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "Lyon",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "6",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2000469/",
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-03-14",
+  "competition": "La Liga",
+  "round": "26",
+  "home": "Valladolid",
+  "away": "Real Madrid",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "27",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-03-25",
+  "competition": "La Liga",
+  "round": "28",
+  "home": "Getafe",
+  "away": "Real Madrid",
+  "score": "2–4",
+  "goals": [
+   {
+    "minute": "12",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "36",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-04-04",
+  "competition": "La Liga",
+  "round": "30",
+  "home": "Racing Santander",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "22",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-04-15",
+  "competition": "La Liga",
+  "round": "32",
+  "home": "Almería",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "26",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-04-18",
+  "competition": "La Liga",
+  "round": "33",
+  "home": "Real Madrid",
+  "away": "Valencia",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "78",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-05-02",
+  "competition": "La Liga",
+  "round": "35",
+  "home": "Real Madrid",
+  "away": "Osasuna",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "25",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "89",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-05-05",
+  "competition": "La Liga",
+  "round": "36",
+  "home": "Mallorca",
+  "away": "Real Madrid",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "26",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "56",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "72",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2009–10",
+  "date": "2010-05-08",
+  "competition": "La Liga",
+  "round": "37",
+  "home": "Real Madrid",
+  "away": "Athletic Bilbao",
+  "score": "5–1",
+  "goals": [
+   {
+    "minute": "22",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2009%E2%80%9310_Real_Madrid_CF_season&oldid=1386094664"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-09-19",
+  "competition": "La Liga",
+  "round": "",
+  "home": "Real Sociedad",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [],
+  "status": "ongoing",
+  "sources": [],
+  "featured": false,
+  "note": "Disputed attribution (see the career record's note): Marca credits Ronaldo; La Liga, UEFA and Wikipedia credit Pepe. Not counted in the 450."
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-09-21",
+  "competition": "La Liga",
+  "round": "4",
+  "home": "Real Madrid",
+  "away": "Espanyol",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "28",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-10-03",
+  "competition": "La Liga",
+  "round": "6",
+  "home": "Real Madrid",
+  "away": "Deportivo La Coruña",
+  "score": "6–1",
+  "goals": [
+   {
+    "minute": "4",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "89",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-10-16",
+  "competition": "La Liga",
+  "round": "7",
+  "home": "Málaga",
+  "away": "Real Madrid",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "45",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "50",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-10-19",
+  "competition": "UEFA Champions League",
+  "round": "3",
+  "home": "Real Madrid",
+  "away": "Milan",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "13",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2002862/",
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-10-23",
+  "competition": "La Liga",
+  "round": "8",
+  "home": "Real Madrid",
+  "away": "Racing Santander",
+  "score": "6–1",
+  "goals": [
+   {
+    "minute": "15",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "27",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "47",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "55",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-10-30",
+  "competition": "La Liga",
+  "round": "9",
+  "home": "Hércules",
+  "away": "Real Madrid",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "82",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "86",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-11-10",
+  "competition": "Copa del Rey",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "Murcia",
+  "score": "5–1",
+  "goals": [
+   {
+    "minute": "75",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-11-20",
+  "competition": "La Liga",
+  "round": "12",
+  "home": "Real Madrid",
+  "away": "Athletic Bilbao",
+  "score": "5–1",
+  "goals": [
+   {
+    "minute": "30",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "62",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "90+2",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-11-23",
+  "competition": "UEFA Champions League",
+  "round": "5",
+  "home": "Ajax",
+  "away": "Real Madrid",
+  "score": "0–4",
+  "goals": [
+   {
+    "minute": "69",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "70"
+   },
+   {
+    "minute": "81",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2002893/",
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-12-04",
+  "competition": "La Liga",
+  "round": "14",
+  "home": "Real Madrid",
+  "away": "Valencia",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "73",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "87",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-12-08",
+  "competition": "UEFA Champions League",
+  "round": "6",
+  "home": "Real Madrid",
+  "away": "Auxerre",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "49",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2002901/",
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-12-12",
+  "competition": "La Liga",
+  "round": "15",
+  "home": "Zaragoza",
+  "away": "Real Madrid",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "44",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2010-12-22",
+  "competition": "Copa del Rey",
+  "round": "First leg",
+  "home": "Real Madrid",
+  "away": "Levante",
+  "score": "8–0",
+  "goals": [
+   {
+    "minute": "45",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "72",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "74",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-01-03",
+  "competition": "La Liga",
+  "round": "17",
+  "home": "Getafe",
+  "away": "Real Madrid",
+  "score": "2–3",
+  "goals": [
+   {
+    "minute": "11",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "57",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-01-09",
+  "competition": "La Liga",
+  "round": "18",
+  "home": "Real Madrid",
+  "away": "Villarreal",
+  "score": "4–2",
+  "goals": [
+   {
+    "minute": "9",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "45+1",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "79",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-01-13",
+  "competition": "Copa del Rey",
+  "round": "First leg",
+  "home": "Real Madrid",
+  "away": "Atlético Madrid",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "61",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-01-20",
+  "competition": "Copa del Rey",
+  "round": "Second leg",
+  "home": "Atlético Madrid",
+  "away": "Real Madrid",
+  "score": "0–1",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-02-06",
+  "competition": "La Liga",
+  "round": "22",
+  "home": "Real Madrid",
+  "away": "Real Sociedad",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "21",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "42",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-03-03",
+  "competition": "La Liga",
+  "round": "26",
+  "home": "Real Madrid",
+  "away": "Málaga",
+  "score": "7–0",
+  "goals": [
+   {
+    "minute": "51",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "68",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "77",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-04-05",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Real Madrid",
+  "away": "Tottenham Hotspur",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "87",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2007730/",
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-04-09",
+  "competition": "La Liga",
+  "round": "31",
+  "home": "Athletic Bilbao",
+  "away": "Real Madrid",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "70",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-04-13",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Tottenham Hotspur",
+  "away": "Real Madrid",
+  "score": "0–1",
+  "goals": [
+   {
+    "minute": "50",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2007736/",
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-04-16",
+  "competition": "La Liga",
+  "round": "32",
+  "home": "Real Madrid",
+  "away": "Barcelona",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "82",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-04-20",
+  "competition": "Copa del Rey",
+  "round": "Final",
+  "home": "Barcelona",
+  "away": "Real Madrid",
+  "score": "0–1",
+  "aet": true,
+  "goals": [
+   {
+    "minute": "103",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": true
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-05-07",
+  "competition": "La Liga",
+  "round": "35",
+  "home": "Sevilla",
+  "away": "Real Madrid",
+  "score": "2–6",
+  "goals": [
+   {
+    "minute": "31",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "65",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "70",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "75",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-05-10",
+  "competition": "La Liga",
+  "round": "36",
+  "home": "Real Madrid",
+  "away": "Getafe",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "24",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "58",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "90+2",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-05-15",
+  "competition": "La Liga",
+  "round": "37",
+  "home": "Villarreal",
+  "away": "Real Madrid",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "22",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "90+3",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2010–11",
+  "date": "2011-05-21",
+  "competition": "La Liga",
+  "round": "38",
+  "home": "Real Madrid",
+  "away": "Almería",
+  "score": "8–1",
+  "goals": [
+   {
+    "minute": "4",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "77",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2010%E2%80%9311_Real_Madrid_CF_season&oldid=1385251547"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2011-08-17",
+  "competition": "Supercopa de España",
+  "round": "Second leg",
+  "home": "Barcelona",
+  "away": "Real Madrid",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "20",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2011-08-28",
+  "competition": "La Liga",
+  "round": "2",
+  "home": "Zaragoza",
+  "away": "Real Madrid",
+  "score": "0–6",
+  "goals": [
+   {
+    "minute": "24",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "71",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "87",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2011-09-10",
+  "competition": "La Liga",
+  "round": "3",
+  "home": "Real Madrid",
+  "away": "Getafe",
+  "score": "4–2",
+  "goals": [
+   {
+    "minute": "60",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2011-09-24",
+  "competition": "La Liga",
+  "round": "6",
+  "home": "Real Madrid",
+  "away": "Rayo Vallecano",
+  "score": "6–2",
+  "goals": [
+   {
+    "minute": "39",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "51",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "84",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2011-09-27",
+  "competition": "UEFA Champions League",
+  "round": "2",
+  "home": "Real Madrid",
+  "away": "Ajax",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "25",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2007592/",
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2011-10-22",
+  "competition": "La Liga",
+  "round": "9",
+  "home": "Málaga",
+  "away": "Real Madrid",
+  "score": "0–4",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "28",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "38",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2011-11-02",
+  "competition": "UEFA Champions League",
+  "round": "4",
+  "home": "Lyon",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "24",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "69",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2007631/",
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2011-11-06",
+  "competition": "La Liga",
+  "round": "12",
+  "home": "Real Madrid",
+  "away": "Osasuna",
+  "score": "7–1",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "54",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "58",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2011-11-19",
+  "competition": "La Liga",
+  "round": "13",
+  "home": "Valencia",
+  "away": "Real Madrid",
+  "score": "2–3",
+  "goals": [
+   {
+    "minute": "79",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2011-11-26",
+  "competition": "La Liga",
+  "round": "14",
+  "home": "Real Madrid",
+  "away": "Atlético Madrid",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "24",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "82",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2011-12-03",
+  "competition": "La Liga",
+  "round": "15",
+  "home": "Sporting Gijón",
+  "away": "Real Madrid",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "64",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2011-12-13",
+  "competition": "Copa del Rey",
+  "round": "First leg",
+  "home": "Ponferradina",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "74",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2011-12-17",
+  "competition": "La Liga",
+  "round": "17",
+  "home": "Sevilla",
+  "away": "Real Madrid",
+  "score": "2–6",
+  "goals": [
+   {
+    "minute": "10",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "41",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "85",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-01-07",
+  "competition": "La Liga",
+  "round": "18",
+  "home": "Real Madrid",
+  "away": "Granada",
+  "score": "5–1",
+  "goals": [
+   {
+    "minute": "89",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-01-18",
+  "competition": "Copa del Rey",
+  "round": "First leg",
+  "home": "Real Madrid",
+  "away": "Barcelona",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "11",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-01-22",
+  "competition": "La Liga",
+  "round": "1",
+  "home": "Real Madrid",
+  "away": "Athletic Bilbao",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "47",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "67",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-01-25",
+  "competition": "Copa del Rey",
+  "round": "Second leg",
+  "home": "Barcelona",
+  "away": "Real Madrid",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "68",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-01-28",
+  "competition": "La Liga",
+  "round": "21",
+  "home": "Real Madrid",
+  "away": "Zaragoza",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "49",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-02-12",
+  "competition": "La Liga",
+  "round": "23",
+  "home": "Real Madrid",
+  "away": "Levante",
+  "score": "4–2",
+  "goals": [
+   {
+    "minute": "45",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "50",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "57",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-02-18",
+  "competition": "La Liga",
+  "round": "24",
+  "home": "Real Madrid",
+  "away": "Racing Santander",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "6",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-02-21",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "CSKA Moscow",
+  "away": "Real Madrid",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "28",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2007672/",
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-02-26",
+  "competition": "La Liga",
+  "round": "25",
+  "home": "Rayo Vallecano",
+  "away": "Real Madrid",
+  "score": "0–1",
+  "goals": [
+   {
+    "minute": "54",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-03-04",
+  "competition": "La Liga",
+  "round": "26",
+  "home": "Real Madrid",
+  "away": "Espanyol",
+  "score": "5–0",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-03-10",
+  "competition": "La Liga",
+  "round": "27",
+  "home": "Real Betis",
+  "away": "Real Madrid",
+  "score": "2–3",
+  "goals": [
+   {
+    "minute": "52",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "73",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-03-14",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "CSKA Moscow",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "55",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "90+4",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2007678/",
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-03-21",
+  "competition": "La Liga",
+  "round": "29",
+  "home": "Villarreal",
+  "away": "Real Madrid",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "62",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-03-24",
+  "competition": "La Liga",
+  "round": "30",
+  "home": "Real Madrid",
+  "away": "Real Sociedad",
+  "score": "5–1",
+  "goals": [
+   {
+    "minute": "32",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "56",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-03-31",
+  "competition": "La Liga",
+  "round": "31",
+  "home": "Osasuna",
+  "away": "Real Madrid",
+  "score": "1–5",
+  "goals": [
+   {
+    "minute": "37",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "70",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-04-04",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "APOEL",
+  "score": "5–2",
+  "goals": [
+   {
+    "minute": "26",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "75",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2007687/",
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-04-11",
+  "competition": "La Liga",
+  "round": "33",
+  "home": "Atlético Madrid",
+  "away": "Real Madrid",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "25",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "68",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "83",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-04-14",
+  "competition": "La Liga",
+  "round": "34",
+  "home": "Real Madrid",
+  "away": "Sporting Gijón",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "74",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-04-21",
+  "competition": "La Liga",
+  "round": "35",
+  "home": "Barcelona",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "73",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": true
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-04-25",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "Bayern Munich",
+  "score": "2–1",
+  "aet": true,
+  "penalties": "1–3",
+  "goals": [
+   {
+    "minute": "6",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "14",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2007691/",
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-04-29",
+  "competition": "La Liga",
+  "round": "36",
+  "home": "Real Madrid",
+  "away": "Sevilla",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "19",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-05-02",
+  "competition": "La Liga",
+  "round": "20",
+  "home": "Athletic Bilbao",
+  "away": "Real Madrid",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "50",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-05-05",
+  "competition": "La Liga",
+  "round": "37",
+  "home": "Granada",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "81",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2011–12",
+  "date": "2012-05-13",
+  "competition": "La Liga",
+  "round": "38",
+  "home": "Real Madrid",
+  "away": "Mallorca",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "19",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2011%E2%80%9312_Real_Madrid_CF_season&oldid=1385342225"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-08-23",
+  "competition": "Supercopa de España",
+  "round": "First leg",
+  "home": "Barcelona",
+  "away": "Real Madrid",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "55",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-08-29",
+  "competition": "Supercopa de España",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "Barcelona",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "19",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-09-02",
+  "competition": "La Liga",
+  "round": "3",
+  "home": "Real Madrid",
+  "away": "Granada",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "26",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "53",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-09-18",
+  "competition": "UEFA Champions League",
+  "round": "1",
+  "home": "Real Madrid",
+  "away": "Manchester City",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "90",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2009503/",
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-09-24",
+  "competition": "La Liga",
+  "round": "5",
+  "home": "Rayo Vallecano",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "70",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-09-30",
+  "competition": "La Liga",
+  "round": "6",
+  "home": "Real Madrid",
+  "away": "Deportivo La Coruña",
+  "score": "5–1",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "44",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "84",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-10-03",
+  "competition": "UEFA Champions League",
+  "round": "2",
+  "home": "Ajax",
+  "away": "Real Madrid",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "42",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "79",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "81",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2009511/",
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-10-07",
+  "competition": "La Liga",
+  "round": "7",
+  "home": "Barcelona",
+  "away": "Real Madrid",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "66",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-10-20",
+  "competition": "La Liga",
+  "round": "8",
+  "home": "Real Madrid",
+  "away": "Celta Vigo",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "67",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-10-24",
+  "competition": "UEFA Champions League",
+  "round": "3",
+  "home": "Borussia Dortmund",
+  "away": "Real Madrid",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "38",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2009527/",
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-10-28",
+  "competition": "La Liga",
+  "round": "9",
+  "home": "Mallorca",
+  "away": "Real Madrid",
+  "score": "0–5",
+  "goals": [
+   {
+    "minute": "22",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "73",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-11-11",
+  "competition": "La Liga",
+  "round": "11",
+  "home": "Levante",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "21",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-12-01",
+  "competition": "La Liga",
+  "round": "14",
+  "home": "Real Madrid",
+  "away": "Atlético Madrid",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "16",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-12-04",
+  "competition": "UEFA Champions League",
+  "round": "6",
+  "home": "Real Madrid",
+  "away": "Ajax",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "13",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2009583/",
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-12-12",
+  "competition": "Copa del Rey",
+  "round": "First leg",
+  "home": "Celta Vigo",
+  "away": "Real Madrid",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "86",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2012-12-16",
+  "competition": "La Liga",
+  "round": "16",
+  "home": "Real Madrid",
+  "away": "Espanyol",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "45+1",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-01-06",
+  "competition": "La Liga",
+  "round": "18",
+  "home": "Real Madrid",
+  "away": "Real Sociedad",
+  "score": "4–3",
+  "goals": [
+   {
+    "minute": "68",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "70",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-01-09",
+  "competition": "Copa del Rey",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "Celta Vigo",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "3",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "24",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "87",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-01-20",
+  "competition": "La Liga",
+  "round": "20",
+  "home": "Valencia",
+  "away": "Real Madrid",
+  "score": "0–5",
+  "goals": [
+   {
+    "minute": "36",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "41",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-01-27",
+  "competition": "La Liga",
+  "round": "21",
+  "home": "Real Madrid",
+  "away": "Getafe",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "62",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "65",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "72",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-02-09",
+  "competition": "La Liga",
+  "round": "23",
+  "home": "Real Madrid",
+  "away": "Sevilla",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "26",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "46",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "59",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-02-13",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Real Madrid",
+  "away": "Manchester United",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "30",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2009591/",
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-02-26",
+  "competition": "Copa del Rey",
+  "round": "Second leg",
+  "home": "Barcelona",
+  "away": "Real Madrid",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "13",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "57",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-03-05",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Manchester United",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "69",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2009597/",
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-03-10",
+  "competition": "La Liga",
+  "round": "27",
+  "home": "Celta Vigo",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "61",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "72",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-03-16",
+  "competition": "La Liga",
+  "round": "28",
+  "home": "Real Madrid",
+  "away": "Mallorca",
+  "score": "5–2",
+  "goals": [
+   {
+    "minute": "52",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-03-30",
+  "competition": "La Liga",
+  "round": "29",
+  "home": "Zaragoza",
+  "away": "Real Madrid",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "38",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-04-03",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Real Madrid",
+  "away": "Galatasaray",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "9",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2009601/",
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-04-06",
+  "competition": "La Liga",
+  "round": "30",
+  "home": "Real Madrid",
+  "away": "Levante",
+  "score": "5–1",
+  "goals": [
+   {
+    "minute": "84",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-04-09",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Galatasaray",
+  "away": "Real Madrid",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "8",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "7"
+   },
+   {
+    "minute": "90+2",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2009607/",
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-04-14",
+  "competition": "La Liga",
+  "round": "31",
+  "home": "Athletic Bilbao",
+  "away": "Real Madrid",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "2",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "68",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-04-24",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Borussia Dortmund",
+  "away": "Real Madrid",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "43",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2009608/",
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-05-04",
+  "competition": "La Liga",
+  "round": "34",
+  "home": "Real Madrid",
+  "away": "Real Valladolid",
+  "score": "4–3",
+  "goals": [
+   {
+    "minute": "32",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "70",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-05-08",
+  "competition": "La Liga",
+  "round": "36",
+  "home": "Real Madrid",
+  "away": "Málaga",
+  "score": "6–2",
+  "goals": [
+   {
+    "minute": "26",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2012–13",
+  "date": "2013-05-17",
+  "competition": "Copa del Rey",
+  "round": "Final",
+  "home": "Real Madrid",
+  "away": "Atlético Madrid",
+  "score": "1–2",
+  "aet": true,
+  "goals": [
+   {
+    "minute": "14",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2012%E2%80%9313_Real_Madrid_CF_season&oldid=1384572747"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-09-01",
+  "competition": "La Liga",
+  "round": "3",
+  "home": "Real Madrid",
+  "away": "Athletic Bilbao",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "45+1",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-09-14",
+  "competition": "La Liga",
+  "round": "4",
+  "home": "Villarreal",
+  "away": "Real Madrid",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "64",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-09-17",
+  "competition": "UEFA Champions League",
+  "round": "1",
+  "home": "Galatasaray",
+  "away": "Real Madrid",
+  "score": "1–6",
+  "goals": [
+   {
+    "minute": "63",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "66",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "90+1",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2011769/",
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-09-22",
+  "competition": "La Liga",
+  "round": "5",
+  "home": "Real Madrid",
+  "away": "Getafe",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "33",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "90+3",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-09-25",
+  "competition": "La Liga",
+  "round": "6",
+  "home": "Elche",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "51",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "90+6",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-10-02",
+  "competition": "UEFA Champions League",
+  "round": "2",
+  "home": "Real Madrid",
+  "away": "Copenhagen",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "21",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "65",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2011778/",
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-10-05",
+  "competition": "La Liga",
+  "round": "8",
+  "home": "Levante",
+  "away": "Real Madrid",
+  "score": "2–3",
+  "goals": [
+   {
+    "minute": "90+4",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-10-19",
+  "competition": "La Liga",
+  "round": "9",
+  "home": "Real Madrid",
+  "away": "Málaga",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "90+1",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-10-23",
+  "competition": "UEFA Champions League",
+  "round": "3",
+  "home": "Real Madrid",
+  "away": "Juventus",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "4",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "29",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2011793/",
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-10-30",
+  "competition": "La Liga",
+  "round": "11",
+  "home": "Real Madrid",
+  "away": "Sevilla",
+  "score": "7–3",
+  "goals": [
+   {
+    "minute": "32",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "60",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "71",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-11-02",
+  "competition": "La Liga",
+  "round": "12",
+  "home": "Rayo Vallecano",
+  "away": "Real Madrid",
+  "score": "2–3",
+  "goals": [
+   {
+    "minute": "3",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "48",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-11-05",
+  "competition": "UEFA Champions League",
+  "round": "4",
+  "home": "Juventus",
+  "away": "Real Madrid",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "52",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2011817/",
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-11-09",
+  "competition": "La Liga",
+  "round": "13",
+  "home": "Real Madrid",
+  "away": "Real Sociedad",
+  "score": "5–1",
+  "goals": [
+   {
+    "minute": "12",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "26",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "76",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-11-23",
+  "competition": "La Liga",
+  "round": "14",
+  "home": "Almería",
+  "away": "Real Madrid",
+  "score": "0–5",
+  "goals": [
+   {
+    "minute": "3",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-12-10",
+  "competition": "UEFA Champions League",
+  "round": "6",
+  "home": "Copenhagen",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "48",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2011850/",
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2013-12-22",
+  "competition": "La Liga",
+  "round": "17",
+  "home": "Valencia",
+  "away": "Real Madrid",
+  "score": "2–3",
+  "goals": [
+   {
+    "minute": "40",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-01-06",
+  "competition": "La Liga",
+  "round": "18",
+  "home": "Real Madrid",
+  "away": "Celta Vigo",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "82",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "90+3",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-01-15",
+  "competition": "Copa del Rey",
+  "round": "Second leg",
+  "home": "Osasuna",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "21",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-01-18",
+  "competition": "La Liga",
+  "round": "20",
+  "home": "Real Betis",
+  "away": "Real Madrid",
+  "score": "0–5",
+  "goals": [
+   {
+    "minute": "10",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-01-25",
+  "competition": "La Liga",
+  "round": "21",
+  "home": "Real Madrid",
+  "away": "Granada",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "56",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-02-11",
+  "competition": "Copa del Rey",
+  "round": "Second leg",
+  "home": "Atlético Madrid",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "7",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "16",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-02-26",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Schalke 04",
+  "away": "Real Madrid",
+  "score": "1–6",
+  "goals": [
+   {
+    "minute": "52",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "89",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2011862/",
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-03-02",
+  "competition": "La Liga",
+  "round": "26",
+  "home": "Atlético Madrid",
+  "away": "Real Madrid",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "82",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-03-09",
+  "competition": "La Liga",
+  "round": "27",
+  "home": "Real Madrid",
+  "away": "Levante",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "11",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-03-15",
+  "competition": "La Liga",
+  "round": "28",
+  "home": "Málaga",
+  "away": "Real Madrid",
+  "score": "0–1",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-03-18",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "Schalke 04",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "21",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "74",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "73"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2011868/",
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-03-23",
+  "competition": "La Liga",
+  "round": "29",
+  "home": "Real Madrid",
+  "away": "Barcelona",
+  "score": "3–4",
+  "goals": [
+   {
+    "minute": "55",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-03-26",
+  "competition": "La Liga",
+  "round": "30",
+  "home": "Sevilla",
+  "away": "Real Madrid",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "14",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-03-29",
+  "competition": "La Liga",
+  "round": "31",
+  "home": "Real Madrid",
+  "away": "Rayo Vallecano",
+  "score": "5–0",
+  "goals": [
+   {
+    "minute": "15",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-04-02",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Real Madrid",
+  "away": "Borussia Dortmund",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "57",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2011872/",
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-04-26",
+  "competition": "La Liga",
+  "round": "34",
+  "home": "Real Madrid",
+  "away": "Osasuna",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "6",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "52",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-04-29",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Bayern Munich",
+  "away": "Real Madrid",
+  "score": "0–4",
+  "goals": [
+   {
+    "minute": "34",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "90",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2011881/",
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-05-04",
+  "competition": "La Liga",
+  "round": "35",
+  "home": "Real Madrid",
+  "away": "Valencia",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "90+2",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2013–14",
+  "date": "2014-05-24",
+  "competition": "UEFA Champions League",
+  "round": "Final",
+  "home": "Real Madrid",
+  "away": "Atlético Madrid",
+  "score": "4–1",
+  "aet": true,
+  "goals": [
+   {
+    "minute": "120",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2011883/",
+   "https://en.wikipedia.org/w/index.php?title=2013%E2%80%9314_Real_Madrid_CF_season&oldid=1383751798"
+  ],
+  "featured": true
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-08-12",
+  "competition": "UEFA Super Cup",
+  "round": "Final",
+  "home": "Real Madrid",
+  "away": "Sevilla",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "30",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "49",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2014109/",
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-08-25",
+  "competition": "La Liga",
+  "round": "1",
+  "home": "Real Madrid",
+  "away": "Córdoba",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "88",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-09-13",
+  "competition": "La Liga",
+  "round": "3",
+  "home": "Real Madrid",
+  "away": "Atlético Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "27",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-09-16",
+  "competition": "UEFA Champions League",
+  "round": "1",
+  "home": "Real Madrid",
+  "away": "Basel",
+  "score": "5–1",
+  "goals": [
+   {
+    "minute": "32",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "31"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2014318/",
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-09-20",
+  "competition": "La Liga",
+  "round": "4",
+  "home": "Deportivo La Coruña",
+  "away": "Real Madrid",
+  "score": "2–8",
+  "goals": [
+   {
+    "minute": "28",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "42",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "79",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-09-23",
+  "competition": "La Liga",
+  "round": "5",
+  "home": "Real Madrid",
+  "away": "Elche",
+  "score": "5–1",
+  "goals": [
+   {
+    "minute": "27",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "33",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "81",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "90+1",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-09-27",
+  "competition": "La Liga",
+  "round": "6",
+  "home": "Villarreal",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "39",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-10-01",
+  "competition": "UEFA Champions League",
+  "round": "2",
+  "home": "Ludogorets Razgrad",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": true,
+    "minuteStatus": "ongoing",
+    "officialMinute": "24"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2014326/",
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-10-05",
+  "competition": "La Liga",
+  "round": "7",
+  "home": "Real Madrid",
+  "away": "Athletic Bilbao",
+  "score": "5–0",
+  "goals": [
+   {
+    "minute": "4",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "54",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "89",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-10-18",
+  "competition": "La Liga",
+  "round": "8",
+  "home": "Levante",
+  "away": "Real Madrid",
+  "score": "0–5",
+  "goals": [
+   {
+    "minute": "12",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "62",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-10-22",
+  "competition": "UEFA Champions League",
+  "round": "3",
+  "home": "Liverpool",
+  "away": "Real Madrid",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "22",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "23"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2014342/",
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-10-25",
+  "competition": "La Liga",
+  "round": "9",
+  "home": "Real Madrid",
+  "away": "Barcelona",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "35",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-11-01",
+  "competition": "La Liga",
+  "round": "10",
+  "home": "Granada",
+  "away": "Real Madrid",
+  "score": "0–4",
+  "goals": [
+   {
+    "minute": "1",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-11-08",
+  "competition": "La Liga",
+  "round": "11",
+  "home": "Real Madrid",
+  "away": "Rayo Vallecano",
+  "score": "5–1",
+  "goals": [
+   {
+    "minute": "82",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-11-22",
+  "competition": "La Liga",
+  "round": "12",
+  "home": "Eibar",
+  "away": "Real Madrid",
+  "score": "0–4",
+  "goals": [
+   {
+    "minute": "44",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "83",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-11-26",
+  "competition": "UEFA Champions League",
+  "round": "5",
+  "home": "Basel",
+  "away": "Real Madrid",
+  "score": "0–1",
+  "goals": [
+   {
+    "minute": "34",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "35"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2014374/",
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-12-06",
+  "competition": "La Liga",
+  "round": "14",
+  "home": "Real Madrid",
+  "away": "Celta Vigo",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "35",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "66",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "80",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-12-09",
+  "competition": "UEFA Champions League",
+  "round": "6",
+  "home": "Real Madrid",
+  "away": "Ludogorets Razgrad",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "21",
+    "penalty": true,
+    "minuteStatus": "ongoing",
+    "officialMinute": "20"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2014398/",
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2014-12-12",
+  "competition": "La Liga",
+  "round": "15",
+  "home": "Almería",
+  "away": "Real Madrid",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "80",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "90",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-01-04",
+  "competition": "La Liga",
+  "round": "17",
+  "home": "Valencia",
+  "away": "Real Madrid",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "15",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-01-15",
+  "competition": "Copa del Rey",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "Atlético Madrid",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "55",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-01-18",
+  "competition": "La Liga",
+  "round": "19",
+  "home": "Getafe",
+  "away": "Real Madrid",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "64",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "78",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-02-18",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Schalke 04",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "27",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "26"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2014409/",
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-02-22",
+  "competition": "La Liga",
+  "round": "24",
+  "home": "Elche",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "70",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-03-01",
+  "competition": "La Liga",
+  "round": "25",
+  "home": "Real Madrid",
+  "away": "Villarreal",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "51",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-03-10",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "Schalke 04",
+  "score": "3–4",
+  "goals": [
+   {
+    "minute": "25",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "45",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2014415/",
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-03-22",
+  "competition": "La Liga",
+  "round": "28",
+  "home": "Barcelona",
+  "away": "Real Madrid",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "32",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-04-05",
+  "competition": "La Liga",
+  "round": "29",
+  "home": "Real Madrid",
+  "away": "Granada",
+  "score": "9–1",
+  "goals": [
+   {
+    "minute": "31",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "35",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "39",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "53",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "90",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-04-08",
+  "competition": "La Liga",
+  "round": "30",
+  "home": "Rayo Vallecano",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "69",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-04-11",
+  "competition": "La Liga",
+  "round": "31",
+  "home": "Real Madrid",
+  "away": "Eibar",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "20",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-04-18",
+  "competition": "La Liga",
+  "round": "32",
+  "home": "Real Madrid",
+  "away": "Málaga",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "90+3",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-05-02",
+  "competition": "La Liga",
+  "round": "35",
+  "home": "Sevilla",
+  "away": "Real Madrid",
+  "score": "2–3",
+  "goals": [
+   {
+    "minute": "35",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "38",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "68",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-05-05",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Juventus",
+  "away": "Real Madrid",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "27",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2014427/",
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-05-13",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "Juventus",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2014430/",
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-05-17",
+  "competition": "La Liga",
+  "round": "37",
+  "home": "Espanyol",
+  "away": "Real Madrid",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "58",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "84",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "90",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2014–15",
+  "date": "2015-05-23",
+  "competition": "La Liga",
+  "round": "38",
+  "home": "Real Madrid",
+  "away": "Getafe",
+  "score": "7–3",
+  "goals": [
+   {
+    "minute": "12",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "32",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "34",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2014%E2%80%9315_Real_Madrid_CF_season&oldid=1376277368"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2015-09-12",
+  "competition": "La Liga",
+  "round": "3",
+  "home": "Espanyol",
+  "away": "Real Madrid",
+  "score": "0–6",
+  "goals": [
+   {
+    "minute": "7",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "17",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "20",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "61",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "81",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2015-09-15",
+  "competition": "UEFA Champions League",
+  "round": "1",
+  "home": "Real Madrid",
+  "away": "Shakhtar Donetsk",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "55",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "63",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "81",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2015666/",
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2015-09-30",
+  "competition": "UEFA Champions League",
+  "round": "2",
+  "home": "Malmö FF",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "29",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "90",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2015690/",
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2015-10-17",
+  "competition": "La Liga",
+  "round": "8",
+  "home": "Real Madrid",
+  "away": "Levante",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "30",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2015-10-24",
+  "competition": "La Liga",
+  "round": "9",
+  "home": "Celta Vigo",
+  "away": "Real Madrid",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "8",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2015-10-31",
+  "competition": "La Liga",
+  "round": "10",
+  "home": "Real Madrid",
+  "away": "Las Palmas",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "14",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2015-11-25",
+  "competition": "UEFA Champions League",
+  "round": "5",
+  "home": "Shakhtar Donetsk",
+  "away": "Real Madrid",
+  "score": "3–4",
+  "goals": [
+   {
+    "minute": "18",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "70",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2015738/",
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2015-11-29",
+  "competition": "La Liga",
+  "round": "13",
+  "home": "Eibar",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "82",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2015-12-05",
+  "competition": "La Liga",
+  "round": "14",
+  "home": "Real Madrid",
+  "away": "Getafe",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "38",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2015-12-08",
+  "competition": "UEFA Champions League",
+  "round": "6",
+  "home": "Real Madrid",
+  "away": "Malmö FF",
+  "score": "8–0",
+  "goals": [
+   {
+    "minute": "39",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "47",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "50",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "59",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2015746/",
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": true
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2015-12-20",
+  "competition": "La Liga",
+  "round": "16",
+  "home": "Real Madrid",
+  "away": "Rayo Vallecano",
+  "score": "10–2",
+  "goals": [
+   {
+    "minute": "30",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "53",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2015-12-30",
+  "competition": "La Liga",
+  "round": "17",
+  "home": "Real Madrid",
+  "away": "Real Sociedad",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "42",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "67",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-01-17",
+  "competition": "La Liga",
+  "round": "20",
+  "home": "Real Madrid",
+  "away": "Sporting Gijón",
+  "score": "5–1",
+  "goals": [
+   {
+    "minute": "9",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "18",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-01-31",
+  "competition": "La Liga",
+  "round": "22",
+  "home": "Real Madrid",
+  "away": "Espanyol",
+  "score": "6–0",
+  "goals": [
+   {
+    "minute": "12",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "45",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "82",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-02-13",
+  "competition": "La Liga",
+  "round": "24",
+  "home": "Real Madrid",
+  "away": "Athletic Bilbao",
+  "score": "4–2",
+  "goals": [
+   {
+    "minute": "3",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "87",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-02-17",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Roma",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "57",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2015762/",
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-02-21",
+  "competition": "La Liga",
+  "round": "25",
+  "home": "Málaga",
+  "away": "Real Madrid",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "33",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-03-02",
+  "competition": "La Liga",
+  "round": "27",
+  "home": "Levante",
+  "away": "Real Madrid",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "34",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-03-05",
+  "competition": "La Liga",
+  "round": "28",
+  "home": "Real Madrid",
+  "away": "Celta Vigo",
+  "score": "7–1",
+  "goals": [
+   {
+    "minute": "50",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "58",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "64",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "76",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-03-08",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "Roma",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "64",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2015772/",
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-03-20",
+  "competition": "La Liga",
+  "round": "30",
+  "home": "Real Madrid",
+  "away": "Sevilla",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "64",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-04-02",
+  "competition": "La Liga",
+  "round": "31",
+  "home": "Barcelona",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "85",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-04-09",
+  "competition": "La Liga",
+  "round": "32",
+  "home": "Real Madrid",
+  "away": "Eibar",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "19",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-04-12",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "VfL Wolfsburg",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "15",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "17",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "77",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2015783/",
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": true
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-04-16",
+  "competition": "La Liga",
+  "round": "33",
+  "home": "Getafe",
+  "away": "Real Madrid",
+  "score": "1–5",
+  "goals": [
+   {
+    "minute": "90+2",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-05-08",
+  "competition": "La Liga",
+  "round": "37",
+  "home": "Real Madrid",
+  "away": "Valencia",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "28",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "58",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2015–16",
+  "date": "2016-05-14",
+  "competition": "La Liga",
+  "round": "38",
+  "home": "Deportivo La Coruña",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "8",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "25",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2015%E2%80%9316_Real_Madrid_CF_season&oldid=1376278386"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2016-09-10",
+  "competition": "La Liga",
+  "round": "3",
+  "home": "Real Madrid",
+  "away": "Osasuna",
+  "score": "5–2",
+  "goals": [
+   {
+    "minute": "6",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2016-09-14",
+  "competition": "UEFA Champions League",
+  "round": "1",
+  "home": "Real Madrid",
+  "away": "Sporting CP",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "89",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2019292/",
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2016-09-27",
+  "competition": "UEFA Champions League",
+  "round": "2",
+  "home": "Borussia Dortmund",
+  "away": "Real Madrid",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "17",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2019300/",
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2016-10-15",
+  "competition": "La Liga",
+  "round": "8",
+  "home": "Real Betis",
+  "away": "Real Madrid",
+  "score": "1–6",
+  "goals": [
+   {
+    "minute": "78",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2016-10-29",
+  "competition": "La Liga",
+  "round": "10",
+  "home": "Alavés",
+  "away": "Real Madrid",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "17",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "33",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "88",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2016-11-19",
+  "competition": "La Liga",
+  "round": "12",
+  "home": "Atlético Madrid",
+  "away": "Real Madrid",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "71",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "77",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2016-11-26",
+  "competition": "La Liga",
+  "round": "13",
+  "home": "Real Madrid",
+  "away": "Sporting Gijón",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "5",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "18",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2016-12-15",
+  "competition": "FIFA Club World Cup",
+  "round": "Semi-finals",
+  "home": "América",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "90+3",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2016-12-18",
+  "competition": "FIFA Club World Cup",
+  "round": "Final",
+  "home": "Real Madrid",
+  "away": "Kashima Antlers",
+  "score": "4–2",
+  "aet": true,
+  "goals": [
+   {
+    "minute": "60",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "98",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "104",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-01-07",
+  "competition": "La Liga",
+  "round": "17",
+  "home": "Real Madrid",
+  "away": "Granada",
+  "score": "5–0",
+  "goals": [
+   {
+    "minute": "27",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-01-15",
+  "competition": "La Liga",
+  "round": "18",
+  "home": "Sevilla",
+  "away": "Real Madrid",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "67",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-01-25",
+  "competition": "Copa del Rey",
+  "round": "Second leg",
+  "home": "Celta Vigo",
+  "away": "Real Madrid",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "62",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-01-29",
+  "competition": "La Liga",
+  "round": "20",
+  "home": "Real Madrid",
+  "away": "Real Sociedad",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "51",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-02-11",
+  "competition": "La Liga",
+  "round": "22",
+  "home": "Osasuna",
+  "away": "Real Madrid",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "24",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-02-22",
+  "competition": "La Liga",
+  "round": "16",
+  "home": "Valencia",
+  "away": "Real Madrid",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "44",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-02-26",
+  "competition": "La Liga",
+  "round": "24",
+  "home": "Villarreal",
+  "away": "Real Madrid",
+  "score": "2–3",
+  "goals": [
+   {
+    "minute": "74",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-03-01",
+  "competition": "La Liga",
+  "round": "25",
+  "home": "Real Madrid",
+  "away": "Las Palmas",
+  "score": "3–3",
+  "goals": [
+   {
+    "minute": "86",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "89",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-03-12",
+  "competition": "La Liga",
+  "round": "27",
+  "home": "Real Madrid",
+  "away": "Real Betis",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "41",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-04-12",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Bayern Munich",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "47",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "77",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2019631/",
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-04-18",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "Bayern Munich",
+  "score": "4–2",
+  "aet": true,
+  "goals": [
+   {
+    "minute": "76",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "105",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "110",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2019633/",
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-04-29",
+  "competition": "La Liga",
+  "round": "35",
+  "home": "Real Madrid",
+  "away": "Valencia",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "27",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-05-02",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Real Madrid",
+  "away": "Atlético Madrid",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "10",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "73",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "86",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2019638/",
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-05-14",
+  "competition": "La Liga",
+  "round": "37",
+  "home": "Real Madrid",
+  "away": "Sevilla",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "78",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-05-17",
+  "competition": "La Liga",
+  "round": "21",
+  "home": "Celta Vigo",
+  "away": "Real Madrid",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "10",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "48",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-05-21",
+  "competition": "La Liga",
+  "round": "38",
+  "home": "Málaga",
+  "away": "Real Madrid",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "2",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2016–17",
+  "date": "2017-06-03",
+  "competition": "UEFA Champions League",
+  "round": "",
+  "home": "Juventus",
+  "away": "Real Madrid",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "20",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "64",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2019641/",
+   "https://en.wikipedia.org/w/index.php?title=2016%E2%80%9317_Real_Madrid_CF_season&oldid=1382705375"
+  ],
+  "featured": true
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2017-08-13",
+  "competition": "Supercopa de España",
+  "round": "First leg",
+  "home": "Barcelona",
+  "away": "Real Madrid",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "80",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2017-09-13",
+  "competition": "UEFA Champions League",
+  "round": "1",
+  "home": "Real Madrid",
+  "away": "APOEL",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "12",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "51",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2021601/",
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2017-09-26",
+  "competition": "UEFA Champions League",
+  "round": "2",
+  "home": "Borussia Dortmund",
+  "away": "Real Madrid",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "49",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "50"
+   },
+   {
+    "minute": "79",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2021609/",
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2017-10-14",
+  "competition": "La Liga",
+  "round": "8",
+  "home": "Getafe",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "85",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2017-10-17",
+  "competition": "UEFA Champions League",
+  "round": "3",
+  "home": "Real Madrid",
+  "away": "Tottenham Hotspur",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "43",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2021626/",
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2017-11-01",
+  "competition": "UEFA Champions League",
+  "round": "4",
+  "home": "Tottenham Hotspur",
+  "away": "Real Madrid",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "80",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2021650/",
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2017-11-21",
+  "competition": "UEFA Champions League",
+  "round": "5",
+  "home": "APOEL",
+  "away": "Real Madrid",
+  "score": "0–6",
+  "goals": [
+   {
+    "minute": "49",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "54",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2021657/",
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2017-11-25",
+  "competition": "La Liga",
+  "round": "13",
+  "home": "Real Madrid",
+  "away": "Málaga",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "76",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2017-12-06",
+  "competition": "UEFA Champions League",
+  "round": "6",
+  "home": "Real Madrid",
+  "away": "Borussia Dortmund",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "12",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2021681/",
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2017-12-09",
+  "competition": "La Liga",
+  "round": "15",
+  "home": "Real Madrid",
+  "away": "Sevilla",
+  "score": "5–0",
+  "goals": [
+   {
+    "minute": "22",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "31",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2017-12-13",
+  "competition": "FIFA Club World Cup",
+  "round": "Semi-finals",
+  "home": "Al-Jazira",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "53",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2017-12-16",
+  "competition": "FIFA Club World Cup",
+  "round": "Final",
+  "home": "Real Madrid",
+  "away": "Grêmio",
+  "score": "1–0",
+  "goals": [
+   {
+    "minute": "53",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-01-21",
+  "competition": "La Liga",
+  "round": "19",
+  "home": "Real Madrid",
+  "away": "Deportivo La Coruña",
+  "score": "7–1",
+  "goals": [
+   {
+    "minute": "78",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "84",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-01-27",
+  "competition": "La Liga",
+  "round": "20",
+  "home": "Valencia",
+  "away": "Real Madrid",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "16",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "38",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-02-10",
+  "competition": "La Liga",
+  "round": "22",
+  "home": "Real Madrid",
+  "away": "Real Sociedad",
+  "score": "5–2",
+  "goals": [
+   {
+    "minute": "27",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "37",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "80",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-02-14",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Real Madrid",
+  "away": "Paris Saint-Germain",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "45",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "83",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2021689/",
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-02-18",
+  "competition": "La Liga",
+  "round": "23",
+  "home": "Real Betis",
+  "away": "Real Madrid",
+  "score": "3–5",
+  "goals": [
+   {
+    "minute": "65",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-02-24",
+  "competition": "La Liga",
+  "round": "25",
+  "home": "Real Madrid",
+  "away": "Alavés",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "44",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "61",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-03-03",
+  "competition": "La Liga",
+  "round": "27",
+  "home": "Real Madrid",
+  "away": "Getafe",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "45",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "78",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-03-06",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Paris Saint-Germain",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "51",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2021695/",
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-03-10",
+  "competition": "La Liga",
+  "round": "28",
+  "home": "Eibar",
+  "away": "Real Madrid",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "34",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "84",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-03-18",
+  "competition": "La Liga",
+  "round": "29",
+  "home": "Real Madrid",
+  "away": "Girona",
+  "score": "6–3",
+  "goals": [
+   {
+    "minute": "11",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "47",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "64",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "90+1",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-04-03",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Juventus",
+  "away": "Real Madrid",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "3",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "64",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2021701/",
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": true
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-04-08",
+  "competition": "La Liga",
+  "round": "31",
+  "home": "Real Madrid",
+  "away": "Atlético Madrid",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "53",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-04-11",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Real Madrid",
+  "away": "Juventus",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "90+8",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2021703/",
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-04-18",
+  "competition": "La Liga",
+  "round": "33",
+  "home": "Real Madrid",
+  "away": "Athletic Bilbao",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "87",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-05-06",
+  "competition": "La Liga",
+  "round": "35",
+  "home": "Barcelona",
+  "away": "Real Madrid",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "14",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ },
+ {
+  "club": "real-madrid",
+  "season": "2017–18",
+  "date": "2018-05-19",
+  "competition": "La Liga",
+  "round": "38",
+  "home": "Villarreal",
+  "away": "Real Madrid",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "32",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2017%E2%80%9318_Real_Madrid_CF_season&oldid=1385347040"
+  ],
+  "featured": false
+ }
+]

@@ -56,6 +56,8 @@ export type ShellPaths = {
   about: string;
   club: Record<string, string>;
   match: Record<string, string>;
+  /** Each match page's club, by slug (for reading the URL). */
+  matchClub: Record<string, string>;
 };
 
 type Mode = "pending" | "world" | "flow";
@@ -258,7 +260,7 @@ export function WorldShell({
   const placed = useRef(false);
   useEffect(() => {
     if (cap === null) return; // wait for the client
-    const next = parseLocation(pathname);
+    const next = parseLocation(pathname, paths.matchClub);
     const popped = nav.current.popped;
     const h = nav.current;
     h.popped = false;
@@ -364,7 +366,7 @@ export function WorldShell({
     }
     if (!animate) world.set({ snap: world.get().snap + 1 });
     say(next);
-  }, [pathname, cap, say]);
+  }, [pathname, cap, say, paths.matchClub]);
 
   // Measurement/test hook (?perf=1 only): world state and the camera's pose.
   useEffect(() => {

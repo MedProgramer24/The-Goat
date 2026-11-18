@@ -416,7 +416,22 @@
       "choose": "Choose a goal",
       "credit": "{title} · uploaded by {channel}",
       "watch": "Watch on YouTube",
-      "note": "Goal videos are embedded from public YouTube uploads and credited to their uploaders; GOAT does not host them. They illustrate the match and are not evidence for any figure."
+      "note": "Goal videos are embedded from public YouTube uploads and credited to their uploaders; GOAT does not host them. They illustrate the match and are not evidence for any figure.",
+      "none": "No playable goal video has been found for this match yet. The match and every goal stay listed with their sources; videos are added as they are found and checked."
+    },
+    "archive": {
+      "heading": "Every match he scored in",
+      "intro": "The complete archive: {matches} matches, {goals} goals. The tickets above are a selection; every match below opens on the same match display.",
+      "filterSeason": "Season",
+      "filterCompetition": "Competition",
+      "all": "All",
+      "shown": "{n} matches shown",
+      "seasonCount": "{matches} matches · {goals} goals",
+      "goals": "{n, plural, one {# goal} other {# goals}}",
+      "disputed": "disputed goal",
+      "featured": "on the wall",
+      "minutesDisputed": "minutes disputed",
+      "evidenceNote": "Cross-checked: the competition organiser's match data and Wikipedia agree on his goals in that match. Single source · Wikipedia: only Wikipedia's season page has been read for that match so far. Research ongoing: the sources disagree, and every value is shown."
     }
   }
 }

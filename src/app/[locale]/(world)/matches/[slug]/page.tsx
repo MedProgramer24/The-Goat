@@ -4,18 +4,18 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ROOMS } from "@/components/world/layout";
 import { RoomContent } from "@/components/world-content/room-content";
-import { getMatchPage, matchPages } from "@/content/career";
+import { allMatchPages, getAnyMatchPage } from "@/content/match-archive";
 import { alternatesFor } from "@/i18n/alternates";
 import { defaultLocale, isSupportedLocale } from "@/i18n/locales";
 
-/** Matches are opened on the match display inside a built room (slice: Sporting CP). */
+/** Every scoring match (featured or archive) opens on the match display inside a built room. */
 function roomMatch(slug: string) {
-  const m = getMatchPage(slug);
+  const m = getAnyMatchPage(slug);
   return m && ROOMS[m.club]?.stations.some((s) => s.id === "match") ? m : undefined;
 }
 
 export function generateStaticParams() {
-  return matchPages.filter((m) => roomMatch(m.slug)).map((m) => ({ slug: m.slug }));
+  return allMatchPages.filter((m) => roomMatch(m.slug)).map((m) => ({ slug: m.slug }));
 }
 
 export async function generateMetadata({

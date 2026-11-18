@@ -1,0 +1,2726 @@
+[
+ {
+  "club": "manchester-united",
+  "season": "2003–04",
+  "date": "2003-11-01",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Portsmouth",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "80",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/4573",
+   "https://en.wikipedia.org/w/index.php?title=2003%E2%80%9304_Manchester_United_F.C._season&oldid=1367300187"
+  ],
+  "featured": true
+ },
+ {
+  "club": "manchester-united",
+  "season": "2003–04",
+  "date": "2004-02-14",
+  "competition": "FA Cup",
+  "round": "Round 5",
+  "home": "Manchester United",
+  "away": "Manchester City",
+  "score": "4–2",
+  "goals": [
+   {
+    "minute": "74",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2003%E2%80%9304_Manchester_United_F.C._season&oldid=1367300187"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2003–04",
+  "date": "2004-03-20",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Tottenham Hotspur",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "89",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/4664",
+   "https://en.wikipedia.org/w/index.php?title=2003%E2%80%9304_Manchester_United_F.C._season&oldid=1367300187"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2003–04",
+  "date": "2004-04-10",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Birmingham City",
+  "away": "Manchester United",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "60",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/4677",
+   "https://en.wikipedia.org/w/index.php?title=2003%E2%80%9304_Manchester_United_F.C._season&oldid=1367300187"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2003–04",
+  "date": "2004-05-15",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Aston Villa",
+  "away": "Manchester United",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "4",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/4785",
+   "https://en.wikipedia.org/w/index.php?title=2003%E2%80%9304_Manchester_United_F.C._season&oldid=1367300187"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2003–04",
+  "date": "2004-05-22",
+  "competition": "FA Cup",
+  "round": "Final",
+  "home": "Manchester United",
+  "away": "Millwall",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "44",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2003%E2%80%9304_Manchester_United_F.C._season&oldid=1367300187"
+  ],
+  "featured": true
+ },
+ {
+  "club": "manchester-united",
+  "season": "2004–05",
+  "date": "2004-12-04",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Southampton",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "87",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/4961",
+   "https://en.wikipedia.org/w/index.php?title=2004%E2%80%9305_Manchester_United_F.C._season&oldid=1366449822"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2004–05",
+  "date": "2005-01-19",
+  "competition": "FA Cup",
+  "round": "Round 3 Replay",
+  "home": "Exeter City",
+  "away": "Manchester United",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "9",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2004%E2%80%9305_Manchester_United_F.C._season&oldid=1366449822"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2004–05",
+  "date": "2005-01-22",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Aston Villa",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "8",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5041",
+   "https://en.wikipedia.org/w/index.php?title=2004%E2%80%9305_Manchester_United_F.C._season&oldid=1366449822"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2004–05",
+  "date": "2005-02-01",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Arsenal",
+  "away": "Manchester United",
+  "score": "2–4",
+  "goals": [
+   {
+    "minute": "54",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "58",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5047",
+   "https://en.wikipedia.org/w/index.php?title=2004%E2%80%9305_Manchester_United_F.C._season&oldid=1366449822"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2004–05",
+  "date": "2005-02-19",
+  "competition": "FA Cup",
+  "round": "Round 5",
+  "home": "Everton",
+  "away": "Manchester United",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "58",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2004%E2%80%9305_Manchester_United_F.C._season&oldid=1366449822"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2004–05",
+  "date": "2005-03-12",
+  "competition": "FA Cup",
+  "round": "Round 6",
+  "home": "Southampton",
+  "away": "Manchester United",
+  "score": "0–4",
+  "goals": [
+   {
+    "minute": "45",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2004%E2%80%9305_Manchester_United_F.C._season&oldid=1366449822"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2004–05",
+  "date": "2005-03-19",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Fulham",
+  "score": "1–0",
+  "goals": [
+   {
+    "minute": "21",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5100",
+   "https://en.wikipedia.org/w/index.php?title=2004%E2%80%9305_Manchester_United_F.C._season&oldid=1366449822"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2004–05",
+  "date": "2005-04-17",
+  "competition": "FA Cup",
+  "round": "Semi-final",
+  "home": "Manchester United",
+  "away": "Newcastle United",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "76",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2004%E2%80%9305_Manchester_United_F.C._season&oldid=1366449822"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2005–06",
+  "date": "2005-08-09",
+  "competition": "UEFA Champions League",
+  "round": "Third qualifying round First leg",
+  "home": "Manchester United",
+  "away": "Debrecen",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "63",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/81590/",
+   "https://en.wikipedia.org/w/index.php?title=2005%E2%80%9306_Manchester_United_F.C._season&oldid=1366449827"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2005–06",
+  "date": "2005-10-29",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Middlesbrough",
+  "away": "Manchester United",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "90",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "90+4"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5287",
+   "https://en.wikipedia.org/w/index.php?title=2005%E2%80%9306_Manchester_United_F.C._season&oldid=1366449827"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2005–06",
+  "date": "2005-11-30",
+  "competition": "League Cup",
+  "round": "Round 4",
+  "home": "Manchester United",
+  "away": "West Bromwich Albion",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "12",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2005%E2%80%9306_Manchester_United_F.C._season&oldid=1366449827"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2005–06",
+  "date": "2005-12-31",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Bolton Wanderers",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "68",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "90",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5375",
+   "https://en.wikipedia.org/w/index.php?title=2005%E2%80%9306_Manchester_United_F.C._season&oldid=1366449827"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2005–06",
+  "date": "2006-02-04",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Fulham",
+  "score": "4–2",
+  "goals": [
+   {
+    "minute": "14",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "86",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5424",
+   "https://en.wikipedia.org/w/index.php?title=2005%E2%80%9306_Manchester_United_F.C._season&oldid=1366449827"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2005–06",
+  "date": "2006-02-11",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Portsmouth",
+  "away": "Manchester United",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "38",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "45",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "45+1"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5437",
+   "https://en.wikipedia.org/w/index.php?title=2005%E2%80%9306_Manchester_United_F.C._season&oldid=1366449827"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2005–06",
+  "date": "2006-02-26",
+  "competition": "League Cup",
+  "round": "Final",
+  "home": "Manchester United",
+  "away": "Wigan Athletic",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "59",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2005%E2%80%9306_Manchester_United_F.C._season&oldid=1366449827"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2005–06",
+  "date": "2006-03-06",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Wigan Athletic",
+  "away": "Manchester United",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "74",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "73"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5463",
+   "https://en.wikipedia.org/w/index.php?title=2005%E2%80%9306_Manchester_United_F.C._season&oldid=1366449827"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2005–06",
+  "date": "2006-05-07",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Charlton Athletic",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5563",
+   "https://en.wikipedia.org/w/index.php?title=2005%E2%80%9306_Manchester_United_F.C._season&oldid=1366449827"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2006-08-20",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Fulham",
+  "score": "5–1",
+  "goals": [
+   {
+    "minute": "19",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5576",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2006-09-23",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Reading",
+  "away": "Manchester United",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "73",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5622",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2006-10-28",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Bolton Wanderers",
+  "away": "Manchester United",
+  "score": "0–4",
+  "goals": [
+   {
+    "minute": "82",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5657",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2006-11-04",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Portsmouth",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "10",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5670",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2006-11-29",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Everton",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "39",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5710",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2006-12-09",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Manchester City",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "84",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5727",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2006-12-23",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Aston Villa",
+  "away": "Manchester United",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "58",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "85",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5747",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2006-12-26",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Wigan Athletic",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "47",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "51",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "50"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5760",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2006-12-30",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Reading",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "59",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "58"
+   },
+   {
+    "minute": "77",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5771",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2007-01-13",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Aston Villa",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "35",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5789",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2007-01-31",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Watford",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "20",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5812",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2007-02-04",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Tottenham Hotspur",
+  "away": "Manchester United",
+  "score": "0–4",
+  "goals": [
+   {
+    "minute": "45",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5823",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2007-02-24",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Fulham",
+  "away": "Manchester United",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "88",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5837",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2007-03-10",
+  "competition": "FA Cup",
+  "round": "Round 6",
+  "home": "Middlesbrough",
+  "away": "Manchester United",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "68",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2007-03-19",
+  "competition": "FA Cup",
+  "round": "Round 6 Replay",
+  "home": "Manchester United",
+  "away": "Middlesbrough",
+  "score": "1–0",
+  "goals": [
+   {
+    "minute": "76",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2007-04-10",
+  "competition": "UEFA Champions League",
+  "round": "Quarter-final Second leg",
+  "home": "Manchester United",
+  "away": "Roma",
+  "score": "7–1",
+  "goals": [
+   {
+    "minute": "44",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "49",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/300133/",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2007-04-14",
+  "competition": "FA Cup",
+  "round": "Semi-final",
+  "home": "Manchester United",
+  "away": "Watford",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "28",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2007-04-24",
+  "competition": "UEFA Champions League",
+  "round": "Semi-final First leg",
+  "home": "Manchester United",
+  "away": "Milan",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "5",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/300138/",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2006–07",
+  "date": "2007-05-05",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester City",
+  "away": "Manchester United",
+  "score": "0–1",
+  "goals": [
+   {
+    "minute": "34",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/5928",
+   "https://en.wikipedia.org/w/index.php?title=2006%E2%80%9307_Manchester_United_F.C._season&oldid=1374669330"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2007-09-19",
+  "competition": "UEFA Champions League",
+  "round": "",
+  "home": "Sporting CP",
+  "away": "Manchester United",
+  "score": "0–1",
+  "goals": [
+   {
+    "minute": "62",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/301162/",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2007-09-29",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Birmingham City",
+  "away": "Manchester United",
+  "score": "0–1",
+  "goals": [
+   {
+    "minute": "52",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "51"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6014",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2007-10-06",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Wigan Athletic",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "58",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "59"
+   },
+   {
+    "minute": "76",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6025",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2007-10-23",
+  "competition": "UEFA Champions League",
+  "round": "",
+  "home": "Dynamo Kyiv",
+  "away": "Manchester United",
+  "score": "2–4",
+  "goals": [
+   {
+    "minute": "41",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "68",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/301201/",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2007-11-03",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Arsenal",
+  "away": "Manchester United",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "81",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "82"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6054",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2007-11-07",
+  "competition": "UEFA Champions League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Dynamo Kyiv",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "88",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/301209/",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2007-11-11",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Blackburn Rovers",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "34",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "33"
+   },
+   {
+    "minute": "35",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6070",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2007-11-27",
+  "competition": "UEFA Champions League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Sporting CP",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "90+2",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/301234/",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2007-12-03",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Fulham",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "10",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "58",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6094",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2007-12-08",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Derby County",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "90+2",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6099",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2007-12-23",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Everton",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "22",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "88",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6124",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2007-12-26",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Sunderland",
+  "away": "Manchester United",
+  "score": "0–4",
+  "goals": [
+   {
+    "minute": "45",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "45+2"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6131",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2007-12-29",
+  "competition": "Premier League",
+  "round": "",
+  "home": "West Ham United",
+  "away": "Manchester United",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "14",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6142",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-01-05",
+  "competition": "FA Cup",
+  "round": "Round 3",
+  "home": "Aston Villa",
+  "away": "Manchester United",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "81",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-01-12",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Newcastle United",
+  "score": "6–0",
+  "goals": [
+   {
+    "minute": "49",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "70",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "88",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6161",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": true
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-01-19",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Reading",
+  "away": "Manchester United",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "90",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "90+3"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6171",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-01-27",
+  "competition": "FA Cup",
+  "round": "Round 4",
+  "home": "Manchester United",
+  "away": "Tottenham Hotspur",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "69",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "88",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-01-30",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Portsmouth",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "10",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "12",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "13"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6184",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-02-23",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Newcastle United",
+  "away": "Manchester United",
+  "score": "1–5",
+  "goals": [
+   {
+    "minute": "45",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "56",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6209",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-03-04",
+  "competition": "UEFA Champions League",
+  "round": "First knockout round Second leg",
+  "home": "Manchester United",
+  "away": "Lyon",
+  "score": "1–0",
+  "goals": [
+   {
+    "minute": "41",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/301900/",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-03-15",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Derby County",
+  "away": "Manchester United",
+  "score": "0–1",
+  "goals": [
+   {
+    "minute": "76",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6236",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-03-19",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Bolton Wanderers",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "9",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "20",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6245",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-03-23",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Liverpool",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "79",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6256",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-03-29",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Aston Villa",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "16",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "17"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6260",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-04-01",
+  "competition": "UEFA Champions League",
+  "round": "Quarter-finals First leg",
+  "home": "Roma",
+  "away": "Manchester United",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "39",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/301904/",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-04-06",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Middlesbrough",
+  "away": "Manchester United",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "10",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6275",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-04-13",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Arsenal",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "53",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6285",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-05-03",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "West Ham United",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "3",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "24",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6311",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-05-11",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Wigan Athletic",
+  "away": "Manchester United",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "33",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6326",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2007–08",
+  "date": "2008-05-21",
+  "competition": "UEFA Champions League",
+  "round": "Final",
+  "home": "Manchester United",
+  "away": "Chelsea",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "25",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "26"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/301604/",
+   "https://en.wikipedia.org/w/index.php?title=2007%E2%80%9308_Manchester_United_F.C._season&oldid=1370468096"
+  ],
+  "featured": true
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2008-09-23",
+  "competition": "League Cup",
+  "round": "Round 3",
+  "home": "Manchester United",
+  "away": "Middlesbrough",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "25",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2008-09-27",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Bolton Wanderers",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "60",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6380",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2008-10-18",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "West Bromwich Albion",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "69",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6401",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2008-10-29",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "West Ham United",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "14",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "30",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6423",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2008-11-01",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Hull City",
+  "score": "4–3",
+  "goals": [
+   {
+    "minute": "3",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "44",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6428",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2008-11-15",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Stoke City",
+  "score": "5–0",
+  "goals": [
+   {
+    "minute": "3",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "89",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6450",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2008-12-18",
+  "competition": "FIFA Club World Cup",
+  "round": "Semi-final",
+  "home": "Manchester United",
+  "away": "Gamba Osaka",
+  "score": "5–3",
+  "goals": [
+   {
+    "minute": "45+1",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2009-01-20",
+  "competition": "League Cup",
+  "round": "Semi-final Second leg",
+  "home": "Manchester United",
+  "away": "Derby County",
+  "score": "4–2",
+  "goals": [
+   {
+    "minute": "87",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2009-01-27",
+  "competition": "Premier League",
+  "round": "",
+  "home": "West Bromwich Albion",
+  "away": "Manchester United",
+  "score": "0–5",
+  "goals": [
+   {
+    "minute": "65",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "73",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6547",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2009-01-31",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Everton",
+  "score": "1–0",
+  "goals": [
+   {
+    "minute": "44",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6559",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2009-02-15",
+  "competition": "FA Cup",
+  "round": "Round 5",
+  "home": "Derby County",
+  "away": "Manchester United",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "48",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2009-02-21",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Blackburn Rovers",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "60",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6579",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2009-03-11",
+  "competition": "UEFA Champions League",
+  "round": "Round of 16 Second leg",
+  "home": "Manchester United",
+  "away": "Internazionale",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "49",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/302796/",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2009-03-14",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Liverpool",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6610",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2009-04-05",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Aston Villa",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "13",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "14"
+   },
+   {
+    "minute": "81",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "80"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6635",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2009-04-15",
+  "competition": "UEFA Champions League",
+  "round": "Quarter-final Second leg",
+  "home": "Porto",
+  "away": "Manchester United",
+  "score": "0–1",
+  "goals": [
+   {
+    "minute": "6",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/302808/",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": true
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2009-04-25",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Tottenham Hotspur",
+  "score": "5–2",
+  "goals": [
+   {
+    "minute": "56",
+    "penalty": true,
+    "minuteStatus": "ongoing",
+    "officialMinute": "57"
+   },
+   {
+    "minute": "68",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6660",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2009-05-05",
+  "competition": "UEFA Champions League",
+  "round": "Semi-final Second leg",
+  "home": "Arsenal",
+  "away": "Manchester United",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "11",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "61",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/302811/",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": true
+ },
+ {
+  "club": "manchester-united",
+  "season": "2008–09",
+  "date": "2009-05-10",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Manchester City",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "17",
+    "penalty": false,
+    "minuteStatus": "ongoing",
+    "officialMinute": "18"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/6684",
+   "https://en.wikipedia.org/w/index.php?title=2008%E2%80%9309_Manchester_United_F.C._season&oldid=1368059680"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2021-09-11",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Newcastle United",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "45+2",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "62",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/66379",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": true
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2021-09-14",
+  "competition": "UEFA Champions League",
+  "round": "",
+  "home": "Young Boys",
+  "away": "Manchester United",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "13",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2032699/",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2021-09-19",
+  "competition": "Premier League",
+  "round": "",
+  "home": "West Ham United",
+  "away": "Manchester United",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "35",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/66390",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2021-09-29",
+  "competition": "UEFA Champions League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Villarreal",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "90+5",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2032730/",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2021-10-20",
+  "competition": "UEFA Champions League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Atalanta",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "81",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2032650/",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2021-10-30",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Tottenham Hotspur",
+  "away": "Manchester United",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "39",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/66439",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2021-11-02",
+  "competition": "UEFA Champions League",
+  "round": "",
+  "home": "Atalanta",
+  "away": "Manchester United",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "45+1",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "90+1",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2032706/",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2021-11-23",
+  "competition": "UEFA Champions League",
+  "round": "",
+  "home": "Villarreal",
+  "away": "Manchester United",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "78",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2032658/",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2021-12-02",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Arsenal",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "52",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "70",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/66475",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2021-12-11",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Norwich City",
+  "away": "Manchester United",
+  "score": "0–1",
+  "goals": [
+   {
+    "minute": "75",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/66501",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2021-12-30",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Burnley",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "35",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/66539",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2022-02-15",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Brighton & Hove Albion",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "51",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/66515",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2022-03-12",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Tottenham Hotspur",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "12",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "38",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "81",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/66629",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": true
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2022-04-16",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Norwich City",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "7",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "32",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "76",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/66665",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2022-04-23",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Arsenal",
+  "away": "Manchester United",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "34",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/66672",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2022-04-28",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Chelsea",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "62",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/66705",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2021–22",
+  "date": "2022-05-02",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Brentford",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "61",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/66685",
+   "https://en.wikipedia.org/w/index.php?title=2021%E2%80%9322_Manchester_United_F.C._season&oldid=1376280507"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2022–23",
+  "date": "2022-09-15",
+  "competition": "UEFA Europa League",
+  "round": "",
+  "home": "Sheriff Tiraspol",
+  "away": "Manchester United",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "39",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2035943/",
+   "https://en.wikipedia.org/w/index.php?title=2022%E2%80%9323_Manchester_United_F.C._season&oldid=1377002633"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2022–23",
+  "date": "2022-10-09",
+  "competition": "Premier League",
+  "round": "",
+  "home": "Everton",
+  "away": "Manchester United",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "44",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.premierleague.com/match/75006",
+   "https://en.wikipedia.org/w/index.php?title=2022%E2%80%9323_Manchester_United_F.C._season&oldid=1377002633"
+  ],
+  "featured": false
+ },
+ {
+  "club": "manchester-united",
+  "season": "2022–23",
+  "date": "2022-10-27",
+  "competition": "UEFA Europa League",
+  "round": "",
+  "home": "Manchester United",
+  "away": "Sheriff Tiraspol",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "81",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2035949/",
+   "https://en.wikipedia.org/w/index.php?title=2022%E2%80%9323_Manchester_United_F.C._season&oldid=1377002633"
+  ],
+  "featured": false
+ }
+]

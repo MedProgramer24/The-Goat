@@ -7,6 +7,7 @@ import { WorldShell, type ShellPaths, type ShellStrings } from "@/components/wor
 import type { SceneLabels } from "@/components/world/world-scene";
 import { exhibitNumber, exhibits } from "@/content/gallery";
 import { careerOf, matchPages, type Fact, type Status } from "@/content/career";
+import { allMatchPages } from "@/content/match-archive";
 import { formatWhen } from "@/components/world-content/evidence";
 import { clubs } from "@/content/placeholder";
 import { defaultLocale, isSupportedLocale } from "@/i18n/locales";
@@ -28,11 +29,19 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
   const tl = await getTranslations("Layout");
   const path = (href: string) => getPathname({ locale, href });
 
+  // Every match page of a built room: the featured matches and the complete archive.
+  const roomMatches = allMatchPages.filter((m) => ROOMS[m.club]);
   const paths: ShellPaths = {
     home: path("/"),
     about: path("/about"),
     club: Object.fromEntries(Object.keys(ROOMS).map((slug) => [slug, path(`/clubs/${slug}`)])),
-    match: Object.fromEntries(matchPages.map((m) => [m.slug, path(`/matches/${m.slug}`)])),
+    // The physical wall's tickets (featured matches); archive rows are ordinary links.
+    match: Object.fromEntries(
+      roomMatches
+        .filter((m) => matchPages.includes(m))
+        .map((m) => [m.slug, path(`/matches/${m.slug}`)]),
+    ),
+    matchClub: Object.fromEntries(roomMatches.map((m) => [m.slug, m.club])),
   };
 
   const chapterLabel = (ch: number[]) =>
@@ -165,20 +174,23 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
           matchIdle: { title: t("boards.matchDisplay"), lines: [t("boards.selectTicket")] },
           matchOpen: Object.fromEntries(
             await Promise.all(
-              pages.map(async (m) => [
-                m.id,
-                {
-                  title: up(m.title),
-                  lines: [
-                    up(await formatWhen(m.date.value)),
-                    up(m.competition),
-                    ...m.facts
-                      .slice(0, 2)
-                      .map((f) => withStatus(`${f.label}: ${f.fact.value}`, f.fact)),
-                  ],
-                  footer: t("boards.seePanel"),
-                },
-              ]),
+              roomMatches
+                .filter((p) => p.club === slug)
+                .map((p) => p.moment)
+                .map(async (m) => [
+                  m.id,
+                  {
+                    title: up(m.title),
+                    lines: [
+                      up(await formatWhen(m.date.value)),
+                      up(m.competition),
+                      ...m.facts
+                        .slice(0, 2)
+                        .map((f) => withStatus(`${f.label}: ${f.fact.value}`, f.fact)),
+                    ],
+                    footer: t("boards.seePanel"),
+                  },
+                ]),
             ),
           ),
           exit: t("boards.exit"),

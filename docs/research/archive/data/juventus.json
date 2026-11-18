@@ -1,0 +1,1792 @@
+[
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2018-09-16",
+  "competition": "Serie A",
+  "round": "4",
+  "home": "Juventus",
+  "away": "Sassuolo",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "50",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "65",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2018-09-23",
+  "competition": "Serie A",
+  "round": "5",
+  "home": "Frosinone",
+  "away": "Juventus",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "81",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2018-10-06",
+  "competition": "Serie A",
+  "round": "8",
+  "home": "Udinese",
+  "away": "Juventus",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "37",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2018-10-20",
+  "competition": "Serie A",
+  "round": "9",
+  "home": "Juventus",
+  "away": "Genoa",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "18",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2018-10-27",
+  "competition": "Serie A",
+  "round": "10",
+  "home": "Empoli",
+  "away": "Juventus",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "54",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "70",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2018-11-07",
+  "competition": "UEFA Champions League",
+  "round": "4",
+  "home": "Juventus",
+  "away": "Manchester United",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "65",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2025115/",
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2018-11-11",
+  "competition": "Serie A",
+  "round": "12",
+  "home": "AC Milan",
+  "away": "Juventus",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "81",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2018-11-24",
+  "competition": "Serie A",
+  "round": "13",
+  "home": "Juventus",
+  "away": "SPAL",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "29",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2018-12-01",
+  "competition": "Serie A",
+  "round": "14",
+  "home": "Fiorentina",
+  "away": "Juventus",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "79",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2018-12-15",
+  "competition": "Serie A",
+  "round": "16",
+  "home": "Torino",
+  "away": "Juventus",
+  "score": "0–1",
+  "goals": [
+   {
+    "minute": "70",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2018-12-26",
+  "competition": "Serie A",
+  "round": "18",
+  "home": "Atalanta",
+  "away": "Juventus",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "78",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2018-12-29",
+  "competition": "Serie A",
+  "round": "19",
+  "home": "Juventus",
+  "away": "Sampdoria",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "2",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "65",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2019-01-16",
+  "competition": "Supercoppa Italiana",
+  "round": "",
+  "home": "Juventus",
+  "away": "AC Milan",
+  "score": "1–0",
+  "goals": [
+   {
+    "minute": "61",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2019-01-27",
+  "competition": "Serie A",
+  "round": "21",
+  "home": "Lazio",
+  "away": "Juventus",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "88",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2019-02-02",
+  "competition": "Serie A",
+  "round": "22",
+  "home": "Juventus",
+  "away": "Parma",
+  "score": "3–3",
+  "goals": [
+   {
+    "minute": "36",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "66",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2019-02-10",
+  "competition": "Serie A",
+  "round": "23",
+  "home": "Sassuolo",
+  "away": "Juventus",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "70",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2019-02-15",
+  "competition": "Serie A",
+  "round": "24",
+  "home": "Juventus",
+  "away": "Frosinone",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "63",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2019-03-12",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Juventus",
+  "away": "Atlético Madrid",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "27",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "48",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "86",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2026856/",
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2019-04-10",
+  "competition": "UEFA Champions League",
+  "round": "First leg",
+  "home": "Ajax",
+  "away": "Juventus",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "45",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2027149/",
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2019-04-16",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Juventus",
+  "away": "Ajax",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "28",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2027155/",
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2019-04-27",
+  "competition": "Serie A",
+  "round": "34",
+  "home": "Internazionale",
+  "away": "Juventus",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "62",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2018–19",
+  "date": "2019-05-03",
+  "competition": "Serie A",
+  "round": "35",
+  "home": "Juventus",
+  "away": "Torino",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "84",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2018%E2%80%9319_Juventus_FC_season&oldid=1374510829"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2019-08-31",
+  "competition": "Serie A",
+  "round": "2",
+  "home": "Juventus",
+  "away": "Napoli",
+  "score": "4–3",
+  "goals": [
+   {
+    "minute": "62",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2019-09-21",
+  "competition": "Serie A",
+  "round": "4",
+  "home": "Juventus",
+  "away": "Hellas Verona",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "49",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2019-09-28",
+  "competition": "Serie A",
+  "round": "6",
+  "home": "Juventus",
+  "away": "SPAL",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "78",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2019-10-01",
+  "competition": "UEFA Champions League",
+  "round": "2",
+  "home": "Juventus",
+  "away": "Bayer Leverkusen",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "89",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2027055/",
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2019-10-19",
+  "competition": "Serie A",
+  "round": "8",
+  "home": "Juventus",
+  "away": "Bologna",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "19",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2019-10-30",
+  "competition": "Serie A",
+  "round": "10",
+  "home": "Juventus",
+  "away": "Genoa",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "90+6",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2019-12-01",
+  "competition": "Serie A",
+  "round": "14",
+  "home": "Juventus",
+  "away": "Sassuolo",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "68",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2019-12-07",
+  "competition": "Serie A",
+  "round": "15",
+  "home": "Lazio",
+  "away": "Juventus",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "25",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2019-12-11",
+  "competition": "UEFA Champions League",
+  "round": "6",
+  "home": "Bayer Leverkusen",
+  "away": "Juventus",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "75",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2027111/",
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2019-12-15",
+  "competition": "Serie A",
+  "round": "16",
+  "home": "Juventus",
+  "away": "Udinese",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "9",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "37",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2019-12-18",
+  "competition": "Serie A",
+  "round": "17",
+  "home": "Sampdoria",
+  "away": "Juventus",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "45",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-01-06",
+  "competition": "Serie A",
+  "round": "18",
+  "home": "Juventus",
+  "away": "Cagliari",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "49",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "67",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "82",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-01-12",
+  "competition": "Serie A",
+  "round": "19",
+  "home": "Roma",
+  "away": "Juventus",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "10",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-01-19",
+  "competition": "Serie A",
+  "round": "20",
+  "home": "Juventus",
+  "away": "Parma",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "43",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "58",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-01-22",
+  "competition": "Coppa Italia",
+  "round": "Quarter-finals",
+  "home": "Juventus",
+  "away": "Roma",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "26",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-01-26",
+  "competition": "Serie A",
+  "round": "21",
+  "home": "Napoli",
+  "away": "Juventus",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "90",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-02-02",
+  "competition": "Serie A",
+  "round": "22",
+  "home": "Juventus",
+  "away": "Fiorentina",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "40",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "80",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-02-08",
+  "competition": "Serie A",
+  "round": "23",
+  "home": "Hellas Verona",
+  "away": "Juventus",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "65",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-02-13",
+  "competition": "Coppa Italia",
+  "round": "Semi-finals first leg",
+  "home": "AC Milan",
+  "away": "Juventus",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "90+1",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-02-22",
+  "competition": "Serie A",
+  "round": "25",
+  "home": "SPAL",
+  "away": "Juventus",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "39",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-06-22",
+  "competition": "Serie A",
+  "round": "27",
+  "home": "Bologna",
+  "away": "Juventus",
+  "score": "0–2",
+  "goals": [
+   {
+    "minute": "23",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-06-26",
+  "competition": "Serie A",
+  "round": "28",
+  "home": "Juventus",
+  "away": "Lecce",
+  "score": "4–0",
+  "goals": [
+   {
+    "minute": "62",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-06-30",
+  "competition": "Serie A",
+  "round": "29",
+  "home": "Genoa",
+  "away": "Juventus",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "57",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-07-04",
+  "competition": "Serie A",
+  "round": "30",
+  "home": "Juventus",
+  "away": "Torino",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "61",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-07-07",
+  "competition": "Serie A",
+  "round": "31",
+  "home": "AC Milan",
+  "away": "Juventus",
+  "score": "4–2",
+  "goals": [
+   {
+    "minute": "53",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-07-11",
+  "competition": "Serie A",
+  "round": "32",
+  "home": "Juventus",
+  "away": "Atalanta",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "55",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "90",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-07-20",
+  "competition": "Serie A",
+  "round": "34",
+  "home": "Juventus",
+  "away": "Lazio",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "51",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "54",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-07-26",
+  "competition": "Serie A",
+  "round": "36",
+  "home": "Juventus",
+  "away": "Sampdoria",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "45+7",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2019–20",
+  "date": "2020-08-07",
+  "competition": "UEFA Champions League",
+  "round": "Second leg",
+  "home": "Juventus",
+  "away": "Lyon",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "43",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "60",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2027133/",
+   "https://en.wikipedia.org/w/index.php?title=2019%E2%80%9320_Juventus_FC_season&oldid=1375307848"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2020-09-20",
+  "competition": "Serie A",
+  "round": "1",
+  "home": "Juventus",
+  "away": "Sampdoria",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "88",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2020-09-27",
+  "competition": "Serie A",
+  "round": "2",
+  "home": "Roma",
+  "away": "Juventus",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "43",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "69",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2020-11-01",
+  "competition": "Serie A",
+  "round": "6",
+  "home": "Spezia",
+  "away": "Juventus",
+  "score": "1–4",
+  "goals": [
+   {
+    "minute": "59",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "76",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2020-11-08",
+  "competition": "Serie A",
+  "round": "7",
+  "home": "Lazio",
+  "away": "Juventus",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "15",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2020-11-21",
+  "competition": "Serie A",
+  "round": "8",
+  "home": "Juventus",
+  "away": "Cagliari",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "38",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "42",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2020-11-24",
+  "competition": "UEFA Champions League",
+  "round": "4",
+  "home": "Juventus",
+  "away": "Ferencváros",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "35",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2029434/",
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2020-12-02",
+  "competition": "UEFA Champions League",
+  "round": "5",
+  "home": "Juventus",
+  "away": "Dynamo Kyiv",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "57",
+    "penalty": false,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2029443/",
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2020-12-08",
+  "competition": "UEFA Champions League",
+  "round": "6",
+  "home": "Barcelona",
+  "away": "Juventus",
+  "score": "0–3",
+  "goals": [
+   {
+    "minute": "13",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   },
+   {
+    "minute": "52",
+    "penalty": true,
+    "minuteStatus": "cross-checked"
+   }
+  ],
+  "status": "cross-checked",
+  "sources": [
+   "https://www.uefa.com/match/2029466/",
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2020-12-13",
+  "competition": "Serie A",
+  "round": "11",
+  "home": "Genoa",
+  "away": "Juventus",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "78",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "89",
+    "penalty": true,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2020-12-19",
+  "competition": "Serie A",
+  "round": "13",
+  "home": "Parma",
+  "away": "Juventus",
+  "score": "0–4",
+  "goals": [
+   {
+    "minute": "26",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "48",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-01-03",
+  "competition": "Serie A",
+  "round": "15",
+  "home": "Juventus",
+  "away": "Udinese",
+  "score": "4–1",
+  "goals": [
+   {
+    "minute": "31",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "70",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-01-10",
+  "competition": "Serie A",
+  "round": "17",
+  "home": "Juventus",
+  "away": "Sassuolo",
+  "score": "3–1",
+  "goals": [
+   {
+    "minute": "90+2",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-01-20",
+  "competition": "Supercoppa Italiana",
+  "round": "Final",
+  "home": "Juventus",
+  "away": "Napoli",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "64",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-02-02",
+  "competition": "Coppa Italia",
+  "round": "Semi-finals First leg",
+  "home": "Internazionale",
+  "away": "Juventus",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "26",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "35",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-02-06",
+  "competition": "Serie A",
+  "round": "21",
+  "home": "Juventus",
+  "away": "Roma",
+  "score": "2–0",
+  "goals": [
+   {
+    "minute": "13",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-02-22",
+  "competition": "Serie A",
+  "round": "23",
+  "home": "Juventus",
+  "away": "Crotone",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "38",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "45+1",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-02-27",
+  "competition": "Serie A",
+  "round": "24",
+  "home": "Hellas Verona",
+  "away": "Juventus",
+  "score": "1–1",
+  "goals": [
+   {
+    "minute": "49",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-03-02",
+  "competition": "Serie A",
+  "round": "25",
+  "home": "Juventus",
+  "away": "Spezia",
+  "score": "3–0",
+  "goals": [
+   {
+    "minute": "89",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-03-14",
+  "competition": "Serie A",
+  "round": "27",
+  "home": "Cagliari",
+  "away": "Juventus",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "10",
+    "penalty": false,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "25",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "32",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-04-03",
+  "competition": "Serie A",
+  "round": "29",
+  "home": "Torino",
+  "away": "Juventus",
+  "score": "2–2",
+  "goals": [
+   {
+    "minute": "79",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-04-07",
+  "competition": "Serie A",
+  "round": "3",
+  "home": "Juventus",
+  "away": "Napoli",
+  "score": "2–1",
+  "goals": [
+   {
+    "minute": "13",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-05-02",
+  "competition": "Serie A",
+  "round": "34",
+  "home": "Udinese",
+  "away": "Juventus",
+  "score": "1–2",
+  "goals": [
+   {
+    "minute": "83",
+    "penalty": true,
+    "minuteStatus": "single"
+   },
+   {
+    "minute": "89",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-05-12",
+  "competition": "Serie A",
+  "round": "36",
+  "home": "Sassuolo",
+  "away": "Juventus",
+  "score": "1–3",
+  "goals": [
+   {
+    "minute": "45",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ },
+ {
+  "club": "juventus",
+  "season": "2020–21",
+  "date": "2021-05-15",
+  "competition": "Serie A",
+  "round": "37",
+  "home": "Juventus",
+  "away": "Internazionale",
+  "score": "3–2",
+  "goals": [
+   {
+    "minute": "24",
+    "penalty": false,
+    "minuteStatus": "single"
+   }
+  ],
+  "status": "single",
+  "sources": [
+   "https://en.wikipedia.org/w/index.php?title=2020%E2%80%9321_Juventus_FC_season&oldid=1384575798"
+  ],
+  "featured": false
+ }
+]

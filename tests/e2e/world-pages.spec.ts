@@ -129,6 +129,53 @@ test.describe("world panels (placeholder content)", () => {
     );
   });
 
+  test("the match wall panel holds the complete archive; every match opens on the match display", async ({
+    page,
+  }, testInfo) => {
+    await page.goto("/en/clubs/real-madrid?3d=off");
+    const archive = page.locator("[data-station-panel=matches] [data-archive]");
+    // The featured tickets stay, and the archive follows them.
+    await expect(page.locator("[data-station-panel=matches] .ticket")).toHaveCount(8);
+    await expect(archive.getByRole("heading", { name: en.World.archive.heading })).toBeVisible();
+    await expect(archive.locator("details[data-season]")).toHaveCount(9);
+    await expect(archive.locator("a.archive-row")).toHaveCount(275); // 274 + the disputed 2010 goal
+    await expect(archive.locator("a.archive-row[data-featured]")).toHaveCount(8);
+    // Wikipedia-only matches say so; official cross-checks name the organiser.
+    const row = archive.locator('a[href="/en/matches/2014-09-20-real-madrid-deportivo-la-coruna"]');
+    await expect(row).toContainText("Single source · Wikipedia");
+    await expect(
+      archive.locator('a[href="/en/matches/2014-03-18-real-madrid-schalke-04"]'),
+    ).toContainText("Cross-checked · UEFA + Wikipedia");
+    if (testInfo.project.name !== "chromium-no-js") {
+      // The filter narrows the list in place.
+      await archive.locator("details[data-season]").first().locator("summary").click();
+      await archive.getByLabel(en.World.archive.filterCompetition).selectOption("Copa del Rey");
+      await expect(archive.locator(".archive-shown")).toHaveText("16 matches shown");
+      await archive.getByLabel(en.World.archive.filterCompetition).selectOption("");
+      await archive.getByLabel(en.World.archive.filterSeason).selectOption("2014–15");
+    } else {
+      await archive.locator('details[data-season="2014–15"] summary').click();
+    }
+    await row.click();
+    // Archive rows are not prefetched (hundreds per panel), so allow for a fetch on click.
+    await expect(page).toHaveURL(/\/en\/matches\/2014-09-20-real-madrid-deportivo-la-coruna$/, {
+      timeout: 15000,
+    });
+    const panel = page.getByRole("region", { name: "Deportivo La Coruña 2–8 Real Madrid" });
+    await expect(panel).toContainText("Single source · Wikipedia (unknown lineage)");
+    await expect(panel).toContainText("79'");
+    await expect(panel).toContainText(en.World.goals.none);
+  });
+
+  test("a disputed goal minute shows both sources' values", async ({ page }) => {
+    await page.goto("/en/matches/2007-09-29-manchester-united-birmingham-city?3d=off");
+    const goal = page
+      .locator("[data-station-panel=match] .fact-list > div")
+      .filter({ has: page.locator("dt", { hasText: /^Goal$/ }) });
+    await expect(goal).toContainText(en.World.evidence.ongoing);
+    await expect(goal.locator(".fact-claim")).toHaveText([/52'/, /51'/]);
+  });
+
   test("unknown places and rooms not yet built return 404", async ({ request }) => {
     for (const path of [
       "/en/clubs/not-a-club",
@@ -138,6 +185,8 @@ test.describe("world panels (placeholder content)", () => {
       // Matches without a goal of his are chapter moments, not match pages.
       "/en/matches/2002-08-14-sporting-cp-inter",
       "/en/matches/2014-ucl-final",
+      // Archive matches of clubs whose room is not built yet have no address (data only).
+      "/en/matches/2019-03-12-juventus-atletico-madrid",
     ]) {
       expect((await request.get(path)).status(), path).toBe(404);
     }

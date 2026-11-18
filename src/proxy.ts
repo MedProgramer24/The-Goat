@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { type NextRequest, NextResponse } from "next/server";
 import { ROOMS } from "./components/world/layout";
-import { matchPages } from "./content/career";
+import { allMatchPages } from "./content/match-archive";
 import { isSupportedLocale } from "./i18n/locales";
 import { routing } from "./i18n/routing";
 import messages from "./messages/en.json";
@@ -13,7 +13,7 @@ const intl = createMiddleware(routing);
 const known = {
   clubs: new Set(Object.keys(ROOMS)),
   matches: new Set(
-    matchPages
+    allMatchPages
       .filter((m) => ROOMS[m.club]?.stations.some((s) => s.id === "match"))
       .map((m) => m.slug),
   ),

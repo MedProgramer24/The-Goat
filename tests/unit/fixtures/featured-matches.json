@@ -1,0 +1,1194 @@
+[
+  {
+    "slug": "2002-10-07-sporting-cp-moreirense",
+    "club": "sporting-cp",
+    "moment": {
+      "id": "2002-10-07-sporting-cp-moreirense",
+      "page": true,
+      "date": {
+        "value": "2002-10-07",
+        "status": "cross-checked",
+        "sources": ["abola-r6-sheet", "scp-moreirense-2002", "ojogo-moreirense", "record-2019"],
+        "note": "Wikipedia's season page dates the match 6 October."
+      },
+      "title": "Sporting CP 3–0 Moreirense",
+      "competition": "Superliga, round 6",
+      "venue": "Estádio José Alvalade, Lisbon",
+      "videos": [
+        {
+          "youtubeId": "7Qmiz-nboRo",
+          "label": "First goal",
+          "title": "O primeiro golo de Cristiano Ronaldo",
+          "channel": "Com quem é que joga o Sporting?",
+          "channelUrl": "https://www.youtube.com/@Comquem%C3%A9quejogaoSporting",
+          "checked": "2026-11-17"
+        },
+        {
+          "youtubeId": "bn4Am4HZcMg",
+          "label": "Both goals",
+          "title": "Day 1 : Cristiano Ronaldo 1st Goal [29/09/2002] Ronaldo scored a brace against Moreirense",
+          "channel": "Striker Saga",
+          "channelUrl": "https://www.youtube.com/@StrikerSaga-7",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "First senior goals",
+          "fact": {
+            "value": "Two goals",
+            "status": "cross-checked",
+            "sources": ["abola-r6-sheet", "ojogo-moreirense", "scp-moreirense-2002", "record-2019"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "3–0",
+            "status": "cross-checked",
+            "sources": ["abola-r6-sheet", "ojogo-moreirense", "scp-moreirense-2002"]
+          }
+        },
+        {
+          "label": "Goal minutes",
+          "fact": {
+            "value": "Sources disagree",
+            "status": "ongoing",
+            "sources": [
+              "ojogo-moreirense",
+              "abola-r6-sheet",
+              "scp-moreirense-2002",
+              "wikipedia-sporting-0203"
+            ],
+            "note": "Each source records the minutes differently.",
+            "claims": [
+              {
+                "value": "33' and 94'",
+                "sources": ["ojogo-moreirense"]
+              },
+              {
+                "value": "34' and 90'",
+                "sources": ["abola-r6-sheet"]
+              },
+              {
+                "value": "33' and the 49th minute of the second half",
+                "sources": ["scp-moreirense-2002"]
+              },
+              {
+                "value": "34' and 90+5'",
+                "sources": ["wikipedia-sporting-0203"]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2002-10-26-boavista-sporting-cp",
+    "club": "sporting-cp",
+    "moment": {
+      "id": "2002-10-26-boavista-sporting-cp",
+      "page": true,
+      "date": {
+        "value": "2002-10-26",
+        "status": "cross-checked",
+        "sources": ["abola-r8-sheet", "ojogo-boavista", "record-2019"]
+      },
+      "title": "Boavista 1–2 Sporting CP",
+      "competition": "Superliga, round 8",
+      "venue": "Estádio do Bessa, Porto",
+      "videos": [
+        {
+          "youtubeId": "UkVP1gO9VQw",
+          "label": "Winning goal",
+          "title": "Cristiano Ronaldo — 3º gol da carreira | vs Boavista (26/10/2002)",
+          "channel": "Cronologia CR7",
+          "channelUrl": "https://www.youtube.com/@CronologiaCR7",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Winning goal",
+          "fact": {
+            "value": "88th minute",
+            "status": "cross-checked",
+            "sources": ["ojogo-boavista", "abola-r8-sheet", "record-2019"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "1–2",
+            "status": "single",
+            "sources": ["wikipedia-sporting-0203", "record-2019"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2002-11-24-sporting-cp-estarreja",
+    "club": "sporting-cp",
+    "moment": {
+      "id": "2002-11-24-sporting-cp-estarreja",
+      "page": true,
+      "date": {
+        "value": "2002-11-24",
+        "status": "single",
+        "sources": ["wikipedia-sporting-0203"]
+      },
+      "title": "Sporting CP 4–1 Estarreja",
+      "competition": "Taça de Portugal, 4th round",
+      "videos": [
+        {
+          "youtubeId": "7darPYaGi0M",
+          "label": "Goal",
+          "title": "Cristiano Ronaldo's 4th Career Goal!!⚽🌟",
+          "channel": "Every Ronaldo Goal",
+          "channelUrl": "https://www.youtube.com/@EveryRonaldoGoal",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goal",
+          "fact": {
+            "value": "One goal",
+            "status": "cross-checked",
+            "sources": ["abola-taca4-goals", "ojogo-estarreja", "wikipedia-sporting-0203"]
+          }
+        },
+        {
+          "label": "Goal minute",
+          "fact": {
+            "value": "Sources disagree",
+            "status": "ongoing",
+            "sources": ["abola-taca4-goals", "wikipedia-sporting-0203"],
+            "note": "Two different minutes are recorded.",
+            "claims": [
+              {
+                "value": "69'",
+                "sources": ["abola-taca4-goals"]
+              },
+              {
+                "value": "67'",
+                "sources": ["wikipedia-sporting-0203"]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "4–1",
+            "status": "single",
+            "sources": ["wikipedia-sporting-0203"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2002-12-18-sporting-cp-oliveira-do-hospital",
+    "club": "sporting-cp",
+    "moment": {
+      "id": "2002-12-18-sporting-cp-oliveira-do-hospital",
+      "page": true,
+      "date": {
+        "value": "2002-12-18",
+        "status": "cross-checked",
+        "sources": ["scp-ohospital-2002", "abola-taca5-sheet", "wikipedia-sporting-0203"]
+      },
+      "title": "Sporting CP 8–1 Oliveira do Hospital",
+      "competition": "Taça de Portugal, 5th round",
+      "videos": [
+        {
+          "youtubeId": "gdh_nrXZU90",
+          "label": "Goal",
+          "title": "Cristiano Ronaldo — 5º gol da carreira | vs Oliveira do Hospital (18/12/2002)",
+          "channel": "Cronologia CR7",
+          "channelUrl": "https://www.youtube.com/@CronologiaCR7",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goal",
+          "fact": {
+            "value": "One goal",
+            "status": "cross-checked",
+            "sources": ["abola-taca5-sheet", "ojogo-ohospital", "scp-ohospital-2002"]
+          }
+        },
+        {
+          "label": "Goal minute",
+          "fact": {
+            "value": "Sources disagree",
+            "status": "ongoing",
+            "sources": ["abola-taca5-sheet", "wikipedia-sporting-0203", "ojogo-ohospital"],
+            "note": "Two different minutes are recorded.",
+            "claims": [
+              {
+                "value": "13'",
+                "sources": ["abola-taca5-sheet", "wikipedia-sporting-0203"]
+              },
+              {
+                "value": "14'",
+                "sources": ["ojogo-ohospital"]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "8–1",
+            "status": "cross-checked",
+            "sources": ["ojogo-ohospital", "wikipedia-sporting-0203"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2003-11-01-manchester-united-portsmouth",
+    "club": "manchester-united",
+    "moment": {
+      "id": "2003-11-01-manchester-united-portsmouth",
+      "page": true,
+      "date": {
+        "value": "2003-11-01",
+        "status": "single",
+        "sources": ["wikipedia-mu-0304"]
+      },
+      "title": "Manchester United 3–0 Portsmouth",
+      "competition": "Premier League",
+      "videos": [
+        {
+          "youtubeId": "ucBoG2v3fTY",
+          "label": "Goal",
+          "title": "Ronaldo's HISTORIC first goal in the Premier League.",
+          "channel": "Premier League",
+          "channelUrl": "https://www.youtube.com/@premierleague",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goal",
+          "fact": {
+            "value": "80th minute",
+            "status": "single",
+            "sources": ["wikipedia-mu-0304"]
+          }
+        },
+        {
+          "label": "Milestone",
+          "fact": {
+            "value": "His first goal for Manchester United",
+            "status": "single",
+            "sources": ["mufc-first-goal"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "3–0",
+            "status": "single",
+            "sources": ["wikipedia-mu-0304"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2004-05-22-manchester-united-millwall",
+    "club": "manchester-united",
+    "moment": {
+      "id": "2004-05-22-manchester-united-millwall",
+      "page": true,
+      "date": {
+        "value": "2004-05-22",
+        "status": "single",
+        "sources": ["wikipedia-fa-cup-final-2004"]
+      },
+      "title": "Manchester United 3–0 Millwall",
+      "competition": "FA Cup final",
+      "venue": "Millennium Stadium, Cardiff",
+      "videos": [
+        {
+          "youtubeId": "Z0HeZVP4p4M",
+          "label": "Goal",
+          "title": "Happy Birthday Ronaldo! Watch his goal for Manchester United vs Millwall 2004 FA Cup Final",
+          "channel": "The Emirates FA Cup",
+          "channelUrl": "https://www.youtube.com/@thefacup",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goal",
+          "fact": {
+            "value": "A header, 44th minute",
+            "status": "single",
+            "sources": ["wikipedia-fa-cup-final-2004"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "3–0",
+            "status": "single",
+            "sources": ["wikipedia-fa-cup-final-2004"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2008-01-12-manchester-united-newcastle",
+    "club": "manchester-united",
+    "moment": {
+      "id": "2008-01-12-manchester-united-newcastle",
+      "page": true,
+      "date": {
+        "value": "2008-01-12",
+        "status": "cross-checked",
+        "sources": ["sky-newcastle-2008", "wikipedia-mu-0708"]
+      },
+      "title": "Manchester United 6–0 Newcastle United",
+      "competition": "Premier League",
+      "venue": "Old Trafford",
+      "videos": [
+        {
+          "youtubeId": "k_1zhVm2FKc",
+          "label": "Hat-trick",
+          "title": "Classics | Goals Galore as Ronaldo hat-trick sinks Newcastle | Manchester United v Newcastle (07/08)",
+          "channel": "Manchester United",
+          "channelUrl": "https://www.youtube.com/@manutd",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goals",
+          "fact": {
+            "value": "Hat-trick",
+            "status": "cross-checked",
+            "sources": ["sky-newcastle-2008", "wikipedia-mu-0708"]
+          }
+        },
+        {
+          "label": "Minutes",
+          "fact": {
+            "value": "49', 70', 88'",
+            "status": "single",
+            "sources": ["wikipedia-mu-0708"]
+          }
+        },
+        {
+          "label": "Milestone",
+          "fact": {
+            "value": "His first hat-trick in England",
+            "status": "single",
+            "sources": ["sky-newcastle-2008"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "6–0",
+            "status": "cross-checked",
+            "sources": ["sky-newcastle-2008", "wikipedia-mu-0708"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2008-05-21-manchester-united-chelsea",
+    "club": "manchester-united",
+    "moment": {
+      "id": "2008-05-21-manchester-united-chelsea",
+      "page": true,
+      "date": {
+        "value": "2008-05-21",
+        "status": "single",
+        "sources": ["wikipedia-ucl-final-2008", "wikipedia-mu-0708"]
+      },
+      "title": "Manchester United 1–1 Chelsea, won on penalties",
+      "competition": "UEFA Champions League final",
+      "venue": "Luzhniki Stadium, Moscow",
+      "videos": [
+        {
+          "youtubeId": "m47Wd-U4Br8",
+          "label": "Header",
+          "title": "50 Great UCL Moments: Ronaldo's Beautiful Header vs. Chelsea in 2008 UCL Final | CBS Sports Golazo",
+          "channel": "CBS Sports Golazo",
+          "channelUrl": "https://www.youtube.com/@cbssportsgolazo",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goal",
+          "fact": {
+            "value": "Scored in the final",
+            "status": "cross-checked",
+            "sources": ["uefa-third-final", "wikipedia-ucl-final-2008"]
+          }
+        },
+        {
+          "label": "How",
+          "fact": {
+            "value": "A header from a Wes Brown cross",
+            "status": "single",
+            "sources": ["wikipedia-ucl-final-2008"]
+          }
+        },
+        {
+          "label": "Goal minute",
+          "fact": {
+            "value": "Sources disagree",
+            "status": "ongoing",
+            "sources": ["wikipedia-ucl-final-2008", "wikipedia-mu-0708"],
+            "note": "Two pages of the same encyclopedia give different minutes.",
+            "claims": [
+              {
+                "value": "26'",
+                "sources": ["wikipedia-ucl-final-2008"]
+              },
+              {
+                "value": "25'",
+                "sources": ["wikipedia-mu-0708"]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Shoot-out",
+          "fact": {
+            "value": "Missed his kick; United won the shoot-out",
+            "status": "cross-checked",
+            "sources": ["uefa-third-final", "wikipedia-ucl-final-2008"]
+          }
+        },
+        {
+          "label": "Title",
+          "fact": {
+            "value": "His first Champions League title",
+            "status": "single",
+            "sources": ["uefa-five-titles"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2009-04-15-porto-manchester-united",
+    "club": "manchester-united",
+    "moment": {
+      "id": "2009-04-15-porto-manchester-united",
+      "page": true,
+      "date": {
+        "value": "2009-04-15",
+        "status": "single",
+        "sources": ["wikipedia-mu-0809"]
+      },
+      "title": "Porto 0–1 Manchester United",
+      "competition": "UEFA Champions League quarter-final, second leg",
+      "venue": "Estádio do Dragão, Porto",
+      "videos": [
+        {
+          "youtubeId": "7H56QszsqsI",
+          "label": "Goal",
+          "title": "50 Great UCL Moments: Ronaldo's Insane Strike Against Porto in 2009 | CBS Sports Golazo",
+          "channel": "CBS Sports Golazo",
+          "channelUrl": "https://www.youtube.com/@cbssportsgolazo",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goal",
+          "fact": {
+            "value": "Sixth minute",
+            "status": "cross-checked",
+            "sources": ["afp-porto-2009", "wikipedia-mu-0809"]
+          }
+        },
+        {
+          "label": "Strike",
+          "fact": {
+            "value": "From about 35 metres into the top corner",
+            "status": "single",
+            "sources": ["afp-porto-2009"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "0–1, United through 3–2 on aggregate",
+            "status": "cross-checked",
+            "sources": ["afp-porto-2009", "wikipedia-mu-0809"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2009-05-05-arsenal-manchester-united",
+    "club": "manchester-united",
+    "moment": {
+      "id": "2009-05-05-arsenal-manchester-united",
+      "page": true,
+      "date": {
+        "value": "2009-05-05",
+        "status": "cross-checked",
+        "sources": ["sky-arsenal-2009", "wikipedia-mu-0809"]
+      },
+      "title": "Arsenal 1–3 Manchester United",
+      "competition": "UEFA Champions League semi-final, second leg",
+      "venue": "Emirates Stadium",
+      "videos": [
+        {
+          "youtubeId": "wN4LReYiG6o",
+          "label": "Free-kick",
+          "title": "Cristiano Ronaldo Free Kick Man UTD vs Arsenal 05 05 2009 HD",
+          "channel": "Jake Brereton",
+          "channelUrl": "https://www.youtube.com/@jakebrereton1977",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goals",
+          "fact": {
+            "value": "Two goals",
+            "status": "cross-checked",
+            "sources": ["sky-arsenal-2009", "wikipedia-mu-0809"]
+          }
+        },
+        {
+          "label": "Minutes",
+          "fact": {
+            "value": "11' and 61'",
+            "status": "single",
+            "sources": ["wikipedia-mu-0809"]
+          }
+        },
+        {
+          "label": "First goal",
+          "fact": {
+            "value": "A free-kick from distance",
+            "status": "single",
+            "sources": ["sky-arsenal-2009"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "1–3, United through 4–1 on aggregate",
+            "status": "cross-checked",
+            "sources": ["sky-arsenal-2009", "wikipedia-mu-0809"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2021-09-11-manchester-united-newcastle",
+    "club": "manchester-united",
+    "moment": {
+      "id": "2021-09-11-manchester-united-newcastle",
+      "page": true,
+      "date": {
+        "value": "2021-09-11",
+        "status": "cross-checked",
+        "sources": ["espn-newcastle-2021", "wikipedia-mu-2122"]
+      },
+      "title": "Manchester United 4–1 Newcastle United",
+      "competition": "Premier League",
+      "venue": "Old Trafford",
+      "videos": [
+        {
+          "youtubeId": "Ahnby2vUlxM",
+          "label": "Both goals",
+          "title": "Cristiano Ronaldo RETURNS! 🏟️🐐 | Man Utd 4-1 Newcastle",
+          "channel": "Manchester United",
+          "channelUrl": "https://www.youtube.com/@manutd",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goals",
+          "fact": {
+            "value": "Two goals, 45+2' and 62'",
+            "status": "cross-checked",
+            "sources": ["espn-newcastle-2021", "wikipedia-mu-2122"]
+          }
+        },
+        {
+          "label": "Milestone",
+          "fact": {
+            "value": "Scored twice on his return to Manchester United",
+            "status": "single",
+            "sources": ["espn-newcastle-2021"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "4–1",
+            "status": "cross-checked",
+            "sources": ["espn-newcastle-2021", "wikipedia-mu-2122"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2022-03-12-manchester-united-tottenham",
+    "club": "manchester-united",
+    "moment": {
+      "id": "2022-03-12-manchester-united-tottenham",
+      "page": true,
+      "date": {
+        "value": "2022-03-12",
+        "status": "cross-checked",
+        "sources": ["mufc-spurs-report", "wikipedia-mu-2122"]
+      },
+      "title": "Manchester United 3–2 Tottenham Hotspur",
+      "competition": "Premier League",
+      "venue": "Old Trafford",
+      "videos": [
+        {
+          "youtubeId": "AmHsd9NG_fs",
+          "label": "Hat-trick",
+          "title": "Ronaldo hat-trick seals vital win! | Manchester United 3-2 Tottenham | Highlights | Premier League",
+          "channel": "Manchester United",
+          "channelUrl": "https://www.youtube.com/@manutd",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goals",
+          "fact": {
+            "value": "Hat-trick",
+            "status": "cross-checked",
+            "sources": ["sky-tottenham-2022", "wikipedia-mu-2122"]
+          }
+        },
+        {
+          "label": "Minutes",
+          "fact": {
+            "value": "12', 38', 81'",
+            "status": "single",
+            "sources": ["wikipedia-mu-2122"]
+          }
+        },
+        {
+          "label": "Milestone",
+          "fact": {
+            "value": "His first hat-trick since returning to the club",
+            "status": "single",
+            "sources": ["sky-tottenham-2022"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "3–2",
+            "status": "cross-checked",
+            "sources": ["sky-tottenham-2022", "mufc-spurs-report", "wikipedia-mu-2122"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2009-08-29-real-madrid-deportivo",
+    "club": "real-madrid",
+    "moment": {
+      "id": "2009-08-29-real-madrid-deportivo",
+      "page": true,
+      "date": {
+        "value": "2009-08-29",
+        "status": "cross-checked",
+        "sources": ["uefa-first-madrid-goal", "espn-deportivo-2009", "wikipedia-rm-0910"]
+      },
+      "title": "Real Madrid 3–2 Deportivo La Coruña",
+      "competition": "La Liga",
+      "venue": "Santiago Bernabéu",
+      "videos": [
+        {
+          "youtubeId": "0h24SqApTpY",
+          "label": "Goal",
+          "title": "Cristiano Ronaldo's First Goal for Real Madrid! | #Ronaldo #cr7 #RealMadrid #FootballHistory #shorts",
+          "channel": "UR • Cristiano edits ",
+          "channelUrl": "https://www.youtube.com/@Ronaldoedits7g",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Milestone",
+          "fact": {
+            "value": "His first goal for Real Madrid",
+            "status": "single",
+            "sources": ["uefa-first-madrid-goal"]
+          }
+        },
+        {
+          "label": "Goal",
+          "fact": {
+            "value": "A penalty",
+            "status": "cross-checked",
+            "sources": ["uefa-first-madrid-goal", "espn-deportivo-2009", "wikipedia-rm-0910"]
+          }
+        },
+        {
+          "label": "Goal minute",
+          "fact": {
+            "value": "Sources disagree",
+            "status": "ongoing",
+            "sources": ["uefa-first-madrid-goal", "espn-deportivo-2009", "wikipedia-rm-0910"],
+            "note": "Three sources record three different minutes.",
+            "claims": [
+              {
+                "value": "48'",
+                "sources": ["uefa-first-madrid-goal"]
+              },
+              {
+                "value": "35'",
+                "sources": ["espn-deportivo-2009"]
+              },
+              {
+                "value": "34'",
+                "sources": ["wikipedia-rm-0910"]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "3–2",
+            "status": "cross-checked",
+            "sources": ["espn-deportivo-2009", "wikipedia-rm-0910"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2011-04-20-barcelona-real-madrid",
+    "club": "real-madrid",
+    "moment": {
+      "id": "2011-04-20-barcelona-real-madrid",
+      "page": true,
+      "date": {
+        "value": "2011-04-20",
+        "status": "single",
+        "sources": ["wikipedia-copa-final-2011"]
+      },
+      "title": "Barcelona 0–1 Real Madrid (after extra time)",
+      "competition": "Copa del Rey final",
+      "venue": "Mestalla, Valencia",
+      "videos": [
+        {
+          "youtubeId": "e-Wnj-brmNA",
+          "label": "Header",
+          "title": "Final Copa del Rey 2011 gol de Cristiano Ronaldo HD",
+          "channel": "Eduardo Martínez Nicolás",
+          "channelUrl": "https://www.youtube.com/@edumn1",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goal",
+          "fact": {
+            "value": "A header in extra time, the only goal",
+            "status": "cross-checked",
+            "sources": ["uefa-copa-final-2011", "wikipedia-copa-final-2011"]
+          }
+        },
+        {
+          "label": "Minute",
+          "fact": {
+            "value": "103'",
+            "status": "single",
+            "sources": ["wikipedia-copa-final-2011"]
+          }
+        },
+        {
+          "label": "Trophy",
+          "fact": {
+            "value": "Real Madrid's first Copa del Rey since 1993",
+            "status": "single",
+            "sources": ["uefa-copa-final-2011"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "0–1 after extra time",
+            "status": "cross-checked",
+            "sources": ["uefa-copa-final-2011", "wikipedia-copa-final-2011"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2012-04-21-barcelona-real-madrid",
+    "club": "real-madrid",
+    "moment": {
+      "id": "2012-04-21-barcelona-real-madrid",
+      "page": true,
+      "date": {
+        "value": "2012-04-21",
+        "status": "single",
+        "sources": ["rte-clasico-2012"]
+      },
+      "title": "Barcelona 1–2 Real Madrid",
+      "competition": "La Liga",
+      "venue": "Camp Nou",
+      "videos": [
+        {
+          "youtubeId": "im1PAjGSRlc",
+          "label": "Winning goal",
+          "title": "RONALDO HUMILIATE BARCELONA| The day Ronaldo did the first Calma calma celebration",
+          "channel": "W.B.F.C",
+          "channelUrl": "https://www.youtube.com/@W.B.F.C",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goal",
+          "fact": {
+            "value": "The winner, 73rd minute",
+            "status": "single",
+            "sources": ["rte-clasico-2012"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "1–2",
+            "status": "single",
+            "sources": ["rte-clasico-2012"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2014-05-24-real-madrid-atletico-madrid",
+    "club": "real-madrid",
+    "moment": {
+      "id": "2014-05-24-real-madrid-atletico-madrid",
+      "page": true,
+      "date": {
+        "value": "2014-05-24",
+        "status": "single",
+        "sources": ["wikipedia-ucl-final-2014"]
+      },
+      "title": "Real Madrid 4–1 Atlético Madrid (after extra time)",
+      "competition": "UEFA Champions League final",
+      "venue": "Estádio da Luz, Lisbon",
+      "videos": [
+        {
+          "youtubeId": "1561oKABYh4",
+          "label": "Penalty",
+          "title": "Cristiano Ronaldo Penalty Kick - Real Madrid 4 x 1 Atletico Madrid - 24/05/2014",
+          "channel": "MustachePlayer",
+          "channelUrl": "https://www.youtube.com/@MustachePlayer",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goal",
+          "fact": {
+            "value": "A late penalty",
+            "status": "single",
+            "sources": ["uefa-third-final"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "4–1 after extra time",
+            "status": "cross-checked",
+            "sources": ["uefa-third-final", "wikipedia-ucl-final-2014"]
+          }
+        },
+        {
+          "label": "Title",
+          "fact": {
+            "value": "Champions League winner, 2013–14",
+            "status": "single",
+            "sources": ["uefa-five-titles"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2015-12-08-real-madrid-malmo",
+    "club": "real-madrid",
+    "moment": {
+      "id": "2015-12-08-real-madrid-malmo",
+      "page": true,
+      "date": {
+        "value": "2015-12-08",
+        "status": "cross-checked",
+        "sources": ["uefa-malmo-2015", "wikipedia-rm-1516"]
+      },
+      "title": "Real Madrid 8–0 Malmö FF",
+      "competition": "UEFA Champions League, group stage",
+      "venue": "Santiago Bernabéu",
+      "videos": [
+        {
+          "youtubeId": "E8NRxxSovo8",
+          "label": "Four goals",
+          "title": "Real Madrid vs Malmo 8-0 all goals and highlights 08.12.15 HD",
+          "channel": "BAT TV",
+          "channelUrl": "https://www.youtube.com/@battv2628",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goals",
+          "fact": {
+            "value": "Four goals",
+            "status": "cross-checked",
+            "sources": ["uefa-malmo-2015", "wikipedia-rm-1516"]
+          }
+        },
+        {
+          "label": "Minutes",
+          "fact": {
+            "value": "39', 47', 50', 59'",
+            "status": "single",
+            "sources": ["wikipedia-rm-1516"]
+          }
+        },
+        {
+          "label": "Record",
+          "fact": {
+            "value": "The first player to reach double figures in a Champions League group stage (11 goals)",
+            "status": "single",
+            "sources": ["uefa-malmo-2015"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "8–0",
+            "status": "cross-checked",
+            "sources": ["uefa-malmo-2015", "wikipedia-rm-1516"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2016-04-12-real-madrid-wolfsburg",
+    "club": "real-madrid",
+    "moment": {
+      "id": "2016-04-12-real-madrid-wolfsburg",
+      "page": true,
+      "date": {
+        "value": "2016-04-12",
+        "status": "cross-checked",
+        "sources": ["espn-wolfsburg-2016", "laliga-wolfsburg-2016", "wikipedia-rm-1516"]
+      },
+      "title": "Real Madrid 3–0 VfL Wolfsburg",
+      "competition": "UEFA Champions League quarter-final, second leg",
+      "venue": "Santiago Bernabéu",
+      "videos": [
+        {
+          "youtubeId": "EFEcZBvKlY0",
+          "label": "Hat-trick",
+          "title": "Ronaldo's EPIC Hat-Trick vs. Wolfsburg (2016) | Real Madrid UCL Highlight",
+          "channel": "Goal Stream",
+          "channelUrl": "https://www.youtube.com/@GoalStream-7",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goals",
+          "fact": {
+            "value": "Hat-trick",
+            "status": "cross-checked",
+            "sources": ["espn-wolfsburg-2016", "laliga-wolfsburg-2016", "wikipedia-rm-1516"]
+          }
+        },
+        {
+          "label": "Minutes",
+          "fact": {
+            "value": "15', 17', 77'",
+            "status": "cross-checked",
+            "sources": ["espn-wolfsburg-2016", "wikipedia-rm-1516"],
+            "note": "ESPN's report text places the first goal in the 16th minute."
+          }
+        },
+        {
+          "label": "Third goal",
+          "fact": {
+            "value": "A free-kick through the wall",
+            "status": "cross-checked",
+            "sources": ["espn-wolfsburg-2016", "laliga-wolfsburg-2016"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "3–0, Real Madrid through 3–2 on aggregate",
+            "status": "cross-checked",
+            "sources": ["espn-wolfsburg-2016", "laliga-wolfsburg-2016", "wikipedia-rm-1516"]
+          }
+        },
+        {
+          "label": "Milestone",
+          "fact": {
+            "value": "His fifth Champions League hat-trick",
+            "status": "single",
+            "sources": ["espn-wolfsburg-2016"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2017-06-03-juventus-real-madrid",
+    "club": "real-madrid",
+    "moment": {
+      "id": "2017-06-03-juventus-real-madrid",
+      "page": true,
+      "date": {
+        "value": "2017-06-03",
+        "status": "single",
+        "sources": ["wikipedia-rm-1617"]
+      },
+      "title": "Juventus 1–4 Real Madrid",
+      "competition": "UEFA Champions League final",
+      "venue": "National Stadium of Wales, Cardiff",
+      "videos": [
+        {
+          "youtubeId": "9BdwQC6fKKU",
+          "label": "Highlights",
+          "title": "Real Madrid's Dominance: UCL Final 2017 Clash Against Juventus 4-1 | Extended Highlights & Goals 🔥",
+          "channel": "GoalGlory Classics",
+          "channelUrl": "https://www.youtube.com/@GoalGloryClassics",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goals",
+          "fact": {
+            "value": "Two goals",
+            "status": "cross-checked",
+            "sources": ["uefa-cardiff", "wikipedia-rm-1617"]
+          }
+        },
+        {
+          "label": "First goal",
+          "fact": {
+            "value": "20th minute",
+            "status": "cross-checked",
+            "sources": ["uefa-cardiff", "wikipedia-rm-1617"]
+          }
+        },
+        {
+          "label": "Minutes",
+          "fact": {
+            "value": "20' and 64'",
+            "status": "single",
+            "sources": ["wikipedia-rm-1617"]
+          }
+        },
+        {
+          "label": "Record",
+          "fact": {
+            "value": "First player to score in three Champions League finals",
+            "status": "single",
+            "sources": ["uefa-third-final"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "slug": "2018-04-03-juventus-real-madrid",
+    "club": "real-madrid",
+    "moment": {
+      "id": "2018-04-03-juventus-real-madrid",
+      "page": true,
+      "date": {
+        "value": "2018-04-03",
+        "status": "cross-checked",
+        "sources": ["uefa-juventus-2018", "wikipedia-rm-1718"]
+      },
+      "title": "Juventus 0–3 Real Madrid",
+      "competition": "UEFA Champions League quarter-final, first leg",
+      "venue": "Allianz Stadium, Turin",
+      "videos": [
+        {
+          "youtubeId": "T2EcMiEywE8",
+          "label": "Overhead kick",
+          "title": "50 Great UCL Moments: Ronaldo's 2018 Bicycle Kick | Real Madrid vs. Juventus | CBS Sports Golazo",
+          "channel": "CBS Sports Golazo",
+          "channelUrl": "https://www.youtube.com/@cbssportsgolazo",
+          "checked": "2026-11-17"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Goals",
+          "fact": {
+            "value": "Two goals",
+            "status": "cross-checked",
+            "sources": ["uefa-juventus-2018", "si-juventus-2018", "wikipedia-rm-1718"]
+          }
+        },
+        {
+          "label": "Second goal",
+          "fact": {
+            "value": "An overhead kick, just after the hour",
+            "status": "cross-checked",
+            "sources": ["uefa-juventus-2018", "si-juventus-2018"],
+            "note": "Sports Illustrated calls it a bicycle kick."
+          }
+        },
+        {
+          "label": "Minutes",
+          "fact": {
+            "value": "3' and 64'",
+            "status": "single",
+            "sources": ["wikipedia-rm-1718"]
+          }
+        },
+        {
+          "label": "Result",
+          "fact": {
+            "value": "0–3",
+            "status": "cross-checked",
+            "sources": ["uefa-juventus-2018", "si-juventus-2018", "wikipedia-rm-1718"]
+          }
+        }
+      ]
+    }
+  }
+]

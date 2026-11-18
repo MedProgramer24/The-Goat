@@ -14,7 +14,12 @@ import {
   proximity,
   railZ,
 } from "@/components/world/layout";
-import { parseLocation, sameLocation } from "@/components/world/location";
+import { parseLocation as parseWith, sameLocation } from "@/components/world/location";
+import { allMatchPages } from "@/content/match-archive";
+
+// The same slug → club map the world layout sends to the client.
+const matchClub = Object.fromEntries(allMatchPages.map((m) => [m.slug, m.club]));
+const parseLocation = (pathname: string) => parseWith(pathname, matchClub);
 import { clubs } from "@/content/placeholder";
 
 describe("tunnel rail", () => {

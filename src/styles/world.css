@@ -1320,3 +1320,148 @@ html.js body:has(.world-root[data-mode="world"]) {
 [data-mode="world"] .goal-videos .goal-player-inline {
   display: none;
 }
+
+/* The complete match archive (match wall panel, below the featured tickets). */
+.archive {
+  margin-block-start: 20px;
+  padding-block-start: 8px;
+  border-block-start: 2px solid var(--seam-strong);
+}
+.archive-filter {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px 12px;
+  margin-block: 12px;
+}
+.archive-filter[hidden] {
+  display: none;
+}
+.archive-filter select {
+  min-block-size: 44px;
+  padding-inline: 10px;
+  border: 1px solid var(--seam-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--floodlight);
+  font: inherit;
+}
+.archive-filter option {
+  background: #1b1d21;
+  color: #f2f2ef;
+}
+.archive-shown {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--chalk);
+  font-size: 13px;
+}
+.archive-shown:empty {
+  display: none;
+}
+.archive-season {
+  border-block-end: 1px solid var(--seam);
+}
+.archive-season[hidden] {
+  display: none;
+}
+.archive-season summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-block-size: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+}
+.archive-season-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  text-transform: uppercase;
+}
+.archive-season-count {
+  color: var(--chalk);
+  font-family: var(--font-data);
+  font-size: 12px;
+}
+.archive-season-note {
+  margin-block: 0 8px;
+  font-size: 13px;
+}
+.archive-list {
+  display: grid;
+  gap: 2px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.archive-list li[hidden] {
+  display: none;
+}
+.archive-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  align-items: baseline;
+  min-block-size: 44px;
+  padding: 8px 10px;
+  border-inline-start: 3px solid transparent;
+  color: var(--floodlight);
+  text-decoration: none;
+}
+.archive-row:hover,
+.archive-row:focus-visible {
+  background: rgb(255 255 255 / 0.06);
+}
+.archive-row[data-featured] {
+  border-inline-start-color: var(--brass);
+}
+.archive-row[aria-current] {
+  outline: 2px solid var(--sodium);
+  outline-offset: -2px;
+}
+.archive-date {
+  grid-row: span 3;
+  min-inline-size: 7.5em;
+  color: var(--chalk);
+  font-family: var(--font-data);
+  font-size: 12px;
+}
+.archive-title {
+  font-weight: 700;
+}
+.archive-meta {
+  color: var(--chalk);
+  font-size: 13px;
+}
+/* Status in words, with an icon whose shape matches the evidence badges elsewhere:
+   ring = cross-checked, half-filled = single source, dashed ring = research ongoing. */
+.archive-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.archive-status::before {
+  content: "";
+  flex: none;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sodium);
+}
+.archive-status[data-status="single"]::before {
+  border-color: var(--chalk);
+  background: linear-gradient(to right, var(--chalk) 50%, transparent 50%);
+}
+.archive-status[data-status="ongoing"]::before {
+  border: 1.5px dashed var(--chalk);
+}
+[dir="rtl"] .archive-status[data-status="single"]::before {
+  background: linear-gradient(to left, var(--chalk) 50%, transparent 50%);
+}
+.goal-none {
+  margin-block-start: 12px;
+}
