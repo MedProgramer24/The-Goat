@@ -1056,3 +1056,35 @@ function ribbonBoard(
   g.shadowBlur = 0;
   return toTexture(c);
 }
+
+/** White leather upholstery with buttoned (capitonné) tufting, for the Hall's benches. */
+export function whiteLeatherTexture(): THREE.CanvasTexture {
+  const [c, g] = canvas(128, 128);
+  noiseFill(g, 128, 128, [240, 238, 232], 8, 163);
+  g.strokeStyle = "rgba(150,140,120,0.35)";
+  g.lineWidth = 1.5;
+  for (const [x, y] of [
+    [0, 64],
+    [64, 0],
+    [64, 128],
+    [128, 64],
+  ]) {
+    g.beginPath();
+    g.moveTo(64, 64);
+    g.lineTo(x, y);
+    g.stroke();
+  }
+  g.fillStyle = "rgba(120,100,70,0.55)";
+  for (const [x, y] of [
+    [64, 64],
+    [0, 0],
+    [128, 0],
+    [0, 128],
+    [128, 128],
+  ]) {
+    g.beginPath();
+    g.arc(x, y, 3, 0, Math.PI * 2);
+    g.fill();
+  }
+  return toTexture(c, [1, 1]);
+}
