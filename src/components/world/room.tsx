@@ -14,7 +14,7 @@ import {
   type StationKind,
   type Vec3,
 } from "./layout";
-import { MATCH_SCREEN, UNITED_SCREEN } from "./anchors";
+import { MATCH_SCREEN, PORTUGAL_SCREEN, UNITED_SCREEN } from "./anchors";
 import { FACE_OF, faceAngle, type Face } from "./room-kit";
 import { buildSportingRoom } from "./room-sporting";
 import {
@@ -26,6 +26,7 @@ import {
   type HomeTheme,
 } from "./room-united";
 import { buildRealRoom } from "./room-real";
+import { buildPortugalRoom } from "./room-portugal";
 import { world } from "./store";
 import {
   boardTexture,
@@ -50,6 +51,8 @@ export type RoomLabels = {
   matchIdle?: BoardText;
   matchOpen?: Record<string, BoardText>;
   exit: string;
+  /** The honours vitrine's plate (Portugal). */
+  honours?: string;
   /** Real Madrid's title niches: [season, status line] for each, from the sourced record. */
   niches?: [string, string][];
 };
@@ -251,9 +254,11 @@ type Display = {
   px?: [number, number];
   housing?: string;
 };
+/** Every room shows the six common stations; only Portugal has the honours vitrine. */
+type Displays = Record<Exclude<StationKind, "honours">, Display> & { honours?: Display };
 
 /** The original displays, kept for Manchester United until its own redesign stage. */
-const LEGACY_DISPLAYS: Record<StationKind, Display> = {
+const LEGACY_DISPLAYS: Displays = {
   chapter: { style: "paper", size: [2.2, 1.24] },
   seasons: { style: "chalk", size: [1.6, 0.9] },
   stats: { style: "led", size: [1.5, 0.84], housing: "#15171a" },
@@ -263,7 +268,7 @@ const LEGACY_DISPLAYS: Record<StationKind, Display> = {
 };
 
 /** Sporting CP's period displays (docs/m2/08 §4); their frames and cases are room geometry. */
-const SPORTING_DISPLAYS: Record<StationKind, Display> = {
+const SPORTING_DISPLAYS: Displays = {
   chapter: { style: "paper", size: [2.2, 1.24] },
   seasons: { style: "chalk", size: [1.6, 0.9] },
   stats: { style: "flip", size: [1.5, 0.84] },
@@ -273,7 +278,7 @@ const SPORTING_DISPLAYS: Record<StationKind, Display> = {
 };
 
 /** Manchester United's displays (docs/m2/08 §5): timber and brass, gold leaf, red baize, a flat screen. */
-const UNITED_DISPLAYS: Record<StationKind, Display> = {
+const UNITED_DISPLAYS: Displays = {
   chapter: { style: "timber", size: [2.2, 1.24] },
   seasons: { style: "timber", size: [1, 1] },
   stats: { style: "honours", size: [1.4, 1.1], px: [1024, 800] },
@@ -283,7 +288,7 @@ const UNITED_DISPLAYS: Record<StationKind, Display> = {
 };
 
 /** Real Madrid's displays (docs/m2/09 §1): marble and gold, an LED ribbon, backlit glass, stone. */
-const REAL_DISPLAYS: Record<StationKind, Display> = {
+const REAL_DISPLAYS: Displays = {
   chapter: { style: "marble", size: [2.2, 1.24] },
   seasons: { style: "marble", size: [1, 1] },
   stats: { style: "ribbon", size: [3.4, 0.5], px: [2048, 300] },
@@ -293,7 +298,7 @@ const REAL_DISPLAYS: Record<StationKind, Display> = {
 };
 
 /** Juventus's displays: the Home Room's, in blackened steel, black felt and brass. */
-const JUVE_DISPLAYS: Record<StationKind, Display> = {
+const JUVE_DISPLAYS: Displays = {
   chapter: { style: "steel", size: [2.2, 1.24] },
   seasons: { style: "steel", size: [1, 1] },
   stats: { style: "steel", size: [1.4, 1.1], px: [1024, 800] },
@@ -303,7 +308,7 @@ const JUVE_DISPLAYS: Record<StationKind, Display> = {
 };
 
 /** Al Nassr's displays: the Home Room's, in navy timber, brass and deep blue felt. */
-const NASSR_DISPLAYS: Record<StationKind, Display> = {
+const NASSR_DISPLAYS: Displays = {
   chapter: { style: "timber", size: [2.2, 1.24] },
   seasons: { style: "timber", size: [1, 1] },
   stats: { style: "honours", size: [1.4, 1.1], px: [1024, 800] },
@@ -313,22 +318,18 @@ const NASSR_DISPLAYS: Record<StationKind, Display> = {
 };
 
 /** One board per station, with its texture(s) drawn from the room labels. */
-function roomBoards(
-  spec: RoomSpec,
-  labels: RoomLabels,
-  displays: Record<StationKind, Display>,
-): BoardSpec[] {
+function roomBoards(spec: RoomSpec, labels: RoomLabels, displays: Displays): BoardSpec[] {
   const out: BoardSpec[] = [];
   const tex = (id: StationKind, b: BoardText) => {
-    const d = displays[id];
+    const d = displays[id]!;
     return boardTexture(d.style, b.title, b.lines, b.footer, d.px?.[0] ?? 1024, d.px?.[1] ?? 576);
   };
   const board = (id: StationKind, textures: THREE.CanvasTexture[], pick?: () => number) =>
     out.push({
       id,
-      style: displays[id].style,
-      size: displays[id].size,
-      housing: displays[id].housing,
+      style: displays[id]!.style,
+      size: displays[id]!.size,
+      housing: displays[id]!.housing,
       textures,
       pick,
     });
@@ -358,6 +359,8 @@ function roomBoards(
     );
   }
   board("exit", [tex("exit", { title: labels.exit, lines: [] })]);
+  if (has("honours") && labels.honours && displays.honours)
+    board("honours", [tex("honours", { title: labels.honours, lines: [] })]);
   return out;
 }
 
@@ -437,6 +440,7 @@ function Tickets({
   handlers,
   pins = false,
   pinColor = "#b8322a",
+  scale = 1,
 }: {
   wall: NonNullable<RoomLabels["matchWall"]>;
   pos: Vec3;
@@ -444,12 +448,14 @@ function Tickets({
   handlers: RoomHandlers;
   pins?: boolean;
   pinColor?: string;
+  /** Smaller tickets for a narrower board (Portugal's niche). */
+  scale?: number;
 }) {
   const cols = wall.tickets.length > 6 ? 4 : 3;
-  const spacing = cols === 4 ? 0.4 : 0.5;
-  const tw = cols === 4 ? 0.38 : 0.44;
+  const spacing = (cols === 4 ? 0.4 : 0.5) * scale;
+  const tw = (cols === 4 ? 0.38 : 0.44) * scale;
   const tx = (i: number) => (-(cols - 1) / 2 + (i % cols)) * spacing;
-  const ty = (i: number) => 0.12 - Math.floor(i / cols) * 0.32;
+  const ty = (i: number) => (0.12 - Math.floor(i / cols) * 0.32) * scale;
   const tex = useMemo(() => wall.tickets.map((t) => ticketTexture(t.label, t.sub)), [wall]);
   useEffect(() => () => disposeAll(tex), [tex]);
   return (
@@ -477,8 +483,8 @@ function Tickets({
       ))}
       {pins &&
         wall.tickets.map((t, i) => (
-          <mesh key={`pin-${t.slug}`} position={[tx(i), ty(i) + 0.09, 0.03]}>
-            <sphereGeometry args={[0.018, 10, 8]} />
+          <mesh key={`pin-${t.slug}`} position={[tx(i), ty(i) + 0.09 * scale, 0.03]}>
+            <sphereGeometry args={[0.018 * scale, 10, 8]} />
             <meshBasicMaterial color={pinColor} />
           </mesh>
         ))}
@@ -494,13 +500,15 @@ function Stations({
   displays,
   pins,
   pinColor,
+  ticketScale,
 }: {
   spec: RoomSpec;
   labels: RoomLabels;
   handlers: RoomHandlers;
-  displays: Record<StationKind, Display>;
+  displays: Displays;
   pins: boolean;
   pinColor?: string;
+  ticketScale?: number;
 }) {
   const boards = useMemo(() => roomBoards(spec, labels, displays), [spec, labels, displays]);
   useEffect(() => () => disposeAll(boards.flatMap((b) => b.textures)), [boards]);
@@ -513,7 +521,7 @@ function Stations({
           key={b.id}
           spec={b}
           pos={station(b.id).anchor}
-          angle={faceAngle(FACE_OF[b.id], s)}
+          angle={station(b.id).angle ?? faceAngle(FACE_OF[b.id], s)}
           handlers={handlers}
           housing={b.housing}
         />
@@ -522,14 +530,17 @@ function Stations({
         <Tickets
           wall={labels.matchWall}
           pos={(() => {
-            const a = station("matches").anchor;
-            // Just in front of the board (the board faces +z on this wall).
-            return [a[0], a[1] - 0.05, a[2] + 0.01] as Vec3;
+            const st = station("matches");
+            const a = st.anchor;
+            // Just in front of the board, along its facing (+z on the vMinus wall).
+            const ang = st.angle ?? faceAngle("vMinus", s);
+            return [a[0] + Math.sin(ang) * 0.01, a[1] - 0.05, a[2] + Math.cos(ang) * 0.01] as Vec3;
           })()}
-          angle={faceAngle("vMinus", s)}
+          angle={station("matches").angle ?? faceAngle("vMinus", s)}
           handlers={handlers}
           pins={pins}
           pinColor={pinColor}
+          scale={ticketScale}
         />
       )}
     </>
@@ -676,7 +687,7 @@ function SingleChapterHomeRoom({
 }: {
   slug: string;
   theme: HomeTheme;
-  displays: Record<StationKind, Display>;
+  displays: Displays;
   labels: RoomLabels;
   handlers: RoomHandlers;
 }) {
@@ -702,6 +713,39 @@ function SingleChapterHomeRoom({
         displays={displays}
         pins
         pinColor="#c9a25a"
+      />
+    </group>
+  );
+}
+
+/** Portugal's displays: green lacquer and gold, green felt for the match wall, brass plates. */
+const PORTUGAL_DISPLAYS: Displays = {
+  chapter: { style: "lacquer", size: [1.3, 0.96], px: [1024, 756] },
+  seasons: { style: "lacquer", size: [1, 1] },
+  stats: { style: "lacquer", size: [1.18, 0.98], px: [1024, 850] },
+  matches: { style: "greenfelt", size: [1.35, 1.25], px: [1024, 948] },
+  match: { style: "screen", size: PORTUGAL_SCREEN },
+  exit: { style: "brass", size: [0.74, 0.26], px: [512, 180] },
+  honours: { style: "brass", size: [0.5, 0.16], px: [512, 164] },
+};
+
+/** Portugal, the Captain's Room (docs/m2/12). */
+function PortugalRoom({ labels, handlers }: { labels: RoomLabels; handlers: RoomHandlers }) {
+  const built = useMemo(() => buildPortugalRoom(), []);
+  useEffect(() => () => built.dispose(), [built]);
+  return (
+    <group>
+      {built.meshes.map((m, i) => (
+        <mesh key={i} geometry={m.geometry} material={m.material} />
+      ))}
+      <Stations
+        spec={ROOMS.portugal}
+        labels={labels}
+        handlers={handlers}
+        displays={PORTUGAL_DISPLAYS}
+        pins
+        pinColor="#c49b4c"
+        ticketScale={0.78}
       />
     </group>
   );
@@ -771,6 +815,7 @@ export default function Room({
         handlers={handlers}
       />
     );
+  if (slug === "portugal") return <PortugalRoom labels={labels} handlers={handlers} />;
   return <LegacyRoom slug={slug} labels={labels} handlers={handlers} />;
 }
 

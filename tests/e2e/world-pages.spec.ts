@@ -15,24 +15,26 @@ const PAGES = [
 ];
 
 test.describe("world panels (placeholder content)", () => {
-  test("the tunnel lists all five doors in career order", async ({ page }) => {
+  test("the tunnel lists all six doors in career order, Portugal last", async ({ page }) => {
     await page.goto("/en?3d=off");
     // The doors themselves (their records contain lists of their own).
     const doors = page
       .getByRole("navigation", { name: en.World.tunnel.doorsLabel })
       .locator(":scope > ol > li");
-    await expect(doors).toHaveCount(5);
+    await expect(doors).toHaveCount(6);
     await expect(doors.locator(".door-hotspot-name")).toHaveText([
       "Sporting CP",
       "Manchester United",
       "Real Madrid",
       "Juventus",
       "Al Nassr",
+      "Portugal",
     ]);
     // Built rooms are links; the others say so instead of linking anywhere (their record
     // sections hold source links, which are not door links).
     const links = doors.locator(":scope > a.door-hotspot-body");
-    await expect(links).toHaveCount(5);
+    await expect(links).toHaveCount(6);
+    expect(await links.nth(5).getAttribute("href")).toBe("/en/clubs/portugal");
     await expect(doors.locator(":scope > div.door-hotspot-body")).toHaveCount(0);
     expect(await links.nth(0).getAttribute("href")).toBe("/en/clubs/sporting-cp");
     expect(await links.nth(1).getAttribute("href")).toBe("/en/clubs/manchester-united");
@@ -89,7 +91,12 @@ test.describe("world panels (placeholder content)", () => {
     const stations = page
       .getByRole("list", { name: en.World.room.stationsLabel })
       .getByRole("link");
-    await expect(stations).toHaveText(Object.values(en.World.room.stations));
+    // Every station but the honours vitrine, which only Portugal's room has.
+    await expect(stations).toHaveText(
+      Object.entries(en.World.room.stations)
+        .filter(([id]) => id !== "honours")
+        .map(([, name]) => name),
+    );
     for (const id of ["chapter", "seasons", "stats", "matches", "match"]) {
       await expect(page.locator(`[data-station-panel="${id}"]`)).toBeVisible();
     }
@@ -258,6 +265,30 @@ test.describe("world panels (placeholder content)", () => {
     await expect(credits).toHaveCount(2);
     await expect(credits.nth(0)).toContainText("Match video, from 1:12");
     await expect(credits.nth(1)).toContainText("Match video, from 2:38");
+  });
+
+  test("Portugal: honours, 12 featured matches, all 96 scoring matches, friendlies labelled", async ({
+    page,
+  }) => {
+    await page.goto("/en/clubs/portugal?3d=off");
+    const honours = page.locator("[data-station-panel=honours]");
+    await expect(honours.locator(".moment")).toHaveCount(3);
+    await expect(honours).toContainText("UEFA EURO 2016");
+    await expect(honours).toContainText("UEFA Nations League 2025");
+    const wall = page.locator("[data-station-panel=matches]");
+    await expect(wall.locator(".ticket")).toHaveCount(12);
+    await expect(wall.locator("a.archive-row")).toHaveCount(96);
+    await expect(wall.locator("a.archive-row[data-featured]")).toHaveCount(12);
+    await expect(page.locator("[data-station-panel=stats]")).toContainText("Friendlies");
+    // A featured match without a verified video says so; it never shows an unchecked one.
+    await page.goto("/en/matches/2026-07-02-portugal-croatia?3d=off");
+    await expect(page.locator(".goal-credits li")).toHaveCount(0);
+    await expect(page.locator("[data-station-panel=match]")).toContainText(
+      "Goal 146, his last for Portugal",
+    );
+    // An archive match with a minute UEFA's two sources disagree on: both values shown.
+    await page.goto("/en/matches/2017-08-31-portugal-faroe-islands?3d=off");
+    await expect(page.locator("[data-station-panel=match]")).toContainText("64' or 65'");
   });
 
   test("unknown places and rooms not yet built return 404", async ({ request }) => {

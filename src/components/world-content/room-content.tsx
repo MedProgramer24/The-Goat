@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { ROOMS } from "@/components/world/layout";
 import { careerOf, matchPages, type Era, type Fact, type Moment, type Row } from "@/content/career";
 import { getAnyMatchPage } from "@/content/match-archive";
-import { getClub } from "@/content/placeholder";
+import { getClub, isNationalTeam } from "@/content/placeholder";
 import { Link } from "@/i18n/navigation";
 import { EraSwitch } from "./era-switch";
 import { FactView, formatWhen, refsFor, SourceList, type Refs } from "./evidence";
@@ -170,6 +170,10 @@ export async function RoomContent({ slug, match }: { slug: string; match: string
     pages.map((m) => m.date),
   );
   const matchRefs = current ? refsFor("match", momentFacts(current)) : null;
+  const honours = career.eras.flatMap((e) => e.honours ?? []);
+  const honoursRefs = refsFor("honours", honours.flatMap(momentFacts));
+  // The national team counts friendlies too (labelled apart); the clubs count competitive matches.
+  const scope = te(isNationalTeam(slug) ? "scopeNational" : "scope");
 
   return (
     <div
@@ -253,8 +257,18 @@ export async function RoomContent({ slug, match }: { slug: string; match: string
               ))}
             </div>
           ))}
-          <p className="site-note">{te("scope")}</p>
+          <p className="site-note">{scope}</p>
           <SourceList refs={chapterRefs} />
+        </Station>
+      )}
+
+      {kinds.includes("honours") && honours.length > 0 && (
+        <Station id="honours" title={t("stations.honours")} close={close}>
+          <p className="site-note">{te("honoursIntro")}</p>
+          {honours.map((m) => (
+            <MomentView key={m.id} m={m} refs={honoursRefs} />
+          ))}
+          <SourceList refs={honoursRefs} />
         </Station>
       )}
 
@@ -307,7 +321,7 @@ export async function RoomContent({ slug, match }: { slug: string; match: string
               />
             </div>
           ))}
-          <p className="site-note">{te("scope")}</p>
+          <p className="site-note">{scope}</p>
           <SourceList refs={statsRefs} />
         </Station>
       )}

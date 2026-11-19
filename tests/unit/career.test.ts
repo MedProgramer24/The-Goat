@@ -143,7 +143,27 @@ describe("career record", () => {
       "2017-06-03-juventus-real-madrid",
       "2018-04-03-juventus-real-madrid",
     ]);
+    // Portugal: 12 featured matches (docs/research/08 §5). Their goal videos come from a video
+    // batch the owner reviews first; until then they have none rather than an unverified one.
+    expect(wall("portugal")).toEqual([
+      "2004-06-12-portugal-greece",
+      "2004-06-30-portugal-netherlands",
+      "2013-09-06-portugal-northern-ireland",
+      "2013-11-19-portugal-sweden",
+      "2016-06-22-portugal-hungary",
+      "2016-07-06-portugal-wales",
+      "2018-06-15-portugal-spain",
+      "2019-06-05-portugal-switzerland",
+      "2021-09-01-portugal-republic-of-ireland",
+      "2022-11-24-portugal-ghana",
+      "2025-06-08-portugal-spain",
+      "2026-07-02-portugal-croatia",
+    ]);
     for (const m of scoring) {
+      if (m.club === "portugal") {
+        expect(m.moment.videos, m.slug).toBeUndefined();
+        continue;
+      }
       expect(m.moment.videos?.length, m.slug).toBeGreaterThan(0);
       for (const v of m.moment.videos!) {
         expect(v.youtubeId).toMatch(/^[\w-]{11}$/);

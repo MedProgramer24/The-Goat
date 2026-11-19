@@ -1,0 +1,2104 @@
+[
+  {
+    "slug": "2004-06-12-portugal-greece",
+    "season": "2004",
+    "date": "2004-06-12",
+    "competition": "UEFA Euro 2004",
+    "round": "Group stage",
+    "home": "Portugal",
+    "away": "Greece",
+    "score": "1–2",
+    "goals": [
+      {
+        "minute": "90+3",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-73736",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2004-06-30-portugal-netherlands",
+    "season": "2004",
+    "date": "2004-06-30",
+    "competition": "UEFA Euro 2004",
+    "round": "Semi-finals",
+    "home": "Portugal",
+    "away": "Netherlands",
+    "score": "2–1",
+    "goals": [
+      {
+        "minute": "26",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-79107",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2004-09-04-portugal-latvia",
+    "season": "2004",
+    "date": "2004-09-04",
+    "competition": "2006 FIFA World Cup qualification",
+    "home": "Latvia",
+    "away": "Portugal",
+    "score": "0–2",
+    "goals": [
+      {
+        "minute": "57",
+        "status": "ongoing",
+        "officialMinute": "58"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-75226",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2004-09-08-portugal-estonia",
+    "season": "2004",
+    "date": "2004-09-08",
+    "competition": "2006 FIFA World Cup qualification",
+    "home": "Portugal",
+    "away": "Estonia",
+    "score": "4–0",
+    "goals": [
+      {
+        "minute": "76",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-75228",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2004-10-13-portugal-russia",
+    "season": "2004",
+    "date": "2004-10-13",
+    "competition": "2006 FIFA World Cup qualification",
+    "home": "Portugal",
+    "away": "Russia",
+    "score": "7–1",
+    "goals": [
+      {
+        "minute": "39",
+        "status": "ongoing",
+        "officialMinute": "38"
+      },
+      {
+        "minute": "69",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-75234",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2004-11-17-portugal-luxembourg",
+    "season": "2004",
+    "date": "2004-11-17",
+    "competition": "2006 FIFA World Cup qualification",
+    "home": "Luxembourg",
+    "away": "Portugal",
+    "score": "0–5",
+    "goals": [
+      {
+        "minute": "28",
+        "status": "ongoing",
+        "officialMinute": "27"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-75237",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2005-06-04-portugal-slovakia",
+    "season": "2005",
+    "date": "2005-06-04",
+    "competition": "2006 FIFA World Cup qualification",
+    "home": "Portugal",
+    "away": "Slovakia",
+    "score": "2–0",
+    "goals": [
+      {
+        "minute": "42",
+        "freeKick": true,
+        "status": "ongoing",
+        "officialMinute": "41"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-75246",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2005-06-08-portugal-estonia",
+    "season": "2005",
+    "date": "2005-06-08",
+    "competition": "2006 FIFA World Cup qualification",
+    "home": "Estonia",
+    "away": "Portugal",
+    "score": "0–1",
+    "goals": [
+      {
+        "minute": "32",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-75248",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2006-03-01-portugal-saudi-arabia",
+    "season": "2006",
+    "date": "2006-03-01",
+    "competition": "Friendly",
+    "home": "Saudi Arabia",
+    "away": "Portugal",
+    "score": "0–3",
+    "goals": [
+      {
+        "minute": "30",
+        "status": "single"
+      },
+      {
+        "minute": "84",
+        "status": "ongoing",
+        "officialMinute": "86"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-84015",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2006-06-17-portugal-iran",
+    "season": "2006",
+    "date": "2006-06-17",
+    "competition": "2006 FIFA World Cup",
+    "round": "Group stage",
+    "home": "Portugal",
+    "away": "Iran",
+    "score": "2–0",
+    "goals": [
+      {
+        "minute": "80",
+        "penalty": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-82380",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2006-10-07-portugal-azerbaijan",
+    "season": "2006",
+    "date": "2006-10-07",
+    "competition": "UEFA Euro 2008 qualifying",
+    "home": "Portugal",
+    "away": "Azerbaijan",
+    "score": "3–0",
+    "goals": [
+      {
+        "minute": "24",
+        "status": "single"
+      },
+      {
+        "minute": "63",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-83760",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2006-11-15-portugal-kazakhstan",
+    "season": "2006",
+    "date": "2006-11-15",
+    "competition": "UEFA Euro 2008 qualifying",
+    "home": "Portugal",
+    "away": "Kazakhstan",
+    "score": "3–0",
+    "goals": [
+      {
+        "minute": "30",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-83766",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2007-03-24-portugal-belgium",
+    "season": "2007",
+    "date": "2007-03-24",
+    "competition": "UEFA Euro 2008 qualifying",
+    "home": "Portugal",
+    "away": "Belgium",
+    "score": "4–0",
+    "goals": [
+      {
+        "minute": "55",
+        "status": "single"
+      },
+      {
+        "minute": "75",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-83769",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2007-08-22-portugal-armenia",
+    "season": "2007",
+    "date": "2007-08-22",
+    "competition": "UEFA Euro 2008 qualifying",
+    "home": "Armenia",
+    "away": "Portugal",
+    "score": "1–1",
+    "goals": [
+      {
+        "minute": "37",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-83782",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2007-09-08-portugal-poland",
+    "season": "2007",
+    "date": "2007-09-08",
+    "competition": "UEFA Euro 2008 qualifying",
+    "home": "Portugal",
+    "away": "Poland",
+    "score": "2–2",
+    "goals": [
+      {
+        "minute": "73",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-83786",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2007-10-17-portugal-kazakhstan",
+    "season": "2007",
+    "date": "2007-10-17",
+    "competition": "UEFA Euro 2008 qualifying",
+    "home": "Kazakhstan",
+    "away": "Portugal",
+    "score": "1–2",
+    "goals": [
+      {
+        "minute": "90+1",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-83795",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2008-06-11-portugal-czech-republic",
+    "season": "2008",
+    "date": "2008-06-11",
+    "competition": "UEFA Euro 2008",
+    "round": "Group stage",
+    "home": "Czech Republic",
+    "away": "Portugal",
+    "score": "1–3",
+    "goals": [
+      {
+        "minute": "63",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-300691",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2009-02-11-portugal-finland",
+    "season": "2009",
+    "date": "2009-02-11",
+    "competition": "Friendly",
+    "home": "Portugal",
+    "away": "Finland",
+    "score": "1–0",
+    "goals": [
+      {
+        "minute": "78",
+        "penalty": true,
+        "status": "ongoing",
+        "officialMinute": "77"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2000016",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2010-06-21-portugal-north-korea",
+    "season": "2010",
+    "date": "2010-06-21",
+    "competition": "2010 FIFA World Cup",
+    "round": "Group stage",
+    "home": "Portugal",
+    "away": "Korea DPR",
+    "score": "7–0",
+    "goals": [
+      {
+        "minute": "87",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2001962",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2010-10-08-portugal-denmark",
+    "season": "2010",
+    "date": "2010-10-08",
+    "competition": "UEFA Euro 2012 qualifying",
+    "home": "Portugal",
+    "away": "Denmark",
+    "score": "3–1",
+    "goals": [
+      {
+        "minute": "85",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2002297",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2010-10-12-portugal-iceland",
+    "season": "2010",
+    "date": "2010-10-12",
+    "competition": "UEFA Euro 2012 qualifying",
+    "home": "Iceland",
+    "away": "Portugal",
+    "score": "1–3",
+    "goals": [
+      {
+        "minute": "3",
+        "freeKick": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2002313",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2011-02-09-portugal-argentina",
+    "season": "2011",
+    "date": "2011-02-09",
+    "competition": "Friendly",
+    "home": "Argentina",
+    "away": "Portugal",
+    "score": "2–1",
+    "goals": [
+      {
+        "minute": "20",
+        "status": "ongoing",
+        "officialMinute": "21"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2007963",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2011-08-10-portugal-luxembourg",
+    "season": "2011",
+    "date": "2011-08-10",
+    "competition": "Friendly",
+    "home": "Portugal",
+    "away": "Luxembourg",
+    "score": "5–0",
+    "goals": [
+      {
+        "minute": "43",
+        "freeKick": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-goals-article",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2011-09-02-portugal-cyprus",
+    "season": "2011",
+    "date": "2011-09-02",
+    "competition": "UEFA Euro 2012 qualifying",
+    "home": "Cyprus",
+    "away": "Portugal",
+    "score": "0–4",
+    "goals": [
+      {
+        "minute": "35",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "85",
+        "status": "ongoing",
+        "officialMinute": "82"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2002309",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2011-10-11-portugal-denmark",
+    "season": "2011",
+    "date": "2011-10-11",
+    "competition": "UEFA Euro 2012 qualifying",
+    "home": "Denmark",
+    "away": "Portugal",
+    "score": "2–1",
+    "goals": [
+      {
+        "minute": "90+2",
+        "freeKick": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2002301",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2011-11-15-portugal-bosnia-and-herzegovina",
+    "season": "2011",
+    "date": "2011-11-15",
+    "competition": "UEFA Euro 2012 qualifying",
+    "round": "Play-offs",
+    "home": "Portugal",
+    "away": "Bosnia and Herzegovina",
+    "score": "6–2",
+    "goals": [
+      {
+        "minute": "8",
+        "freeKick": true,
+        "status": "single"
+      },
+      {
+        "minute": "53",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2008831",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2012-06-17-portugal-netherlands",
+    "season": "2012",
+    "date": "2012-06-17",
+    "competition": "UEFA Euro 2012",
+    "round": "Group stage",
+    "home": "Portugal",
+    "away": "Netherlands",
+    "score": "2–1",
+    "goals": [
+      {
+        "minute": "28",
+        "status": "single"
+      },
+      {
+        "minute": "74",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2003337",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2012-06-21-portugal-czech-republic",
+    "season": "2012",
+    "date": "2012-06-21",
+    "competition": "UEFA Euro 2012",
+    "round": "Quarter-finals",
+    "home": "Czech Republic",
+    "away": "Portugal",
+    "score": "0–1",
+    "goals": [
+      {
+        "minute": "79",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2003343",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2012-08-15-portugal-panama",
+    "season": "2012",
+    "date": "2012-08-15",
+    "competition": "Friendly",
+    "home": "Portugal",
+    "away": "Panama",
+    "score": "2–0",
+    "goals": [
+      {
+        "minute": "51",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2010647",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2012-09-07-portugal-luxembourg",
+    "season": "2012",
+    "date": "2012-09-07",
+    "competition": "2014 FIFA World Cup qualification",
+    "home": "Luxembourg",
+    "away": "Portugal",
+    "score": "1–2",
+    "goals": [
+      {
+        "minute": "28",
+        "status": "ongoing",
+        "officialMinute": "27"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2008677",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2013-02-06-portugal-ecuador",
+    "season": "2013",
+    "date": "2013-02-06",
+    "competition": "Friendly",
+    "home": "Portugal",
+    "away": "Ecuador",
+    "score": "2–3",
+    "goals": [
+      {
+        "minute": "23",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2011317",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2013-06-10-portugal-croatia",
+    "season": "2013",
+    "date": "2013-06-10",
+    "competition": "Friendly",
+    "home": "Croatia",
+    "away": "Portugal",
+    "score": "0–1",
+    "goals": [
+      {
+        "minute": "36",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2012188",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2013-08-14-portugal-netherlands",
+    "season": "2013",
+    "date": "2013-08-14",
+    "competition": "Friendly",
+    "home": "Portugal",
+    "away": "Netherlands",
+    "score": "1–1",
+    "goals": [
+      {
+        "minute": "87",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2012848",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2013-09-06-portugal-northern-ireland",
+    "season": "2013",
+    "date": "2013-09-06",
+    "competition": "2014 FIFA World Cup qualification",
+    "home": "Northern Ireland",
+    "away": "Portugal",
+    "score": "2–4",
+    "goals": [
+      {
+        "minute": "68",
+        "status": "single"
+      },
+      {
+        "minute": "77",
+        "status": "single"
+      },
+      {
+        "minute": "83",
+        "freeKick": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2008682",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2013-11-15-portugal-sweden",
+    "season": "2013",
+    "date": "2013-11-15",
+    "competition": "2014 FIFA World Cup qualification",
+    "round": "Play-offs",
+    "home": "Portugal",
+    "away": "Sweden",
+    "score": "1–0",
+    "goals": [
+      {
+        "minute": "82",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2008754",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2013-11-19-portugal-sweden",
+    "season": "2013",
+    "date": "2013-11-19",
+    "competition": "2014 FIFA World Cup qualification",
+    "round": "Play-offs",
+    "home": "Sweden",
+    "away": "Portugal",
+    "score": "2–3",
+    "goals": [
+      {
+        "minute": "50",
+        "status": "single"
+      },
+      {
+        "minute": "77",
+        "status": "single"
+      },
+      {
+        "minute": "79",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2008758",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2014-03-05-portugal-cameroon",
+    "season": "2014",
+    "date": "2014-03-05",
+    "competition": "Friendly",
+    "home": "Portugal",
+    "away": "Cameroon",
+    "score": "5–1",
+    "goals": [
+      {
+        "minute": "21",
+        "status": "single"
+      },
+      {
+        "minute": "83",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2013713",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2014-06-26-portugal-ghana",
+    "season": "2014",
+    "date": "2014-06-26",
+    "competition": "2014 FIFA World Cup",
+    "round": "Group stage",
+    "home": "Portugal",
+    "away": "Ghana",
+    "score": "2–1",
+    "goals": [
+      {
+        "minute": "80",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2013674",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2014-10-14-portugal-denmark",
+    "season": "2014",
+    "date": "2014-10-14",
+    "competition": "UEFA Euro 2016 qualifying",
+    "home": "Denmark",
+    "away": "Portugal",
+    "score": "0–1",
+    "goals": [
+      {
+        "minute": "90+5",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2013889",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2014-11-14-portugal-armenia",
+    "season": "2014",
+    "date": "2014-11-14",
+    "competition": "UEFA Euro 2016 qualifying",
+    "home": "Portugal",
+    "away": "Armenia",
+    "score": "1–0",
+    "goals": [
+      {
+        "minute": "72",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2013898",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2015-06-13-portugal-armenia",
+    "season": "2015",
+    "date": "2015-06-13",
+    "competition": "UEFA Euro 2016 qualifying",
+    "home": "Armenia",
+    "away": "Portugal",
+    "score": "2–3",
+    "goals": [
+      {
+        "minute": "29",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "55",
+        "status": "single"
+      },
+      {
+        "minute": "58",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2013959",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2016-03-29-portugal-belgium",
+    "season": "2016",
+    "date": "2016-03-29",
+    "competition": "Friendly",
+    "home": "Portugal",
+    "away": "Belgium",
+    "score": "2–1",
+    "goals": [
+      {
+        "minute": "40",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2019588",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2016-06-08-portugal-estonia",
+    "season": "2016",
+    "date": "2016-06-08",
+    "competition": "Friendly",
+    "home": "Portugal",
+    "away": "Estonia",
+    "score": "7–0",
+    "goals": [
+      {
+        "minute": "36",
+        "status": "single"
+      },
+      {
+        "minute": "45",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2019901",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2016-06-22-portugal-hungary",
+    "season": "2016",
+    "date": "2016-06-22",
+    "competition": "UEFA Euro 2016",
+    "round": "Group stage",
+    "home": "Hungary",
+    "away": "Portugal",
+    "score": "3–3",
+    "goals": [
+      {
+        "minute": "50",
+        "status": "single"
+      },
+      {
+        "minute": "62",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2017964",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2016-07-06-portugal-wales",
+    "season": "2016",
+    "date": "2016-07-06",
+    "competition": "UEFA Euro 2016",
+    "round": "Semi-finals",
+    "home": "Portugal",
+    "away": "Wales",
+    "score": "2–0",
+    "goals": [
+      {
+        "minute": "50",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2017905",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2016-10-07-portugal-andorra",
+    "season": "2016",
+    "date": "2016-10-07",
+    "competition": "2018 FIFA World Cup qualification",
+    "home": "Portugal",
+    "away": "Andorra",
+    "score": "6–0",
+    "goals": [
+      {
+        "minute": "2",
+        "status": "single"
+      },
+      {
+        "minute": "4",
+        "status": "single"
+      },
+      {
+        "minute": "47",
+        "status": "single"
+      },
+      {
+        "minute": "68",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2017671",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2016-10-10-portugal-faroe-islands",
+    "season": "2016",
+    "date": "2016-10-10",
+    "competition": "2018 FIFA World Cup qualification",
+    "home": "Faroe Islands",
+    "away": "Portugal",
+    "score": "0–6",
+    "goals": [
+      {
+        "minute": "65",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2017682",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2016-11-13-portugal-latvia",
+    "season": "2016",
+    "date": "2016-11-13",
+    "competition": "2018 FIFA World Cup qualification",
+    "home": "Portugal",
+    "away": "Latvia",
+    "score": "4–1",
+    "goals": [
+      {
+        "minute": "28",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "85",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2017670",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2017-03-25-portugal-hungary",
+    "season": "2017",
+    "date": "2017-03-25",
+    "competition": "2018 FIFA World Cup qualification",
+    "home": "Portugal",
+    "away": "Hungary",
+    "score": "3–0",
+    "goals": [
+      {
+        "minute": "36",
+        "status": "single"
+      },
+      {
+        "minute": "65",
+        "freeKick": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2017668",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2017-03-28-portugal-sweden",
+    "season": "2017",
+    "date": "2017-03-28",
+    "competition": "Friendly",
+    "home": "Portugal",
+    "away": "Sweden",
+    "score": "2–3",
+    "goals": [
+      {
+        "minute": "18",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2022544",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2017-06-09-portugal-latvia",
+    "season": "2017",
+    "date": "2017-06-09",
+    "competition": "2018 FIFA World Cup qualification",
+    "home": "Latvia",
+    "away": "Portugal",
+    "score": "0–3",
+    "goals": [
+      {
+        "minute": "41",
+        "status": "single"
+      },
+      {
+        "minute": "63",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2017687",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2017-06-21-portugal-russia",
+    "season": "2017",
+    "date": "2017-06-21",
+    "competition": "2017 FIFA Confederations Cup",
+    "home": "Russia",
+    "away": "Portugal",
+    "score": "0–1",
+    "goals": [
+      {
+        "minute": "8",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-goals-article",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2017-06-24-portugal-new-zealand",
+    "season": "2017",
+    "date": "2017-06-24",
+    "competition": "2017 FIFA Confederations Cup",
+    "home": "New Zealand",
+    "away": "Portugal",
+    "score": "0–4",
+    "goals": [
+      {
+        "minute": "33",
+        "penalty": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-goals-article",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2017-08-31-portugal-faroe-islands",
+    "season": "2017",
+    "date": "2017-08-31",
+    "competition": "2018 FIFA World Cup qualification",
+    "home": "Portugal",
+    "away": "Faroe Islands",
+    "score": "5–1",
+    "goals": [
+      {
+        "minute": "3",
+        "status": "single"
+      },
+      {
+        "minute": "29",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "64",
+        "status": "ongoing",
+        "officialMinute": "65"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2017669",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2017-10-07-portugal-andorra",
+    "season": "2017",
+    "date": "2017-10-07",
+    "competition": "2018 FIFA World Cup qualification",
+    "home": "Andorra",
+    "away": "Portugal",
+    "score": "0–2",
+    "goals": [
+      {
+        "minute": "63",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2017692",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2018-03-23-portugal-egypt",
+    "season": "2018",
+    "date": "2018-03-23",
+    "competition": "Friendly",
+    "home": "Egypt",
+    "away": "Portugal",
+    "score": "1–2",
+    "goals": [
+      {
+        "minute": "90+2",
+        "status": "single"
+      },
+      {
+        "minute": "90+4",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2024160",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2018-06-15-portugal-spain",
+    "season": "2018",
+    "date": "2018-06-15",
+    "competition": "2018 FIFA World Cup",
+    "round": "Group stage",
+    "home": "Portugal",
+    "away": "Spain",
+    "score": "3–3",
+    "goals": [
+      {
+        "minute": "4",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "44",
+        "status": "single"
+      },
+      {
+        "minute": "88",
+        "freeKick": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2024551",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2018-06-20-portugal-morocco",
+    "season": "2018",
+    "date": "2018-06-20",
+    "competition": "2018 FIFA World Cup",
+    "round": "Group stage",
+    "home": "Portugal",
+    "away": "Morocco",
+    "score": "1–0",
+    "goals": [
+      {
+        "minute": "4",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2024554",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2019-06-05-portugal-switzerland",
+    "season": "2019",
+    "date": "2019-06-05",
+    "competition": "2019 UEFA Nations League Finals",
+    "round": "Semi-finals",
+    "home": "Portugal",
+    "away": "Switzerland",
+    "score": "3–1",
+    "goals": [
+      {
+        "minute": "25",
+        "freeKick": true,
+        "status": "single"
+      },
+      {
+        "minute": "88",
+        "status": "single"
+      },
+      {
+        "minute": "90",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2024419",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2019-09-07-portugal-serbia",
+    "season": "2019",
+    "date": "2019-09-07",
+    "competition": "UEFA Euro 2020 qualifying",
+    "home": "Serbia",
+    "away": "Portugal",
+    "score": "2–4",
+    "goals": [
+      {
+        "minute": "80",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2026182",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2019-09-10-portugal-lithuania",
+    "season": "2019",
+    "date": "2019-09-10",
+    "competition": "UEFA Euro 2020 qualifying",
+    "home": "Lithuania",
+    "away": "Portugal",
+    "score": "1–5",
+    "goals": [
+      {
+        "minute": "7",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "62",
+        "status": "single"
+      },
+      {
+        "minute": "65",
+        "status": "single"
+      },
+      {
+        "minute": "76",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2026211",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2019-10-11-portugal-luxembourg",
+    "season": "2019",
+    "date": "2019-10-11",
+    "competition": "UEFA Euro 2020 qualifying",
+    "home": "Portugal",
+    "away": "Luxembourg",
+    "score": "3–0",
+    "goals": [
+      {
+        "minute": "65",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2026228",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2019-10-14-portugal-ukraine",
+    "season": "2019",
+    "date": "2019-10-14",
+    "competition": "UEFA Euro 2020 qualifying",
+    "home": "Ukraine",
+    "away": "Portugal",
+    "score": "2–1",
+    "goals": [
+      {
+        "minute": "72",
+        "penalty": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2026128",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2019-11-14-portugal-lithuania",
+    "season": "2019",
+    "date": "2019-11-14",
+    "competition": "UEFA Euro 2020 qualifying",
+    "home": "Portugal",
+    "away": "Lithuania",
+    "score": "6–0",
+    "goals": [
+      {
+        "minute": "7",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "22",
+        "status": "single"
+      },
+      {
+        "minute": "65",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2026094",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2019-11-17-portugal-luxembourg",
+    "season": "2019",
+    "date": "2019-11-17",
+    "competition": "UEFA Euro 2020 qualifying",
+    "home": "Luxembourg",
+    "away": "Portugal",
+    "score": "0–2",
+    "goals": [
+      {
+        "minute": "86",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2025993",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2020-09-08-portugal-sweden",
+    "season": "2020",
+    "date": "2020-09-08",
+    "competition": "2020–21 UEFA Nations League A",
+    "round": "League phase",
+    "home": "Sweden",
+    "away": "Portugal",
+    "score": "0–2",
+    "goals": [
+      {
+        "minute": "45",
+        "freeKick": true,
+        "status": "ongoing",
+        "officialMinute": "45+1"
+      },
+      {
+        "minute": "72",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2030018",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2020-11-11-portugal-andorra",
+    "season": "2020",
+    "date": "2020-11-11",
+    "competition": "Friendly",
+    "home": "Portugal",
+    "away": "Andorra",
+    "score": "7–0",
+    "goals": [
+      {
+        "minute": "85",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2030537",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2021-03-30-portugal-luxembourg",
+    "season": "2021",
+    "date": "2021-03-30",
+    "competition": "2022 FIFA World Cup qualification",
+    "home": "Luxembourg",
+    "away": "Portugal",
+    "score": "1–3",
+    "goals": [
+      {
+        "minute": "51",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2030822",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2021-06-09-portugal-israel",
+    "season": "2021",
+    "date": "2021-06-09",
+    "competition": "Friendly",
+    "home": "Portugal",
+    "away": "Israel",
+    "score": "4–0",
+    "goals": [
+      {
+        "minute": "44",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2032246",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2021-06-15-portugal-hungary",
+    "season": "2021",
+    "date": "2021-06-15",
+    "competition": "UEFA Euro 2020",
+    "round": "Group stage",
+    "home": "Hungary",
+    "away": "Portugal",
+    "score": "0–3",
+    "goals": [
+      {
+        "minute": "87",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "90+2",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2024455",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2021-06-19-portugal-germany",
+    "season": "2021",
+    "date": "2021-06-19",
+    "competition": "UEFA Euro 2020",
+    "round": "Group stage",
+    "home": "Portugal",
+    "away": "Germany",
+    "score": "2–4",
+    "goals": [
+      {
+        "minute": "15",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2024466",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2021-06-23-portugal-france",
+    "season": "2021",
+    "date": "2021-06-23",
+    "competition": "UEFA Euro 2020",
+    "round": "Group stage",
+    "home": "Portugal",
+    "away": "France",
+    "score": "2–2",
+    "goals": [
+      {
+        "minute": "31",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "60",
+        "penalty": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2024476",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2021-09-01-portugal-republic-of-ireland",
+    "season": "2021",
+    "date": "2021-09-01",
+    "competition": "2022 FIFA World Cup qualification",
+    "home": "Portugal",
+    "away": "Republic of Ireland",
+    "score": "2–1",
+    "goals": [
+      {
+        "minute": "89",
+        "status": "single"
+      },
+      {
+        "minute": "90+6",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2030839",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2021-10-09-portugal-qatar",
+    "season": "2021",
+    "date": "2021-10-09",
+    "competition": "Friendly",
+    "home": "Portugal",
+    "away": "Qatar",
+    "score": "3–0",
+    "goals": [
+      {
+        "minute": "37",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2031018",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2021-10-12-portugal-luxembourg",
+    "season": "2021",
+    "date": "2021-10-12",
+    "competition": "2022 FIFA World Cup qualification",
+    "home": "Portugal",
+    "away": "Luxembourg",
+    "score": "5–0",
+    "goals": [
+      {
+        "minute": "8",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "13",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "87",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2030949",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2022-06-05-portugal-switzerland",
+    "season": "2022",
+    "date": "2022-06-05",
+    "competition": "2022–23 UEFA Nations League A",
+    "round": "League phase",
+    "home": "Portugal",
+    "away": "Switzerland",
+    "score": "4–0",
+    "goals": [
+      {
+        "minute": "35",
+        "status": "single"
+      },
+      {
+        "minute": "39",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2034442",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2022-11-24-portugal-ghana",
+    "season": "2022",
+    "date": "2022-11-24",
+    "competition": "2022 FIFA World Cup",
+    "round": "Group stage",
+    "home": "Portugal",
+    "away": "Ghana",
+    "score": "3–2",
+    "goals": [
+      {
+        "minute": "65",
+        "penalty": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2036041",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2023-03-23-portugal-liechtenstein",
+    "season": "2023",
+    "date": "2023-03-23",
+    "competition": "UEFA Euro 2024 qualifying",
+    "home": "Portugal",
+    "away": "Liechtenstein",
+    "score": "4–0",
+    "goals": [
+      {
+        "minute": "51",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "63",
+        "freeKick": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2036310",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2023-03-26-portugal-luxembourg",
+    "season": "2023",
+    "date": "2023-03-26",
+    "competition": "UEFA Euro 2024 qualifying",
+    "home": "Luxembourg",
+    "away": "Portugal",
+    "score": "0–6",
+    "goals": [
+      {
+        "minute": "9",
+        "status": "single"
+      },
+      {
+        "minute": "31",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2036335",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2023-06-20-portugal-iceland",
+    "season": "2023",
+    "date": "2023-06-20",
+    "competition": "UEFA Euro 2024 qualifying",
+    "home": "Iceland",
+    "away": "Portugal",
+    "score": "0–1",
+    "goals": [
+      {
+        "minute": "89",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2036379",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2023-10-13-portugal-slovakia",
+    "season": "2023",
+    "date": "2023-10-13",
+    "competition": "UEFA Euro 2024 qualifying",
+    "home": "Portugal",
+    "away": "Slovakia",
+    "score": "3–2",
+    "goals": [
+      {
+        "minute": "29",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "72",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2036449",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2023-10-16-portugal-bosnia-and-herzegovina",
+    "season": "2023",
+    "date": "2023-10-16",
+    "competition": "UEFA Euro 2024 qualifying",
+    "home": "Bosnia and Herzegovina",
+    "away": "Portugal",
+    "score": "0–5",
+    "goals": [
+      {
+        "minute": "5",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "20",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2036472",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2023-11-16-portugal-liechtenstein",
+    "season": "2023",
+    "date": "2023-11-16",
+    "competition": "UEFA Euro 2024 qualifying",
+    "home": "Liechtenstein",
+    "away": "Portugal",
+    "score": "0–2",
+    "goals": [
+      {
+        "minute": "46",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2036496",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2024-06-11-portugal-republic-of-ireland",
+    "season": "2024",
+    "date": "2024-06-11",
+    "competition": "Friendly",
+    "home": "Portugal",
+    "away": "Republic of Ireland",
+    "score": "3–0",
+    "goals": [
+      {
+        "minute": "50",
+        "status": "single"
+      },
+      {
+        "minute": "60",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2040212",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2024-09-05-portugal-croatia",
+    "season": "2024",
+    "date": "2024-09-05",
+    "competition": "2024–25 UEFA Nations League A",
+    "round": "League phase",
+    "home": "Portugal",
+    "away": "Croatia",
+    "score": "2–1",
+    "goals": [
+      {
+        "minute": "34",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2040045",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2024-09-08-portugal-scotland",
+    "season": "2024",
+    "date": "2024-09-08",
+    "competition": "2024–25 UEFA Nations League A",
+    "round": "League phase",
+    "home": "Portugal",
+    "away": "Scotland",
+    "score": "2–1",
+    "goals": [
+      {
+        "minute": "88",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2040075",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2024-10-12-portugal-poland",
+    "season": "2024",
+    "date": "2024-10-12",
+    "competition": "2024–25 UEFA Nations League A",
+    "round": "League phase",
+    "home": "Poland",
+    "away": "Portugal",
+    "score": "1–3",
+    "goals": [
+      {
+        "minute": "37",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2040115",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2024-11-15-portugal-poland",
+    "season": "2024",
+    "date": "2024-11-15",
+    "competition": "2024–25 UEFA Nations League A",
+    "round": "League phase",
+    "home": "Portugal",
+    "away": "Poland",
+    "score": "5–1",
+    "goals": [
+      {
+        "minute": "72",
+        "penalty": true,
+        "status": "single"
+      },
+      {
+        "minute": "87",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2040161",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2025-03-23-portugal-denmark",
+    "season": "2025",
+    "date": "2025-03-23",
+    "competition": "2024–25 UEFA Nations League A",
+    "round": "Quarter-finals",
+    "home": "Portugal",
+    "away": "Denmark",
+    "score": "5–2",
+    "aet": true,
+    "goals": [
+      {
+        "minute": "72",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2043062",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2025-06-04-portugal-germany",
+    "season": "2025",
+    "date": "2025-06-04",
+    "competition": "2025 UEFA Nations League Finals",
+    "round": "Semi-finals",
+    "home": "Germany",
+    "away": "Portugal",
+    "score": "1–2",
+    "goals": [
+      {
+        "minute": "68",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2043064",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2025-06-08-portugal-spain",
+    "season": "2025",
+    "date": "2025-06-08",
+    "competition": "2025 UEFA Nations League Finals",
+    "round": "Final",
+    "home": "Portugal",
+    "away": "Spain",
+    "score": "2–2",
+    "penalties": "5–3",
+    "goals": [
+      {
+        "minute": "61",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2044949",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2025-09-06-portugal-armenia",
+    "season": "2025",
+    "date": "2025-09-06",
+    "competition": "2026 FIFA World Cup qualification",
+    "home": "Armenia",
+    "away": "Portugal",
+    "score": "0–5",
+    "goals": [
+      {
+        "minute": "21",
+        "status": "single"
+      },
+      {
+        "minute": "46",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2044232",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2025-09-09-portugal-hungary",
+    "season": "2025",
+    "date": "2025-09-09",
+    "competition": "2026 FIFA World Cup qualification",
+    "home": "Hungary",
+    "away": "Portugal",
+    "score": "2–3",
+    "goals": [
+      {
+        "minute": "58",
+        "penalty": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2044253",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2025-10-14-portugal-hungary",
+    "season": "2025",
+    "date": "2025-10-14",
+    "competition": "2026 FIFA World Cup qualification",
+    "home": "Portugal",
+    "away": "Hungary",
+    "score": "2–2",
+    "goals": [
+      {
+        "minute": "22",
+        "status": "single"
+      },
+      {
+        "minute": "45+3",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2044300",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2026-06-23-portugal-uzbekistan",
+    "season": "2026",
+    "date": "2026-06-23",
+    "competition": "2026 FIFA World Cup",
+    "round": "Group stage",
+    "home": "Portugal",
+    "away": "Uzbekistan",
+    "score": "5–0",
+    "goals": [
+      {
+        "minute": "6",
+        "status": "single"
+      },
+      {
+        "minute": "39",
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2048383",
+    "minuteSource": "uefa-goals-article"
+  },
+  {
+    "slug": "2026-07-02-portugal-croatia",
+    "season": "2026",
+    "date": "2026-07-02",
+    "competition": "2026 FIFA World Cup",
+    "round": "Round of 32",
+    "home": "Portugal",
+    "away": "Croatia",
+    "score": "2–1",
+    "goals": [
+      {
+        "minute": "68",
+        "penalty": true,
+        "status": "single"
+      }
+    ],
+    "status": "cross-checked",
+    "wiki": "wiki-portugal-goals",
+    "official": "uefa-match-2048981",
+    "minuteSource": "uefa-goals-article"
+  }
+]

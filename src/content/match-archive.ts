@@ -26,6 +26,7 @@ import {
 import alNassr from "./archive/al-nassr.json";
 import juventus from "./archive/juventus.json";
 import manchesterUnited from "./archive/manchester-united.json";
+import portugal from "./archive/portugal.json";
 import realMadrid from "./archive/real-madrid.json";
 import archiveVideos from "./archive/videos.json";
 
@@ -38,6 +39,8 @@ const VIDEOS = archiveVideos as Record<string, GoalVideo[]>;
 type ArchiveGoal = {
   minute: string;
   penalty?: boolean;
+  /** A direct free kick (the national team's goal list records the method). */
+  freeKick?: boolean;
   status: "cross-checked" | "single" | "ongoing";
   officialMinute?: string;
 };
@@ -58,6 +61,11 @@ export type ArchiveRow = {
   wiki: string;
   /** Official match data (source id), where read. */
   official?: string;
+  /**
+   * Where the goal minutes come from when the Wikipedia source gives none (the national team:
+   * UEFA.com's goal list). A minute on which UEFA's match data differs is shown both ways.
+   */
+  minuteSource?: string;
   note?: string;
 };
 
@@ -84,6 +92,9 @@ const DATA: Record<string, ArchiveRow[]> = {
       official: "spl-match-al-faisaly-2026",
     } satisfies ArchiveRow,
   ].sort((a, b) => a.date.localeCompare(b.date)),
+  // The national team (amendment A-004): every match he scored in, from the reconciled research
+  // data (docs/research/08-portugal-research.md; generator in docs/research/portugal/scripts).
+  portugal: portugal as ArchiveRow[],
 };
 
 /**
@@ -149,7 +160,22 @@ function matchFact(r: ArchiveRow, value: string): Fact {
 }
 
 function goalFact(r: ArchiveRow, g: ArchiveGoal): Fact {
-  const pen = g.penalty ? " (penalty)" : "";
+  const pen = g.penalty ? " (penalty)" : g.freeKick ? " (free kick)" : "";
+  if (r.minuteSource) {
+    // Both minute sources are UEFA's, one lineage group: never cross-checked on their own.
+    if (g.status === "ongoing" && r.official && g.officialMinute)
+      return {
+        value: `${g.minute}' or ${g.officialMinute}'${pen}`,
+        status: "ongoing",
+        sources: [r.minuteSource, r.official],
+        note: "UEFA.com's goal list and UEFA's match data give different minutes for this goal. Both are shown; not resolved.",
+        claims: [
+          { value: `${g.minute}'`, sources: [r.minuteSource] },
+          { value: `${g.officialMinute}'`, sources: [r.official] },
+        ],
+      };
+    return { value: `${g.minute}'${pen}`, status: "single", sources: [r.minuteSource] };
+  }
   if (g.status === "ongoing" && r.official && g.officialMinute)
     return {
       value: `${g.minute}' or ${g.officialMinute}'${pen}`,

@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "GOAT",
-    "description": "An independent, evidence-first fan archive of Cristiano Ronaldo's club career."
+    "description": "An independent, evidence-first fan archive of Cristiano Ronaldo's career with his five clubs and Portugal."
   },
   "Layout": {
     "skipToContent": "Skip to main content",
@@ -35,7 +35,7 @@
     "ctaTunnel": "Walk the tunnel",
     "ctaAbout": "How the evidence works",
     "tunnelHeading": "The Tunnel",
-    "tunnelIntro": "Six chapters, five dressing-room doors. One club returns, so its door carries two era plates.",
+    "tunnelIntro": "Seven chapters, six dressing-room doors: five clubs, then Portugal. One club returns, so its door carries two era plates.",
     "chapter": "Chapter {n}",
     "chapters": "Chapters {list}",
     "returnChapter": "Chapter {n} · return",
@@ -79,7 +79,7 @@
   "About": {
     "metaTitle": "About · GOAT",
     "heading": "About GOAT",
-    "intro": "GOAT is an independent, evidence-first fan archive of Cristiano Ronaldo's club career.",
+    "intro": "GOAT is an independent, evidence-first fan archive of Cristiano Ronaldo's career with his five clubs and Portugal.",
     "principlesHeading": "Principles",
     "p1": "No invented data: every fact cites its source, and anything unknown is shown as not recorded.",
     "p2": "Uncertainty is shown, not hidden: disputed facts show every version with its sources.",
@@ -89,7 +89,7 @@
     "statusBody": "The site is in private development. Historical research is in progress, and no records have been published."
   },
   "Footer": {
-    "disclaimer": "GOAT is an independent fan project. It is not affiliated with, endorsed by, or connected to Cristiano Ronaldo, any club, league or competition organiser."
+    "disclaimer": "GOAT is an independent fan project. It is not affiliated with, endorsed by, or connected to Cristiano Ronaldo, any club, national team, federation, league or competition organiser."
   },
   "StyleLab": {
     "metaTitle": "Style Lab · GOAT",
@@ -201,7 +201,7 @@
   "World": {
     "loader": {
       "title": "GOAT",
-      "tagline": "An interactive walk through the club career of Cristiano Ronaldo, one dressing-room door per chapter.",
+      "tagline": "An interactive walk through the career of Cristiano Ronaldo, one dressing-room door per chapter: five clubs, then Portugal.",
       "loading": "Initialising",
       "ready": "Systems ready",
       "enter": "Enter the tunnel",
@@ -246,7 +246,7 @@
     },
     "tunnel": {
       "title": "The Tunnel",
-      "tagline": "Walk from the dressing rooms toward the pitch. Each door is a chapter of a club career.",
+      "tagline": "Walk from the dressing rooms toward the pitch. Each door is a chapter of his career: five clubs, then Portugal.",
       "doorsLabel": "Chapter doors",
       "enter": "Enter",
       "inPreparation": "Room in preparation",
@@ -264,7 +264,8 @@
         "stats": "Statistics",
         "matches": "Match wall",
         "match": "Match display",
-        "exit": "Back to the tunnel"
+        "exit": "Back to the tunnel",
+        "honours": "Honours"
       },
       "chapterBody": "The story of this chapter will be written from audited sources. Until then, every detail is pending verification.",
       "eraSwitch": "Choose an era",
@@ -306,7 +307,8 @@
       "statsFooter": "APPS: {apps} · GOALS: {goals}",
       "seePanel": "DETAILS AND SOURCES ON THE PANEL",
       "competitionsLine": "LEAGUE · CUP · EUROPE",
-      "championsLeague": "CHAMPIONS LEAGUE"
+      "championsLeague": "CHAMPIONS LEAGUE",
+      "honours": "HONOURS"
     },
     "gallery": {
       "heading": "Gallery",
@@ -387,6 +389,8 @@
       "captured": "Archived copy; capture hash recorded",
       "claims": "Values recorded by the sources",
       "scope": "Official competitive first-team matches only. A figure is cross-checked when two independent sources agree; secondary sources that do not document where their figures come from count together as one source.",
+      "scopeNational": "Every senior international: competitive matches and friendlies, counted and labelled separately. A figure is cross-checked when two independent sources agree; secondary sources that do not document where their figures come from count together as one source.",
+      "honoursIntro": "Titles Portugal won while he played, each with his part in the final. The cups in the vitrine are generic forms, not replicas.",
       "sourcesCount": "Sources ({n})"
     },
     "career": {

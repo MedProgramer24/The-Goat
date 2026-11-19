@@ -103,6 +103,8 @@ export type Era = {
   goals: Fact;
   rows: Row[];
   moments: Moment[];
+  /** Titles won, each a final with his part in it (the national team's honours vitrine). */
+  honours?: Moment[];
 };
 
 export type ClubCareer = {
@@ -823,12 +825,114 @@ const recordSources: Record<string, Source> = Object.fromEntries(
 );
 
 /**
+ * The Portugal chapter's sources (amendment A-004; research: docs/research/08-portugal-research.md,
+ * data and hashes in docs/research/portugal/). Read on 2026-11-19.
+ */
+const portugalSources: Record<string, Source> = Object.fromEntries(
+  (
+    [
+      {
+        id: "wiki-portugal-goals",
+        publisher: "Wikipedia",
+        title: "List of international goals scored by Cristiano Ronaldo (revision 1385409656)",
+        url: "https://en.wikipedia.org/w/index.php?oldid=1385409656",
+        date: "2026-11-13",
+        group: "unknown-secondary",
+        sha256: "46b14a8652f9c4d06b1feb9b5d249d9db3b49805798e93f648544918a8398fad",
+        note: "Goal list with caps, venues and the score after each goal; appearances and goals by year and by competition (competitive and friendly).",
+      },
+      {
+        id: "uefa-goals-article",
+        publisher: "UEFA",
+        title:
+          "Cristiano Ronaldo's 146 international goals: Opposition, when they were scored and how they were scored",
+        url: "https://www.uefa.com/european-qualifiers/news/0257-0e001aafb4e9-7c6ad3889ce0-1000--cristiano-ronaldo-s-146-international-goals-opposition-w/",
+        date: "2026-09-27",
+        group: "org:uefa",
+        official: true,
+        note: "Minute, method and assist for every goal. It prints 22/11/22 for goal 118 against Ghana, which was played on 24 Nov 2022 (UEFA's match data, Wikipedia).",
+      },
+      {
+        id: "uefa-portugal-lineups",
+        publisher: "UEFA",
+        title:
+          "Portugal's matches 2003–2026 in UEFA's match data: lineups and substitutions (297 matches)",
+        url: "https://match.uefa.com/v5/matches",
+        date: "2026-11-19",
+        group: "org:uefa",
+        official: true,
+        note: "European Championship and qualifying, FIFA World Cup and UEFA-zone qualifying, Nations League and friendlies. Every response is hashed in docs/research/portugal/lineups-manifest.json. Not covered: the 2017 Confederations Cup (a FIFA event) and the friendly against Luxembourg on 10 Aug 2011, which this data marks cancelled.",
+      },
+      {
+        id: "uefa-match-74542",
+        publisher: "UEFA",
+        title: "Portugal 1–0 Kazakhstan (2003-08-20), match data",
+        url: "https://match.uefa.com/v5/matches/74542",
+        date: "2003-08-20",
+        group: "org:uefa",
+        official: true,
+        note: "Lineups and substitutions read from UEFA's match data",
+      },
+      {
+        id: "uefa-match-2017907",
+        publisher: "UEFA",
+        title: "Portugal 1–0 France (2016-07-10), UEFA EURO 2016 final, match data",
+        url: "https://match.uefa.com/v5/matches/2017907",
+        date: "2016-07-10",
+        group: "org:uefa",
+        official: true,
+        note: "Score, lineups and substitutions read from UEFA's match data",
+      },
+      {
+        id: "uefa-match-2024422",
+        publisher: "UEFA",
+        title: "Portugal 1–0 Netherlands (2019-06-09), UEFA Nations League final, match data",
+        url: "https://match.uefa.com/v5/matches/2024422",
+        date: "2019-06-09",
+        group: "org:uefa",
+        official: true,
+        note: "Score, lineups and substitutions read from UEFA's match data",
+      },
+      {
+        id: "uefa-match-2048002",
+        publisher: "UEFA",
+        title: "Portugal 1–0 Wales (2026-09-24), match data",
+        url: "https://match.uefa.com/v5/matches/2048002",
+        date: "2026-09-24",
+        group: "org:uefa",
+        official: true,
+        note: "Lineups and substitutions read from UEFA's match data",
+      },
+      {
+        id: "espn-retirement-2026",
+        publisher: "ESPN",
+        title: "Cristiano Ronaldo retires from international duty after Portugal boss fallout",
+        url: "https://www.espn.com/soccer/story/_/id/49266866/cristiano-ronaldo-portugal-jorge-jesus-retires-international",
+        date: "2026-11-05",
+        group: "press:espn",
+        contemporary: true,
+      },
+      {
+        id: "ap-retirement-2026",
+        publisher: "ABC News (Associated Press)",
+        title: "Cristiano Ronaldo announces his retirement from international soccer",
+        url: "https://abcnews.com/Sports/wireStory/portugal-great-cristiano-ronaldo-announced-retirement-international-soccer-137870659",
+        date: "2026-11-05",
+        group: "press:ap",
+        contemporary: true,
+      },
+    ] satisfies Omit<Source, "read">[]
+  ).map((s) => [s.id, { ...s, read: "2026-11-19" }]),
+);
+
+/**
  * Every registered source: the curated record above, plus the sources of the complete
  * scoring-match archive (Wikipedia season pages at pinned revisions; UEFA and Premier League
  * match data), generated with the archive (docs/research/05-complete-archive-audit.md).
  */
 export const sources: Record<string, Source> = {
   ...recordSources,
+  ...portugalSources,
   ...Object.fromEntries((archiveSources as Source[]).map((s) => [s.id, s])),
 };
 
@@ -889,6 +993,367 @@ const MU_VIDEO = (
 const WIKI = "wikipedia-career";
 const SPORTING_ALL = ["wikipedia-career", "record-2019"];
 const MU2 = ["wikipedia-career", "mufcinfo"];
+
+// ---------- Portugal: the final chapter (amendment A-004) ----------
+
+const PWIKI = "wiki-portugal-goals";
+const UART = "uefa-goals-article";
+const ULINE = "uefa-portugal-lineups";
+const RETIRED = ["espn-retirement-2026", "ap-retirement-2026"];
+const um = (id: number) => `uefa-match-${id}`;
+/** A featured international: date and result from UEFA's match data and Wikipedia's list. */
+const intl = (
+  id: string,
+  uefa: number,
+  title: string,
+  competition: string,
+  venue: string,
+  result: string,
+  facts: Moment["facts"],
+): Moment => ({
+  id,
+  page: true,
+  date: cross(id.slice(0, 10), [um(uefa), PWIKI]),
+  title,
+  competition,
+  venue,
+  facts: [...facts, { label: "Result", fact: cross(result, [um(uefa), PWIKI]) }],
+});
+/** A goal's minute and method, as UEFA.com lists them. */
+const goal = (label: string, value: string): Moment["facts"][number] => ({
+  label,
+  fact: single(value, [UART]),
+});
+
+const PORTUGAL: ClubCareer = {
+  slug: "portugal",
+  eras: [
+    {
+      chapter: 7,
+      years: cross(
+        "2003–2026",
+        [ULINE, PWIKI, ...RETIRED],
+        "First cap 20 Aug 2003, last 24 Sep 2026; retirement from the national team announced on 5 Nov 2026.",
+      ),
+      apps: cross(
+        "234",
+        [ULINE, PWIKI, ...RETIRED],
+        "UEFA's lineups show 229 of them. The other five: the friendly against Luxembourg on 10 Aug 2011 (marked cancelled in UEFA's data; his goal there is in UEFA.com's list) and four matches at the 2017 Confederations Cup, a FIFA event.",
+      ),
+      goals: cross("146", [UART, PWIKI, ...RETIRED]),
+      rows: [
+        row("UEFA EURO final tournaments", cross("30", [ULINE, PWIKI]), cross("14", [UART, PWIKI])),
+        row("UEFA EURO qualifying", cross("44", [ULINE, PWIKI]), cross("41", [UART, PWIKI])),
+        row(
+          "FIFA World Cup final tournaments",
+          cross("27", [ULINE, PWIKI]),
+          cross("11", [UART, PWIKI]),
+        ),
+        row(
+          "FIFA World Cup qualifying",
+          cross("52", [ULINE, PWIKI], "Includes the play-offs of 2013 and 2022."),
+          cross("41", [UART, PWIKI]),
+        ),
+        row("UEFA Nations League", cross("21", [ULINE, PWIKI]), cross("15", [UART, PWIKI])),
+        row(
+          "FIFA Confederations Cup 2017",
+          single("4", [PWIKI], "A FIFA event, outside UEFA's match data."),
+          cross("2", [UART, PWIKI]),
+        ),
+        row(
+          "Friendlies",
+          cross(
+            "56",
+            [ULINE, UART, PWIKI],
+            "Friendlies are counted as internationals but are not competitive matches. UEFA's lineups list 55; the 56th is the friendly against Luxembourg on 10 Aug 2011.",
+          ),
+          cross("22", [UART, PWIKI]),
+        ),
+      ],
+      moments: [
+        {
+          id: "portugal-record",
+          date: cross("2003–2026", [ULINE, PWIKI]),
+          title: "234 caps, 146 goals",
+          competition: "All internationals",
+          facts: [
+            {
+              label: "Competitive matches",
+              fact: cross("178 appearances, 124 goals", [ULINE, UART, PWIKI]),
+            },
+            {
+              label: "Friendlies",
+              fact: cross("56 appearances, 22 goals", [ULINE, UART, PWIKI]),
+            },
+            {
+              label: "Set pieces",
+              fact: single(
+                "23 penalties and 11 direct free kicks",
+                [UART],
+                "Wikipedia's list marks 22 penalties: it misses those of 13 Jun 2015 and 12 Oct 2021 and marks an open-play goal of 5 Jun 2022 as one. UEFA's match data agrees with UEFA.com.",
+              ),
+            },
+          ],
+        },
+        {
+          id: "2003-08-20-portugal-kazakhstan",
+          date: cross("2003-08-20", [um(74542), PWIKI]),
+          title: "Portugal 1–0 Kazakhstan",
+          competition: "Friendly",
+          venue: "Chaves",
+          facts: [{ label: "First cap", fact: single("Came on in the 46th minute", [um(74542)]) }],
+        },
+        intl(
+          "2004-06-12-portugal-greece",
+          73736,
+          "Portugal 1–2 Greece",
+          "UEFA EURO 2004, group stage",
+          "Estádio do Dragão, Porto",
+          "1–2",
+          [
+            { label: "Milestone", fact: cross("His first international goal", [UART, PWIKI]) },
+            goal("Goal", "90+3', header (assist: Luís Figo)"),
+          ],
+        ),
+        intl(
+          "2004-06-30-portugal-netherlands",
+          79107,
+          "Portugal 2–1 Netherlands",
+          "UEFA EURO 2004, semi-final",
+          "Estádio José Alvalade, Lisbon",
+          "2–1",
+          [
+            goal("Goal", "26', header (assist: Deco)"),
+            { label: "Score after his goal", fact: single("1–0", [PWIKI]) },
+          ],
+        ),
+        intl(
+          "2013-09-06-portugal-northern-ireland",
+          2008682,
+          "Northern Ireland 2–4 Portugal",
+          "2014 FIFA World Cup qualifying",
+          "Windsor Park, Belfast",
+          "2–4",
+          [
+            { label: "Milestone", fact: single("His first international hat-trick", [PWIKI]) },
+            goal("Goal 1", "68', header (assist: João Moutinho)"),
+            goal("Goal 2", "77', header (assist: Fábio Coentrão)"),
+            goal("Goal 3", "83', free kick (right foot)"),
+          ],
+        ),
+        intl(
+          "2013-11-19-portugal-sweden",
+          2008758,
+          "Sweden 2–3 Portugal",
+          "2014 FIFA World Cup qualifying, play-off second leg",
+          "Friends Arena, Solna",
+          "2–3",
+          [
+            {
+              label: "The tie",
+              fact: single(
+                "Portugal won 4–2 on aggregate and qualified for the 2014 World Cup; he had scored the only goal of the first leg in Lisbon (82')",
+                [um(2008754), um(2008758)],
+              ),
+            },
+            goal("Goal 1", "50', left foot (assist: João Moutinho)"),
+            goal("Goal 2", "77', left foot (assist: Hugo Almeida)"),
+            goal("Goal 3", "79', right foot (assist: João Moutinho)"),
+          ],
+        ),
+        intl(
+          "2016-06-22-portugal-hungary",
+          2017964,
+          "Hungary 3–3 Portugal",
+          "UEFA EURO 2016, group stage",
+          "Parc Olympique Lyonnais, Lyon",
+          "3–3",
+          [
+            goal("Goal 1", "50', right foot (assist: João Mário)"),
+            goal("Goal 2", "62', header (assist: Ricardo Quaresma)"),
+            { label: "Scores after his goals", fact: single("2–2, then 3–3", [PWIKI]) },
+          ],
+        ),
+        intl(
+          "2016-07-06-portugal-wales",
+          2017905,
+          "Portugal 2–0 Wales",
+          "UEFA EURO 2016, semi-final",
+          "Parc Olympique Lyonnais, Lyon",
+          "2–0",
+          [
+            goal("Goal", "50', header (assist: Raphaël Guerreiro)"),
+            {
+              label: "Then",
+              fact: single("Portugal won the final against France, 1–0 after extra time", [
+                um(2017907),
+              ]),
+            },
+          ],
+        ),
+        intl(
+          "2018-06-15-portugal-spain",
+          2024551,
+          "Portugal 3–3 Spain",
+          "2018 FIFA World Cup, group stage",
+          "Fisht Olympic Stadium, Sochi",
+          "3–3",
+          [
+            goal("Goal 1", "4', penalty (right foot)"),
+            goal("Goal 2", "44', left foot (assist: Gonçalo Guedes)"),
+            goal("Goal 3", "88', free kick (right foot)"),
+            { label: "Score after his free kick", fact: single("3–3", [PWIKI]) },
+          ],
+        ),
+        intl(
+          "2019-06-05-portugal-switzerland",
+          2024419,
+          "Portugal 3–1 Switzerland",
+          "UEFA Nations League Finals, semi-final",
+          "Estádio do Dragão, Porto",
+          "3–1",
+          [
+            goal("Goal 1", "25', free kick (right foot)"),
+            goal("Goal 2", "88', right foot (assist: Bernardo Silva)"),
+            goal("Goal 3", "90', right foot (assist: Gonçalo Guedes)"),
+            {
+              label: "Then",
+              fact: single("Portugal won the final against the Netherlands, 1–0", [um(2024422)]),
+            },
+          ],
+        ),
+        intl(
+          "2021-09-01-portugal-republic-of-ireland",
+          2030839,
+          "Portugal 2–1 Republic of Ireland",
+          "2022 FIFA World Cup qualifying",
+          "Estádio Algarve, Faro",
+          "2–1",
+          [
+            {
+              label: "Milestone",
+              fact: cross("His 110th and 111th goals for Portugal", [UART, PWIKI]),
+            },
+            goal("Goal 1", "89', header (assist: Gonçalo Guedes)"),
+            goal("Goal 2", "90+6', header (assist: João Mário)"),
+            { label: "Scores after his goals", fact: single("1–1, then 2–1", [PWIKI]) },
+          ],
+        ),
+        intl(
+          "2022-11-24-portugal-ghana",
+          2036041,
+          "Portugal 3–2 Ghana",
+          "2022 FIFA World Cup, group stage",
+          "Stadium 974, Doha",
+          "3–2",
+          [
+            {
+              label: "Milestone",
+              fact: cross("A goal at his fifth World Cup (2006, 2010, 2014, 2018, 2022)", [
+                UART,
+                PWIKI,
+              ]),
+            },
+            goal("Goal", "65', penalty (right foot)"),
+          ],
+        ),
+        intl(
+          "2025-06-08-portugal-spain",
+          2044949,
+          "Portugal 2–2 Spain",
+          "UEFA Nations League Finals, final",
+          "Munich Football Arena, Munich",
+          "2–2, Portugal won 5–3 on penalties",
+          [
+            goal("Goal", "61', right foot"),
+            { label: "Score after his goal", fact: single("2–2", [PWIKI]) },
+          ],
+        ),
+        {
+          id: "2026-07-02-portugal-croatia",
+          page: true,
+          date: cross(
+            "2026-07-02",
+            [UART, PWIKI],
+            "Played in Toronto on the evening of 2 July; UEFA's match data gives the kick-off in UTC, 3 July.",
+          ),
+          title: "Portugal 2–1 Croatia",
+          competition: "2026 FIFA World Cup, round of 32",
+          venue: "BMO Field, Toronto",
+          facts: [
+            {
+              label: "Milestone",
+              fact: cross("Goal 146, his last for Portugal", [UART, PWIKI, ...RETIRED]),
+            },
+            goal("Goal", "68', penalty (right foot)"),
+            { label: "Score after his goal", fact: single("1–1", [PWIKI]) },
+            { label: "Result", fact: cross("2–1", [um(2048981), PWIKI]) },
+          ],
+        },
+        {
+          id: "2026-09-24-portugal-wales",
+          date: cross("2026-09-24", [um(2048002), "espn-retirement-2026"]),
+          title: "Portugal 1–0 Wales",
+          competition: "UEFA Nations League",
+          venue: "Estádio José Alvalade, Lisbon",
+          facts: [
+            {
+              label: "Last cap",
+              fact: single("Started; replaced in the 67th minute", [um(2048002)]),
+            },
+            { label: "Retirement", fact: cross("Announced on 5 Nov 2026", RETIRED) },
+          ],
+        },
+      ],
+      honours: [
+        {
+          id: "honours-euro-2016",
+          date: single("2016-07-10", [um(2017907)]),
+          title: "UEFA EURO 2016",
+          competition: "Final: Portugal 1–0 France, after extra time",
+          venue: "Stade de France, Saint-Denis",
+          facts: [
+            { label: "Result", fact: single("1–0 after extra time", [um(2017907)]) },
+            {
+              label: "His final",
+              fact: single("Started; replaced in the 25th minute", [um(2017907)]),
+            },
+          ],
+        },
+        {
+          id: "honours-nations-league-2019",
+          date: single("2019-06-09", [um(2024422)]),
+          title: "UEFA Nations League 2019",
+          competition: "Final: Portugal 1–0 Netherlands",
+          venue: "Estádio do Dragão, Porto",
+          facts: [
+            { label: "Result", fact: single("1–0", [um(2024422)]) },
+            {
+              label: "His final",
+              fact: single("Started and played the whole match", [um(2024422)]),
+            },
+          ],
+        },
+        {
+          id: "honours-nations-league-2025",
+          date: single("2025-06-08", [um(2044949)]),
+          title: "UEFA Nations League 2025",
+          competition: "Final: Portugal 2–2 Spain, 5–3 on penalties",
+          venue: "Munich Football Arena, Munich",
+          facts: [
+            { label: "Result", fact: single("2–2, 5–3 on penalties", [um(2044949)]) },
+            {
+              label: "His final",
+              fact: single("Started; scored in the 61st minute; replaced in the 88th minute", [
+                um(2044949),
+              ]),
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
 
 // ---------- Careers ----------
 
@@ -2757,6 +3222,7 @@ export const careers: ClubCareer[] = [
       },
     ],
   },
+  PORTUGAL,
 ];
 
 // ---------- Lookups ----------
@@ -2805,7 +3271,7 @@ export function allFacts(list: ClubCareer[] = careers): { where: string; fact: F
         out.push({ where: `${w} ${r.competition} apps`, fact: r.apps });
         out.push({ where: `${w} ${r.competition} goals`, fact: r.goals });
       }
-      for (const m of e.moments) {
+      for (const m of [...e.moments, ...(e.honours ?? [])]) {
         out.push({ where: `${w} ${m.id} date`, fact: m.date });
         for (const f of m.facts) out.push({ where: `${w} ${m.id} ${f.label}`, fact: f.fact });
       }

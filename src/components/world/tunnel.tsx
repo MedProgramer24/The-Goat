@@ -10,7 +10,6 @@ import {
   DOORS,
   DOOR_H,
   DOOR_W,
-  RESERVED_FRAME,
   RETURN_MARKER,
   doorBySlug,
   proximity,
@@ -433,33 +432,6 @@ function ReturnTrace() {
   );
 }
 
-/** Reserved, unlit frame for a possible future chapter. No label, no content. */
-function ReservedFrame() {
-  const side = RESERVED_FRAME.side as -1 | 1;
-  const z = RESERVED_FRAME.z;
-  return (
-    <group
-      position={[(side * W) / 2, 0, z]}
-      rotation={[0, side === -1 ? Math.PI / 2 : -Math.PI / 2, 0]}
-    >
-      <mesh position={[0, DOOR_H / 2, 0.006]}>
-        <planeGeometry args={[DOOR_W, DOOR_H]} />
-        <meshBasicMaterial color="#0e0f10" />
-      </mesh>
-      {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * (DOOR_W / 2 + 0.05), DOOR_H / 2, 0.03]}>
-          <boxGeometry args={[0.1, DOOR_H + 0.1, 0.06]} />
-          <meshBasicMaterial color="#1f2225" />
-        </mesh>
-      ))}
-      <mesh position={[0, DOOR_H + 0.05, 0.03]}>
-        <boxGeometry args={[DOOR_W + 0.2, 0.1, 0.06]} />
-        <meshBasicMaterial color="#1f2225" />
-      </mesh>
-    </group>
-  );
-}
-
 function pitchTexture() {
   const c = document.createElement("canvas");
   c.width = 64;
@@ -520,7 +492,7 @@ function PitchPortal() {
   );
 }
 
-/** The complete tunnel: all five doors, the return trace, the reserved frame and the pitch. */
+/** The complete tunnel: every chapter door, the return trace and the pitch. */
 export function Tunnel({ labels, handlers }: { labels: DoorLabels; handlers: DoorHandlers }) {
   return (
     <group>
@@ -533,7 +505,6 @@ export function Tunnel({ labels, handlers }: { labels: DoorLabels; handlers: Doo
       ))}
       <ChapterMarker z={RETURN_MARKER.z} label={String(RETURN_MARKER.chapter)} />
       <ReturnTrace />
-      <ReservedFrame />
       <PitchPortal />
     </group>
   );

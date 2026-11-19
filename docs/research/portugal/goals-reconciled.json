@@ -1,0 +1,2969 @@
+[
+ {
+  "no": 1,
+  "cap": 8,
+  "date": "2004-06-12",
+  "venue": "Estádio do Dragão, Porto, Portugal",
+  "opponent": "GRE",
+  "score": "1–2",
+  "result": "1–2",
+  "competition": "UEFA Euro 2004",
+  "minute": "90+3",
+  "method": "",
+  "uefaMatchId": "73736",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 2,
+  "cap": 12,
+  "date": "2004-06-30",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "NED",
+  "score": "1–0",
+  "result": "2–1",
+  "competition": "UEFA Euro 2004",
+  "minute": "26",
+  "method": "",
+  "uefaMatchId": "79107",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 3,
+  "cap": 14,
+  "date": "2004-09-04",
+  "venue": "Skonto Stadium, Riga, Latvia",
+  "opponent": "LVA",
+  "score": "1–0",
+  "result": "2–0",
+  "competition": "2006 FIFA World Cup qualification",
+  "minute": "57",
+  "method": "",
+  "uefaMatchId": "75226",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "minute UEFA-data 58 vs article 57"
+  ]
+ },
+ {
+  "no": 4,
+  "cap": 15,
+  "date": "2004-09-08",
+  "venue": "Estádio Dr. Magalhães Pessoa, Leiria, Portugal",
+  "opponent": "EST",
+  "score": "1–0",
+  "result": "4–0",
+  "competition": "2006 FIFA World Cup qualification",
+  "minute": "76",
+  "method": "",
+  "uefaMatchId": "75228",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 5,
+  "cap": 17,
+  "date": "2004-10-13",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "RUS",
+  "score": "2–0",
+  "result": "7–1",
+  "competition": "2006 FIFA World Cup qualification",
+  "minute": "39",
+  "method": "",
+  "uefaMatchId": "75234",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "minute UEFA-data 38 vs article 39"
+  ]
+ },
+ {
+  "no": 6,
+  "cap": 17,
+  "date": "2004-10-13",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "RUS",
+  "score": "4–0",
+  "result": "7–1",
+  "competition": "2006 FIFA World Cup qualification",
+  "minute": "69",
+  "method": "",
+  "uefaMatchId": "75234",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 7,
+  "cap": 18,
+  "date": "2004-11-17",
+  "venue": "Stade Josy Barthel, Luxembourg City, Luxembourg",
+  "opponent": "LUX",
+  "score": "2–0",
+  "result": "5–0",
+  "competition": "2006 FIFA World Cup qualification",
+  "minute": "28",
+  "method": "",
+  "uefaMatchId": "75237",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "minute UEFA-data 27 vs article 28"
+  ]
+ },
+ {
+  "no": 8,
+  "cap": 22,
+  "date": "2005-06-04",
+  "venue": "Estádio da Luz, Lisbon, Portugal",
+  "opponent": "SVK",
+  "score": "2–0",
+  "result": "2–0",
+  "competition": "2006 FIFA World Cup qualification",
+  "minute": "42",
+  "method": "free-kick",
+  "uefaMatchId": "75246",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "minute UEFA-data 41 vs article 42"
+  ]
+ },
+ {
+  "no": 9,
+  "cap": 23,
+  "date": "2005-06-08",
+  "venue": "A. Le Coq Arena, Tallinn, Estonia",
+  "opponent": "EST",
+  "score": "1–0",
+  "result": "1–0",
+  "competition": "2006 FIFA World Cup qualification",
+  "minute": "32",
+  "method": "",
+  "uefaMatchId": "75248",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 10,
+  "cap": 30,
+  "date": "2006-03-01",
+  "venue": "LTU Arena, Düsseldorf, Germany",
+  "opponent": "KSA",
+  "score": "1–0",
+  "result": "3–0",
+  "competition": "Friendly",
+  "minute": "30",
+  "method": "",
+  "uefaMatchId": "84015",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 11,
+  "cap": 30,
+  "date": "2006-03-01",
+  "venue": "LTU Arena, Düsseldorf, Germany",
+  "opponent": "KSA",
+  "score": "3–0",
+  "result": "3–0",
+  "competition": "Friendly",
+  "minute": "84",
+  "method": "",
+  "uefaMatchId": "84015",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "minute UEFA-data 86 vs article 84"
+  ]
+ },
+ {
+  "no": 12,
+  "cap": 34,
+  "date": "2006-06-17",
+  "venue": "Waldstadion, Frankfurt, Germany",
+  "opponent": "IRN",
+  "score": "2–0",
+  "result": "2–0",
+  "competition": "2006 FIFA World Cup",
+  "penalty": true,
+  "minute": "80",
+  "method": "penalty",
+  "uefaMatchId": "82380",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "penalty W true A true U false"
+  ]
+ },
+ {
+  "no": 13,
+  "cap": 41,
+  "date": "2006-10-07",
+  "venue": "Estádio do Bessa, Porto, Portugal",
+  "opponent": "AZE",
+  "score": "1–0",
+  "result": "3–0",
+  "competition": "UEFA Euro 2008 qualifying",
+  "minute": "24",
+  "method": "",
+  "uefaMatchId": "83760",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 14,
+  "cap": 41,
+  "date": "2006-10-07",
+  "venue": "Estádio do Bessa, Porto, Portugal",
+  "opponent": "AZE",
+  "score": "3–0",
+  "result": "3–0",
+  "competition": "UEFA Euro 2008 qualifying",
+  "minute": "63",
+  "method": "",
+  "uefaMatchId": "83760",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 15,
+  "cap": 43,
+  "date": "2006-11-15",
+  "venue": "Estádio Cidade de Coimbra, Coimbra, Portugal",
+  "opponent": "KAZ",
+  "score": "2–0",
+  "result": "3–0",
+  "competition": "UEFA Euro 2008 qualifying",
+  "minute": "30",
+  "method": "",
+  "uefaMatchId": "83766",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 16,
+  "cap": 45,
+  "date": "2007-03-24",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "BEL",
+  "score": "2–0",
+  "result": "4–0",
+  "competition": "UEFA Euro 2008 qualifying",
+  "minute": "55",
+  "method": "",
+  "uefaMatchId": "83769",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 17,
+  "cap": 45,
+  "date": "2007-03-24",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "BEL",
+  "score": "4–0",
+  "result": "4–0",
+  "competition": "UEFA Euro 2008 qualifying",
+  "minute": "75",
+  "method": "",
+  "uefaMatchId": "83769",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 18,
+  "cap": 47,
+  "date": "2007-08-22",
+  "venue": "Hanrapetakan Stadium, Yerevan, Armenia",
+  "opponent": "ARM",
+  "score": "1–1",
+  "result": "",
+  "competition": "UEFA Euro 2008 qualifying",
+  "minute": "37",
+  "method": "",
+  "uefaMatchId": "83782",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 19,
+  "cap": 48,
+  "date": "2007-09-08",
+  "venue": "Estádio da Luz, Lisbon, Portugal",
+  "opponent": "POL",
+  "score": "2–1",
+  "result": "",
+  "competition": "UEFA Euro 2008 qualifying",
+  "minute": "73",
+  "method": "",
+  "uefaMatchId": "83786",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 20,
+  "cap": 51,
+  "date": "2007-10-17",
+  "venue": "Almaty Central Stadium, Almaty, Kazakhstan",
+  "opponent": "KAZ",
+  "score": "2–0",
+  "result": "2–1",
+  "competition": "UEFA Euro 2008 qualifying",
+  "minute": "90+1",
+  "method": "",
+  "uefaMatchId": "83795",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 21,
+  "cap": 57,
+  "date": "2008-06-11",
+  "venue": "Stade de Genève, Geneva, Switzerland",
+  "opponent": "CZE",
+  "score": "2–1",
+  "result": "3–1",
+  "competition": "UEFA Euro 2008",
+  "minute": "63",
+  "method": "",
+  "uefaMatchId": "300691",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 22,
+  "cap": 62,
+  "date": "2009-02-11",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "FIN",
+  "score": "1–0",
+  "result": "1–0",
+  "competition": "Friendly",
+  "penalty": true,
+  "minute": "78",
+  "method": "penalty",
+  "uefaMatchId": "2000016",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "minute UEFA-data 77 vs article 78",
+   "penalty W true A true U false"
+  ]
+ },
+ {
+  "no": 23,
+  "cap": 74,
+  "date": "2010-06-21",
+  "venue": "Cape Town Stadium, Cape Town, South Africa",
+  "opponent": "PRK",
+  "score": "6–0",
+  "result": "7–0",
+  "competition": "2010 FIFA World Cup",
+  "minute": "87",
+  "method": "",
+  "uefaMatchId": "2001962",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 24,
+  "cap": 77,
+  "date": "2010-10-08",
+  "venue": "Estádio do Dragão, Porto, Portugal",
+  "opponent": "DEN",
+  "score": "3–1",
+  "result": "3–1",
+  "competition": "UEFA Euro 2012 qualifying",
+  "minute": "85",
+  "method": "",
+  "uefaMatchId": "2002297",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 25,
+  "cap": 78,
+  "date": "2010-10-12",
+  "venue": "Laugardalsvöllur, Reykjavík, Iceland",
+  "opponent": "ISL",
+  "score": "1–0",
+  "result": "3–1",
+  "competition": "UEFA Euro 2012 qualifying",
+  "minute": "3",
+  "method": "free-kick",
+  "uefaMatchId": "2002313",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 26,
+  "cap": 80,
+  "date": "2011-02-09",
+  "venue": "Stade de Genève, Geneva, Switzerland",
+  "opponent": "ARG",
+  "score": "1–1",
+  "result": "1–2",
+  "competition": "Friendly",
+  "minute": "20",
+  "method": "",
+  "uefaMatchId": "2007963",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "minute UEFA-data 21 vs article 20"
+  ]
+ },
+ {
+  "no": 27,
+  "cap": 82,
+  "date": "2011-08-10",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "LUX",
+  "score": "2–0",
+  "result": "5–0",
+  "competition": "Friendly",
+  "minute": "43",
+  "method": "free-kick",
+  "uefaMatchId": "2007698",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 28,
+  "cap": 83,
+  "date": "2011-09-02",
+  "venue": "GSP Stadium, Nicosia, Cyprus",
+  "opponent": "CYP",
+  "score": "1–0",
+  "result": "4–0",
+  "competition": "UEFA Euro 2012 qualifying",
+  "penalty": true,
+  "minute": "35",
+  "method": "penalty",
+  "uefaMatchId": "2002309",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 29,
+  "cap": 83,
+  "date": "2011-09-02",
+  "venue": "GSP Stadium, Nicosia, Cyprus",
+  "opponent": "CYP",
+  "score": "2–0",
+  "result": "4–0",
+  "competition": "UEFA Euro 2012 qualifying",
+  "minute": "85",
+  "method": "",
+  "uefaMatchId": "2002309",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "minute UEFA-data 82 vs article 85"
+  ]
+ },
+ {
+  "no": 30,
+  "cap": 85,
+  "date": "2011-10-11",
+  "venue": "Parken Stadium, Copenhagen, Denmark",
+  "opponent": "DEN",
+  "score": "1–2",
+  "result": "1–2",
+  "competition": "UEFA Euro 2012 qualifying",
+  "minute": "90+2",
+  "method": "free-kick",
+  "uefaMatchId": "2002301",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 31,
+  "cap": 87,
+  "date": "2011-11-15",
+  "venue": "Estádio da Luz, Lisbon, Portugal",
+  "opponent": "BIH",
+  "score": "1–0",
+  "result": "6–2",
+  "competition": "UEFA Euro 2012 qualifying",
+  "minute": "8",
+  "method": "free-kick",
+  "uefaMatchId": "2008831",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 32,
+  "cap": 87,
+  "date": "2011-11-15",
+  "venue": "Estádio da Luz, Lisbon, Portugal",
+  "opponent": "BIH",
+  "score": "3–1",
+  "result": "6–2",
+  "competition": "UEFA Euro 2012 qualifying",
+  "minute": "53",
+  "method": "",
+  "uefaMatchId": "2008831",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 33,
+  "cap": 93,
+  "date": "2012-06-17",
+  "venue": "Metalist Stadium, Kharkiv, Ukraine",
+  "opponent": "NED",
+  "score": "1–1",
+  "result": "2–1",
+  "competition": "UEFA Euro 2012",
+  "minute": "28",
+  "method": "",
+  "uefaMatchId": "2003337",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 34,
+  "cap": 93,
+  "date": "2012-06-17",
+  "venue": "Metalist Stadium, Kharkiv, Ukraine",
+  "opponent": "NED",
+  "score": "2–1",
+  "result": "2–1",
+  "competition": "UEFA Euro 2012",
+  "minute": "74",
+  "method": "",
+  "uefaMatchId": "2003337",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 35,
+  "cap": 94,
+  "date": "2012-06-21",
+  "venue": "National Stadium, Warsaw, Poland",
+  "opponent": "CZE",
+  "score": "1–0",
+  "result": "1–0",
+  "competition": "UEFA Euro 2012",
+  "minute": "79",
+  "method": "",
+  "uefaMatchId": "2003343",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 36,
+  "cap": 96,
+  "date": "2012-08-15",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "PAN",
+  "score": "2–0",
+  "result": "2–0",
+  "competition": "Friendly",
+  "minute": "51",
+  "method": "",
+  "uefaMatchId": "2010647",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 37,
+  "cap": 97,
+  "date": "2012-09-07",
+  "venue": "Stade Josy Barthel, Luxembourg City, Luxembourg",
+  "opponent": "LUX",
+  "score": "1–1",
+  "result": "2–1",
+  "competition": "2014 FIFA World Cup qualification",
+  "minute": "28",
+  "method": "",
+  "uefaMatchId": "2008677",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "minute UEFA-data 27 vs article 28"
+  ]
+ },
+ {
+  "no": 38,
+  "cap": 101,
+  "date": "2013-02-06",
+  "venue": "Estádio D. Afonso Henriques, Guimarães, Portugal",
+  "opponent": "ECU",
+  "score": "1–1",
+  "result": "2–3",
+  "competition": "Friendly",
+  "minute": "23",
+  "method": "",
+  "uefaMatchId": "2011317",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 39,
+  "cap": 104,
+  "date": "2013-06-10",
+  "venue": "Stade de Genève, Geneva, Switzerland",
+  "opponent": "CRO",
+  "score": "1–0",
+  "result": "1–0",
+  "competition": "Friendly",
+  "minute": "36",
+  "method": "",
+  "uefaMatchId": "2012188",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 40,
+  "cap": 105,
+  "date": "2013-08-14",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "NED",
+  "score": "1–1",
+  "result": "",
+  "competition": "Friendly",
+  "minute": "87",
+  "method": "",
+  "uefaMatchId": "2012848",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 41,
+  "cap": 106,
+  "date": "2013-09-06",
+  "venue": "Windsor Park, Belfast, Northern Ireland",
+  "opponent": "NIR",
+  "score": "2–2",
+  "result": "4–2",
+  "competition": "2014 FIFA World Cup qualification",
+  "minute": "68",
+  "method": "",
+  "uefaMatchId": "2008682",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 42,
+  "cap": 106,
+  "date": "2013-09-06",
+  "venue": "Windsor Park, Belfast, Northern Ireland",
+  "opponent": "NIR",
+  "score": "3–2",
+  "result": "4–2",
+  "competition": "2014 FIFA World Cup qualification",
+  "minute": "77",
+  "method": "",
+  "uefaMatchId": "2008682",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 43,
+  "cap": 106,
+  "date": "2013-09-06",
+  "venue": "Windsor Park, Belfast, Northern Ireland",
+  "opponent": "NIR",
+  "score": "4–2",
+  "result": "4–2",
+  "competition": "2014 FIFA World Cup qualification",
+  "minute": "83",
+  "method": "free-kick",
+  "uefaMatchId": "2008682",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 44,
+  "cap": 108,
+  "date": "2013-11-15",
+  "venue": "Estádio da Luz, Lisbon, Portugal",
+  "opponent": "SWE",
+  "score": "1–0",
+  "result": "1–0",
+  "competition": "2014 FIFA World Cup qualification",
+  "minute": "82",
+  "method": "",
+  "uefaMatchId": "2008754",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 45,
+  "cap": 109,
+  "date": "2013-11-19",
+  "venue": "Friends Arena, Solna, Sweden",
+  "opponent": "SWE",
+  "score": "1–0",
+  "result": "3–2",
+  "competition": "2014 FIFA World Cup qualification",
+  "minute": "50",
+  "method": "",
+  "uefaMatchId": "2008758",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 46,
+  "cap": 109,
+  "date": "2013-11-19",
+  "venue": "Friends Arena, Solna, Sweden",
+  "opponent": "SWE",
+  "score": "2–2",
+  "result": "3–2",
+  "competition": "2014 FIFA World Cup qualification",
+  "minute": "77",
+  "method": "",
+  "uefaMatchId": "2008758",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 47,
+  "cap": 109,
+  "date": "2013-11-19",
+  "venue": "Friends Arena, Solna, Sweden",
+  "opponent": "SWE",
+  "score": "3–2",
+  "result": "3–2",
+  "competition": "2014 FIFA World Cup qualification",
+  "minute": "79",
+  "method": "",
+  "uefaMatchId": "2008758",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 48,
+  "cap": 110,
+  "date": "2014-03-05",
+  "venue": "Estádio Dr. Magalhães Pessoa, Leiria, Portugal",
+  "opponent": "CMR",
+  "score": "1–0",
+  "result": "5–1",
+  "competition": "Friendly",
+  "minute": "21",
+  "method": "",
+  "uefaMatchId": "2013713",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 49,
+  "cap": 110,
+  "date": "2014-03-05",
+  "venue": "Estádio Dr. Magalhães Pessoa, Leiria, Portugal",
+  "opponent": "CMR",
+  "score": "5–1",
+  "result": "5–1",
+  "competition": "Friendly",
+  "minute": "83",
+  "method": "",
+  "uefaMatchId": "2013713",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 50,
+  "cap": 114,
+  "date": "2014-06-26",
+  "venue": "Estádio Nacional Mané Garrincha, Brasília, Brazil",
+  "opponent": "GHA",
+  "score": "2–1",
+  "result": "2–1",
+  "competition": "2014 FIFA World Cup",
+  "minute": "80",
+  "method": "",
+  "uefaMatchId": "2013674",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 51,
+  "cap": 116,
+  "date": "2014-10-14",
+  "venue": "Parken Stadium, Copenhagen, Denmark",
+  "opponent": "DEN",
+  "score": "1–0",
+  "result": "1–0",
+  "competition": "UEFA Euro 2016 qualifying",
+  "minute": "90+5",
+  "method": "",
+  "uefaMatchId": "2013889",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 52,
+  "cap": 117,
+  "date": "2014-11-14",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "ARM",
+  "score": "1–0",
+  "result": "1–0",
+  "competition": "UEFA Euro 2016 qualifying",
+  "minute": "72",
+  "method": "",
+  "uefaMatchId": "2013898",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 53,
+  "cap": 120,
+  "date": "2015-06-13",
+  "venue": "Vazgen Sargsyan Republican Stadium, Yerevan, Armenia",
+  "opponent": "ARM",
+  "score": "1–1",
+  "result": "3–2",
+  "competition": "UEFA Euro 2016 qualifying",
+  "minute": "29",
+  "method": "penalty",
+  "uefaMatchId": "2013959",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "penalty W false A true U true"
+  ]
+ },
+ {
+  "no": 54,
+  "cap": 120,
+  "date": "2015-06-13",
+  "venue": "Vazgen Sargsyan Republican Stadium, Yerevan, Armenia",
+  "opponent": "ARM",
+  "score": "2–1",
+  "result": "3–2",
+  "competition": "UEFA Euro 2016 qualifying",
+  "minute": "55",
+  "method": "",
+  "uefaMatchId": "2013959",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 55,
+  "cap": 120,
+  "date": "2015-06-13",
+  "venue": "Vazgen Sargsyan Republican Stadium, Yerevan, Armenia",
+  "opponent": "ARM",
+  "score": "3–1",
+  "result": "3–2",
+  "competition": "UEFA Euro 2016 qualifying",
+  "minute": "58",
+  "method": "",
+  "uefaMatchId": "2013959",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 56,
+  "cap": 125,
+  "date": "2016-03-29",
+  "venue": "Estádio Dr. Magalhães Pessoa, Leiria, Portugal",
+  "opponent": "BEL",
+  "score": "2–0",
+  "result": "2–1",
+  "competition": "Friendly",
+  "minute": "40",
+  "method": "",
+  "uefaMatchId": "2019588",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 57,
+  "cap": 126,
+  "date": "2016-06-08",
+  "venue": "Estádio da Luz, Lisbon, Portugal",
+  "opponent": "EST",
+  "score": "1–0",
+  "result": "7–0",
+  "competition": "Friendly",
+  "minute": "36",
+  "method": "",
+  "uefaMatchId": "2019901",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 58,
+  "cap": 126,
+  "date": "2016-06-08",
+  "venue": "Estádio da Luz, Lisbon, Portugal",
+  "opponent": "EST",
+  "score": "3–0",
+  "result": "7–0",
+  "competition": "Friendly",
+  "minute": "45",
+  "method": "",
+  "uefaMatchId": "2019901",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 59,
+  "cap": 129,
+  "date": "2016-06-22",
+  "venue": "Parc Olympique Lyonnais, Lyon, France",
+  "opponent": "HUN",
+  "score": "2–2",
+  "result": "",
+  "competition": "UEFA Euro 2016",
+  "minute": "50",
+  "method": "",
+  "uefaMatchId": "2017964",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 60,
+  "cap": 129,
+  "date": "2016-06-22",
+  "venue": "Parc Olympique Lyonnais, Lyon, France",
+  "opponent": "HUN",
+  "score": "3–3",
+  "result": "",
+  "competition": "UEFA Euro 2016",
+  "minute": "62",
+  "method": "",
+  "uefaMatchId": "2017964",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 61,
+  "cap": 132,
+  "date": "2016-07-06",
+  "venue": "Parc Olympique Lyonnais, Lyon, France",
+  "opponent": "WAL",
+  "score": "1–0",
+  "result": "2–0",
+  "competition": "UEFA Euro 2016",
+  "minute": "50",
+  "method": "",
+  "uefaMatchId": "2017905",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 62,
+  "cap": 134,
+  "date": "2016-10-07",
+  "venue": "Estádio Municipal de Aveiro, Aveiro, Portugal",
+  "opponent": "AND",
+  "score": "1–0",
+  "result": "6–0",
+  "competition": "2018 FIFA World Cup qualification",
+  "minute": "2",
+  "method": "",
+  "uefaMatchId": "2017671",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 63,
+  "cap": 134,
+  "date": "2016-10-07",
+  "venue": "Estádio Municipal de Aveiro, Aveiro, Portugal",
+  "opponent": "AND",
+  "score": "2–0",
+  "result": "6–0",
+  "competition": "2018 FIFA World Cup qualification",
+  "minute": "4",
+  "method": "",
+  "uefaMatchId": "2017671",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 64,
+  "cap": 134,
+  "date": "2016-10-07",
+  "venue": "Estádio Municipal de Aveiro, Aveiro, Portugal",
+  "opponent": "AND",
+  "score": "4–0",
+  "result": "6–0",
+  "competition": "2018 FIFA World Cup qualification",
+  "minute": "47",
+  "method": "",
+  "uefaMatchId": "2017671",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 65,
+  "cap": 134,
+  "date": "2016-10-07",
+  "venue": "Estádio Municipal de Aveiro, Aveiro, Portugal",
+  "opponent": "AND",
+  "score": "5–0",
+  "result": "6–0",
+  "competition": "2018 FIFA World Cup qualification",
+  "minute": "68",
+  "method": "",
+  "uefaMatchId": "2017671",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 66,
+  "cap": 135,
+  "date": "2016-10-10",
+  "venue": "Tórsvøllur, Tórshavn, Faroe Islands",
+  "opponent": "FAR",
+  "score": "4–0",
+  "result": "6–0",
+  "competition": "2018 FIFA World Cup qualification",
+  "minute": "65",
+  "method": "",
+  "uefaMatchId": "2017682",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 67,
+  "cap": 136,
+  "date": "2016-11-13",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "LAT",
+  "score": "1–0",
+  "result": "4–1",
+  "competition": "2018 FIFA World Cup qualification",
+  "penalty": true,
+  "minute": "28",
+  "method": "penalty",
+  "uefaMatchId": "2017670",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 68,
+  "cap": 136,
+  "date": "2016-11-13",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "LAT",
+  "score": "3–1",
+  "result": "4–1",
+  "competition": "2018 FIFA World Cup qualification",
+  "minute": "85",
+  "method": "",
+  "uefaMatchId": "2017670",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 69,
+  "cap": 137,
+  "date": "2017-03-25",
+  "venue": "Estádio da Luz, Lisbon, Portugal",
+  "opponent": "HUN",
+  "score": "2–0",
+  "result": "3–0",
+  "competition": "2018 FIFA World Cup qualification",
+  "minute": "36",
+  "method": "",
+  "uefaMatchId": "2017668",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 70,
+  "cap": 137,
+  "date": "2017-03-25",
+  "venue": "Estádio da Luz, Lisbon, Portugal",
+  "opponent": "HUN",
+  "score": "3–0",
+  "result": "3–0",
+  "competition": "2018 FIFA World Cup qualification",
+  "minute": "65",
+  "method": "free-kick",
+  "uefaMatchId": "2017668",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 71,
+  "cap": 138,
+  "date": "2017-03-28",
+  "venue": "Estádio do Marítimo, Funchal, Portugal",
+  "opponent": "SWE",
+  "score": "1–0",
+  "result": "2–3",
+  "competition": "Friendly",
+  "minute": "18",
+  "method": "",
+  "uefaMatchId": "2022544",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 72,
+  "cap": 139,
+  "date": "2017-06-09",
+  "venue": "Skonto Stadium, Riga, Latvia",
+  "opponent": "LVA",
+  "score": "1–0",
+  "result": "3–0",
+  "competition": "2018 FIFA World Cup qualification",
+  "minute": "41",
+  "method": "",
+  "uefaMatchId": "2017687",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 73,
+  "cap": 139,
+  "date": "2017-06-09",
+  "venue": "Skonto Stadium, Riga, Latvia",
+  "opponent": "LVA",
+  "score": "2–0",
+  "result": "3–0",
+  "competition": "2018 FIFA World Cup qualification",
+  "minute": "63",
+  "method": "",
+  "uefaMatchId": "2017687",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 74,
+  "cap": 141,
+  "date": "2017-06-21",
+  "venue": "Spartak Stadium, Moscow, Russia",
+  "opponent": "RUS",
+  "score": "1–0",
+  "result": "1–0",
+  "competition": "2017 FIFA Confederations Cup",
+  "minute": "8",
+  "method": "",
+  "sources": [
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 75,
+  "cap": 142,
+  "date": "2017-06-24",
+  "venue": "Krestovsky Stadium, Saint Petersburg, Russia",
+  "opponent": "NZL",
+  "score": "1–0",
+  "result": "4–0",
+  "competition": "2017 FIFA Confederations Cup",
+  "penalty": true,
+  "minute": "33",
+  "method": "penalty",
+  "sources": [
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 76,
+  "cap": 144,
+  "date": "2017-08-31",
+  "venue": "Estádio do Bessa, Porto, Portugal",
+  "opponent": "FRO",
+  "score": "1–0",
+  "result": "5–1",
+  "competition": "2018 FIFA World Cup qualification",
+  "minute": "3",
+  "method": "",
+  "uefaMatchId": "2017669",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 77,
+  "cap": 144,
+  "date": "2017-08-31",
+  "venue": "Estádio do Bessa, Porto, Portugal",
+  "opponent": "FRO",
+  "score": "2–0",
+  "result": "5–1",
+  "competition": "2018 FIFA World Cup qualification",
+  "penalty": true,
+  "minute": "29",
+  "method": "penalty",
+  "uefaMatchId": "2017669",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 78,
+  "cap": 144,
+  "date": "2017-08-31",
+  "venue": "Estádio do Bessa, Porto, Portugal",
+  "opponent": "FRO",
+  "score": "4–1",
+  "result": "5–1",
+  "competition": "2018 FIFA World Cup qualification",
+  "minute": "64",
+  "method": "",
+  "uefaMatchId": "2017669",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "minute UEFA-data 65 vs article 64"
+  ]
+ },
+ {
+  "no": 79,
+  "cap": 146,
+  "date": "2017-10-07",
+  "venue": "Estadi Nacional, Andorra la Vella, Andorra",
+  "opponent": "AND",
+  "score": "1–0",
+  "result": "2–0",
+  "competition": "2018 FIFA World Cup qualification",
+  "minute": "63",
+  "method": "",
+  "uefaMatchId": "2017692",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 80,
+  "cap": 148,
+  "date": "2018-03-23",
+  "venue": "Letzigrund, Zürich, Switzerland",
+  "opponent": "EGY",
+  "score": "1–1",
+  "result": "2–1",
+  "competition": "Friendly",
+  "minute": "90+2",
+  "method": "",
+  "uefaMatchId": "2024160",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 81,
+  "cap": 148,
+  "date": "2018-03-23",
+  "venue": "Letzigrund, Zürich, Switzerland",
+  "opponent": "EGY",
+  "score": "2–1",
+  "result": "2–1",
+  "competition": "Friendly",
+  "minute": "90+4",
+  "method": "",
+  "uefaMatchId": "2024160",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 82,
+  "cap": 151,
+  "date": "2018-06-15",
+  "venue": "Fisht Olympic Stadium, Sochi, Russia",
+  "opponent": "ESP",
+  "score": "1–0",
+  "result": "",
+  "competition": "2018 FIFA World Cup",
+  "penalty": true,
+  "minute": "4",
+  "method": "penalty",
+  "uefaMatchId": "2024551",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 83,
+  "cap": 151,
+  "date": "2018-06-15",
+  "venue": "Fisht Olympic Stadium, Sochi, Russia",
+  "opponent": "ESP",
+  "score": "2–1",
+  "result": "",
+  "competition": "2018 FIFA World Cup",
+  "minute": "44",
+  "method": "",
+  "uefaMatchId": "2024551",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 84,
+  "cap": 151,
+  "date": "2018-06-15",
+  "venue": "Fisht Olympic Stadium, Sochi, Russia",
+  "opponent": "ESP",
+  "score": "3–3",
+  "result": "",
+  "competition": "2018 FIFA World Cup",
+  "minute": "88",
+  "method": "free-kick",
+  "uefaMatchId": "2024551",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 85,
+  "cap": 152,
+  "date": "2018-06-20",
+  "venue": "Luzhniki Stadium, Moscow, Russia",
+  "opponent": "MAR",
+  "score": "1–0",
+  "result": "1–0",
+  "competition": "2018 FIFA World Cup",
+  "minute": "4",
+  "method": "",
+  "uefaMatchId": "2024554",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 86,
+  "cap": 157,
+  "date": "2019-06-05",
+  "venue": "Estádio do Dragão, Porto, Portugal",
+  "opponent": "SUI",
+  "score": "1–0",
+  "result": "3–1",
+  "competition": "2019 UEFA Nations League Finals",
+  "minute": "25",
+  "method": "free-kick",
+  "uefaMatchId": "2024419",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 87,
+  "cap": 157,
+  "date": "2019-06-05",
+  "venue": "Estádio do Dragão, Porto, Portugal",
+  "opponent": "SUI",
+  "score": "2–1",
+  "result": "3–1",
+  "competition": "2019 UEFA Nations League Finals",
+  "minute": "88",
+  "method": "",
+  "uefaMatchId": "2024419",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 88,
+  "cap": 157,
+  "date": "2019-06-05",
+  "venue": "Estádio do Dragão, Porto, Portugal",
+  "opponent": "SUI",
+  "score": "3–1",
+  "result": "3–1",
+  "competition": "2019 UEFA Nations League Finals",
+  "minute": "90",
+  "method": "",
+  "uefaMatchId": "2024419",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 89,
+  "cap": 159,
+  "date": "2019-09-07",
+  "venue": "Red Star Stadium, Belgrade, Serbia",
+  "opponent": "SRB",
+  "score": "3–1",
+  "result": "4–2",
+  "competition": "UEFA Euro 2020 qualifying",
+  "minute": "80",
+  "method": "",
+  "uefaMatchId": "2026182",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 90,
+  "cap": 160,
+  "date": "2019-09-10",
+  "venue": "LFF Stadium, Vilnius, Lithuania",
+  "opponent": "LTU",
+  "score": "1–0",
+  "result": "5–1",
+  "competition": "UEFA Euro 2020 qualifying",
+  "penalty": true,
+  "minute": "7",
+  "method": "penalty",
+  "uefaMatchId": "2026211",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 91,
+  "cap": 160,
+  "date": "2019-09-10",
+  "venue": "LFF Stadium, Vilnius, Lithuania",
+  "opponent": "LTU",
+  "score": "2–1",
+  "result": "5–1",
+  "competition": "UEFA Euro 2020 qualifying",
+  "minute": "62",
+  "method": "",
+  "uefaMatchId": "2026211",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 92,
+  "cap": 160,
+  "date": "2019-09-10",
+  "venue": "LFF Stadium, Vilnius, Lithuania",
+  "opponent": "LTU",
+  "score": "3–1",
+  "result": "5–1",
+  "competition": "UEFA Euro 2020 qualifying",
+  "minute": "65",
+  "method": "",
+  "uefaMatchId": "2026211",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 93,
+  "cap": 160,
+  "date": "2019-09-10",
+  "venue": "LFF Stadium, Vilnius, Lithuania",
+  "opponent": "LTU",
+  "score": "4–1",
+  "result": "5–1",
+  "competition": "UEFA Euro 2020 qualifying",
+  "minute": "76",
+  "method": "",
+  "uefaMatchId": "2026211",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 94,
+  "cap": 161,
+  "date": "2019-10-11",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "LUX",
+  "score": "2–0",
+  "result": "3–0",
+  "competition": "UEFA Euro 2020 qualifying",
+  "minute": "65",
+  "method": "",
+  "uefaMatchId": "2026228",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 95,
+  "cap": 162,
+  "date": "2019-10-14",
+  "venue": "Olimpiyskiy National Sports Complex, Kyiv, Ukraine",
+  "opponent": "UKR",
+  "score": "1–2",
+  "result": "1–2",
+  "competition": "UEFA Euro 2020 qualifying",
+  "penalty": true,
+  "minute": "72",
+  "method": "penalty",
+  "uefaMatchId": "2026128",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 96,
+  "cap": 163,
+  "date": "2019-11-14",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "LTU",
+  "score": "1–0",
+  "result": "6–0",
+  "competition": "UEFA Euro 2020 qualifying",
+  "penalty": true,
+  "minute": "7",
+  "method": "penalty",
+  "uefaMatchId": "2026094",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 97,
+  "cap": 163,
+  "date": "2019-11-14",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "LTU",
+  "score": "2–0",
+  "result": "6–0",
+  "competition": "UEFA Euro 2020 qualifying",
+  "minute": "22",
+  "method": "",
+  "uefaMatchId": "2026094",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 98,
+  "cap": 163,
+  "date": "2019-11-14",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "LTU",
+  "score": "6–0",
+  "result": "6–0",
+  "competition": "UEFA Euro 2020 qualifying",
+  "minute": "65",
+  "method": "",
+  "uefaMatchId": "2026094",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 99,
+  "cap": 164,
+  "date": "2019-11-17",
+  "venue": "Stade Josy Barthel, Luxembourg City, Luxembourg",
+  "opponent": "LUX",
+  "score": "2–0",
+  "result": "2–0",
+  "competition": "UEFA Euro 2020 qualifying",
+  "minute": "86",
+  "method": "",
+  "uefaMatchId": "2025993",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 100,
+  "cap": 165,
+  "date": "2020-09-08",
+  "venue": "Friends Arena, Solna, Sweden",
+  "opponent": "SWE",
+  "score": "1–0",
+  "result": "2–0",
+  "competition": "2020–21 UEFA Nations League A",
+  "minute": "45",
+  "method": "free-kick",
+  "uefaMatchId": "2030018",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "minute UEFA-data 45+1 vs article 45"
+  ]
+ },
+ {
+  "no": 101,
+  "cap": 165,
+  "date": "2020-09-08",
+  "venue": "Friends Arena, Solna, Sweden",
+  "opponent": "SWE",
+  "score": "2–0",
+  "result": "2–0",
+  "competition": "2020–21 UEFA Nations League A",
+  "minute": "72",
+  "method": "",
+  "uefaMatchId": "2030018",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 102,
+  "cap": 168,
+  "date": "2020-11-11",
+  "venue": "Estádio da Luz, Lisbon, Portugal",
+  "opponent": "AND",
+  "score": "6–0",
+  "result": "7–0",
+  "competition": "Friendly",
+  "minute": "85",
+  "method": "",
+  "uefaMatchId": "2030537",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 103,
+  "cap": 173,
+  "date": "2021-03-30",
+  "venue": "Stade Josy Barthel, Luxembourg City, Luxembourg",
+  "opponent": "LUX",
+  "score": "2–1",
+  "result": "3–1",
+  "competition": "2022 FIFA World Cup qualification",
+  "minute": "51",
+  "method": "",
+  "uefaMatchId": "2030822",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 104,
+  "cap": 175,
+  "date": "2021-06-09",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "ISR",
+  "score": "2–0",
+  "result": "4–0",
+  "competition": "Friendly",
+  "minute": "44",
+  "method": "",
+  "uefaMatchId": "2032246",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 105,
+  "cap": 176,
+  "date": "2021-06-15",
+  "venue": "Puskás Aréna, Budapest, Hungary",
+  "opponent": "HUN",
+  "score": "2–0",
+  "result": "3–0",
+  "competition": "UEFA Euro 2020",
+  "penalty": true,
+  "minute": "87",
+  "method": "penalty",
+  "uefaMatchId": "2024455",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 106,
+  "cap": 176,
+  "date": "2021-06-15",
+  "venue": "Puskás Aréna, Budapest, Hungary",
+  "opponent": "HUN",
+  "score": "3–0",
+  "result": "3–0",
+  "competition": "UEFA Euro 2020",
+  "minute": "90+2",
+  "method": "",
+  "uefaMatchId": "2024455",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 107,
+  "cap": 177,
+  "date": "2021-06-19",
+  "venue": "Allianz Arena, Munich, Germany",
+  "opponent": "GER",
+  "score": "1–0",
+  "result": "2–4",
+  "competition": "UEFA Euro 2020",
+  "minute": "15",
+  "method": "",
+  "uefaMatchId": "2024466",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 108,
+  "cap": 178,
+  "date": "2021-06-23",
+  "venue": "Puskás Aréna, Budapest, Hungary",
+  "opponent": "FRA",
+  "score": "1–0",
+  "result": "",
+  "competition": "UEFA Euro 2020",
+  "penalty": true,
+  "minute": "31",
+  "method": "penalty",
+  "uefaMatchId": "2024476",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 109,
+  "cap": 178,
+  "date": "2021-06-23",
+  "venue": "Puskás Aréna, Budapest, Hungary",
+  "opponent": "FRA",
+  "score": "2–2",
+  "result": "",
+  "competition": "UEFA Euro 2020",
+  "penalty": true,
+  "minute": "60",
+  "method": "penalty",
+  "uefaMatchId": "2024476",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 110,
+  "cap": 180,
+  "date": "2021-09-01",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "IRL",
+  "score": "1–1",
+  "result": "2–1",
+  "competition": "2022 FIFA World Cup qualification",
+  "minute": "89",
+  "method": "",
+  "uefaMatchId": "2030839",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 111,
+  "cap": 180,
+  "date": "2021-09-01",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "IRL",
+  "score": "2–1",
+  "result": "2–1",
+  "competition": "2022 FIFA World Cup qualification",
+  "minute": "90+6",
+  "method": "",
+  "uefaMatchId": "2030839",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 112,
+  "cap": 181,
+  "date": "2021-10-09",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "QAT",
+  "score": "1–0",
+  "result": "3–0",
+  "competition": "Friendly",
+  "minute": "37",
+  "method": "",
+  "uefaMatchId": "2031018",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 113,
+  "cap": 182,
+  "date": "2021-10-12",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "LUX",
+  "score": "1–0",
+  "result": "5–0",
+  "competition": "2022 FIFA World Cup qualification",
+  "penalty": true,
+  "minute": "8",
+  "method": "penalty",
+  "uefaMatchId": "2030949",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 114,
+  "cap": 182,
+  "date": "2021-10-12",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "LUX",
+  "score": "2–0",
+  "result": "5–0",
+  "competition": "2022 FIFA World Cup qualification",
+  "minute": "13",
+  "method": "penalty",
+  "uefaMatchId": "2030949",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "penalty W false A true U true"
+  ]
+ },
+ {
+  "no": 115,
+  "cap": 182,
+  "date": "2021-10-12",
+  "venue": "Estádio Algarve, Faro, Portugal",
+  "opponent": "LUX",
+  "score": "5–0",
+  "result": "5–0",
+  "competition": "2022 FIFA World Cup qualification",
+  "minute": "87",
+  "method": "",
+  "uefaMatchId": "2030949",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 116,
+  "cap": 188,
+  "date": "2022-06-05",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "SUI",
+  "score": "2–0",
+  "result": "4–0",
+  "competition": "2022–23 UEFA Nations League A",
+  "penalty": true,
+  "minute": "35",
+  "method": "",
+  "uefaMatchId": "2034442",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": [
+   "penalty W true A false U false"
+  ]
+ },
+ {
+  "no": 117,
+  "cap": 188,
+  "date": "2022-06-05",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "SUI",
+  "score": "3–0",
+  "result": "4–0",
+  "competition": "2022–23 UEFA Nations League A",
+  "minute": "39",
+  "method": "",
+  "uefaMatchId": "2034442",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 118,
+  "cap": 192,
+  "date": "2022-11-24",
+  "venue": "Stadium 974, Doha, Qatar",
+  "opponent": "GHA",
+  "score": "1–0",
+  "result": "3–2",
+  "competition": "2022 FIFA World Cup",
+  "penalty": true,
+  "minute": "65",
+  "method": "penalty",
+  "uefaMatchId": "2036041",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 119,
+  "cap": 197,
+  "date": "2023-03-23",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "LIE",
+  "score": "3–0",
+  "result": "4–0",
+  "competition": "UEFA Euro 2024 qualifying",
+  "penalty": true,
+  "minute": "51",
+  "method": "penalty",
+  "uefaMatchId": "2036310",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 120,
+  "cap": 197,
+  "date": "2023-03-23",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "LIE",
+  "score": "4–0",
+  "result": "4–0",
+  "competition": "UEFA Euro 2024 qualifying",
+  "minute": "63",
+  "method": "free-kick",
+  "uefaMatchId": "2036310",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 121,
+  "cap": 198,
+  "date": "2023-03-26",
+  "venue": "Stade de Luxembourg, Luxembourg City, Luxembourg",
+  "opponent": "LUX",
+  "score": "1–0",
+  "result": "6–0",
+  "competition": "UEFA Euro 2024 qualifying",
+  "minute": "9",
+  "method": "",
+  "uefaMatchId": "2036335",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 122,
+  "cap": 198,
+  "date": "2023-03-26",
+  "venue": "Stade de Luxembourg, Luxembourg City, Luxembourg",
+  "opponent": "LUX",
+  "score": "4–0",
+  "result": "6–0",
+  "competition": "UEFA Euro 2024 qualifying",
+  "minute": "31",
+  "method": "",
+  "uefaMatchId": "2036335",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 123,
+  "cap": 200,
+  "date": "2023-06-20",
+  "venue": "Laugardalsvöllur, Reykjavík, Iceland",
+  "opponent": "ISL",
+  "score": "1–0",
+  "result": "1–0",
+  "competition": "UEFA Euro 2024 qualifying",
+  "minute": "89",
+  "method": "",
+  "uefaMatchId": "2036379",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 124,
+  "cap": 202,
+  "date": "2023-10-13",
+  "venue": "Estádio do Dragão, Porto, Portugal",
+  "opponent": "SVK",
+  "score": "2–0",
+  "result": "3–2",
+  "competition": "UEFA Euro 2024 qualifying",
+  "penalty": true,
+  "minute": "29",
+  "method": "penalty",
+  "uefaMatchId": "2036449",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 125,
+  "cap": 202,
+  "date": "2023-10-13",
+  "venue": "Estádio do Dragão, Porto, Portugal",
+  "opponent": "SVK",
+  "score": "3–1",
+  "result": "3–2",
+  "competition": "UEFA Euro 2024 qualifying",
+  "minute": "72",
+  "method": "",
+  "uefaMatchId": "2036449",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 126,
+  "cap": 203,
+  "date": "2023-10-16",
+  "venue": "Bilino Polje Stadium, Zenica, Bosnia and Herzegovina",
+  "opponent": "BIH",
+  "score": "1–0",
+  "result": "5–0",
+  "competition": "UEFA Euro 2024 qualifying",
+  "penalty": true,
+  "minute": "5",
+  "method": "penalty",
+  "uefaMatchId": "2036472",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 127,
+  "cap": 203,
+  "date": "2023-10-16",
+  "venue": "Bilino Polje Stadium, Zenica, Bosnia and Herzegovina",
+  "opponent": "BIH",
+  "score": "2–0",
+  "result": "5–0",
+  "competition": "UEFA Euro 2024 qualifying",
+  "minute": "20",
+  "method": "",
+  "uefaMatchId": "2036472",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 128,
+  "cap": 204,
+  "date": "2023-11-16",
+  "venue": "Rheinpark Stadion, Vaduz, Liechtenstein",
+  "opponent": "LIE",
+  "score": "1–0",
+  "result": "2–0",
+  "competition": "UEFA Euro 2024 qualifying",
+  "minute": "46",
+  "method": "",
+  "uefaMatchId": "2036496",
+  "uefaComp": "European Championship",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 129,
+  "cap": 207,
+  "date": "2024-06-11",
+  "venue": "Estádio Municipal de Aveiro, Aveiro, Portugal",
+  "opponent": "IRL",
+  "score": "2–0",
+  "result": "3–0",
+  "competition": "Friendly",
+  "minute": "50",
+  "method": "",
+  "uefaMatchId": "2040212",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 130,
+  "cap": 207,
+  "date": "2024-06-11",
+  "venue": "Estádio Municipal de Aveiro, Aveiro, Portugal",
+  "opponent": "IRL",
+  "score": "3–0",
+  "result": "3–0",
+  "competition": "Friendly",
+  "minute": "60",
+  "method": "",
+  "uefaMatchId": "2040212",
+  "uefaComp": "Friendly",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 131,
+  "cap": 213,
+  "date": "2024-09-05",
+  "venue": "Estádio da Luz, Lisbon, Portugal",
+  "opponent": "CRO",
+  "score": "2–0",
+  "result": "2–1",
+  "competition": "2024–25 UEFA Nations League A",
+  "minute": "34",
+  "method": "",
+  "uefaMatchId": "2040045",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 132,
+  "cap": 214,
+  "date": "2024-09-08",
+  "venue": "Estádio da Luz, Lisbon, Portugal",
+  "opponent": "SCO",
+  "score": "2–1",
+  "result": "2–1",
+  "competition": "2024–25 UEFA Nations League A",
+  "minute": "88",
+  "method": "",
+  "uefaMatchId": "2040075",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 133,
+  "cap": 215,
+  "date": "2024-10-12",
+  "venue": "Kazimierz Górski National Stadium, Warsaw, Poland",
+  "opponent": "POL",
+  "score": "2–0",
+  "result": "3–1",
+  "competition": "2024–25 UEFA Nations League A",
+  "minute": "37",
+  "method": "",
+  "uefaMatchId": "2040115",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 134,
+  "cap": 217,
+  "date": "2024-11-15",
+  "venue": "Estádio do Dragão, Porto, Portugal",
+  "opponent": "POL",
+  "score": "2–0",
+  "result": "5–1",
+  "competition": "2024–25 UEFA Nations League A",
+  "penalty": true,
+  "minute": "72",
+  "method": "penalty",
+  "uefaMatchId": "2040161",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 135,
+  "cap": 217,
+  "date": "2024-11-15",
+  "venue": "Estádio do Dragão, Porto, Portugal",
+  "opponent": "POL",
+  "score": "5–0",
+  "result": "5–1",
+  "competition": "2024–25 UEFA Nations League A",
+  "minute": "87",
+  "method": "",
+  "uefaMatchId": "2040161",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 136,
+  "cap": 219,
+  "date": "2025-03-23",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "DEN",
+  "score": "2–1",
+  "result": "5–2",
+  "competition": "2024–25 UEFA Nations League A",
+  "minute": "72",
+  "method": "",
+  "uefaMatchId": "2043062",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 137,
+  "cap": 220,
+  "date": "2025-06-04",
+  "venue": "Allianz Arena, Munich, Germany",
+  "opponent": "GER",
+  "score": "2–1",
+  "result": "2–1",
+  "competition": "2025 UEFA Nations League Finals",
+  "minute": "68",
+  "method": "",
+  "uefaMatchId": "2043064",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 138,
+  "cap": 221,
+  "date": "2025-06-08",
+  "venue": "Allianz Arena, Munich, Germany",
+  "opponent": "ESP",
+  "score": "2–2",
+  "result": "}}",
+  "competition": "2025 UEFA Nations League Finals",
+  "minute": "61",
+  "method": "",
+  "uefaMatchId": "2044949",
+  "uefaComp": "UEFA Nations League",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 139,
+  "cap": 222,
+  "date": "2025-09-06",
+  "venue": "Vazgen Sargsyan Republican Stadium, Yerevan, Armenia",
+  "opponent": "ARM",
+  "score": "2–0",
+  "result": "5–0",
+  "competition": "2026 FIFA World Cup qualification",
+  "minute": "21",
+  "method": "",
+  "uefaMatchId": "2044232",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 140,
+  "cap": 222,
+  "date": "2025-09-06",
+  "venue": "Vazgen Sargsyan Republican Stadium, Yerevan, Armenia",
+  "opponent": "ARM",
+  "score": "4–0",
+  "result": "5–0",
+  "competition": "2026 FIFA World Cup qualification",
+  "minute": "46",
+  "method": "",
+  "uefaMatchId": "2044232",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 141,
+  "cap": 223,
+  "date": "2025-09-09",
+  "venue": "Puskás Aréna, Budapest, Hungary",
+  "opponent": "HUN",
+  "score": "2–1",
+  "result": "3–2",
+  "competition": "2026 FIFA World Cup qualification",
+  "penalty": true,
+  "minute": "58",
+  "method": "penalty",
+  "uefaMatchId": "2044253",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 142,
+  "cap": 225,
+  "date": "2025-10-14",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "HUN",
+  "score": "1–1",
+  "result": "",
+  "competition": "2026 FIFA World Cup qualification",
+  "minute": "22",
+  "method": "",
+  "uefaMatchId": "2044300",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 143,
+  "cap": 225,
+  "date": "2025-10-14",
+  "venue": "Estádio José Alvalade, Lisbon, Portugal",
+  "opponent": "HUN",
+  "score": "2–1",
+  "result": "",
+  "competition": "2026 FIFA World Cup qualification",
+  "minute": "45+3",
+  "method": "",
+  "uefaMatchId": "2044300",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 144,
+  "cap": 230,
+  "date": "2026-06-23",
+  "venue": "NRG Stadium, Houston, United States",
+  "opponent": "UZB",
+  "score": "1–0",
+  "result": "5–0",
+  "competition": "2026 FIFA World Cup",
+  "minute": "6",
+  "method": "",
+  "uefaMatchId": "2048383",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 145,
+  "cap": 230,
+  "date": "2026-06-23",
+  "venue": "NRG Stadium, Houston, United States",
+  "opponent": "UZB",
+  "score": "3–0",
+  "result": "5–0",
+  "competition": "2026 FIFA World Cup",
+  "minute": "39",
+  "method": "",
+  "uefaMatchId": "2048383",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ },
+ {
+  "no": 146,
+  "cap": 232,
+  "date": "2026-07-02",
+  "venue": "BMO Field, Toronto, Canada",
+  "opponent": "CRO",
+  "score": "1–1",
+  "result": "2–1",
+  "competition": "2026 FIFA World Cup",
+  "penalty": true,
+  "minute": "68",
+  "method": "penalty",
+  "uefaMatchId": "2048981",
+  "uefaComp": "FIFA World Cup",
+  "sources": [
+   "uefa-data",
+   "uefa-article",
+   "wikipedia"
+  ],
+  "issues": []
+ }
+]

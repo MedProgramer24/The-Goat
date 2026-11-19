@@ -1,0 +1,227 @@
+[
+ {
+  "year": "2003",
+  "compApps": 0,
+  "compGoals": 0,
+  "friApps": 2,
+  "friGoals": 0,
+  "apps": 2,
+  "goals": 0
+ },
+ {
+  "year": "2004",
+  "compApps": 11,
+  "compGoals": 7,
+  "friApps": 5,
+  "friGoals": 0,
+  "apps": 16,
+  "goals": 7
+ },
+ {
+  "year": "2005",
+  "compApps": 7,
+  "compGoals": 2,
+  "friApps": 4,
+  "friGoals": 0,
+  "apps": 11,
+  "goals": 2
+ },
+ {
+  "year": "2006",
+  "compApps": 10,
+  "compGoals": 4,
+  "friApps": 4,
+  "friGoals": 2,
+  "apps": 14,
+  "goals": 6
+ },
+ {
+  "year": "2007",
+  "compApps": 9,
+  "compGoals": 5,
+  "friApps": 1,
+  "friGoals": 0,
+  "apps": 10,
+  "goals": 5
+ },
+ {
+  "year": "2008",
+  "compApps": 5,
+  "compGoals": 1,
+  "friApps": 3,
+  "friGoals": 0,
+  "apps": 8,
+  "goals": 1
+ },
+ {
+  "year": "2009",
+  "compApps": 5,
+  "compGoals": 0,
+  "friApps": 2,
+  "friGoals": 1,
+  "apps": 7,
+  "goals": 1
+ },
+ {
+  "year": "2010",
+  "compApps": 6,
+  "compGoals": 3,
+  "friApps": 5,
+  "friGoals": 0,
+  "apps": 11,
+  "goals": 3
+ },
+ {
+  "year": "2011",
+  "compApps": 6,
+  "compGoals": 5,
+  "friApps": 2,
+  "friGoals": 2,
+  "apps": 8,
+  "goals": 7
+ },
+ {
+  "year": "2012",
+  "compApps": 9,
+  "compGoals": 4,
+  "friApps": 4,
+  "friGoals": 1,
+  "apps": 13,
+  "goals": 5
+ },
+ {
+  "year": "2013",
+  "compApps": 6,
+  "compGoals": 7,
+  "friApps": 3,
+  "friGoals": 3,
+  "apps": 9,
+  "goals": 10
+ },
+ {
+  "year": "2014",
+  "compApps": 5,
+  "compGoals": 3,
+  "friApps": 4,
+  "friGoals": 2,
+  "apps": 9,
+  "goals": 5
+ },
+ {
+  "year": "2015",
+  "compApps": 4,
+  "compGoals": 3,
+  "friApps": 1,
+  "friGoals": 0,
+  "apps": 5,
+  "goals": 3
+ },
+ {
+  "year": "2016",
+  "compApps": 10,
+  "compGoals": 10,
+  "friApps": 3,
+  "friGoals": 3,
+  "apps": 13,
+  "goals": 13
+ },
+ {
+  "year": "2017",
+  "compApps": 10,
+  "compGoals": 10,
+  "friApps": 1,
+  "friGoals": 1,
+  "apps": 11,
+  "goals": 11
+ },
+ {
+  "year": "2018",
+  "compApps": 4,
+  "compGoals": 4,
+  "friApps": 3,
+  "friGoals": 2,
+  "apps": 7,
+  "goals": 6
+ },
+ {
+  "year": "2019",
+  "compApps": 10,
+  "compGoals": 14,
+  "friApps": 0,
+  "friGoals": 0,
+  "apps": 10,
+  "goals": 14
+ },
+ {
+  "year": "2020",
+  "compApps": 4,
+  "compGoals": 2,
+  "friApps": 2,
+  "friGoals": 1,
+  "apps": 6,
+  "goals": 3
+ },
+ {
+  "year": "2021",
+  "compApps": 11,
+  "compGoals": 11,
+  "friApps": 3,
+  "friGoals": 2,
+  "apps": 14,
+  "goals": 13
+ },
+ {
+  "year": "2022",
+  "compApps": 12,
+  "compGoals": 3,
+  "friApps": 0,
+  "friGoals": 0,
+  "apps": 12,
+  "goals": 3
+ },
+ {
+  "year": "2023",
+  "compApps": 9,
+  "compGoals": 10,
+  "friApps": 0,
+  "friGoals": 0,
+  "apps": 9,
+  "goals": 10
+ },
+ {
+  "year": "2024",
+  "compApps": 10,
+  "compGoals": 5,
+  "friApps": 2,
+  "friGoals": 2,
+  "apps": 12,
+  "goals": 7
+ },
+ {
+  "year": "2025",
+  "compApps": 9,
+  "compGoals": 8,
+  "friApps": 0,
+  "friGoals": 0,
+  "apps": 9,
+  "goals": 8
+ },
+ {
+  "year": "2026",
+  "compApps": 6,
+  "compGoals": 3,
+  "friApps": 2,
+  "friGoals": 0,
+  "apps": 8,
+  "goals": 3
+ },
+ {
+  "year": "Total",
+  "compApps": 178,
+  "compGoals": 124,
+  "friApps": 56,
+  "friGoals": 22,
+  "apps": 234,
+  "goals": 146
+ }
+]

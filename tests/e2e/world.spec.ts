@@ -301,12 +301,20 @@ test.describe("the 3D world", () => {
     await expect.poll(async () => near((await snap(page)).camera.pos, pose.pos)).toBe(true);
   });
 
-  test("the last door, Al Nassr, now opens its room", async ({ page }) => {
+  test("the last club door, Al Nassr, opens its room", async ({ page }) => {
     await open(page, "/en");
     for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowRight");
     await expect.poll(async () => (await snap(page)).nearDoor, { timeout: 8000 }).toBe("al-nassr");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/en\/clubs\/al-nassr$/, { timeout: 15000 });
+  });
+
+  test("the final door, Portugal, opens the Captain's Room", async ({ page }) => {
+    await open(page, "/en");
+    for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowRight");
+    await expect.poll(async () => (await snap(page)).nearDoor, { timeout: 8000 }).toBe("portugal");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/en\/clubs\/portugal$/, { timeout: 15000 });
   });
 
   test("the menu reaches every chapter; Esc closes it and returns focus", async ({ page }) => {
@@ -321,6 +329,7 @@ test.describe("the 3D world", () => {
       "Real Madrid",
       "Juventus",
       "Al Nassr",
+      "Portugal",
     ]) {
       await expect(menu).toContainText(name);
     }

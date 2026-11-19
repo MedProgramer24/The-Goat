@@ -4,7 +4,6 @@ import {
   CORRIDOR,
   DOORS,
   DOOR_APPROACH,
-  RESERVED_FRAME,
   RETURN_MARKER,
   ROOMS,
   doorBySlug,
@@ -40,7 +39,7 @@ describe("tunnel rail", () => {
 });
 
 describe("the world map", () => {
-  it("has all five club doors in career order, alternating walls", () => {
+  it("has every chapter door in career order (five clubs, then Portugal), alternating walls", () => {
     expect(DOORS.map((d) => d.club.slug)).toEqual(clubs.map((c) => c.slug));
     for (let i = 1; i < DOORS.length; i++) {
       expect(DOORS[i].z).toBeLessThan(DOORS[i - 1].z);
@@ -49,20 +48,32 @@ describe("the world map", () => {
     }
   });
 
-  it("places the return marker between the United door and the pitch, and the reserved frame last", () => {
+  it("places the return marker after the United door, and Portugal's door last before the pitch", () => {
     const united = doorBySlug(RETURN_MARKER.toDoor)!;
     expect(RETURN_MARKER.z).toBeLessThan(united.z);
-    expect(RESERVED_FRAME.z).toBeLessThan(DOORS[DOORS.length - 1].z);
-    expect(RESERVED_FRAME.z).toBeGreaterThan(CORRIDOR.zEnd);
+    const portugal = doorBySlug("portugal")!;
+    // The final chapter takes the frame reserved for it at z −84, on the right.
+    expect(portugal).toMatchObject({ side: 1, z: -84 });
+    expect(DOORS.at(-1)).toBe(portugal);
+    expect(portugal.z).toBeGreaterThan(CORRIDOR.zEnd);
   });
 
-  it("builds rooms behind Sporting CP (six stations), Manchester United, Real Madrid, Juventus and Al Nassr (five each)", () => {
+  it("builds rooms behind every door: six stations at Sporting CP and Portugal, five at the others", () => {
     expect(Object.keys(ROOMS)).toEqual([
       "sporting-cp",
       "manchester-united",
       "real-madrid",
       "juventus",
       "al-nassr",
+      "portugal",
+    ]);
+    expect(ROOMS.portugal.stations.map((s) => s.id)).toEqual([
+      "chapter",
+      "honours",
+      "stats",
+      "matches",
+      "match",
+      "exit",
     ]);
     expect(ROOMS.juventus.stations.map((s) => s.id)).toEqual([
       "chapter",

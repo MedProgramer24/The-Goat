@@ -117,3 +117,23 @@ Disagreement between two sources is **not** evidence that they're independent.
 **Not changed:** the evidence review gate still governs the M1 dataset and schema (`docs/m1/04-research-plan.md`). "Verified" and "reconciled" remain reserved for that process.
 
 **Approved by:** project owner, 2026-11-16.
+
+---
+
+## A-004 — Portugal, the national team, as the final chapter (2026-11-19)
+
+**Source:** owner approval, 19 Nov 2026 ("I approve amendment A-004 and adding Portugal as the final chapter of GOAT"), on the research report `docs/research/08-portugal-research.md` and the design `docs/m2/12-portugal-room-proposal.md`.
+
+**Amends:** the scope "official competitive first-team matches only (no friendlies, B team or Portugal)". The five club chapters keep that scope unchanged.
+
+**Change:**
+
+- Portugal is chapter 7, the final door of the tunnel (the frame reserved for it at z −84), with its own room.
+- Its record counts every senior international, **including friendlies**. Friendlies are counted and labelled separately from competitive matches everywhere they appear (statistics rows, match archive, chapter facts).
+- The complete scoring-match archive covers all 96 matches in which he scored for Portugal (146 goals).
+- Owner decisions on the evidence (19 Nov 2026): penalties follow UEFA (UEFA.com's goal list and UEFA's match data) where Wikipedia differs; a goal minute on which UEFA's two sources differ is shown both ways; dates are local match dates.
+- The record is closed (retirement announced on 5 Nov 2026), so its figures carry no "as of" date.
+
+**Not changed:** the evidence rules (A-002 lineage groups, A-003 statuses). Both of UEFA's sources are one lineage group: a minute or method from UEFA alone is "single source", never cross-checked. Goal videos are never evidence, and none is shown before it is verified and reviewed.
+
+**Approved by:** project owner, 2026-11-19.

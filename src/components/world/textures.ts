@@ -204,7 +204,11 @@ export type BoardStyle =
   /** Juventus's match board: black felt with the title on a gold plate. */
   | "felt"
   /** Al Nassr's match board: deep blue felt with the title on a gold plate. */
-  | "bluefelt";
+  | "bluefelt"
+  /** Portugal: deep green lacquer in a fine gold frame, cream and gold lettering. */
+  | "lacquer"
+  /** Portugal's match board: green felt with the title on a gold plate. */
+  | "greenfelt";
 
 /**
  * Room board surfaces with text drawn in the project fonts: a painted fixtures
@@ -241,6 +245,8 @@ export function boardTexture(
     steel: "#1c1e21",
     felt: "#151517",
     bluefelt: "#16285c",
+    lacquer: "#14402f",
+    greenfelt: "#1d4a34",
   };
   const fg: Record<BoardStyle, string> = {
     paper: "#15171a",
@@ -263,6 +269,8 @@ export function boardTexture(
     steel: "#f1f0ec",
     felt: "#1a1408",
     bluefelt: "#1a1408",
+    lacquer: "#f1e6cc",
+    greenfelt: "#1a1408",
   };
   g.fillStyle = bg[style];
   g.fillRect(0, 0, w, h);
@@ -334,18 +342,22 @@ export function boardTexture(
     style === "baize" ||
     style === "felt" ||
     style === "bluefelt" ||
+    style === "greenfelt" ||
     style === "brass" ||
-    style === "timber"
+    style === "timber" ||
+    style === "lacquer"
   ) {
     // Felt / brass / timber grain.
     const r = rng(
-      style === "baize" || style === "felt" || style === "bluefelt"
+      style === "baize" || style === "felt" || style === "bluefelt" || style === "greenfelt"
         ? 211
         : style === "brass"
           ? 223
           : 227,
     );
-    for (let i = 0; i < (w * h) / 50; i++) {
+    // Lacquer's grain is a few faint hairlines under the finish, not a dense stripe.
+    const marks = style === "lacquer" ? w / 3 : (w * h) / 50;
+    for (let i = 0; i < marks; i++) {
       g.fillStyle =
         style === "brass"
           ? `rgba(${r() < 0.5 ? "255,240,190" : "60,40,10"},${0.05 + r() * 0.06})`
@@ -355,16 +367,26 @@ export function boardTexture(
               ? `rgba(${r() < 0.5 ? "0,0,0" : "120,120,126"},${0.05 + r() * 0.05})`
               : style === "bluefelt"
                 ? `rgba(${r() < 0.5 ? "0,0,20" : "90,120,200"},${0.05 + r() * 0.05})`
-                : `rgba(${r() < 0.5 ? "10,5,2" : "120,80,45"},${0.06 + r() * 0.08})`;
+                : style === "greenfelt"
+                  ? `rgba(${r() < 0.5 ? "0,12,4" : "110,170,130"},${0.05 + r() * 0.05})`
+                  : style === "lacquer"
+                    ? `rgba(${r() < 0.5 ? "4,20,12" : "60,120,90"},${0.008 + r() * 0.012})`
+                    : `rgba(${r() < 0.5 ? "10,5,2" : "120,80,45"},${0.06 + r() * 0.08})`;
       if (style === "timber") g.fillRect(0, r() * h, w, 1 + r() * 2);
+      else if (style === "lacquer") g.fillRect(r() * w, 0, 1, h);
       else g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2);
     }
     // Brass frame (baize, timber) or bevelled edge (brass).
     g.strokeStyle = style === "brass" ? "rgba(60,40,10,0.6)" : "#b08a46";
-    g.lineWidth = style === "brass" ? 8 : 18;
+    g.lineWidth = style === "brass" ? 8 : style === "lacquer" ? 10 : 18;
     g.strokeRect(9, 9, w - 18, h - 18);
+    if (style === "lacquer") {
+      // A second, hair-thin gold line inside the frame.
+      g.lineWidth = 2;
+      g.strokeRect(26, 26, w - 52, h - 52);
+    }
   }
-  if (style === "baize" || style === "felt" || style === "bluefelt") {
+  if (style === "baize" || style === "felt" || style === "bluefelt" || style === "greenfelt") {
     // The title on a brass plate; the tickets are pinned below it.
     g.fillStyle = "#b08a46";
     g.fillRect(w * 0.22, 40, w * 0.56, 96);
@@ -455,7 +477,7 @@ export function boardTexture(
   g.textBaseline = "alphabetic";
   const pad = 56;
   let size = style === "sign" ? 150 : 84;
-  if (style === "timber") g.fillStyle = fg.timber;
+  if (style === "timber" || style === "lacquer") g.fillStyle = fg[style];
   const font = (s: number) =>
     style === "led" || style === "screen" || style === "crt"
       ? `600 ${s}px "IBM Plex Mono", ui-monospace, monospace`

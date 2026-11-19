@@ -55,7 +55,9 @@ describe("match archive", () => {
 
   it("labels Wikipedia-only matches as single source, never cross-checked", () => {
     let single = 0;
-    for (const p of allMatchPages.filter((m) => !matchPages.includes(m))) {
+    // The clubs' archive (the national team's minutes are UEFA's own; tested below).
+    const clubPages = allMatchPages.filter((m) => !matchPages.includes(m) && m.club !== "portugal");
+    for (const p of clubPages) {
       for (const f of [p.moment.date, ...p.moment.facts.map((x) => x.fact)]) {
         const publishers = new Set(f.sources.map((id) => sources[id].publisher));
         // Cross-checked always includes a competition organiser's own record (UEFA, the
@@ -78,7 +80,7 @@ describe("match archive", () => {
   it("shows both values for each of the 28 disputed goal minutes", () => {
     // Archive pages only: the featured matches keep their own curated facts.
     const disputed = allMatchPages
-      .filter((m) => !matchPages.includes(m))
+      .filter((m) => !matchPages.includes(m) && m.club !== "portugal")
       .flatMap((p) => p.moment.facts)
       .filter((f) => /^Goal/.test(f.label) && f.fact.status === "ongoing");
     const featuredDisputed = ["manchester-united", "real-madrid"]
@@ -90,6 +92,37 @@ describe("match archive", () => {
       expect(d.fact.claims).toHaveLength(2);
       expect(new Set(d.fact.claims!.map((c) => c.value)).size).toBe(2);
     }
+  });
+
+  it("lists all 96 of Portugal's scoring matches and 146 goals, friendlies labelled", () => {
+    const rows = archiveFor("portugal");
+    expect(rows).toHaveLength(96);
+    expect(rows.reduce((n, r) => n + r.goals, 0)).toBe(146);
+    expect(rows.filter((r) => r.competition === "Friendly").reduce((n, r) => n + r.goals, 0)).toBe(
+      22,
+    );
+    // Goal counts are cross-checked (UEFA and Wikipedia) in every match.
+    expect(rows.every((r) => r.status === "cross-checked" && r.counted)).toBe(true);
+    expect(rows.filter((r) => r.featured)).toHaveLength(12);
+  });
+
+  it("shows both of UEFA's values for Portugal's 11 disputed minutes, and follows UEFA on penalties", () => {
+    const facts = allMatchPages
+      .filter((m) => m.club === "portugal" && !matchPages.includes(m))
+      .flatMap((p) => p.moment.facts.filter((f) => /^Goal/.test(f.label)));
+    const disputed = facts.filter((f) => f.fact.status === "ongoing");
+    expect(disputed).toHaveLength(11);
+    for (const d of disputed) expect(d.fact.claims).toHaveLength(2);
+    // A minute rests on UEFA alone: single source, never cross-checked.
+    expect(facts.every((f) => f.fact.status !== "cross-checked")).toBe(true);
+    // Penalties as UEFA records them (owner decision, 2026-11-19).
+    const goalsOf = (slug: string) =>
+      getAnyMatchPage(slug)!
+        .moment.facts.filter((f) => /^Goal/.test(f.label))
+        .map((f) => f.fact.value);
+    expect(goalsOf("2015-06-13-portugal-armenia")[0]).toBe("29' (penalty)");
+    expect(goalsOf("2021-10-12-portugal-luxembourg")[1]).toBe("13' (penalty)");
+    expect(goalsOf("2022-06-05-portugal-switzerland")[0]).toBe("35'");
   });
 
   it("keeps the 2010 Real Sociedad goal disputed and out of the confirmed total", () => {

@@ -20,6 +20,8 @@ export const FACE_OF: Record<StationKind, Face> = {
   matches: "vMinus",
   match: "vPlus",
   exit: "door",
+  // Portugal's vitrine stands in the middle of the room; its station gives its own angle.
+  honours: "door",
 };
 
 /** World Y rotation that makes a plane (normal +z) face into the room from the given wall. */
@@ -134,6 +136,10 @@ export type MatSpec = {
   color?: string;
   /** Emissive surfaces (lamps, glass blocks) are not lit by the rig and skip tone mapping. */
   emissive?: boolean;
+  /** Seen from both sides (thin surfaces such as arch reveals). */
+  double?: boolean;
+  /** Below 1: a transparent surface (glass), drawn after the opaque ones. */
+  opacity?: number;
 };
 
 export type BuiltRoom = {
@@ -184,7 +190,12 @@ export class RoomKit {
 
   /** Places display-local geometry (x right, y up, z out of the wall) at a station's face. */
   atStation(mat: string, g: THREE.BufferGeometry, anchor: Vec3, face: Face) {
-    g.rotateY(faceAngle(face, this.door.side));
+    this.atAngle(mat, g, anchor, faceAngle(face, this.door.side));
+  }
+
+  /** The same, for a display turned to a world Y angle (a station's `angle`). */
+  atAngle(mat: string, g: THREE.BufferGeometry, anchor: Vec3, angle: number) {
+    g.rotateY(angle);
     g.translate(anchor[0], anchor[1], anchor[2]);
     this.world(mat, g);
   }
@@ -194,14 +205,23 @@ export class RoomKit {
     for (const [key, list] of this.groups) {
       const spec = materials[key];
       if (!spec) throw new Error(`room kit: no material "${key}"`);
-      const geometry = mergeGeometries(list, false)!;
+      // Merging needs one layout: if any part is non-indexed (extrusions), expand the rest too.
+      const mixed = list.some((g) => !g.index) && list.some((g) => g.index);
+      const parts = mixed ? list.map((g) => (g.index ? g.toNonIndexed() : g)) : list;
+      const geometry = mergeGeometries(parts, false)!;
+      if (!geometry) throw new Error(`room kit: could not merge "${key}"`);
       list.forEach((g) => g.dispose());
+      if (mixed) parts.forEach((g) => g.dispose());
       if (!spec.emissive) bake(geometry, 1, light);
       const material = new THREE.MeshBasicMaterial({
         map: spec.map ?? null,
         color: spec.color ?? "#ffffff",
         vertexColors: !spec.emissive,
         toneMapped: !spec.emissive,
+        side: spec.double || spec.opacity !== undefined ? THREE.DoubleSide : THREE.FrontSide,
+        ...(spec.opacity !== undefined
+          ? { transparent: true, opacity: spec.opacity, depthWrite: false }
+          : {}),
       });
       meshes.push({ geometry, material });
     }

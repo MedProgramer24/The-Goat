@@ -1,0 +1,5132 @@
+[
+ {
+  "uefaId": "74542",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2003-08-20",
+  "home": "Portugal",
+  "away": "Kazakhstan",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 46,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "74536",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2003-09-06",
+  "home": "Portugal",
+  "away": "Spain",
+  "score": "0–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "74535",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2003-09-10",
+  "home": "Norway",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "74534",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2003-10-11",
+  "home": "Portugal",
+  "away": "Albania",
+  "score": "5–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 46
+ },
+ {
+  "uefaId": "74533",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2003-11-15",
+  "home": "Portugal",
+  "away": "Greece",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "74526",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2003-11-19",
+  "home": "Portugal",
+  "away": "Kuwait",
+  "score": "8–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "74201",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2004-02-18",
+  "home": "Portugal",
+  "away": "England",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 66,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "74913",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2004-03-31",
+  "home": "Portugal",
+  "away": "Italy",
+  "score": "1–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 46,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "74237",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2004-04-28",
+  "home": "Portugal",
+  "away": "Sweden",
+  "score": "2–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 63,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "75029",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2004-05-29",
+  "home": "Portugal",
+  "away": "Luxembourg",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 46,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "75038",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2004-06-05",
+  "home": "Portugal",
+  "away": "Lithuania",
+  "score": "4–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 64,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "73736",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2004-06-12",
+  "home": "Portugal",
+  "away": "Greece",
+  "score": "1–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 90,
+    "injury": 3,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 46,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "73739",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2004-06-16",
+  "home": "Russia",
+  "away": "Portugal",
+  "score": "0–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 78,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "73740",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2004-06-20",
+  "home": "Spain",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 85
+ },
+ {
+  "uefaId": "78988",
+  "comp": "European Championship",
+  "round": "Quarter-finals",
+  "date": "2004-06-24",
+  "home": "Portugal",
+  "away": "England",
+  "score": "2–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "79107",
+  "comp": "European Championship",
+  "round": "Semi-finals",
+  "date": "2004-06-30",
+  "home": "Portugal",
+  "away": "Netherlands",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 26,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 67
+ },
+ {
+  "uefaId": "79185",
+  "comp": "European Championship",
+  "round": "Final",
+  "date": "2004-07-04",
+  "home": "Portugal",
+  "away": "Greece",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "75226",
+  "comp": "FIFA World Cup",
+  "round": "UEFA / Qualifying round",
+  "date": "2004-09-04",
+  "home": "Latvia",
+  "away": "Portugal",
+  "score": "0–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 58,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 82
+ },
+ {
+  "uefaId": "75228",
+  "comp": "FIFA World Cup",
+  "round": "UEFA / Qualifying round",
+  "date": "2004-09-08",
+  "home": "Portugal",
+  "away": "Estonia",
+  "score": "4–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 76,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "75231",
+  "comp": "FIFA World Cup",
+  "round": "UEFA / Qualifying round",
+  "date": "2004-10-09",
+  "home": "Liechtenstein",
+  "away": "Portugal",
+  "score": "2–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 62
+ },
+ {
+  "uefaId": "75234",
+  "comp": "FIFA World Cup",
+  "round": "UEFA / Qualifying round",
+  "date": "2004-10-13",
+  "home": "Portugal",
+  "away": "Russia",
+  "score": "7–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 38,
+    "type": "SCORED"
+   },
+   {
+    "minute": 69,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 85
+ },
+ {
+  "uefaId": "75237",
+  "comp": "FIFA World Cup",
+  "round": "UEFA / Qualifying round",
+  "date": "2004-11-17",
+  "home": "Luxembourg",
+  "away": "Portugal",
+  "score": "0–5",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 27,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "79780",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2005-02-09",
+  "home": "Republic of Ireland",
+  "away": "Portugal",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 70
+ },
+ {
+  "uefaId": "80792",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2005-03-26",
+  "home": "Portugal",
+  "away": "Canada",
+  "score": "4–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 46
+ },
+ {
+  "uefaId": "75242",
+  "comp": "FIFA World Cup",
+  "round": "UEFA / Qualifying round",
+  "date": "2005-03-30",
+  "home": "Slovakia",
+  "away": "Portugal",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "75246",
+  "comp": "FIFA World Cup",
+  "round": "UEFA / Qualifying round",
+  "date": "2005-06-04",
+  "home": "Portugal",
+  "away": "Slovakia",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 41,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 76
+ },
+ {
+  "uefaId": "75248",
+  "comp": "FIFA World Cup",
+  "round": "UEFA / Qualifying round",
+  "date": "2005-06-08",
+  "home": "Estonia",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 32,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 88
+ },
+ {
+  "uefaId": "81332",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2005-08-17",
+  "home": "Portugal",
+  "away": "Egypt",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "75254",
+  "comp": "FIFA World Cup",
+  "round": "UEFA / Qualifying round",
+  "date": "2005-09-03",
+  "home": "Portugal",
+  "away": "Luxembourg",
+  "score": "6–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 62
+ },
+ {
+  "uefaId": "75256",
+  "comp": "FIFA World Cup",
+  "round": "UEFA / Qualifying round",
+  "date": "2005-09-07",
+  "home": "Russia",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "75259",
+  "comp": "FIFA World Cup",
+  "round": "UEFA / Qualifying round",
+  "date": "2005-10-08",
+  "home": "Portugal",
+  "away": "Liechtenstein",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 83
+ },
+ {
+  "uefaId": "75263",
+  "comp": "FIFA World Cup",
+  "round": "UEFA / Qualifying round",
+  "date": "2005-10-12",
+  "home": "Portugal",
+  "away": "Latvia",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 46
+ },
+ {
+  "uefaId": "82070",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2005-11-12",
+  "home": "Portugal",
+  "away": "Croatia",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 76
+ },
+ {
+  "uefaId": "82080",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2005-11-15",
+  "home": "Northern Ireland",
+  "away": "Portugal",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 68
+ },
+ {
+  "uefaId": "84015",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2006-03-01",
+  "home": "Saudi Arabia",
+  "away": "Portugal",
+  "score": "0–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 30,
+    "type": "SCORED"
+   },
+   {
+    "minute": 86,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "303421",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2006-05-27",
+  "home": "Portugal",
+  "away": "Cabo Verde",
+  "score": "4–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 62
+ },
+ {
+  "uefaId": "84038",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2006-06-03",
+  "home": "Luxembourg",
+  "away": "Portugal",
+  "score": "0–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 70
+ },
+ {
+  "uefaId": "82378",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament",
+  "date": "2006-06-11",
+  "home": "Angola",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 60
+ },
+ {
+  "uefaId": "82380",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament",
+  "date": "2006-06-17",
+  "home": "Portugal",
+  "away": "Iran",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 80,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "82381",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament",
+  "date": "2006-06-21",
+  "home": "Portugal",
+  "away": "Mexico",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "84197",
+  "comp": "FIFA World Cup",
+  "round": "Second Round",
+  "date": "2006-06-25",
+  "home": "Portugal",
+  "away": "Netherlands",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 34
+ },
+ {
+  "uefaId": "84295",
+  "comp": "FIFA World Cup",
+  "round": "Quarter-Finals",
+  "date": "2006-07-01",
+  "home": "England",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "84356",
+  "comp": "FIFA World Cup",
+  "round": "Semi-Finals",
+  "date": "2006-07-05",
+  "home": "Portugal",
+  "away": "France",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "84358",
+  "comp": "FIFA World Cup",
+  "round": "Third place play-off",
+  "date": "2006-07-08",
+  "home": "Germany",
+  "away": "Portugal",
+  "score": "3–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "303438",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2006-09-01",
+  "home": "Denmark",
+  "away": "Portugal",
+  "score": "4–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 66
+ },
+ {
+  "uefaId": "83754",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2006-09-06",
+  "home": "Finland",
+  "away": "Portugal",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "83760",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2006-10-07",
+  "home": "Portugal",
+  "away": "Azerbaijan",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 24,
+    "type": "SCORED"
+   },
+   {
+    "minute": 63,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 73
+ },
+ {
+  "uefaId": "83764",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2006-10-11",
+  "home": "Poland",
+  "away": "Portugal",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "83766",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2006-11-15",
+  "home": "Portugal",
+  "away": "Kazakhstan",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 30,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 56
+ },
+ {
+  "uefaId": "303386",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2007-02-06",
+  "home": "Portugal",
+  "away": "Brazil",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 63
+ },
+ {
+  "uefaId": "83769",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2007-03-24",
+  "home": "Portugal",
+  "away": "Belgium",
+  "score": "4–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 55,
+    "type": "SCORED"
+   },
+   {
+    "minute": 75,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 78
+ },
+ {
+  "uefaId": "83773",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2007-03-28",
+  "home": "Serbia",
+  "away": "Portugal",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "83777",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2007-06-02",
+  "home": "Belgium",
+  "away": "Portugal",
+  "score": "1–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "303392",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2007-06-05",
+  "home": "Kuwait",
+  "away": "Portugal",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "83782",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2007-08-22",
+  "home": "Armenia",
+  "away": "Portugal",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 37,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "83786",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2007-09-08",
+  "home": "Portugal",
+  "away": "Poland",
+  "score": "2–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 73,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "83790",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2007-09-12",
+  "home": "Portugal",
+  "away": "Serbia",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "83791",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2007-10-13",
+  "home": "Azerbaijan",
+  "away": "Portugal",
+  "score": "0–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "83795",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2007-10-17",
+  "home": "Kazakhstan",
+  "away": "Portugal",
+  "score": "1–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 90,
+    "injury": 1,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "83800",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2007-11-17",
+  "home": "Portugal",
+  "away": "Armenia",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "83804",
+  "comp": "European Championship",
+  "round": "Qualifying round",
+  "date": "2007-11-21",
+  "home": "Portugal",
+  "away": "Finland",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "302494",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2008-02-06",
+  "home": "Italy",
+  "away": "Portugal",
+  "score": "3–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "302559",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2008-03-26",
+  "home": "Portugal",
+  "away": "Greece",
+  "score": "1–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "302548",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2008-05-31",
+  "home": "Portugal",
+  "away": "Georgia",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 46
+ },
+ {
+  "uefaId": "300683",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2008-06-07",
+  "home": "Portugal",
+  "away": "Türki̇ye",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "300691",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2008-06-11",
+  "home": "Czechia",
+  "away": "Portugal",
+  "score": "1–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 63,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "300698",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2008-06-15",
+  "home": "Switzerland",
+  "away": "Portugal",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "unused",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "301699",
+  "comp": "European Championship",
+  "round": "Quarter-finals",
+  "date": "2008-06-19",
+  "home": "Portugal",
+  "away": "Germany",
+  "score": "2–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "303747",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2008-08-20",
+  "home": "Portugal",
+  "away": "Faroe Islands",
+  "score": "5–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "301726",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2008-09-06",
+  "home": "Malta",
+  "away": "Portugal",
+  "score": "0–4",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "301708",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2008-09-10",
+  "home": "Portugal",
+  "away": "Denmark",
+  "score": "2–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "302426",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2008-10-11",
+  "home": "Sweden",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "301710",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2008-10-15",
+  "home": "Portugal",
+  "away": "Albania",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "304523",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2008-11-19",
+  "home": "Brazil",
+  "away": "Portugal",
+  "score": "6–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2000016",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2009-02-11",
+  "home": "Portugal",
+  "away": "Finland",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 77,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "301707",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2009-03-28",
+  "home": "Portugal",
+  "away": "Sweden",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2001154",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2009-03-31",
+  "home": "Portugal",
+  "away": "South Africa",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 57,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "302420",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2009-06-06",
+  "home": "Albania",
+  "away": "Portugal",
+  "score": "1–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2006671",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2009-06-10",
+  "home": "Estonia",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2006690",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2009-08-12",
+  "home": "Liechtenstein",
+  "away": "Portugal",
+  "score": "0–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "302425",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2009-09-05",
+  "home": "Denmark",
+  "away": "Portugal",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "302423",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2009-09-09",
+  "home": "Hungary",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "301709",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2009-10-10",
+  "home": "Portugal",
+  "away": "Hungary",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 27
+ },
+ {
+  "uefaId": "301711",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2009-10-14",
+  "home": "Portugal",
+  "away": "Malta",
+  "score": "4–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2001479",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Play-offs for final tournament",
+  "date": "2009-11-14",
+  "home": "Portugal",
+  "away": "Bosnia and Herzegovina",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2001480",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Play-offs for final tournament",
+  "date": "2009-11-18",
+  "home": "Bosnia and Herzegovina",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2002163",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2010-03-03",
+  "home": "Portugal",
+  "away": "China PR",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 46
+ },
+ {
+  "uefaId": "2010311",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2010-05-24",
+  "home": "Portugal",
+  "away": "Cabo Verde",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2010293",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2010-06-01",
+  "home": "Portugal",
+  "away": "Cameroon",
+  "score": "3–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2010302",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2010-06-08",
+  "home": "Portugal",
+  "away": "Mozambique",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 62,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2001945",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2010-06-15",
+  "home": "Côte d'Ivoire",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2001962",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2010-06-21",
+  "home": "Portugal",
+  "away": "Korea DPR",
+  "score": "7–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 87,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2001977",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2010-06-25",
+  "home": "Portugal",
+  "away": "Brazil",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2002631",
+  "comp": "FIFA World Cup",
+  "round": "Round of 16",
+  "date": "2010-06-29",
+  "home": "Spain",
+  "away": "Portugal",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2002299",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2010-09-03",
+  "home": "Portugal",
+  "away": "Cyprus",
+  "score": "4–4",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2002305",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2010-09-07",
+  "home": "Norway",
+  "away": "Portugal",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2002297",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2010-10-08",
+  "home": "Portugal",
+  "away": "Denmark",
+  "score": "3–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 85,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2002313",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2010-10-12",
+  "home": "Iceland",
+  "away": "Portugal",
+  "score": "1–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 3,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2003420",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2010-11-17",
+  "home": "Portugal",
+  "away": "Spain",
+  "score": "4–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 46
+ },
+ {
+  "uefaId": "2007963",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2011-02-09",
+  "home": "Argentina",
+  "away": "Portugal",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 21,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 60
+ },
+ {
+  "uefaId": "2006772",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2011-03-26",
+  "home": "Portugal",
+  "away": "Chile",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2006767",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2011-03-29",
+  "home": "Portugal",
+  "away": "Finland",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2002298",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2011-06-04",
+  "home": "Portugal",
+  "away": "Norway",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2002309",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2011-09-02",
+  "home": "Cyprus",
+  "away": "Portugal",
+  "score": "0–4",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 35,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 82,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2002300",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2011-10-07",
+  "home": "Portugal",
+  "away": "Iceland",
+  "score": "5–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2002301",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2011-10-11",
+  "home": "Denmark",
+  "away": "Portugal",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 90,
+    "injury": 2,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2008827",
+  "comp": "European Championship",
+  "round": "Play-offs",
+  "date": "2011-11-11",
+  "home": "Bosnia and Herzegovina",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2008831",
+  "comp": "European Championship",
+  "round": "Play-offs",
+  "date": "2011-11-15",
+  "home": "Portugal",
+  "away": "Bosnia and Herzegovina",
+  "score": "6–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 8,
+    "type": "SCORED"
+   },
+   {
+    "minute": 53,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2009346",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2012-02-29",
+  "home": "Poland",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 76
+ },
+ {
+  "uefaId": "2010167",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2012-05-26",
+  "home": "Portugal",
+  "away": "FYR Macedonia",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 73
+ },
+ {
+  "uefaId": "2010196",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2012-06-02",
+  "home": "Portugal",
+  "away": "Türki̇ye",
+  "score": "1–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2003322",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2012-06-09",
+  "home": "Germany",
+  "away": "Portugal",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2003330",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2012-06-13",
+  "home": "Denmark",
+  "away": "Portugal",
+  "score": "2–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2003337",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2012-06-17",
+  "home": "Portugal",
+  "away": "Netherlands",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 28,
+    "type": "SCORED"
+   },
+   {
+    "minute": 74,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2003343",
+  "comp": "European Championship",
+  "round": "Quarter-finals",
+  "date": "2012-06-21",
+  "home": "Czechia",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 79,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2003378",
+  "comp": "European Championship",
+  "round": "Semi-finals",
+  "date": "2012-06-27",
+  "home": "Portugal",
+  "away": "Spain",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2010647",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2012-08-15",
+  "home": "Portugal",
+  "away": "Panama",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 51,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 61
+ },
+ {
+  "uefaId": "2008677",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2012-09-07",
+  "home": "Luxembourg",
+  "away": "Portugal",
+  "score": "1–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 27,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2008684",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2012-09-11",
+  "home": "Portugal",
+  "away": "Azerbaijan",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2008693",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2012-10-12",
+  "home": "Russia",
+  "away": "Portugal",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2008687",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2012-10-16",
+  "home": "Portugal",
+  "away": "Northern Ireland",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2010654",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2012-11-14",
+  "home": "Gabon",
+  "away": "Portugal",
+  "score": "2–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2011317",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2013-02-06",
+  "home": "Portugal",
+  "away": "Ecuador",
+  "score": "2–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 23,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 62
+ },
+ {
+  "uefaId": "2008672",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2013-03-22",
+  "home": "Israel",
+  "away": "Portugal",
+  "score": "3–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2008667",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2013-03-26",
+  "home": "Azerbaijan",
+  "away": "Portugal",
+  "score": "0–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2008688",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2013-06-07",
+  "home": "Portugal",
+  "away": "Russia",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2012188",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2013-06-10",
+  "home": "Croatia",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 36,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 46
+ },
+ {
+  "uefaId": "2012848",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2013-08-14",
+  "home": "Portugal",
+  "away": "Netherlands",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 87,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2008682",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2013-09-06",
+  "home": "Northern Ireland",
+  "away": "Portugal",
+  "score": "2–4",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 68,
+    "type": "SCORED"
+   },
+   {
+    "minute": 77,
+    "type": "SCORED"
+   },
+   {
+    "minute": 83,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 90
+ },
+ {
+  "uefaId": "2012692",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2013-09-10",
+  "home": "Brazil",
+  "away": "Portugal",
+  "score": "3–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2008685",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2013-10-11",
+  "home": "Portugal",
+  "away": "Israel",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2008686",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Qualifying round",
+  "date": "2013-10-15",
+  "home": "Portugal",
+  "away": "Luxembourg",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2008754",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Play-offs for final tournament",
+  "date": "2013-11-15",
+  "home": "Portugal",
+  "away": "Sweden",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 82,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2008758",
+  "comp": "FIFA World Cup",
+  "round": "UEFA Play-offs for final tournament",
+  "date": "2013-11-19",
+  "home": "Sweden",
+  "away": "Portugal",
+  "score": "2–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 50,
+    "type": "SCORED"
+   },
+   {
+    "minute": 77,
+    "type": "SCORED"
+   },
+   {
+    "minute": 79,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2013713",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2014-03-05",
+  "home": "Portugal",
+  "away": "Cameroon",
+  "score": "5–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 21,
+    "type": "SCORED"
+   },
+   {
+    "minute": 83,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 87
+ },
+ {
+  "uefaId": "2013788",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2014-05-31",
+  "home": "Portugal",
+  "away": "Greece",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2014252",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2014-06-07",
+  "home": "Mexico",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2014259",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2014-06-11",
+  "home": "Republic of Ireland",
+  "away": "Portugal",
+  "score": "1–5",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 65
+ },
+ {
+  "uefaId": "2008775",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2014-06-16",
+  "home": "Germany",
+  "away": "Portugal",
+  "score": "4–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2013672",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2014-06-23",
+  "home": "USA",
+  "away": "Portugal",
+  "score": "2–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2013674",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2014-06-26",
+  "home": "Portugal",
+  "away": "Ghana",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 80,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2013821",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2014-09-07",
+  "home": "Portugal",
+  "away": "Albania",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2014077",
+  "comp": "Friendly",
+  "round": "Friendly France",
+  "date": "2014-10-11",
+  "home": "France",
+  "away": "Portugal",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 76
+ },
+ {
+  "uefaId": "2013889",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2014-10-14",
+  "home": "Denmark",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 90,
+    "injury": 5,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2013898",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2014-11-14",
+  "home": "Portugal",
+  "away": "Armenia",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 72,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2015361",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2014-11-18",
+  "home": "Portugal",
+  "away": "Argentina",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 46
+ },
+ {
+  "uefaId": "2013943",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2015-03-29",
+  "home": "Portugal",
+  "away": "Serbia",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2016394",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2015-03-31",
+  "home": "Portugal",
+  "away": "Cabo Verde",
+  "score": "0–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2013959",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2015-06-13",
+  "home": "Armenia",
+  "away": "Portugal",
+  "score": "2–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 29,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 55,
+    "type": "SCORED"
+   },
+   {
+    "minute": 58,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2016401",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2015-06-16",
+  "home": "Italy",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2014082",
+  "comp": "Friendly",
+  "round": "Friendly France",
+  "date": "2015-09-04",
+  "home": "Portugal",
+  "away": "France",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 67
+ },
+ {
+  "uefaId": "2014012",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2015-09-07",
+  "home": "Albania",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2014029",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2015-10-08",
+  "home": "Portugal",
+  "away": "Denmark",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2014055",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2015-10-11",
+  "home": "Serbia",
+  "away": "Portugal",
+  "score": "1–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2018723",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2015-11-14",
+  "home": "Russia",
+  "away": "Portugal",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2018726",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2015-11-17",
+  "home": "Luxembourg",
+  "away": "Portugal",
+  "score": "0–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2019582",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2016-03-25",
+  "home": "Portugal",
+  "away": "Bulgaria",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2019588",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2016-03-29",
+  "home": "Portugal",
+  "away": "Belgium",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 40,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 60
+ },
+ {
+  "uefaId": "2019596",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2016-05-29",
+  "home": "Portugal",
+  "away": "Norway",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2019743",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2016-06-02",
+  "home": "England",
+  "away": "Portugal",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2019901",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2016-06-08",
+  "home": "Portugal",
+  "away": "Estonia",
+  "score": "7–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 36,
+    "type": "SCORED"
+   },
+   {
+    "minute": 45,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 46
+ },
+ {
+  "uefaId": "2017959",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2016-06-14",
+  "home": "Portugal",
+  "away": "Iceland",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017961",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2016-06-18",
+  "home": "Portugal",
+  "away": "Austria",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017964",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2016-06-22",
+  "home": "Hungary",
+  "away": "Portugal",
+  "score": "3–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 50,
+    "type": "SCORED"
+   },
+   {
+    "minute": 62,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017998",
+  "comp": "European Championship",
+  "round": "Round of 16",
+  "date": "2016-06-25",
+  "home": "Croatia",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017901",
+  "comp": "European Championship",
+  "round": "Quarter-finals",
+  "date": "2016-06-30",
+  "home": "Poland",
+  "away": "Portugal",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017905",
+  "comp": "European Championship",
+  "round": "Semi-finals",
+  "date": "2016-07-06",
+  "home": "Portugal",
+  "away": "Wales",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 50,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017907",
+  "comp": "European Championship",
+  "round": "Final",
+  "date": "2016-07-10",
+  "home": "Portugal",
+  "away": "France",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 25
+ },
+ {
+  "uefaId": "2020487",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2016-09-01",
+  "home": "Portugal",
+  "away": "Gibraltar",
+  "score": "5–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017672",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2016-09-06",
+  "home": "Switzerland",
+  "away": "Portugal",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017671",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2016-10-07",
+  "home": "Portugal",
+  "away": "Andorra",
+  "score": "6–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 2,
+    "type": "SCORED"
+   },
+   {
+    "minute": 4,
+    "type": "SCORED"
+   },
+   {
+    "minute": 47,
+    "type": "SCORED"
+   },
+   {
+    "minute": 68,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017682",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2016-10-10",
+  "home": "Faroe Islands",
+  "away": "Portugal",
+  "score": "0–6",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 65,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017670",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2016-11-13",
+  "home": "Portugal",
+  "away": "Latvia",
+  "score": "4–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 28,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 85,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017668",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2017-03-25",
+  "home": "Portugal",
+  "away": "Hungary",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 36,
+    "type": "SCORED"
+   },
+   {
+    "minute": 65,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2022544",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2017-03-28",
+  "home": "Portugal",
+  "away": "Sweden",
+  "score": "2–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 18,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 58
+ },
+ {
+  "uefaId": "2022837",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2017-06-03",
+  "home": "Portugal",
+  "away": "Cyprus",
+  "score": "4–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017687",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2017-06-09",
+  "home": "Latvia",
+  "away": "Portugal",
+  "score": "0–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 41,
+    "type": "SCORED"
+   },
+   {
+    "minute": 63,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017669",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2017-08-31",
+  "home": "Portugal",
+  "away": "Faroe Islands",
+  "score": "5–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 3,
+    "type": "SCORED"
+   },
+   {
+    "minute": 29,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 65,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017677",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2017-09-03",
+  "home": "Hungary",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017692",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2017-10-07",
+  "home": "Andorra",
+  "away": "Portugal",
+  "score": "0–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 63,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 46,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2017667",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2017-10-10",
+  "home": "Portugal",
+  "away": "Switzerland",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2023349",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2017-11-10",
+  "home": "Portugal",
+  "away": "Saudi Arabia",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2023363",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2017-11-14",
+  "home": "Portugal",
+  "away": "USA",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024160",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2018-03-23",
+  "home": "Egypt",
+  "away": "Portugal",
+  "score": "1–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 90,
+    "injury": 2,
+    "type": "SCORED"
+   },
+   {
+    "minute": 90,
+    "injury": 4,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024217",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2018-03-26",
+  "home": "Portugal",
+  "away": "Netherlands",
+  "score": "0–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 68
+ },
+ {
+  "uefaId": "2024333",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2018-05-28",
+  "home": "Portugal",
+  "away": "Tunisia",
+  "score": "2–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024347",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2018-06-02",
+  "home": "Belgium",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024358",
+  "comp": "Friendly",
+  "round": "Internationals",
+  "date": "2018-06-07",
+  "home": "Portugal",
+  "away": "Algeria",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 74
+ },
+ {
+  "uefaId": "2024551",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2018-06-15",
+  "home": "Portugal",
+  "away": "Spain",
+  "score": "3–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 4,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 44,
+    "type": "SCORED"
+   },
+   {
+    "minute": 88,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024554",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2018-06-20",
+  "home": "Portugal",
+  "away": "Morocco",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 4,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024556",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2018-06-25",
+  "home": "Iran",
+  "away": "Portugal",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024890",
+  "comp": "FIFA World Cup",
+  "round": "Round of 16",
+  "date": "2018-06-30",
+  "home": "Uruguay",
+  "away": "Portugal",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024390",
+  "comp": "Friendly",
+  "round": "UNL Friendlies",
+  "date": "2018-09-06",
+  "home": "Portugal",
+  "away": "Croatia",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024020",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2018-09-10",
+  "home": "Portugal",
+  "away": "Italy",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024021",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2018-10-11",
+  "home": "Poland",
+  "away": "Portugal",
+  "score": "2–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024404",
+  "comp": "Friendly",
+  "round": "UNL Friendlies",
+  "date": "2018-10-14",
+  "home": "Scotland",
+  "away": "Portugal",
+  "score": "1–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024024",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2018-11-17",
+  "home": "Italy",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024022",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2018-11-20",
+  "home": "Portugal",
+  "away": "Poland",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2026029",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2019-03-22",
+  "home": "Portugal",
+  "away": "Ukraine",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2026055",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2019-03-25",
+  "home": "Portugal",
+  "away": "Serbia",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 30
+ },
+ {
+  "uefaId": "2024419",
+  "comp": "UEFA Nations League",
+  "round": "Semi-finals",
+  "date": "2019-06-05",
+  "home": "Portugal",
+  "away": "Switzerland",
+  "score": "3–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 25,
+    "type": "SCORED"
+   },
+   {
+    "minute": 88,
+    "type": "SCORED"
+   },
+   {
+    "minute": 90,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024422",
+  "comp": "UEFA Nations League",
+  "round": "Final",
+  "date": "2019-06-09",
+  "home": "Portugal",
+  "away": "Netherlands",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2026182",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2019-09-07",
+  "home": "Serbia",
+  "away": "Portugal",
+  "score": "2–4",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 80,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2026211",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2019-09-10",
+  "home": "Lithuania",
+  "away": "Portugal",
+  "score": "1–5",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 7,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 62,
+    "type": "SCORED"
+   },
+   {
+    "minute": 65,
+    "type": "SCORED"
+   },
+   {
+    "minute": 76,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 79
+ },
+ {
+  "uefaId": "2026228",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2019-10-11",
+  "home": "Portugal",
+  "away": "Luxembourg",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 65,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2026128",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2019-10-14",
+  "home": "Ukraine",
+  "away": "Portugal",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 72,
+    "type": "PENALTY"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2026094",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2019-11-14",
+  "home": "Portugal",
+  "away": "Lithuania",
+  "score": "6–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 7,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 22,
+    "type": "SCORED"
+   },
+   {
+    "minute": 65,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 83
+ },
+ {
+  "uefaId": "2025993",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2019-11-17",
+  "home": "Luxembourg",
+  "away": "Portugal",
+  "score": "0–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 86,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2029991",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2020-09-05",
+  "home": "Portugal",
+  "away": "Croatia",
+  "score": "4–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2030018",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2020-09-08",
+  "home": "Sweden",
+  "away": "Portugal",
+  "score": "0–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 45,
+    "injury": 1,
+    "type": "SCORED"
+   },
+   {
+    "minute": 72,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 81
+ },
+ {
+  "uefaId": "2030536",
+  "comp": "Friendly",
+  "round": "EQ Friendlies",
+  "date": "2020-10-07",
+  "home": "Portugal",
+  "away": "Spain",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 72
+ },
+ {
+  "uefaId": "2030032",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2020-10-11",
+  "home": "France",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2030061",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2020-10-14",
+  "home": "Portugal",
+  "away": "Sweden",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2030537",
+  "comp": "Friendly",
+  "round": "EQ Friendlies",
+  "date": "2020-11-11",
+  "home": "Portugal",
+  "away": "Andorra",
+  "score": "7–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 85,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 46,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2030080",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2020-11-14",
+  "home": "Portugal",
+  "away": "France",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2030109",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2020-11-17",
+  "home": "Croatia",
+  "away": "Portugal",
+  "score": "2–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2030765",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2021-03-24",
+  "home": "Portugal",
+  "away": "Azerbaijan",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2030797",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2021-03-27",
+  "home": "Serbia",
+  "away": "Portugal",
+  "score": "2–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2030822",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2021-03-30",
+  "home": "Luxembourg",
+  "away": "Portugal",
+  "score": "1–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 51,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2032193",
+  "comp": "Friendly",
+  "round": "EURO friendlies",
+  "date": "2021-06-04",
+  "home": "Spain",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2032246",
+  "comp": "Friendly",
+  "round": "EURO friendlies",
+  "date": "2021-06-09",
+  "home": "Portugal",
+  "away": "Israel",
+  "score": "4–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 44,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 71
+ },
+ {
+  "uefaId": "2024455",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2021-06-15",
+  "home": "Hungary",
+  "away": "Portugal",
+  "score": "0–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 87,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 90,
+    "injury": 2,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024466",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2021-06-19",
+  "home": "Portugal",
+  "away": "Germany",
+  "score": "2–4",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 15,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024476",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2021-06-23",
+  "home": "Portugal",
+  "away": "France",
+  "score": "2–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 31,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 60,
+    "type": "PENALTY"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2024479",
+  "comp": "European Championship",
+  "round": "Round of 16",
+  "date": "2021-06-27",
+  "home": "Belgium",
+  "away": "Portugal",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2030839",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2021-09-01",
+  "home": "Portugal",
+  "away": "Republic of Ireland",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 89,
+    "type": "SCORED"
+   },
+   {
+    "minute": 90,
+    "injury": 6,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2031016",
+  "comp": "Friendly",
+  "round": "EQ Friendlies",
+  "date": "2021-09-04",
+  "home": "Qatar",
+  "away": "Portugal",
+  "score": "1–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2030887",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2021-09-07",
+  "home": "Azerbaijan",
+  "away": "Portugal",
+  "score": "0–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2031018",
+  "comp": "Friendly",
+  "round": "EQ Friendlies",
+  "date": "2021-10-09",
+  "home": "Portugal",
+  "away": "Qatar",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 37,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 46
+ },
+ {
+  "uefaId": "2030949",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2021-10-12",
+  "home": "Portugal",
+  "away": "Luxembourg",
+  "score": "5–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 8,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 13,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 87,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2030968",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2021-11-11",
+  "home": "Republic of Ireland",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2030990",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2021-11-14",
+  "home": "Portugal",
+  "away": "Serbia",
+  "score": "1–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2033892",
+  "comp": "FIFA World Cup",
+  "round": "Play-off Semi-finals",
+  "date": "2022-03-24",
+  "home": "Portugal",
+  "away": "Türki̇ye",
+  "score": "3–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2033895",
+  "comp": "FIFA World Cup",
+  "round": "Play-off Finals",
+  "date": "2022-03-29",
+  "home": "Portugal",
+  "away": "North Macedonia",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2034412",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2022-06-02",
+  "home": "Spain",
+  "away": "Portugal",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 62,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2034442",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2022-06-05",
+  "home": "Portugal",
+  "away": "Switzerland",
+  "score": "4–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 35,
+    "type": "SCORED"
+   },
+   {
+    "minute": 39,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2034466",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2022-06-09",
+  "home": "Portugal",
+  "away": "Czechia",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2034497",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2022-06-12",
+  "home": "Switzerland",
+  "away": "Portugal",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2034542",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2022-09-24",
+  "home": "Czechia",
+  "away": "Portugal",
+  "score": "0–4",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2034566",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2022-09-27",
+  "home": "Portugal",
+  "away": "Spain",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2036276",
+  "comp": "Friendly",
+  "round": "WC friendlies",
+  "date": "2022-11-17",
+  "home": "Portugal",
+  "away": "Nigeria",
+  "score": "4–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2036041",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2022-11-24",
+  "home": "Portugal",
+  "away": "Ghana",
+  "score": "3–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 65,
+    "type": "PENALTY"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 88
+ },
+ {
+  "uefaId": "2036057",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2022-11-28",
+  "home": "Portugal",
+  "away": "Uruguay",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 82
+ },
+ {
+  "uefaId": "2036072",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2022-12-02",
+  "home": "Korea Republic",
+  "away": "Portugal",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 65
+ },
+ {
+  "uefaId": "2036712",
+  "comp": "FIFA World Cup",
+  "round": "Round of 16",
+  "date": "2022-12-06",
+  "home": "Portugal",
+  "away": "Switzerland",
+  "score": "6–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 74,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2037076",
+  "comp": "FIFA World Cup",
+  "round": "Quarter-finals",
+  "date": "2022-12-10",
+  "home": "Morocco",
+  "away": "Portugal",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 51,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2036310",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2023-03-23",
+  "home": "Portugal",
+  "away": "Liechtenstein",
+  "score": "4–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 51,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 63,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 78
+ },
+ {
+  "uefaId": "2036335",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2023-03-26",
+  "home": "Luxembourg",
+  "away": "Portugal",
+  "score": "0–6",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 9,
+    "type": "SCORED"
+   },
+   {
+    "minute": 31,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 64
+ },
+ {
+  "uefaId": "2036358",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2023-06-17",
+  "home": "Portugal",
+  "away": "Bosnia and Herzegovina",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2036379",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2023-06-20",
+  "home": "Iceland",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 89,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2036402",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2023-09-08",
+  "home": "Slovakia",
+  "away": "Portugal",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2036426",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2023-09-11",
+  "home": "Portugal",
+  "away": "Luxembourg",
+  "score": "9–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2036449",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2023-10-13",
+  "home": "Portugal",
+  "away": "Slovakia",
+  "score": "3–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 29,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 72,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2036472",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2023-10-16",
+  "home": "Bosnia and Herzegovina",
+  "away": "Portugal",
+  "score": "0–5",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 5,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 20,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 65
+ },
+ {
+  "uefaId": "2036496",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2023-11-16",
+  "home": "Liechtenstein",
+  "away": "Portugal",
+  "score": "0–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 46,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 67
+ },
+ {
+  "uefaId": "2036517",
+  "comp": "European Championship",
+  "round": "Qualifying Round",
+  "date": "2023-11-19",
+  "home": "Portugal",
+  "away": "Iceland",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2039812",
+  "comp": "Friendly",
+  "round": "EQ Friendlies",
+  "date": "2024-03-21",
+  "home": "Portugal",
+  "away": "Sweden",
+  "score": "5–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2040000",
+  "comp": "Friendly",
+  "round": "EQ Friendlies",
+  "date": "2024-03-26",
+  "home": "Slovenia",
+  "away": "Portugal",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2040583",
+  "comp": "Friendly",
+  "round": "EURO Friendlies",
+  "date": "2024-06-04",
+  "home": "Portugal",
+  "away": "Finland",
+  "score": "4–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2040004",
+  "comp": "Friendly",
+  "round": "EURO Friendlies",
+  "date": "2024-06-08",
+  "home": "Portugal",
+  "away": "Croatia",
+  "score": "1–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "unused",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2040212",
+  "comp": "Friendly",
+  "round": "EURO Friendlies",
+  "date": "2024-06-11",
+  "home": "Portugal",
+  "away": "Republic of Ireland",
+  "score": "3–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 50,
+    "type": "SCORED"
+   },
+   {
+    "minute": 60,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2036172",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2024-06-18",
+  "home": "Portugal",
+  "away": "Czechia",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2036183",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2024-06-22",
+  "home": "Türki̇ye",
+  "away": "Portugal",
+  "score": "0–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2036196",
+  "comp": "European Championship",
+  "round": "Final tournament",
+  "date": "2024-06-26",
+  "home": "Georgia",
+  "away": "Portugal",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 66
+ },
+ {
+  "uefaId": "2036201",
+  "comp": "European Championship",
+  "round": "Round of 16",
+  "date": "2024-07-01",
+  "home": "Portugal",
+  "away": "Slovenia",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2036206",
+  "comp": "European Championship",
+  "round": "Quarter-finals",
+  "date": "2024-07-05",
+  "home": "Portugal",
+  "away": "France",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2040045",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2024-09-05",
+  "home": "Portugal",
+  "away": "Croatia",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 34,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 87
+ },
+ {
+  "uefaId": "2040075",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2024-09-08",
+  "home": "Portugal",
+  "away": "Scotland",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 88,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "substitute",
+  "minuteOn": 46,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2040115",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2024-10-12",
+  "home": "Poland",
+  "away": "Portugal",
+  "score": "1–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 37,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 63
+ },
+ {
+  "uefaId": "2040145",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2024-10-15",
+  "home": "Scotland",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2040161",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2024-11-15",
+  "home": "Portugal",
+  "away": "Poland",
+  "score": "5–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 72,
+    "type": "PENALTY"
+   },
+   {
+    "minute": 87,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2040180",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2024-11-18",
+  "home": "Croatia",
+  "away": "Portugal",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2043058",
+  "comp": "UEFA Nations League",
+  "round": "Quarter-finals",
+  "date": "2025-03-20",
+  "home": "Denmark",
+  "away": "Portugal",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2043062",
+  "comp": "UEFA Nations League",
+  "round": "Quarter-finals",
+  "date": "2025-03-23",
+  "home": "Portugal",
+  "away": "Denmark",
+  "score": "5–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 72,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 90
+ },
+ {
+  "uefaId": "2043064",
+  "comp": "UEFA Nations League",
+  "round": "Semi-finals",
+  "date": "2025-06-04",
+  "home": "Germany",
+  "away": "Portugal",
+  "score": "1–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 68,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 90
+ },
+ {
+  "uefaId": "2044949",
+  "comp": "UEFA Nations League",
+  "round": "Final",
+  "date": "2025-06-08",
+  "home": "Portugal",
+  "away": "Spain",
+  "score": "2–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 61,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 88
+ },
+ {
+  "uefaId": "2044232",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2025-09-06",
+  "home": "Armenia",
+  "away": "Portugal",
+  "score": "0–5",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 21,
+    "type": "SCORED"
+   },
+   {
+    "minute": 46,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 57
+ },
+ {
+  "uefaId": "2044253",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2025-09-09",
+  "home": "Hungary",
+  "away": "Portugal",
+  "score": "2–3",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 58,
+    "type": "PENALTY"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 87
+ },
+ {
+  "uefaId": "2044273",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2025-10-11",
+  "home": "Portugal",
+  "away": "Republic of Ireland",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2044300",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2025-10-14",
+  "home": "Portugal",
+  "away": "Hungary",
+  "score": "2–2",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 22,
+    "type": "SCORED"
+   },
+   {
+    "minute": 45,
+    "injury": 3,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 78
+ },
+ {
+  "uefaId": "2044312",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2025-11-13",
+  "home": "Republic of Ireland",
+  "away": "Portugal",
+  "score": "2–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2044336",
+  "comp": "FIFA World Cup",
+  "round": "European Qualifiers",
+  "date": "2025-11-16",
+  "home": "Portugal",
+  "away": "Armenia",
+  "score": "9–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2047667",
+  "comp": "Friendly",
+  "round": "EQ Friendlies",
+  "date": "2026-03-29",
+  "home": "Mexico",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2047672",
+  "comp": "Friendly",
+  "round": "EQ Friendlies",
+  "date": "2026-04-01",
+  "home": "USA",
+  "away": "Portugal",
+  "score": "0–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2048198",
+  "comp": "Friendly",
+  "round": "WC Friendlies ",
+  "date": "2026-06-06",
+  "home": "Portugal",
+  "away": "Chile",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 46
+ },
+ {
+  "uefaId": "2048201",
+  "comp": "Friendly",
+  "round": "WC Friendlies ",
+  "date": "2026-06-10",
+  "home": "Portugal",
+  "away": "Nigeria",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 64
+ },
+ {
+  "uefaId": "2048381",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2026-06-17",
+  "home": "Portugal",
+  "away": "DR Congo",
+  "score": "1–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2048383",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2026-06-23",
+  "home": "Portugal",
+  "away": "Uzbekistan",
+  "score": "5–0",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 6,
+    "type": "SCORED"
+   },
+   {
+    "minute": 39,
+    "type": "SCORED"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2048385",
+  "comp": "FIFA World Cup",
+  "round": "Final Tournament Group Stage",
+  "date": "2026-06-28",
+  "home": "Colombia",
+  "away": "Portugal",
+  "score": "0–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": false,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2048981",
+  "comp": "FIFA World Cup",
+  "round": "Round of 32",
+  "date": "2026-07-03",
+  "home": "Portugal",
+  "away": "Croatia",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [
+   {
+    "minute": 68,
+    "type": "PENALTY"
+   }
+  ],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 81
+ },
+ {
+  "uefaId": "2048991",
+  "comp": "FIFA World Cup",
+  "round": "Round of 16",
+  "date": "2026-07-06",
+  "home": "Portugal",
+  "away": "Spain",
+  "score": "0–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2048002",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2026-09-24",
+  "home": "Portugal",
+  "away": "Wales",
+  "score": "1–0",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "started",
+  "minuteOn": null,
+  "minuteOff": 67
+ },
+ {
+  "uefaId": "2047978",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2026-09-27",
+  "home": "Norway",
+  "away": "Portugal",
+  "score": "1–2",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "unused",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2047957",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2026-10-01",
+  "home": "Denmark",
+  "away": "Portugal",
+  "score": "2–4",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2047924",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2026-10-04",
+  "home": "Portugal",
+  "away": "Norway",
+  "score": "2–1",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2047892",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2026-11-14",
+  "home": "Portugal",
+  "away": "Denmark",
+  "score": "1–4",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ },
+ {
+  "uefaId": "2047920",
+  "comp": "UEFA Nations League",
+  "round": "League phase",
+  "date": "2026-11-17",
+  "home": "Wales",
+  "away": "Portugal",
+  "score": "2–3",
+  "status": "FINISHED",
+  "goals": [],
+  "hasEvents": true,
+  "role": "not-in-squad",
+  "minuteOn": null,
+  "minuteOff": null
+ }
+]

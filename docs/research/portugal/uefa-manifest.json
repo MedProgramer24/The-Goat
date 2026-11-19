@@ -1,0 +1,554 @@
+[
+ {
+  "file": "raw/c3-y2004-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2004&limit=100&offset=200&order=ASC",
+  "sha256": "65e72521d8968b6d194f1236a0b602b008ef3c564120e23cbe8883372f7218ea",
+  "read": "2026-11-19T19:19:50.907Z"
+ },
+ {
+  "file": "raw/c3-y2008-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2008&limit=100&offset=0&order=ASC",
+  "sha256": "f74d2cc42a5fa96f6ce80266f3ede441ec39b436f1613665fbc4ec0ba6ccba0c",
+  "read": "2026-11-19T19:19:52.171Z"
+ },
+ {
+  "file": "raw/c3-y2008-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2008&limit=100&offset=100&order=ASC",
+  "sha256": "c64930b28a546f033f3cf0a7f093a8abe523d0c7ed4aabd18947c7790c8ca214",
+  "read": "2026-11-19T19:19:53.154Z"
+ },
+ {
+  "file": "raw/c3-y2008-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2008&limit=100&offset=200&order=ASC",
+  "sha256": "8fe0a2703968056c8be73393a96a940a64d3d473747bbd33a0b354f4fe5aedb9",
+  "read": "2026-11-19T19:19:54.133Z"
+ },
+ {
+  "file": "raw/c3-y2008-o300.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2008&limit=100&offset=300&order=ASC",
+  "sha256": "a52965d7dae84429d955058f128ca6cebf2e3cbc3e989e351f179c872a2a227a",
+  "read": "2026-11-19T19:19:54.624Z"
+ },
+ {
+  "file": "raw/c3-y2012-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2012&limit=100&offset=0&order=ASC",
+  "sha256": "f1d8edb72f76789e0a474cef83e88412694d1b8b964545fcd88112ace8a5ee5a",
+  "read": "2026-11-19T19:19:55.975Z"
+ },
+ {
+  "file": "raw/c3-y2012-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2012&limit=100&offset=100&order=ASC",
+  "sha256": "5f305e51169f27b4a23210f16eb451eee1fe40fbe54b2856f2a6c20e325c71d3",
+  "read": "2026-11-19T19:19:56.969Z"
+ },
+ {
+  "file": "raw/c3-y2012-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2012&limit=100&offset=200&order=ASC",
+  "sha256": "619329389a3761f8a77c2335a42b9a798170373b989f77b1456101788186f517",
+  "read": "2026-11-19T19:19:57.833Z"
+ },
+ {
+  "file": "raw/c3-y2016-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2016&limit=100&offset=0&order=ASC",
+  "sha256": "c76e6574cdd3e4fdb67573a8cc4fc111e50eb2aa2bc900b63a31ac016f405506",
+  "read": "2026-11-19T19:19:59.080Z"
+ },
+ {
+  "file": "raw/c3-y2016-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2016&limit=100&offset=100&order=ASC",
+  "sha256": "8f1db62430f5ac5f75e73825b35f046e3ec16e13ee15b112ca6e3756b45d2d00",
+  "read": "2026-11-19T19:20:00.155Z"
+ },
+ {
+  "file": "raw/c3-y2016-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2016&limit=100&offset=200&order=ASC",
+  "sha256": "77b0374945ec91a13e9afd0d8a22c8ff7035dd3af2684b2593d833b9a8314588",
+  "read": "2026-11-19T19:20:01.050Z"
+ },
+ {
+  "file": "raw/c3-y2016-o300.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2016&limit=100&offset=300&order=ASC",
+  "sha256": "ed3045218ade4b2fc0c758313457e678ee769e5d64b7ceff951d4db192f3c1f7",
+  "read": "2026-11-19T19:20:01.382Z"
+ },
+ {
+  "file": "raw/c3-y2020-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2020&limit=100&offset=0&order=ASC",
+  "sha256": "cbed727d56454e4e5e823b0ec1030899fb3f02e237e1815ca56c4b7bec94680b",
+  "read": "2026-11-19T19:20:02.841Z"
+ },
+ {
+  "file": "raw/c3-y2020-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2020&limit=100&offset=100&order=ASC",
+  "sha256": "99525b25c46e8bb76a0e366baf797878e07e94957771e254b31d822430ba70cf",
+  "read": "2026-11-19T19:20:03.990Z"
+ },
+ {
+  "file": "raw/c3-y2020-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2020&limit=100&offset=200&order=ASC",
+  "sha256": "10f88eb206d4e43b78950d71126ecd998057be313c9b9a608b853598ab3409c6",
+  "read": "2026-11-19T19:20:05.049Z"
+ },
+ {
+  "file": "raw/c3-y2020-o300.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2020&limit=100&offset=300&order=ASC",
+  "sha256": "4a4a1c8d4a127d0fde22d5a617ac94d038957bb65686cfdc6c588503afcd29fc",
+  "read": "2026-11-19T19:20:05.390Z"
+ },
+ {
+  "file": "raw/c3-y2024-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2024&limit=100&offset=0&order=ASC",
+  "sha256": "ad55007c1b381113afc60c186edaeaf7f8dd3b92fe9ec37e2954bf985c685f3d",
+  "read": "2026-11-19T19:20:06.983Z"
+ },
+ {
+  "file": "raw/c3-y2024-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2024&limit=100&offset=100&order=ASC",
+  "sha256": "0e1c4720a3ea8c7871ecece73d4b1d0e44f96324b2a2755fb236a7701ac9a4c8",
+  "read": "2026-11-19T19:20:07.972Z"
+ },
+ {
+  "file": "raw/c3-y2024-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=3&seasonYear=2024&limit=100&offset=200&order=ASC",
+  "sha256": "ed436153166ef711213a0d61ef3f93d008c426d99a171727a8c5e1dc87525700",
+  "read": "2026-11-19T19:20:08.949Z"
+ },
+ {
+  "file": "raw/c17-y2006-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2006&limit=100&offset=200&order=ASC",
+  "sha256": "a692ccbf7e29d6691b38fcd459bb835f742b9e0255752409d7f9bbd2a83993b4",
+  "read": "2026-11-19T19:20:11.989Z"
+ },
+ {
+  "file": "raw/c17-y2006-o300.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2006&limit=100&offset=300&order=ASC",
+  "sha256": "c87b259c4d37e0aed29aacca917e601f3e8a275aa1537b1f057c7e50b6eccdd2",
+  "read": "2026-11-19T19:20:12.701Z"
+ },
+ {
+  "file": "raw/c17-y2006-o400.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2006&limit=100&offset=400&order=ASC",
+  "sha256": "31cf11cad712b6d28b8b00065b1315841d51536ada313c83172270c5d9c209a1",
+  "read": "2026-11-19T19:20:13.431Z"
+ },
+ {
+  "file": "raw/c17-y2006-o500.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2006&limit=100&offset=500&order=ASC",
+  "sha256": "ba0d18aee2164fd65c4021244dd2d431b235a0d7fc7adf4b95afcb478809ceff",
+  "read": "2026-11-19T19:20:14.266Z"
+ },
+ {
+  "file": "raw/c17-y2006-o600.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2006&limit=100&offset=600&order=ASC",
+  "sha256": "c7c171849032443aa643db53d911f59aabd3cc36707516b685038419e153c666",
+  "read": "2026-11-19T19:20:15.039Z"
+ },
+ {
+  "file": "raw/c17-y2006-o700.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2006&limit=100&offset=700&order=ASC",
+  "sha256": "9c67f1ac7acf5b11f10a9537f6577195fa1180863f55b3224606296f88de71e8",
+  "read": "2026-11-19T19:20:15.749Z"
+ },
+ {
+  "file": "raw/c17-y2006-o800.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2006&limit=100&offset=800&order=ASC",
+  "sha256": "e3098e01d43117d1b2ef9004094b34ebea2d3b7aa69e4b9b6aa06aa9eb982388",
+  "read": "2026-11-19T19:20:16.823Z"
+ },
+ {
+  "file": "raw/c17-y2010-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2010&limit=100&offset=0&order=ASC",
+  "sha256": "0de4ee74375228b51c56df78ea398b2a7b52351a11bfbdd6d5e7cb1a902e7c08",
+  "read": "2026-11-19T19:20:18.262Z"
+ },
+ {
+  "file": "raw/c17-y2010-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2010&limit=100&offset=100&order=ASC",
+  "sha256": "6a3c76f993f8ed9f4a2cf2a33b3f6394fdbda412e0183afdc48eeb7ed341cac9",
+  "read": "2026-11-19T19:20:19.193Z"
+ },
+ {
+  "file": "raw/c17-y2010-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2010&limit=100&offset=200&order=ASC",
+  "sha256": "a7c1ad7bed16bc44fb229ea3fc013613d91fa21ea0f39a4b7a7d9c57fa8c7fd9",
+  "read": "2026-11-19T19:20:20.326Z"
+ },
+ {
+  "file": "raw/c17-y2010-o300.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2010&limit=100&offset=300&order=ASC",
+  "sha256": "62ec614db20c21fc3808b4cf830c9de7920ff53e1f2c48de8fc44398691bfc64",
+  "read": "2026-11-19T19:20:20.857Z"
+ },
+ {
+  "file": "raw/c17-y2014-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2014&limit=100&offset=0&order=ASC",
+  "sha256": "abef887c726a4e08785e18684031a34cca78ca11558aa0e33d457bbf0bcd1588",
+  "read": "2026-11-19T19:20:22.380Z"
+ },
+ {
+  "file": "raw/c17-y2014-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2014&limit=100&offset=100&order=ASC",
+  "sha256": "fd5186102464fecbab6ba433f901a5943f78d9e8a10d43b652d05ad4635ab3cd",
+  "read": "2026-11-19T19:20:23.310Z"
+ },
+ {
+  "file": "raw/c17-y2014-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2014&limit=100&offset=200&order=ASC",
+  "sha256": "2a270501080298cc964ca39867a029477b2fe92794c4f06881bfc6bbad489bfa",
+  "read": "2026-11-19T19:20:24.449Z"
+ },
+ {
+  "file": "raw/c17-y2014-o300.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2014&limit=100&offset=300&order=ASC",
+  "sha256": "0bdd16a5d9226510bcbe1a12dfc6dcd4f67a40cb3e6f00c47996986408d1b7fa",
+  "read": "2026-11-19T19:20:24.917Z"
+ },
+ {
+  "file": "raw/c17-y2018-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2018&limit=100&offset=0&order=ASC",
+  "sha256": "b36409c4ff16a137e3d853dab9d1d365e0845e9e35be486a7b4e2dbc7ee4569a",
+  "read": "2026-11-19T19:20:26.164Z"
+ },
+ {
+  "file": "raw/c17-y2018-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2018&limit=100&offset=100&order=ASC",
+  "sha256": "5dcde8b550990b114c0ad7773a87af406d0a25c7ddb8687475b6ca42718bcfd8",
+  "read": "2026-11-19T19:20:27.036Z"
+ },
+ {
+  "file": "raw/c17-y2018-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2018&limit=100&offset=200&order=ASC",
+  "sha256": "45554594d5624ae213ad239850e9f9f179f164c518e6dd595cea325fac4e3266",
+  "read": "2026-11-19T19:20:28.065Z"
+ },
+ {
+  "file": "raw/c17-y2018-o300.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2018&limit=100&offset=300&order=ASC",
+  "sha256": "a08e4088093b7e03fdd70d99a6ddf3a6ba29c0ed09f03abdfb5b111b14bc433c",
+  "read": "2026-11-19T19:20:28.495Z"
+ },
+ {
+  "file": "raw/c17-y2022-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2022&limit=100&offset=0&order=ASC",
+  "sha256": "70b73db1df57f3d74f1f0efe112542910f83b6cd50d913e3266eccdec14cdc84",
+  "read": "2026-11-19T19:20:29.876Z"
+ },
+ {
+  "file": "raw/c17-y2022-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2022&limit=100&offset=100&order=ASC",
+  "sha256": "cf52804faa214b197f6df1ab01aa8baf00570bec99938021bd9b303e2498539e",
+  "read": "2026-11-19T19:20:30.874Z"
+ },
+ {
+  "file": "raw/c17-y2022-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2022&limit=100&offset=200&order=ASC",
+  "sha256": "4773b43e0f8d344657619ec83cebbec0a39ef126d7953e4f8441ccf0733b0cfe",
+  "read": "2026-11-19T19:20:31.796Z"
+ },
+ {
+  "file": "raw/c17-y2022-o300.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2022&limit=100&offset=300&order=ASC",
+  "sha256": "f1c6c4e9f4fed0dd3caac610d566077df90df085d75a15f0e7ae9ceb6aaa2ac2",
+  "read": "2026-11-19T19:20:32.119Z"
+ },
+ {
+  "file": "raw/c17-y2026-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2026&limit=100&offset=0&order=ASC",
+  "sha256": "dbd40315f75c6cf288e9d2d6d1a5819e8b44000d64667fe3de747faaf354fe4f",
+  "read": "2026-11-19T19:20:33.341Z"
+ },
+ {
+  "file": "raw/c17-y2026-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2026&limit=100&offset=100&order=ASC",
+  "sha256": "cc561a7b074050b043b5ef08f35510a890234bdfdd9db9baa7809c5068ab1a14",
+  "read": "2026-11-19T19:20:34.353Z"
+ },
+ {
+  "file": "raw/c17-y2026-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=17&seasonYear=2026&limit=100&offset=200&order=ASC",
+  "sha256": "230f9932bfe457f949ff5d16cc6976acf81b5463f7aaa9d77e80ac84b9c76916",
+  "read": "2026-11-19T19:20:35.370Z"
+ },
+ {
+  "file": "raw/c19-y2004-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2004&limit=100&offset=0&order=ASC",
+  "sha256": "af4080968690a96c3bc1df9a2dbf6ffa395dbdc1d6d0c92ef8c691d29f4ffeea",
+  "read": "2026-11-19T19:20:36.605Z"
+ },
+ {
+  "file": "raw/c19-y2004-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2004&limit=100&offset=100&order=ASC",
+  "sha256": "334c74a444f1386edfe58e230baa044f415ba7e7a7667b8c0ed3f50f2c6ff7b3",
+  "read": "2026-11-19T19:20:37.502Z"
+ },
+ {
+  "file": "raw/c19-y2004-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2004&limit=100&offset=200&order=ASC",
+  "sha256": "c1ec3da8983e917064dc5073b2d4308233fa906e01c64ebd579ddfbe14cfbe72",
+  "read": "2026-11-19T19:20:38.579Z"
+ },
+ {
+  "file": "raw/c19-y2004-o300.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2004&limit=100&offset=300&order=ASC",
+  "sha256": "36b12fb6560849a6479fbfea6691dac937f382db1b51ddad3042d0d4a0c6c939",
+  "read": "2026-11-19T19:20:39.167Z"
+ },
+ {
+  "file": "raw/c19-y2006-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2006&limit=100&offset=0&order=ASC",
+  "sha256": "56c4b28030efeb8fe5aca2c022ca1e8db867998361c445a50aaeeeb4e2bc42e8",
+  "read": "2026-11-19T19:20:40.115Z"
+ },
+ {
+  "file": "raw/c19-y2006-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2006&limit=100&offset=100&order=ASC",
+  "sha256": "edd459e3b338f3d594bc575eb750bff2f1bcc61fa97eb368f5c6c4c32207c967",
+  "read": "2026-11-19T19:20:40.895Z"
+ },
+ {
+  "file": "raw/c19-y2006-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2006&limit=100&offset=200&order=ASC",
+  "sha256": "cd392b3c952938fa56dd934632b1d658b4b20252e12d2b737c470dc11085a1d2",
+  "read": "2026-11-19T19:20:41.677Z"
+ },
+ {
+  "file": "raw/c19-y2006-o300.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2006&limit=100&offset=300&order=ASC",
+  "sha256": "36c62a6a326059667a489ef54c3478bbc1a0174b6522a99ec1ae6ba03a004238",
+  "read": "2026-11-19T19:20:42.042Z"
+ },
+ {
+  "file": "raw/c19-y2008-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2008&limit=100&offset=0&order=ASC",
+  "sha256": "a085e6af8f01bc71436f144dcac2082eb16d467cfa352d0116831a96a8837209",
+  "read": "2026-11-19T19:20:42.992Z"
+ },
+ {
+  "file": "raw/c19-y2008-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2008&limit=100&offset=100&order=ASC",
+  "sha256": "a237333b93d81e0fd2b2a07de248d907756c980cdf270eec8b57d415e502f15f",
+  "read": "2026-11-19T19:20:43.820Z"
+ },
+ {
+  "file": "raw/c19-y2008-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2008&limit=100&offset=200&order=ASC",
+  "sha256": "f8226dbca21b79e2d012dbdadd63eec027c2272be51856c781e508cd3a1a16fe",
+  "read": "2026-11-19T19:20:44.810Z"
+ },
+ {
+  "file": "raw/c19-y2010-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2010&limit=100&offset=0&order=ASC",
+  "sha256": "924bcfefea073602a332279f4f78f64f239d00a80bdbd7461fd294875cd6cef9",
+  "read": "2026-11-19T19:20:45.917Z"
+ },
+ {
+  "file": "raw/c19-y2010-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2010&limit=100&offset=100&order=ASC",
+  "sha256": "3cdfb76f46f123c6aa776f9ecc17d9387aa81c76fc4b6501c2e9c73fdb56cb57",
+  "read": "2026-11-19T19:20:47.123Z"
+ },
+ {
+  "file": "raw/c19-y2010-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2010&limit=100&offset=200&order=ASC",
+  "sha256": "1a6e6a8c49177dd2c39c0238ea4423775279d02ffa32f8a7c3eddc65cb301ce6",
+  "read": "2026-11-19T19:20:47.906Z"
+ },
+ {
+  "file": "raw/c19-y2010-o300.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2010&limit=100&offset=300&order=ASC",
+  "sha256": "88f25f369d620ca7eec900f2bce698bd8965bbcea1a344939138eadf80ad058c",
+  "read": "2026-11-19T19:20:48.185Z"
+ },
+ {
+  "file": "raw/c19-y2012-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2012&limit=100&offset=0&order=ASC",
+  "sha256": "d81ef33c2c84043d80738bbf200f52afc263611b260c210c6f553cd8a6f823a8",
+  "read": "2026-11-19T19:20:49.179Z"
+ },
+ {
+  "file": "raw/c19-y2012-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2012&limit=100&offset=100&order=ASC",
+  "sha256": "cfc696f1d09101ac12561d06dcd0de183ba57f61482694e3a1989e507cdc00f2",
+  "read": "2026-11-19T19:20:49.954Z"
+ },
+ {
+  "file": "raw/c19-y2012-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2012&limit=100&offset=200&order=ASC",
+  "sha256": "9b436d8747828abbc0bf595a51f369fd219ff3544968cf8185fe53452d45d325",
+  "read": "2026-11-19T19:20:51.101Z"
+ },
+ {
+  "file": "raw/c19-y2012-o300.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2012&limit=100&offset=300&order=ASC",
+  "sha256": "2cad9069e97d15b93daf0525949b839567d264e825973c2eab1ba49a0fffa218",
+  "read": "2026-11-19T19:20:51.581Z"
+ },
+ {
+  "file": "raw/c19-y2014-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2014&limit=100&offset=0&order=ASC",
+  "sha256": "c23af4bc79fcb32e8afe633dd4ab7439626147bdcc12e87491a5aa8cf1aec3a9",
+  "read": "2026-11-19T19:20:52.593Z"
+ },
+ {
+  "file": "raw/c19-y2014-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2014&limit=100&offset=100&order=ASC",
+  "sha256": "168c68f69744059c9ac92e936e9b897bf0bf8b01906b8a2f0ab499714bd763cd",
+  "read": "2026-11-19T19:20:53.490Z"
+ },
+ {
+  "file": "raw/c19-y2014-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2014&limit=100&offset=200&order=ASC",
+  "sha256": "63975a8d2b7f04708df06b568471087f1dea70b7ccb7281728be8122ce7c6716",
+  "read": "2026-11-19T19:20:54.464Z"
+ },
+ {
+  "file": "raw/c19-y2014-o300.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2014&limit=100&offset=300&order=ASC",
+  "sha256": "8bda8b5928fffe53278e047f4fdbf982e4b8688f1c72a694fc09df6160616cca",
+  "read": "2026-11-19T19:20:54.962Z"
+ },
+ {
+  "file": "raw/c19-y2016-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2016&limit=100&offset=0&order=ASC",
+  "sha256": "36ffe4b8b595c72bbbc0b33f64e565eace3f1d8bc65856c318ca0f48f3ffaa14",
+  "read": "2026-11-19T19:20:55.925Z"
+ },
+ {
+  "file": "raw/c19-y2016-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2016&limit=100&offset=100&order=ASC",
+  "sha256": "a9f4d9ad1675fe293d9d9530dcaac620ca49b7d3770f90e37572a9a8c67bf2b4",
+  "read": "2026-11-19T19:20:56.756Z"
+ },
+ {
+  "file": "raw/c19-y2016-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2016&limit=100&offset=200&order=ASC",
+  "sha256": "e4ea348bcdbb32a26486a8232a08e4164abb6b191c2fd9417b37aa3b8c6bd6be",
+  "read": "2026-11-19T19:20:57.401Z"
+ },
+ {
+  "file": "raw/c19-y2018-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2018&limit=100&offset=0&order=ASC",
+  "sha256": "6d03307cbe6cef0285b3668419f2a92c7b2839af8858760df4b0b34c4d01057b",
+  "read": "2026-11-19T19:20:58.279Z"
+ },
+ {
+  "file": "raw/c19-y2018-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2018&limit=100&offset=100&order=ASC",
+  "sha256": "9fec936f249a76424e4659a7826f177c1606b47accdfe59628e13eda5306b3b4",
+  "read": "2026-11-19T19:20:59.168Z"
+ },
+ {
+  "file": "raw/c19-y2018-o200.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2018&limit=100&offset=200&order=ASC",
+  "sha256": "b39f1e90da5977a2ebd6a6d48e904f6171094c27cc1e20052a1741baff7e52e4",
+  "read": "2026-11-19T19:21:01.190Z"
+ },
+ {
+  "file": "raw/c19-y2020-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2020&limit=100&offset=0&order=ASC",
+  "sha256": "f4a0604ea061e1cc4218f46df6cc0e0acf63e9e6ddf2308890bebffb7a8c996b",
+  "read": "2026-11-19T19:21:02.791Z"
+ },
+ {
+  "file": "raw/c19-y2020-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2020&limit=100&offset=100&order=ASC",
+  "sha256": "4a535f0c7359843863d392bb5d44e9fb8430fdd285bba9fba2ae6b2cb3a38b96",
+  "read": "2026-11-19T19:21:03.236Z"
+ },
+ {
+  "file": "raw/c19-y2022-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2022&limit=100&offset=0&order=ASC",
+  "sha256": "68f7da2e8d30e54fca4a6f2cf9877c8e5f55641ff0d4b9d9f86281906b2763ad",
+  "read": "2026-11-19T19:21:04.350Z"
+ },
+ {
+  "file": "raw/c19-y2022-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2022&limit=100&offset=100&order=ASC",
+  "sha256": "f983b624b022b5efca99ec0d855ee5f83f63f25f865784e5dc130f8f6c774925",
+  "read": "2026-11-19T19:21:05.321Z"
+ },
+ {
+  "file": "raw/c19-y2024-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2024&limit=100&offset=0&order=ASC",
+  "sha256": "38177430c649ba8ab3f797778ec0d038cb2faa0811c242b1e3ac3f84a5d678ca",
+  "read": "2026-11-19T19:21:06.658Z"
+ },
+ {
+  "file": "raw/c19-y2024-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2024&limit=100&offset=100&order=ASC",
+  "sha256": "19f587ff9cbd8434a475eefe06687e7f25eea9b5a7c0167e7b54946ef7189e78",
+  "read": "2026-11-19T19:21:07.381Z"
+ },
+ {
+  "file": "raw/c19-y2026-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2026&limit=100&offset=0&order=ASC",
+  "sha256": "2bc8d460e9ac450fa7ac80d92203e45795f8686ec4de2cf311f722e0c4f3f906",
+  "read": "2026-11-19T19:21:08.359Z"
+ },
+ {
+  "file": "raw/c19-y2026-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=19&seasonYear=2026&limit=100&offset=100&order=ASC",
+  "sha256": "4b1b07dd26b49f991cf791781232392c2c93c7ad8a6d6fa6be19ef95d8381b6f",
+  "read": "2026-11-19T19:21:09.267Z"
+ },
+ {
+  "file": "raw/c2014-y2019-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=2014&seasonYear=2019&limit=100&offset=0&order=ASC",
+  "sha256": "b421d5dfeae4012419696b19fcb407576d93257492da197a44a3e52ca29016b6",
+  "read": "2026-11-19T19:21:13.100Z"
+ },
+ {
+  "file": "raw/c2014-y2019-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=2014&seasonYear=2019&limit=100&offset=100&order=ASC",
+  "sha256": "b5e29cd6197d0065d975a657059c9e9730e97930d1ec5da29d97b5c3d429d943",
+  "read": "2026-11-19T19:21:13.716Z"
+ },
+ {
+  "file": "raw/c2014-y2021-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=2014&seasonYear=2021&limit=100&offset=0&order=ASC",
+  "sha256": "c061c780c8e2298cbd8c628388953dd7a53a50ee511d83209c6b42f5532331c0",
+  "read": "2026-11-19T19:21:14.790Z"
+ },
+ {
+  "file": "raw/c2014-y2021-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=2014&seasonYear=2021&limit=100&offset=100&order=ASC",
+  "sha256": "b1e96e4ed4230b1fed6a510f39c8231aeeadbedd7e26d1209321371245fdfc4d",
+  "read": "2026-11-19T19:21:15.445Z"
+ },
+ {
+  "file": "raw/c2014-y2023-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=2014&seasonYear=2023&limit=100&offset=0&order=ASC",
+  "sha256": "3459d921b342fa2e3b628381afa73aebe9fceb87cefd89c23fb1b989fd93b430",
+  "read": "2026-11-19T19:21:16.828Z"
+ },
+ {
+  "file": "raw/c2014-y2023-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=2014&seasonYear=2023&limit=100&offset=100&order=ASC",
+  "sha256": "8a6bc1c3b37f7474a5da79f636d670fd291c84634226e91beca01296bc14068a",
+  "read": "2026-11-19T19:21:17.554Z"
+ },
+ {
+  "file": "raw/c2014-y2025-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=2014&seasonYear=2025&limit=100&offset=0&order=ASC",
+  "sha256": "a359028c9a49a9dde90251ac223d5ea4e1d6f0094d8dd1f46f86739f388c6660",
+  "read": "2026-11-19T19:21:18.683Z"
+ },
+ {
+  "file": "raw/c2014-y2025-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=2014&seasonYear=2025&limit=100&offset=100&order=ASC",
+  "sha256": "8cdf6b21badcee86bc5a93d4068c879a57b060af9a86ae8345cc686079c2cca9",
+  "read": "2026-11-19T19:21:19.630Z"
+ },
+ {
+  "file": "raw/c2014-y2027-o0.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=2014&seasonYear=2027&limit=100&offset=0&order=ASC",
+  "sha256": "10f559b80cb96b8840f5e16a76a34bdc569c338e2b8f8e7b9303e1b1dad190b5",
+  "read": "2026-11-19T19:21:19.968Z"
+ },
+ {
+  "file": "raw/c2014-y2027-o100.json",
+  "url": "https://match.uefa.com/v5/matches?competitionId=2014&seasonYear=2027&limit=100&offset=100&order=ASC",
+  "sha256": "76b3c89a8e8407dac14465858f2092ba61d6792819dba290d56e24ec564352ab",
+  "read": "2026-11-19T19:21:20.121Z"
+ }
+]

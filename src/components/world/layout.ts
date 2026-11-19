@@ -27,19 +27,19 @@ export type DoorSpec = {
 
 const club = (slug: string) => clubs.find((c) => c.slug === slug)!;
 
-/** All five chapter doors, in career order along the tunnel. */
+/** Every chapter door, in career order along the tunnel: five clubs, then Portugal (A-004). */
 export const DOORS: DoorSpec[] = [
   { club: club("sporting-cp"), side: -1, z: -14, hasRoom: true },
   { club: club("manchester-united"), side: 1, z: -29, hasRoom: true },
   { club: club("real-madrid"), side: -1, z: -44, hasRoom: true },
   { club: club("juventus"), side: 1, z: -58, hasRoom: true },
   { club: club("al-nassr"), side: -1, z: -72, hasRoom: true },
+  // The final chapter takes the frame that was reserved for it, last before the pitch.
+  { club: club("portugal"), side: 1, z: -84, hasRoom: true },
 ];
 
 /** Chapter 5 (the return) has a floor marker of its own, linked by a light trace to the United door. */
 export const RETURN_MARKER = { chapter: 5, z: -65, toDoor: "manchester-united" } as const;
-/** Reserved, unlit frame for a possible future Portugal chapter (no content). */
-export const RESERVED_FRAME = { side: 1 as const, z: -84 };
 
 export const DOOR_W = 1.0;
 export const DOOR_H = 2.1;
@@ -77,7 +77,15 @@ export function roomPoint(door: DoorSpec, u: number, y: number, v: number): Vec3
   return [door.side * (CORRIDOR.width / 2 + u), y, door.z + v];
 }
 
-export type StationKind = "chapter" | "seasons" | "stats" | "matches" | "match" | "exit";
+export type StationKind =
+  | "chapter"
+  | "seasons"
+  | "stats"
+  | "matches"
+  | "match"
+  | "exit"
+  /** The national team's honours vitrine (Portugal). */
+  | "honours";
 
 export type StationSpec = {
   id: StationKind;
@@ -85,6 +93,11 @@ export type StationSpec = {
   anchor: Vec3;
   /** Camera pose when this station is open. */
   pose: { pos: Vec3; look: Vec3 };
+  /**
+   * World Y rotation of the station's display (a plane facing +z before rotation), for rooms
+   * whose displays do not hang on the four walls (Portugal's round room). Else: FACE_OF.
+   */
+  angle?: number;
 };
 
 export type RoomSpec = {
@@ -94,8 +107,11 @@ export type RoomSpec = {
   idle: { pos: Vec3; look: Vec3 };
 };
 
-/** Station placement in room-local terms: anchor (u, y, v) and camera (u, v) at eye height. */
-type Place = { a: [number, number, number]; cam: [number, number] };
+/**
+ * Station placement in room-local terms: anchor (u, y, v) and camera (u, v) at eye height.
+ * `face`: room-local Y rotation of the display (round rooms); mirrored for left-hand doors.
+ */
+type Place = { a: [number, number, number]; cam: [number, number]; face?: number };
 
 function buildRoom(
   slug: string,
@@ -105,12 +121,13 @@ function buildRoom(
 ): RoomSpec {
   const door = doorBySlug(slug)!;
   const stations = kinds.map((id) => {
-    const { a, cam } = places[id]!;
+    const { a, cam, face } = places[id]!;
     const anchor = roomPoint(door, a[0], a[1], a[2]);
     return {
       id,
       anchor,
       pose: { pos: roomPoint(door, cam[0], CORRIDOR.eye, cam[1]), look: anchor },
+      ...(face === undefined ? {} : { angle: door.side > 0 ? face : -face }),
     };
   });
   return {
@@ -131,7 +148,7 @@ function buildRoom(
 export const SPORTING_ROOM: RoomDims = { depth: 7.5, halfWidth: 3, height: 3 };
 export const SPORTING_BAYS = { near: 3.2, far: 5.5 } as const;
 const SP = SPORTING_ROOM;
-const sportingPlaces: Record<StationKind, Place> = {
+const sportingPlaces: Partial<Record<StationKind, Place>> = {
   // Camera distances (owner request, 2026-11-17): each display fills most of the free view.
   chapter: { a: [SP.depth - 0.07, 1.72, 0], cam: [4.5, 0] },
   seasons: { a: [SPORTING_BAYS.near, 1.62, SP.halfWidth - 0.08], cam: [SPORTING_BAYS.near, 1.0] },
@@ -153,7 +170,7 @@ export const UNITED_ROOM: RoomDims = { depth: 9, halfWidth: 3.5, height: 3.2 };
 /** The apse: centre (u) and radius. The straight section runs from the door to its centre. */
 export const UNITED_APSE = { u: 5.5, r: 3.5 } as const;
 const MU = UNITED_ROOM;
-const unitedPlaces: Record<StationKind, Place> = {
+const unitedPlaces: Partial<Record<StationKind, Place>> = {
   chapter: { a: [MU.depth - 0.5, 1.8, 0], cam: [5.6, 0] },
   stats: { a: [1.2, 1.72, -MU.halfWidth + 0.1], cam: [1.2, -1.7] },
   matches: { a: [3.3, 1.6, -MU.halfWidth + 0.08], cam: [3.3, -1.45] },
@@ -173,7 +190,7 @@ export const REAL_ROOM: RoomDims = { depth: 10, halfWidth: 3, height: 4.2 };
 /** Where the vault springs from the walls, and the dais (from u, height). */
 export const REAL_HALL = { spring: 3.0, daisFrom: 8.4, daisHeight: 0.3 } as const;
 const RM = REAL_ROOM;
-const realPlaces: Record<StationKind, Place> = {
+const realPlaces: Partial<Record<StationKind, Place>> = {
   chapter: { a: [RM.depth - 0.62, 2.1, 0], cam: [6.6, 0] },
   matches: { a: [2.9, 1.6, -RM.halfWidth + 0.08], cam: [2.9, -0.95] },
   // The LED ribbon runs above the lockers.
@@ -182,6 +199,70 @@ const realPlaces: Record<StationKind, Place> = {
   match: { a: [4.1, 1.62, RM.halfWidth - 0.05], cam: [4.1, 1.15] },
   seasons: { a: [4.1, 1.62, RM.halfWidth - 0.05], cam: [4.1, 1.15] },
   exit: { a: [0.06, 2.55, 0], cam: [3.2, 0] },
+};
+
+/**
+ * Portugal, "The Captain's Room" (docs/m2/12, owner approval 2026-11-19): a low vestibule from
+ * the door, then a round room of 14 arched bays under a coffered saucer dome with an oculus.
+ * The honours vitrine stands at the centre; the chapter board in the captain's niche on the axis.
+ */
+export const PORTUGAL_ROTUNDA = {
+  /** Vestibule from the door wall: length, width, height. */
+  vestibule: { len: 2.4, w: 2.4, h: 2.7 },
+  /** Wall face distance from the centre (the 14-sided plan's apothem), and the number of bays. */
+  r: 4.5,
+  sides: 14,
+  /** Cornice height, dome rise, oculus radius. */
+  wall: 4.2,
+  rise: 2.6,
+  oculus: 1.1,
+  /** Niche depth (cubbies and station bays) and the captain's niche, deeper. */
+  niche: 0.5,
+  captain: 0.7,
+} as const;
+const PR = PORTUGAL_ROTUNDA;
+/** The rotunda's centre, metres into the room from the door wall. */
+export const PORTUGAL_CENTRE = PR.vestibule.len + PR.r;
+/** Room-local (u, v) at radius r from the centre toward bay k (bay 0 is the entry). */
+export function bayPoint(k: number, r: number): [number, number] {
+  const t = (k * 2 * Math.PI) / PR.sides;
+  return [PORTUGAL_CENTRE - r * Math.cos(t), -r * Math.sin(t)];
+}
+/** Room-local Y rotation that turns a display (+z) toward the centre from bay k. */
+export function bayFace(k: number) {
+  const t = (k * 2 * Math.PI) / PR.sides;
+  return Math.atan2(Math.cos(t), Math.sin(t));
+}
+/** Which bay holds which station (cubbies take the rest; bay 0 is the way in). */
+export const PORTUGAL_BAYS = { stats: 3, match: 10, matches: 11, chapter: 7 } as const;
+export const PORTUGAL_ROOM: RoomDims = {
+  depth: PORTUGAL_CENTRE + PR.r / Math.cos(Math.PI / PR.sides) + PR.captain + 0.1,
+  // Out to the back of the side niches.
+  halfWidth: PR.r + PR.niche + 0.1,
+  height: PR.wall + PR.rise,
+};
+const bayPlace = (k: number, y: number, back: number, cam: number): Place => {
+  const [u, v] = bayPoint(k, PR.r + back - 0.04);
+  const [cu, cv] = bayPoint(k, cam);
+  return { a: [u, y, v], cam: [cu, cv], face: bayFace(k) };
+};
+const portugalPlaces: Partial<Record<StationKind, Place>> = {
+  chapter: bayPlace(PORTUGAL_BAYS.chapter, 1.55, PR.captain, 2.8),
+  stats: bayPlace(PORTUGAL_BAYS.stats, 1.6, PR.niche, 2.2),
+  matches: bayPlace(PORTUGAL_BAYS.matches, 1.55, PR.niche, 2.1),
+  match: bayPlace(PORTUGAL_BAYS.match, 1.65, PR.niche, 2.2),
+  // The engraved plate on the vitrine's drum, facing the way in; the trophies stand above it.
+  honours: {
+    a: [PORTUGAL_CENTRE - 0.815, 0.6, 0],
+    cam: [PORTUGAL_CENTRE - 3.2, 0],
+    face: bayFace(0) + Math.PI,
+  },
+  // Over the arch to the vestibule, seen from inside the rotunda.
+  exit: {
+    a: [PR.vestibule.len + 0.03, 3.15, 0],
+    cam: [PORTUGAL_CENTRE - 1.2, 0],
+    face: Math.PI / 2,
+  },
 };
 
 export const ROOMS: Record<string, RoomSpec> = {
@@ -216,6 +297,12 @@ export const ROOMS: Record<string, RoomSpec> = {
     UNITED_ROOM,
     ["chapter", "stats", "matches", "match", "exit"],
     unitedPlaces,
+  ),
+  portugal: buildRoom(
+    "portugal",
+    PORTUGAL_ROOM,
+    ["chapter", "honours", "stats", "matches", "match", "exit"],
+    portugalPlaces,
   ),
 };
 

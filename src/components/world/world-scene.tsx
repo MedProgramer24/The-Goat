@@ -226,11 +226,15 @@ const _corner = new THREE.Vector3();
 /**
  * Lays a "screen" element (the goal video player) exactly over the match display's picture:
  * the bounding box of its four projected corners. Shown only while that display is open.
- * The picture hangs on a side wall, so it spans the world x axis and y.
+ * The picture hangs on a side wall, so it spans the world x axis and y, unless the anchor
+ * gives its own angle (a screen in a round room): then it spans that direction.
  */
 function placeScreen(a: Anchor, camera: THREE.Camera, w: number, h: number, rtl: boolean) {
   const s = world.get();
   const [sw, sh] = a.size ?? [0, 0];
+  // The picture's horizontal axis in world space (a plane's +x after its Y rotation).
+  const ax = a.angle === undefined ? 1 : Math.cos(a.angle);
+  const az = a.angle === undefined ? 0 : -Math.sin(a.angle);
   let x0 = Infinity,
     y0 = Infinity,
     x1 = -Infinity,
@@ -242,7 +246,13 @@ function placeScreen(a: Anchor, camera: THREE.Camera, w: number, h: number, rtl:
     [-1, 1],
     [1, 1],
   ]) {
-    _corner.set(a.point[0] + (dx * sw) / 2, a.point[1] + (dy * sh) / 2, a.point[2]).project(camera);
+    _corner
+      .set(
+        a.point[0] + (dx * sw * ax) / 2,
+        a.point[1] + (dy * sh) / 2,
+        a.point[2] + (dx * sw * az) / 2,
+      )
+      .project(camera);
     const x = (_corner.x * 0.5 + 0.5) * w;
     const y = (-_corner.y * 0.5 + 0.5) * h;
     x0 = Math.min(x0, x);

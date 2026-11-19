@@ -13,7 +13,15 @@ import { clubs } from "@/content/placeholder";
 import { defaultLocale, isSupportedLocale } from "@/i18n/locales";
 import { Link, getPathname } from "@/i18n/navigation";
 
-const STATIONS: StationKind[] = ["chapter", "seasons", "stats", "matches", "match", "exit"];
+const STATIONS: StationKind[] = [
+  "chapter",
+  "seasons",
+  "stats",
+  "matches",
+  "match",
+  "exit",
+  "honours",
+];
 
 /**
  * The persistent world: one R3F canvas, the HUD and the loader live here, so
@@ -194,6 +202,7 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
             ),
           ),
           exit: t("boards.exit"),
+          ...(career.eras.some((e) => e.honours?.length) ? { honours: t("boards.honours") } : {}),
         };
         const titles = career.eras
           .flatMap((e) => e.moments)

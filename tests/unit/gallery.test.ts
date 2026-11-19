@@ -9,7 +9,7 @@ import {
   type LicensedImage,
 } from "@/content/gallery";
 import { anchorPoint } from "@/components/world/anchors";
-import { CORRIDOR, DOORS, DOOR_W, RESERVED_FRAME, RETURN_MARKER } from "@/components/world/layout";
+import { CORRIDOR, DOORS, DOOR_W, RETURN_MARKER } from "@/components/world/layout";
 
 const doorOf = (chapter: number) => DOORS.find((d) => d.club.chapters[0] === chapter) ?? null;
 
@@ -50,7 +50,7 @@ describe("museum gallery layout (approved proposal, docs/m2/05)", () => {
     }
   });
 
-  it("keeps clear of every door (1.8 m on its wall, 1.0 m opposite) and the reserved frame", () => {
+  it("keeps clear of every door, Portugal's included (1.8 m on its wall, 1.0 m opposite)", () => {
     for (const x of exhibits) {
       const half = frameSize(x)[0] / 2;
       for (const d of DOORS) {
@@ -58,8 +58,6 @@ describe("museum gallery layout (approved proposal, docs/m2/05)", () => {
         const min = d.side === x.side ? 1.8 - DOOR_W / 2 : 1.0 - DOOR_W / 2;
         expect(gap, `${x.id} vs ${d.club.slug}`).toBeGreaterThanOrEqual(min);
       }
-      if (x.side === RESERVED_FRAME.side)
-        expect(Math.abs(x.z - RESERVED_FRAME.z) - half).toBeGreaterThan(1.5);
     }
   });
 

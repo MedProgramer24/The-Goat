@@ -14,18 +14,23 @@ export type Anchor = {
   key: string;
   /** "screen" anchors: the picture size in metres, laid out along the wall (x) and up (y). */
   size?: [number, number];
+  /** "screen" anchors: the picture's world Y rotation, when it does not hang on a side wall. */
+  angle?: number;
 };
 
 /** The match display's picture (Sporting CP's CRT, docs/m2/08): width and height in metres. */
 export const MATCH_SCREEN: [number, number] = [1.2, 0.9];
 /** Manchester United's wall-mounted flat screen (16:9). */
 export const UNITED_SCREEN: [number, number] = [1.6, 0.9];
+/** Portugal's screen, set in a 1.5 m arched bay (16:9). */
+export const PORTUGAL_SCREEN: [number, number] = [1.28, 0.72];
 const SCREENS: Record<string, [number, number]> = {
   juventus: UNITED_SCREEN,
   "al-nassr": UNITED_SCREEN,
   "sporting-cp": MATCH_SCREEN,
   "manchester-united": UNITED_SCREEN,
   "real-madrid": UNITED_SCREEN,
+  portugal: PORTUGAL_SCREEN,
 };
 
 let anchors: Anchor[] = [];
@@ -33,12 +38,14 @@ let anchors: Anchor[] = [];
 /** World point for a `data-anchor` key: door:<slug>, station:<club>:<id>, title, return, portal. */
 export function anchorPoint(
   key: string,
-): { point: Vec3; kind: AnchorKind; size?: [number, number] } | null {
+): { point: Vec3; kind: AnchorKind; size?: [number, number]; angle?: number } | null {
   const [type, a, b] = key.split(":");
   if (type === "screen") {
     // The match display's picture, so a video player can lie exactly on the glass.
     const st = ROOMS[a]?.stations.find((s) => s.id === "match");
-    return st ? { point: st.anchor, kind: "screen", size: SCREENS[a] ?? MATCH_SCREEN } : null;
+    return st
+      ? { point: st.anchor, kind: "screen", size: SCREENS[a] ?? MATCH_SCREEN, angle: st.angle }
+      : null;
   }
   if (type === "door") {
     const door = DOORS.find((d) => d.club.slug === a);
