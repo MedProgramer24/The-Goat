@@ -744,6 +744,72 @@ const recordSources: Record<string, Source> = Object.fromEntries(
         group: "press:yahoo",
         note: "Reports the league's initial credit to Ronaldo and its current statistics excluding the goal",
       },
+      // Al Nassr match wall (read 2026-11-19).
+      {
+        id: "tnt-fateh-2023",
+        publisher: "TNT Sports",
+        title:
+          "Cristiano Ronaldo scores his first Al Nassr goal with late penalty to salvage draw against Al Fateh",
+        url: "https://www.tntsports.co.uk/football/cristiano-ronaldo-scores-his-first-al-nassr-goal-with-last-minute-penalty-to-salvage-draw-against-al_sto9370140/story.shtml",
+        date: "2023-02-03",
+        group: "press:tnt-sports",
+        contemporary: true,
+      },
+      {
+        id: "espn-wehda-2023",
+        publisher: "ESPN (Reuters)",
+        title: "Cristiano Ronaldo scores 4 goals, including 500th league goal, in Al Nassr rout",
+        url: "https://www.espn.com/soccer/report/_/gameId/663262",
+        date: "2023-02-09",
+        group: "press:espn",
+        contemporary: true,
+      },
+      {
+        id: "national-acc-final-2023",
+        publisher: "The National",
+        title:
+          "Cristiano Ronaldo at the double as Al Nassr beat Al Hilal in King Salman Club Cup final",
+        url: "https://thenationalnews.com/sport/football/2023/08/12/cristiano-ronaldo-at-the-double-as-al-nassr-beat-al-hilal-king-salman-club-cup-final",
+        date: "2023-08-12",
+        group: "press:the-national",
+        contemporary: true,
+      },
+      {
+        id: "arabnews-abha-2024",
+        publisher: "Arab News (AP)",
+        title: "Cristiano Ronaldo nets another hat trick as Al-Nassr trounce Abha 8-0",
+        url: "https://www.arabnews.pk/node/2487246",
+        date: "2024-04-03",
+        group: "press:arab-news",
+        contemporary: true,
+      },
+      {
+        id: "espn-record-2024",
+        publisher: "ESPN",
+        title: "Ronaldo breaks Saudi League's single-season scoring record",
+        url: "https://global.espn.com/football/story/_/id/40230050/cristiano-ronaldo-saudi-league-scoring-record",
+        date: "2024-05-27",
+        group: "press:espn",
+        contemporary: true,
+      },
+      {
+        id: "arabnews-yokohama-2025",
+        publisher: "Arab News (AP)",
+        title: "Ronaldo scores and leads Al-Nassr into AFC Champions Elite semifinals",
+        url: "https://www.arabnews.pk/node/2598591",
+        date: "2025-04-27",
+        group: "press:arab-news",
+        contemporary: true,
+      },
+      {
+        id: "gulfnews-kholood-2026",
+        publisher: "Gulf News",
+        title: "Ronaldo's hat-trick fires Al Nassr to 5-3 thriller",
+        url: "https://gulfnews.com/sport/football/ronaldos-hat-trick-fires-al-nassr-to-5-3-thriller-1.500729039",
+        date: "2026-10-30",
+        group: "press:gulf-news",
+        contemporary: true,
+      },
       {
         id: "wikipedia-ucl-final-2014",
         publisher: "Wikipedia",
@@ -2301,12 +2367,315 @@ export const careers: ClubCareer[] = [
           ),
         ],
         moments: [
+          // Al Nassr match wall (2026-11-19; room: docs/m2/11-al-nassr-room.md): matches in which he
+          // scored, chosen for what they mean in the chapter; every goal's video was seen by eye
+          // (docs/research/videos/al-nassr-featured.md).
+          {
+            id: "2023-02-03-al-nassr-al-fateh",
+            page: true,
+            date: cross("2023-02-03", ["tnt-fateh-2023", "wiki-al-nassr-2022-23"]),
+            title: "Al Fateh 2–2 Al Nassr",
+            competition: "Saudi Pro League",
+            videos: [
+              {
+                youtubeId: "Wg_DDGVDnHs",
+                label: "Penalty, 90+3'",
+                title:
+                  "Cristiano Ronaldo's 1st RSL goal comes on a penalty kick | February 3, 2023 | Al-Nassr @ Al-Fateh",
+                channel: "Milestone Highlights",
+                channelUrl: "https://www.youtube.com/@milestonehighlights",
+                checked: "2026-11-19",
+                kind: "goal-clip",
+              },
+            ],
+            facts: [
+              {
+                label: "Goal",
+                fact: cross("His first for Al Nassr, a penalty in stoppage time", [
+                  "tnt-fateh-2023",
+                  "wiki-al-nassr-2022-23",
+                ]),
+              },
+              { label: "Minute", fact: single("90+3'", ["wiki-al-nassr-2022-23"]) },
+              {
+                label: "Result",
+                fact: cross("2–2", ["tnt-fateh-2023", "wiki-al-nassr-2022-23"]),
+              },
+            ],
+          },
+          {
+            id: "2023-02-09-al-nassr-al-wehda",
+            page: true,
+            date: cross("2023-02-09", ["espn-wehda-2023", "wiki-al-nassr-2022-23"]),
+            title: "Al Wehda 0–4 Al Nassr",
+            competition: "Saudi Pro League",
+            venue: "King Abdulaziz Sports City, Mecca",
+            videos: [
+              {
+                youtubeId: "MVvNzpfGvFo",
+                label: "All four goals",
+                title: "Cristiano Ronaldo Brilliant 4 Goals For Al-Nassr vs Al-Wehda",
+                channel: "M4HComps",
+                channelUrl: "https://www.youtube.com/@M4HComps",
+                checked: "2026-11-19",
+                kind: "goal-clip",
+              },
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("All four", ["espn-wehda-2023", "wiki-al-nassr-2022-23"]),
+              },
+              {
+                label: "Minutes",
+                fact: cross(
+                  "21', 40', 53' (penalty), 61'",
+                  ["espn-wehda-2023", "wiki-al-nassr-2022-23"],
+                  "ESPN's report text places the penalty in the 51st minute; its scoreboard gives 53'.",
+                ),
+              },
+              {
+                label: "Milestone",
+                fact: single("The first of the four was the 500th league goal of his career", [
+                  "espn-wehda-2023",
+                ]),
+              },
+            ],
+          },
+          {
+            id: "2023-08-12-al-nassr-al-hilal",
+            page: true,
+            date: cross("2023-08-12", ["national-acc-final-2023", "wiki-al-nassr-2023-24"]),
+            title: "Al Hilal 1–2 Al Nassr (after extra time)",
+            competition: "Arab Club Champions Cup final",
+            videos: [
+              {
+                youtubeId: "8VWhGXcLing",
+                label: "Equaliser, 74'",
+                title:
+                  "أهداف مباراة | النصر 2 - 1 الهلال | نهائي كأس الملك سلمان للأندية | AlNassr - Al Hilal Goals Final",
+                channel: "نادي النصر السعودي - AlNassr FC",
+                channelUrl: "https://www.youtube.com/@AlNassrSaudi",
+                checked: "2026-11-19",
+                kind: "match-video",
+                start: 72,
+              },
+              {
+                youtubeId: "8VWhGXcLing",
+                label: "Winner, 98'",
+                title:
+                  "أهداف مباراة | النصر 2 - 1 الهلال | نهائي كأس الملك سلمان للأندية | AlNassr - Al Hilal Goals Final",
+                channel: "نادي النصر السعودي - AlNassr FC",
+                channelUrl: "https://www.youtube.com/@AlNassrSaudi",
+                checked: "2026-11-19",
+                kind: "match-video",
+                start: 158,
+              },
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("Both: the equaliser and the extra-time winner", [
+                  "national-acc-final-2023",
+                  "wiki-al-nassr-2023-24",
+                ]),
+              },
+              {
+                label: "Minutes",
+                fact: single(
+                  "74', 98'",
+                  ["wiki-al-nassr-2023-24"],
+                  "The National gives the equaliser on 74 minutes and the winner, a header, deep into the first period of extra time.",
+                ),
+              },
+              {
+                label: "Trophy",
+                fact: single("Al Nassr's first Arab Club Champions Cup", [
+                  "national-acc-final-2023",
+                ]),
+              },
+              {
+                label: "Tournament",
+                fact: single("Top scorer, with six", ["national-acc-final-2023"]),
+              },
+            ],
+          },
+          {
+            id: "2024-04-02-al-nassr-abha",
+            page: true,
+            date: cross("2024-04-02", ["arabnews-abha-2024", "wiki-al-nassr-2023-24"]),
+            title: "Abha 0–8 Al Nassr",
+            competition: "Saudi Pro League",
+            videos: [
+              {
+                youtubeId: "4rwH_PRlUtM",
+                label: "Goal 1, 11' (free kick)",
+                title:
+                  "Cristiano Ronaldo's Hattrick and 2 assists in one half 🤯 هاتريك وصناعتان لرونالدو في شوط أمام أبها",
+                channel: "نادي النصر السعودي - AlNassr FC",
+                channelUrl: "https://www.youtube.com/@AlNassrSaudi",
+                checked: "2026-11-19",
+                kind: "match-video",
+                start: 1,
+              },
+              {
+                youtubeId: "4rwH_PRlUtM",
+                label: "Goal 2, 21' (free kick)",
+                title:
+                  "Cristiano Ronaldo's Hattrick and 2 assists in one half 🤯 هاتريك وصناعتان لرونالدو في شوط أمام أبها",
+                channel: "نادي النصر السعودي - AlNassr FC",
+                channelUrl: "https://www.youtube.com/@AlNassrSaudi",
+                checked: "2026-11-19",
+                kind: "match-video",
+                start: 62,
+              },
+              {
+                youtubeId: "4rwH_PRlUtM",
+                label: "Goal 3, 42' (chip)",
+                title:
+                  "Cristiano Ronaldo's Hattrick and 2 assists in one half 🤯 هاتريك وصناعتان لرونالدو في شوط أمام أبها",
+                channel: "نادي النصر السعودي - AlNassr FC",
+                channelUrl: "https://www.youtube.com/@AlNassrSaudi",
+                checked: "2026-11-19",
+                kind: "match-video",
+                start: 180,
+              },
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("Hat-trick, all in the first half", [
+                  "arabnews-abha-2024",
+                  "wiki-al-nassr-2023-24",
+                ]),
+              },
+              { label: "Minutes", fact: single("11', 21', 42'", ["wiki-al-nassr-2023-24"]) },
+              {
+                label: "How",
+                fact: single("Two free kicks, then a chip from outside the area", [
+                  "arabnews-abha-2024",
+                ]),
+              },
+              {
+                label: "Context",
+                fact: single("His second hat-trick in the space of 72 hours", [
+                  "arabnews-abha-2024",
+                ]),
+              },
+            ],
+          },
+          {
+            id: "2024-05-27-al-nassr-al-ittihad",
+            page: true,
+            date: cross("2024-05-27", ["espn-record-2024", "wiki-al-nassr-2023-24"]),
+            title: "Al Nassr 4–2 Al Ittihad",
+            competition: "Saudi Pro League, final matchday",
+            videos: [
+              {
+                youtubeId: "riC4u1bnbqE",
+                label: "Goal 1, 45+3'",
+                title:
+                  "أهداف مباراة النصر 4 - 2 الاتحاد | دوري روشن السعودي 23/24 | الجولة 34 AlNassr Vs Al Ittihad Goals",
+                channel: "نادي النصر السعودي - AlNassr FC",
+                channelUrl: "https://www.youtube.com/@AlNassrSaudi",
+                checked: "2026-11-19",
+                kind: "match-video",
+                start: 10,
+              },
+              {
+                youtubeId: "riC4u1bnbqE",
+                label: "Goal 2, 69' (header)",
+                title:
+                  "أهداف مباراة النصر 4 - 2 الاتحاد | دوري روشن السعودي 23/24 | الجولة 34 AlNassr Vs Al Ittihad Goals",
+                channel: "نادي النصر السعودي - AlNassr FC",
+                channelUrl: "https://www.youtube.com/@AlNassrSaudi",
+                checked: "2026-11-19",
+                kind: "match-video",
+                start: 58,
+              },
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("Two", ["espn-record-2024", "wiki-al-nassr-2023-24"]),
+              },
+              {
+                label: "Minutes",
+                fact: single(
+                  "45+3', 69'",
+                  ["wiki-al-nassr-2023-24"],
+                  "ESPN: the first in the final seconds of the first half, the second a header from Brozović's corner with 21 minutes left.",
+                ),
+              },
+              {
+                label: "Record",
+                fact: single(
+                  "35 in the league season, a Saudi Pro League record (Abderrazak Hamdallah scored 34 in 2018–19)",
+                  ["espn-record-2024"],
+                ),
+              },
+            ],
+          },
+          {
+            id: "2025-04-26-al-nassr-yokohama-f-marinos",
+            page: true,
+            date: cross("2025-04-26", ["arabnews-yokohama-2025", "wiki-al-nassr-2024-25"]),
+            title: "Yokohama F. Marinos 1–4 Al Nassr",
+            competition: "AFC Champions League Elite quarter-final",
+            venue: "Prince Abdullah Al-Faisal Sports City, Jeddah",
+            videos: [
+              {
+                youtubeId: "YV6v_4lgOCc",
+                label: "Goal, 38'",
+                title: "Yokohama FM vs Al-Nassr 1-4 | FULL HIGHLIGHTS | AFC Champions League",
+                channel: "TrillerTV Football",
+                channelUrl: "https://www.youtube.com/@TrillerTVFootball",
+                checked: "2026-11-19",
+                kind: "match-video",
+                start: 68,
+              },
+            ],
+            facts: [
+              {
+                label: "Goal",
+                fact: cross("One, in the first half", [
+                  "arabnews-yokohama-2025",
+                  "wiki-al-nassr-2024-25",
+                ]),
+              },
+              { label: "Minute", fact: single("38'", ["wiki-al-nassr-2024-25"]) },
+              {
+                label: "Tournament",
+                fact: single("His eighth goal of the tournament", ["arabnews-yokohama-2025"]),
+              },
+              {
+                label: "Result",
+                fact: cross("4–1, Al Nassr into the semi-finals", [
+                  "arabnews-yokohama-2025",
+                  "wiki-al-nassr-2024-25",
+                ]),
+              },
+            ],
+          },
           {
             id: "2026-08-28-al-nassr-al-taawoun",
-            date: single("2026-08-28", ["spl-top-scorer"]),
-            title: "Al Nassr v Al Taawoun",
+            page: true,
+            date: cross("2026-08-28", ["spl-top-scorer", "wiki-al-nassr-2026-27"]),
+            title: "Al Nassr 2–1 Al Taawoun",
             competition: "Saudi Pro League",
             venue: "Al Awwal Park",
+            videos: [
+              {
+                youtubeId: "ObPx7cZOTzg",
+                label: "The winner, 50'",
+                title: "Ronaldo AGAIN, comeback AGAIN for Al Nassr 🟡 | Powered by Toyota",
+                channel: "الدوري السعودي للمحترفين - Saudi Pro League",
+                channelUrl: "https://www.youtube.com/@-saudiproleague",
+                checked: "2026-11-19",
+                kind: "match-video",
+                start: 250,
+              },
+            ],
             facts: [
               {
                 label: "Goal",
@@ -2320,6 +2689,66 @@ export const careers: ClubCareer[] = [
                     ["spl-top-scorer"],
                   ),
                   asOf: "2026-08-28",
+                },
+              },
+            ],
+          },
+          {
+            id: "2026-10-29-al-nassr-al-kholood",
+            page: true,
+            date: cross("2026-10-29", ["gulfnews-kholood-2026", "wiki-al-nassr-2026-27"]),
+            title: "Al Nassr 5–3 Al Kholood",
+            competition: "Saudi Pro League, matchday 12",
+            venue: "Al Awwal Park, Riyadh",
+            videos: [
+              {
+                youtubeId: "GqjvEWOvqEI",
+                label: "Goal 1, 66'",
+                title: "ثلاثية كريستيانو رونالدو ضد الخلود",
+                channel: "رياضة ثمانية",
+                channelUrl: "https://www.youtube.com/@thmanyahsports",
+                checked: "2026-11-19",
+                kind: "match-video",
+                start: 1,
+              },
+              {
+                youtubeId: "GqjvEWOvqEI",
+                label: "Goal 2, 72'",
+                title: "ثلاثية كريستيانو رونالدو ضد الخلود",
+                channel: "رياضة ثمانية",
+                channelUrl: "https://www.youtube.com/@thmanyahsports",
+                checked: "2026-11-19",
+                kind: "match-video",
+                start: 66,
+              },
+              {
+                youtubeId: "GqjvEWOvqEI",
+                label: "Goal 3, 81'",
+                title: "ثلاثية كريستيانو رونالدو ضد الخلود",
+                channel: "رياضة ثمانية",
+                channelUrl: "https://www.youtube.com/@thmanyahsports",
+                checked: "2026-11-19",
+                kind: "match-video",
+                start: 148,
+              },
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("Hat-trick: 66', 72', 81'", [
+                  "gulfnews-kholood-2026",
+                  "wiki-al-nassr-2026-27",
+                ]),
+              },
+              {
+                label: "Result",
+                fact: cross("5–3", ["gulfnews-kholood-2026", "wiki-al-nassr-2026-27"]),
+              },
+              {
+                label: "Milestone",
+                fact: {
+                  ...single("985 career goals, 15 short of 1,000", ["gulfnews-kholood-2026"]),
+                  asOf: "2026-10-29",
                 },
               },
             ],

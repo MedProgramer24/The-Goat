@@ -30,6 +30,7 @@ import {
   plateTexture,
   redShirtTexture,
   stripedShirtTexture,
+  yellowShirtTexture,
 } from "./textures";
 
 /**
@@ -136,6 +137,31 @@ export const JUVE_THEME: HomeTheme = {
   light: "#f4f1e8",
   ambient: [0.2, 0.2, 0.205],
   lightScale: 1.35,
+  cubbyLight: true,
+};
+
+/**
+ * Al Nassr: sand-coloured stone brick (Riyadh's earth tones), deep royal-blue lacquered panelling,
+ * a navy carpet with a golden-yellow border and inlay, golden-yellow leather, yellow shirts with
+ * blue collars (blank backs) in lit cubbies, warm evening light. No crest, sponsor, mark or number.
+ */
+export const NASSR_THEME: HomeTheme = {
+  materials: () => ({
+    carpet: { map: carpetTexture([24, 36, 82]) },
+    border: { map: charcoalCarpetTexture([214, 168, 40]) },
+    ceiling: { map: plasterTexture([222, 214, 196]) },
+    upper: { map: plasterTexture([234, 226, 208]) },
+    brick: { map: brickTexture("#a8916a", [206, 178, 128], [24, 20, 16]) },
+    oak: { map: oakPanelTexture("#1f3270", ["16,26,64", "52,74,140"], "rgba(150,170,230,0.3)") },
+    oakDark: { color: "#141f48" },
+    cubbyBack: { color: "#e6dcc4" },
+    leather: { map: leatherTexture([222, 176, 40], "rgba(90,60,0,0.45)") },
+    shirt: { map: yellowShirtTexture() },
+    lamp: { emissive: true, color: "#ffe6b8" },
+  }),
+  light: "#ffdcaa",
+  ambient: [0.19, 0.175, 0.16],
+  lightScale: 1.3,
   cubbyLight: true,
 };
 
@@ -340,16 +366,16 @@ export function buildUnitedRoom(
   for (const w of UNITED_WINGS) {
     const a = w.sign * ((53 * Math.PI) / 180);
     const r = AR - 0.04;
+    // A room behind a left-hand door is the mirror image of this layout: flip the plaque's
+    // texture across so its lettering still reads left to right.
+    const plate = new THREE.PlaneGeometry(1.0, 0.31);
+    if (door.side < 0) {
+      const uv = plate.attributes.uv;
+      for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i));
+    }
     L(
       `plaque${w.chapter}`,
-      place(
-        new THREE.PlaneGeometry(1.0, 0.31),
-        AU + r * Math.cos(a),
-        2.5,
-        r * Math.sin(a),
-        -Math.cos(a),
-        -Math.sin(a),
-      ),
+      place(plate, AU + r * Math.cos(a), 2.5, r * Math.sin(a), -Math.cos(a), -Math.sin(a)),
     );
   }
 

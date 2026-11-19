@@ -56,12 +56,13 @@ describe("the world map", () => {
     expect(RESERVED_FRAME.z).toBeGreaterThan(CORRIDOR.zEnd);
   });
 
-  it("builds rooms behind Sporting CP (six stations), Manchester United, Real Madrid and Juventus (five each)", () => {
+  it("builds rooms behind Sporting CP (six stations), Manchester United, Real Madrid, Juventus and Al Nassr (five each)", () => {
     expect(Object.keys(ROOMS)).toEqual([
       "sporting-cp",
       "manchester-united",
       "real-madrid",
       "juventus",
+      "al-nassr",
     ]);
     expect(ROOMS.juventus.stations.map((s) => s.id)).toEqual([
       "chapter",
@@ -166,8 +167,8 @@ describe("URL → world location", () => {
     });
   });
 
-  it("treats clubs without a built room as the tunnel", () => {
-    expect(parseLocation("/en/clubs/al-nassr")).toEqual({ kind: "tunnel", info: false });
+  it("treats unknown clubs as the tunnel", () => {
+    expect(parseLocation("/en/clubs/not-a-club")).toEqual({ kind: "tunnel", info: false });
   });
 
   it("compares locations", () => {

@@ -17,7 +17,14 @@ import {
 import { MATCH_SCREEN, UNITED_SCREEN } from "./anchors";
 import { FACE_OF, faceAngle, type Face } from "./room-kit";
 import { buildSportingRoom } from "./room-sporting";
-import { buildUnitedRoom, JUVE_THEME, UNITED_WINGS, wingCentre } from "./room-united";
+import {
+  buildUnitedRoom,
+  JUVE_THEME,
+  NASSR_THEME,
+  UNITED_WINGS,
+  wingCentre,
+  type HomeTheme,
+} from "./room-united";
 import { buildRealRoom } from "./room-real";
 import { world } from "./store";
 import {
@@ -291,6 +298,16 @@ const JUVE_DISPLAYS: Record<StationKind, Display> = {
   seasons: { style: "steel", size: [1, 1] },
   stats: { style: "steel", size: [1.4, 1.1], px: [1024, 800] },
   matches: { style: "felt", size: [1.7, 1.0] },
+  match: { style: "screen", size: UNITED_SCREEN },
+  exit: { style: "brass", size: [0.74, 0.26], px: [512, 180] },
+};
+
+/** Al Nassr's displays: the Home Room's, in navy timber, brass and deep blue felt. */
+const NASSR_DISPLAYS: Record<StationKind, Display> = {
+  chapter: { style: "timber", size: [2.2, 1.24] },
+  seasons: { style: "timber", size: [1, 1] },
+  stats: { style: "honours", size: [1.4, 1.1], px: [1024, 800] },
+  matches: { style: "bluefelt", size: [1.7, 1.0] },
   match: { style: "screen", size: UNITED_SCREEN },
   exit: { style: "brass", size: [0.74, 0.26], px: [512, 180] },
 };
@@ -647,10 +664,22 @@ function RealRoom({ labels, handlers }: { labels: RoomLabels; handlers: RoomHand
 }
 
 /**
- * Juventus: the Home Room (Manchester United's architecture) in Juventus's materials. One
- * chapter, so the two wing plaques name the chapter and the club instead of two eras.
+ * A single-chapter club (Juventus, Al Nassr) in the Home Room: Manchester United's architecture in the
+ * club's own materials. The two wing plaques name the chapter and the club instead of two eras.
  */
-function JuventusRoom({ labels, handlers }: { labels: RoomLabels; handlers: RoomHandlers }) {
+function SingleChapterHomeRoom({
+  slug,
+  theme,
+  displays,
+  labels,
+  handlers,
+}: {
+  slug: string;
+  theme: HomeTheme;
+  displays: Record<StationKind, Display>;
+  labels: RoomLabels;
+  handlers: RoomHandlers;
+}) {
   const plaques = useMemo(() => {
     const ch = Object.values(labels.chapter)[0];
     return {
@@ -659,7 +688,7 @@ function JuventusRoom({ labels, handlers }: { labels: RoomLabels; handlers: Room
       [UNITED_WINGS[1].chapter]: [ch.lines[0] ?? "", ch.title],
     } as Record<number, [string, string]>;
   }, [labels]);
-  const built = useMemo(() => buildUnitedRoom(plaques, JUVE_THEME, "juventus"), [plaques]);
+  const built = useMemo(() => buildUnitedRoom(plaques, theme, slug), [plaques, theme, slug]);
   useEffect(() => () => built.dispose(), [built]);
   return (
     <group>
@@ -667,10 +696,10 @@ function JuventusRoom({ labels, handlers }: { labels: RoomLabels; handlers: Room
         <mesh key={i} geometry={m.geometry} material={m.material} />
       ))}
       <Stations
-        spec={ROOMS.juventus}
+        spec={ROOMS[slug]}
         labels={labels}
         handlers={handlers}
-        displays={JUVE_DISPLAYS}
+        displays={displays}
         pins
         pinColor="#c9a25a"
       />
@@ -722,7 +751,26 @@ export default function Room({
   if (slug === "sporting-cp") return <SportingRoom labels={labels} handlers={handlers} />;
   if (slug === "manchester-united") return <UnitedRoom labels={labels} handlers={handlers} />;
   if (slug === "real-madrid") return <RealRoom labels={labels} handlers={handlers} />;
-  if (slug === "juventus") return <JuventusRoom labels={labels} handlers={handlers} />;
+  if (slug === "juventus")
+    return (
+      <SingleChapterHomeRoom
+        slug={slug}
+        theme={JUVE_THEME}
+        displays={JUVE_DISPLAYS}
+        labels={labels}
+        handlers={handlers}
+      />
+    );
+  if (slug === "al-nassr")
+    return (
+      <SingleChapterHomeRoom
+        slug={slug}
+        theme={NASSR_THEME}
+        displays={NASSR_DISPLAYS}
+        labels={labels}
+        handlers={handlers}
+      />
+    );
   return <LegacyRoom slug={slug} labels={labels} handlers={handlers} />;
 }
 

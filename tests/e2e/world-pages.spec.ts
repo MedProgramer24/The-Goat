@@ -32,13 +32,14 @@ test.describe("world panels (placeholder content)", () => {
     // Built rooms are links; the others say so instead of linking anywhere (their record
     // sections hold source links, which are not door links).
     const links = doors.locator(":scope > a.door-hotspot-body");
-    await expect(links).toHaveCount(4);
-    await expect(doors.locator(":scope > div.door-hotspot-body")).toHaveCount(1);
+    await expect(links).toHaveCount(5);
+    await expect(doors.locator(":scope > div.door-hotspot-body")).toHaveCount(0);
     expect(await links.nth(0).getAttribute("href")).toBe("/en/clubs/sporting-cp");
     expect(await links.nth(1).getAttribute("href")).toBe("/en/clubs/manchester-united");
     expect(await links.nth(2).getAttribute("href")).toBe("/en/clubs/real-madrid");
     expect(await links.nth(3).getAttribute("href")).toBe("/en/clubs/juventus");
-    await expect(doors.filter({ hasText: en.World.tunnel.inPreparation })).toHaveCount(1);
+    expect(await links.nth(4).getAttribute("href")).toBe("/en/clubs/al-nassr");
+    await expect(doors.filter({ hasText: en.World.tunnel.inPreparation })).toHaveCount(0);
   });
 
   test("the tunnel gallery: 29 exhibits, each an approved photograph with its credit", async ({
@@ -244,17 +245,29 @@ test.describe("world panels (placeholder content)", () => {
     await expect(page.locator("[data-station-panel=match]")).toContainText("Hat-trick");
   });
 
+  test("Al Nassr: eight featured matches, the full archive, verified goal videos", async ({
+    page,
+  }) => {
+    await page.goto("/en/clubs/al-nassr?3d=off");
+    const wall = page.locator("[data-station-panel=matches]");
+    await expect(wall.locator(".ticket")).toHaveCount(8);
+    await expect(wall.locator("a.archive-row[data-featured]")).toHaveCount(8);
+    // The 2023 final: both goals, each from its own moment in the club's video.
+    await page.goto("/en/matches/2023-08-12-al-nassr-al-hilal?3d=off");
+    const credits = page.locator(".goal-credits li");
+    await expect(credits).toHaveCount(2);
+    await expect(credits.nth(0)).toContainText("Match video, from 1:12");
+    await expect(credits.nth(1)).toContainText("Match video, from 2:38");
+  });
+
   test("unknown places and rooms not yet built return 404", async ({ request }) => {
     for (const path of [
       "/en/clubs/not-a-club",
-      "/en/clubs/al-nassr",
       "/en/matches/not-a-match",
       "/en/matches/placeholder-sporting-cp-1",
       // Matches without a goal of his are chapter moments, not match pages.
       "/en/matches/2002-08-14-sporting-cp-inter",
       "/en/matches/2014-ucl-final",
-      // Archive matches of clubs whose room is not built yet have no address (data only).
-      "/en/matches/2023-02-03-al-nassr-al-fateh",
     ]) {
       expect((await request.get(path)).status(), path).toBe(404);
     }

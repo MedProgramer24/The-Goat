@@ -202,7 +202,9 @@ export type BoardStyle =
   /** Juventus: a board in blackened steel, white lettering. */
   | "steel"
   /** Juventus's match board: black felt with the title on a gold plate. */
-  | "felt";
+  | "felt"
+  /** Al Nassr's match board: deep blue felt with the title on a gold plate. */
+  | "bluefelt";
 
 /**
  * Room board surfaces with text drawn in the project fonts: a painted fixtures
@@ -238,6 +240,7 @@ export function boardTexture(
     stone: "#ddd6c6",
     steel: "#1c1e21",
     felt: "#151517",
+    bluefelt: "#16285c",
   };
   const fg: Record<BoardStyle, string> = {
     paper: "#15171a",
@@ -259,6 +262,7 @@ export function boardTexture(
     stone: "#a8843c",
     steel: "#f1f0ec",
     felt: "#1a1408",
+    bluefelt: "#1a1408",
   };
   g.fillStyle = bg[style];
   g.fillRect(0, 0, w, h);
@@ -326,9 +330,21 @@ export function boardTexture(
     if (style === "glass") g.fillRect(w * 0.35, 130, w * 0.3, 3);
     return toTexture(c);
   }
-  if (style === "baize" || style === "felt" || style === "brass" || style === "timber") {
+  if (
+    style === "baize" ||
+    style === "felt" ||
+    style === "bluefelt" ||
+    style === "brass" ||
+    style === "timber"
+  ) {
     // Felt / brass / timber grain.
-    const r = rng(style === "baize" || style === "felt" ? 211 : style === "brass" ? 223 : 227);
+    const r = rng(
+      style === "baize" || style === "felt" || style === "bluefelt"
+        ? 211
+        : style === "brass"
+          ? 223
+          : 227,
+    );
     for (let i = 0; i < (w * h) / 50; i++) {
       g.fillStyle =
         style === "brass"
@@ -337,7 +353,9 @@ export function boardTexture(
             ? `rgba(${r() < 0.5 ? "0,0,0" : "180,60,60"},${0.06 + r() * 0.06})`
             : style === "felt"
               ? `rgba(${r() < 0.5 ? "0,0,0" : "120,120,126"},${0.05 + r() * 0.05})`
-              : `rgba(${r() < 0.5 ? "10,5,2" : "120,80,45"},${0.06 + r() * 0.08})`;
+              : style === "bluefelt"
+                ? `rgba(${r() < 0.5 ? "0,0,20" : "90,120,200"},${0.05 + r() * 0.05})`
+                : `rgba(${r() < 0.5 ? "10,5,2" : "120,80,45"},${0.06 + r() * 0.08})`;
       if (style === "timber") g.fillRect(0, r() * h, w, 1 + r() * 2);
       else g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2);
     }
@@ -346,7 +364,7 @@ export function boardTexture(
     g.lineWidth = style === "brass" ? 8 : 18;
     g.strokeRect(9, 9, w - 18, h - 18);
   }
-  if (style === "baize" || style === "felt") {
+  if (style === "baize" || style === "felt" || style === "bluefelt") {
     // The title on a brass plate; the tickets are pinned below it.
     g.fillStyle = "#b08a46";
     g.fillRect(w * 0.22, 40, w * 0.56, 96);
@@ -1147,5 +1165,22 @@ export function stripedShirtTexture(): THREE.CanvasTexture {
   g.lineTo(154, 0);
   g.closePath();
   g.fill();
+  return toTexture(c);
+}
+
+/** A simplified kit in Al Nassr's colours: golden yellow, a royal-blue collar. Blank back. */
+export function yellowShirtTexture(): THREE.CanvasTexture {
+  const [c, g] = canvas(256, 256);
+  noiseFill(g, 256, 256, [238, 196, 38], 10, 127);
+  g.fillStyle = "#1f3b8f";
+  g.beginPath();
+  g.moveTo(98, 0);
+  g.lineTo(128, 34);
+  g.lineTo(158, 0);
+  g.closePath();
+  g.fill();
+  // Blue cuffs at the sleeve ends (the texture spans the silhouette's box).
+  g.fillRect(0, 70, 30, 10);
+  g.fillRect(226, 70, 30, 10);
   return toTexture(c);
 }

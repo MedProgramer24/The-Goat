@@ -301,14 +301,12 @@ test.describe("the 3D world", () => {
     await expect.poll(async () => near((await snap(page)).camera.pos, pose.pos)).toBe(true);
   });
 
-  test("doors without a built room stay closed and say so", async ({ page }) => {
+  test("the last door, Al Nassr, now opens its room", async ({ page }) => {
     await open(page, "/en");
     for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowRight");
     await expect.poll(async () => (await snap(page)).nearDoor, { timeout: 8000 }).toBe("al-nassr");
     await page.keyboard.press("Enter");
-    await page.waitForTimeout(1000);
-    expect(new URL(page.url()).pathname).toBe("/en");
-    expect((await snap(page)).announce).toContain(en.World.tunnel.inPreparation);
+    await expect(page).toHaveURL(/\/en\/clubs\/al-nassr$/, { timeout: 15000 });
   });
 
   test("the menu reaches every chapter; Esc closes it and returns focus", async ({ page }) => {

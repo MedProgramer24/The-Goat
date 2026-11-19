@@ -33,7 +33,7 @@ export const DOORS: DoorSpec[] = [
   { club: club("manchester-united"), side: 1, z: -29, hasRoom: true },
   { club: club("real-madrid"), side: -1, z: -44, hasRoom: true },
   { club: club("juventus"), side: 1, z: -58, hasRoom: true },
-  { club: club("al-nassr"), side: -1, z: -72, hasRoom: false },
+  { club: club("al-nassr"), side: -1, z: -72, hasRoom: true },
 ];
 
 /** Chapter 5 (the return) has a floor marker of its own, linked by a light trace to the United door. */
@@ -206,6 +206,13 @@ export const ROOMS: Record<string, RoomSpec> = {
   // Juventus: the Home Room's architecture in Juventus's materials (owner decision, 2026-11-19).
   juventus: buildRoom(
     "juventus",
+    UNITED_ROOM,
+    ["chapter", "stats", "matches", "match", "exit"],
+    unitedPlaces,
+  ),
+  // Al Nassr: the Home Room's architecture in Al Nassr's materials (owner decision, 2026-11-19).
+  "al-nassr": buildRoom(
+    "al-nassr",
     UNITED_ROOM,
     ["chapter", "stats", "matches", "match", "exit"],
     unitedPlaces,
