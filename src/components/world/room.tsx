@@ -17,7 +17,7 @@ import {
 import { MATCH_SCREEN, UNITED_SCREEN } from "./anchors";
 import { FACE_OF, faceAngle, type Face } from "./room-kit";
 import { buildSportingRoom } from "./room-sporting";
-import { buildUnitedRoom, UNITED_WINGS, wingCentre } from "./room-united";
+import { buildUnitedRoom, JUVE_THEME, UNITED_WINGS, wingCentre } from "./room-united";
 import { buildRealRoom } from "./room-real";
 import { world } from "./store";
 import {
@@ -283,6 +283,16 @@ const REAL_DISPLAYS: Record<StationKind, Display> = {
   matches: { style: "glass", size: [1.9, 1.1] },
   match: { style: "screen", size: UNITED_SCREEN },
   exit: { style: "stone", size: [0.74, 0.26], px: [512, 180] },
+};
+
+/** Juventus's displays: the Home Room's, in blackened steel, black felt and brass. */
+const JUVE_DISPLAYS: Record<StationKind, Display> = {
+  chapter: { style: "steel", size: [2.2, 1.24] },
+  seasons: { style: "steel", size: [1, 1] },
+  stats: { style: "steel", size: [1.4, 1.1], px: [1024, 800] },
+  matches: { style: "felt", size: [1.7, 1.0] },
+  match: { style: "screen", size: UNITED_SCREEN },
+  exit: { style: "brass", size: [0.74, 0.26], px: [512, 180] },
 };
 
 /** One board per station, with its texture(s) drawn from the room labels. */
@@ -636,6 +646,38 @@ function RealRoom({ labels, handlers }: { labels: RoomLabels; handlers: RoomHand
   );
 }
 
+/**
+ * Juventus: the Home Room (Manchester United's architecture) in Juventus's materials. One
+ * chapter, so the two wing plaques name the chapter and the club instead of two eras.
+ */
+function JuventusRoom({ labels, handlers }: { labels: RoomLabels; handlers: RoomHandlers }) {
+  const plaques = useMemo(() => {
+    const ch = Object.values(labels.chapter)[0];
+    return {
+      [UNITED_WINGS[0].chapter]: [ch.title, ch.lines[1] ?? ""],
+      // The club and its chapter: no figure here, since every figure painted carries its status.
+      [UNITED_WINGS[1].chapter]: [ch.lines[0] ?? "", ch.title],
+    } as Record<number, [string, string]>;
+  }, [labels]);
+  const built = useMemo(() => buildUnitedRoom(plaques, JUVE_THEME, "juventus"), [plaques]);
+  useEffect(() => () => built.dispose(), [built]);
+  return (
+    <group>
+      {built.meshes.map((m, i) => (
+        <mesh key={i} geometry={m.geometry} material={m.material} />
+      ))}
+      <Stations
+        spec={ROOMS.juventus}
+        labels={labels}
+        handlers={handlers}
+        displays={JUVE_DISPLAYS}
+        pins
+        pinColor="#c9a25a"
+      />
+    </group>
+  );
+}
+
 /** The original room (kept for clubs whose room is not built yet). */
 function LegacyRoom({
   slug,
@@ -680,6 +722,7 @@ export default function Room({
   if (slug === "sporting-cp") return <SportingRoom labels={labels} handlers={handlers} />;
   if (slug === "manchester-united") return <UnitedRoom labels={labels} handlers={handlers} />;
   if (slug === "real-madrid") return <RealRoom labels={labels} handlers={handlers} />;
+  if (slug === "juventus") return <JuventusRoom labels={labels} handlers={handlers} />;
   return <LegacyRoom slug={slug} labels={labels} handlers={handlers} />;
 }
 

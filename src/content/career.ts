@@ -258,6 +258,47 @@ const recordSources: Record<string, Source> = Object.fromEntries(
         official: true,
       },
       {
+        // Juventus match wall (read 2026-11-18).
+        id: "juve-supercup-2019",
+        publisher: "Juventus",
+        title: "Juve, eight times Super!",
+        url: "https://www.juventus.com/en/news/news/2019/juventus-milan-supercup-match.php",
+        date: "2019-01-16",
+        group: "club:juventus",
+        official: true,
+        contemporary: true,
+      },
+      {
+        id: "juve-statofthegame-2019",
+        publisher: "Juventus",
+        title: "#StatOfTheGame | CR7 at 2.56m",
+        url: "https://www.juventus.com/en/news/news/2019/-statofthegame-cr7-at-2-56m.php",
+        date: "2019-12-19",
+        group: "club:juventus",
+        official: true,
+        contemporary: true,
+      },
+      {
+        id: "juve-superjuve-2021",
+        publisher: "Juventus",
+        title: "#SUPERJUVE!",
+        url: "https://juventus.com/en/news/articles/superjuve",
+        date: "2021-01-20",
+        group: "club:juventus",
+        official: true,
+        contemporary: true,
+      },
+      {
+        id: "juve-sassuolo-2021",
+        publisher: "Juventus",
+        title: "Three points for Juve against Sassuolo",
+        url: "https://www.juventus.com/en/news/articles/three-points-for-juve-against-sassuolo",
+        date: "2021-05-12",
+        group: "club:juventus",
+        official: true,
+        contemporary: true,
+      },
+      {
         id: "juve-rewind",
         publisher: "Juventus",
         title: "Rewind: Cristiano Ronaldo's first for Juve",
@@ -1834,16 +1875,349 @@ export const careers: ClubCareer[] = [
             competition: "Transfer from Real Madrid",
             facts: [{ label: "Signing", fact: single("10 July 2018", ["juve-goodbye"]) }],
           },
+          // Juventus match wall (2026-11-18; room: docs/m2/10-juventus-room.md): the matches in which
+          // he scored, chosen for what they mean in the chapter; every goal's video was seen by
+          // eye (docs/research/videos/juventus-featured.md).
           {
             id: "2018-09-16-juventus-sassuolo",
-            date: single("2018-09-16", ["juve-rewind"]),
-            title: "First goals for Juventus, against Sassuolo",
-            competition: "Serie A",
+            page: true,
+            date: cross("2018-09-16", ["juve-rewind", "wiki-juventus-2018-19"]),
+            title: "Juventus 2–1 Sassuolo",
+            competition: "Serie A, matchday 4",
+            venue: "Allianz Stadium, Turin",
+            videos: [
+              {
+                youtubeId: "1ktw5KjaQYA",
+                label: "First goal, 50'",
+                title: "#ONTHISDAY | CRISTIANO RONALDO'S FIRST GOALS FOR JUVENTUS!",
+                channel: "Juventus",
+                channelUrl: "https://www.youtube.com/@Juventus",
+                checked: "2026-11-18",
+                kind: "goal-clip",
+              },
+              {
+                youtubeId: "1ktw5KjaQYA",
+                label: "Second goal, 65'",
+                title: "#ONTHISDAY | CRISTIANO RONALDO'S FIRST GOALS FOR JUVENTUS!",
+                channel: "Juventus",
+                channelUrl: "https://www.youtube.com/@Juventus",
+                checked: "2026-11-18",
+                kind: "match-video",
+                start: 70,
+              },
+            ],
             facts: [
-              { label: "Goals", fact: single("His first two for the club", ["juve-rewind"]) },
+              {
+                label: "Goals",
+                fact: cross("Two, his first for Juventus", [
+                  "juve-rewind",
+                  "wiki-juventus-2018-19",
+                ]),
+              },
+              {
+                label: "Minutes",
+                fact: single(
+                  "50', 65'",
+                  ["wiki-juventus-2018-19"],
+                  "Juventus gives the first in the 50th minute and the second halfway through the second half.",
+                ),
+              },
+              {
+                label: "Result",
+                fact: cross("2–1", ["juve-rewind", "wiki-juventus-2018-19"]),
+              },
               {
                 label: "First season",
                 fact: cross("28 goals in all competitions", ["juve-rewind", WIKI]),
+              },
+            ],
+          },
+          {
+            id: "2019-01-16-juventus-milan",
+            page: true,
+            date: cross("2019-01-16", ["juve-supercup-2019", "wiki-juventus-2018-19"]),
+            title: "Juventus 1–0 AC Milan",
+            competition: "Supercoppa Italiana",
+            venue: "King Abdullah Sports City, Jeddah",
+            videos: [
+              {
+                youtubeId: "NnLjcbBVLCM",
+                label: "The winner, 61'",
+                title:
+                  "Juventus 1-0 Milan | Ronaldo Scores to Win First Trophy with Juve! | Supercoppa Final 18/19",
+                channel: "Serie A",
+                channelUrl: "https://www.youtube.com/@seriea",
+                checked: "2026-11-18",
+                kind: "match-video",
+                start: 138,
+              },
+            ],
+            facts: [
+              {
+                label: "Goal",
+                fact: cross("The only goal, a header from Pjanić's ball, 61'", [
+                  "juve-supercup-2019",
+                  "wiki-juventus-2018-19",
+                ]),
+              },
+              {
+                label: "Trophy",
+                fact: single("Juventus's eighth Super Cup, more than any other club", [
+                  "juve-supercup-2019",
+                ]),
+              },
+            ],
+          },
+          {
+            id: "2019-03-12-juventus-atletico-madrid",
+            page: true,
+            date: cross("2019-03-12", ["uefa-match-2026856", "wiki-juventus-2018-19"]),
+            title: "Juventus 3–0 Atlético Madrid",
+            competition: "UEFA Champions League round of 16, second leg",
+            venue: "Allianz Stadium, Turin",
+            videos: [
+              {
+                youtubeId: "cLfSpFg6Pxg",
+                label: "Goal 1, 27'",
+                title:
+                  "HIGHLIGHTS | Juventus 3-0 Atletico Madrid | Ronaldo greatest hat-trick | UEFA Champions League",
+                channel: "Juventus",
+                channelUrl: "https://www.youtube.com/@Juventus",
+                checked: "2026-11-18",
+                kind: "match-video",
+                start: 108,
+              },
+              {
+                youtubeId: "cLfSpFg6Pxg",
+                label: "Goal 2, 48'",
+                title:
+                  "HIGHLIGHTS | Juventus 3-0 Atletico Madrid | Ronaldo greatest hat-trick | UEFA Champions League",
+                channel: "Juventus",
+                channelUrl: "https://www.youtube.com/@Juventus",
+                checked: "2026-11-18",
+                kind: "match-video",
+                start: 124,
+              },
+              {
+                youtubeId: "cLfSpFg6Pxg",
+                label: "Goal 3, 86' (penalty)",
+                title:
+                  "HIGHLIGHTS | Juventus 3-0 Atletico Madrid | Ronaldo greatest hat-trick | UEFA Champions League",
+                channel: "Juventus",
+                channelUrl: "https://www.youtube.com/@Juventus",
+                checked: "2026-11-18",
+                kind: "match-video",
+                start: 318,
+              },
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("Hat-trick: 27', 48', 86' (penalty)", [
+                  "uefa-match-2026856",
+                  "wiki-juventus-2018-19",
+                ]),
+              },
+              {
+                label: "Result",
+                fact: single("3–0, Juventus through 3–2 on aggregate after losing the first leg", [
+                  "uefa-match-2026856",
+                ]),
+              },
+            ],
+          },
+          {
+            id: "2019-12-18-sampdoria-juventus",
+            page: true,
+            date: single("2019-12-18", ["wiki-juventus-2019-20"]),
+            title: "Sampdoria 1–2 Juventus",
+            competition: "Serie A",
+            venue: "Stadio Luigi Ferraris, Genoa",
+            videos: [
+              {
+                youtubeId: "AunImole9HI",
+                label: "The header, 45'",
+                title:
+                  "Ronaldo Scores Insane Goal With Giant Leap! | Sampdoria 1-2 Juventus | Top Moment | Serie A TIM",
+                channel: "Serie A",
+                channelUrl: "https://www.youtube.com/@seriea",
+                checked: "2026-11-18",
+                kind: "goal-clip",
+              },
+            ],
+            facts: [
+              {
+                label: "Goal",
+                fact: cross("The winner, a header", [
+                  "juve-statofthegame-2019",
+                  "wiki-juventus-2019-20",
+                ]),
+              },
+              {
+                label: "The leap",
+                fact: single("Met the ball at 2.56 m, after a 71 cm jump", [
+                  "juve-statofthegame-2019",
+                ]),
+              },
+              { label: "Minute", fact: single("45'", ["wiki-juventus-2019-20"]) },
+            ],
+          },
+          {
+            id: "2020-08-07-juventus-lyon",
+            page: true,
+            date: cross("2020-08-07", ["uefa-match-2027133", "wiki-juventus-2019-20"]),
+            title: "Juventus 2–1 Lyon",
+            competition: "UEFA Champions League round of 16, second leg",
+            venue: "Allianz Stadium, Turin",
+            videos: [
+              {
+                youtubeId: "yun9cGfOsfI",
+                label: "Goal 1, 43' (penalty)",
+                title: "Juventus vs Lyon 2-1 All goals & Extended highlights UCL 2019-2020 HD",
+                channel: "Sports R30",
+                channelUrl: "https://www.youtube.com/@sportsr30",
+                checked: "2026-11-18",
+                kind: "match-video",
+                start: 250,
+              },
+              {
+                youtubeId: "yun9cGfOsfI",
+                label: "Goal 2, 60'",
+                title: "Juventus vs Lyon 2-1 All goals & Extended highlights UCL 2019-2020 HD",
+                channel: "Sports R30",
+                channelUrl: "https://www.youtube.com/@sportsr30",
+                checked: "2026-11-18",
+                kind: "match-video",
+                start: 316,
+              },
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("Two: 43' (penalty), 60'", [
+                  "uefa-match-2027133",
+                  "wiki-juventus-2019-20",
+                ]),
+              },
+              {
+                label: "Result",
+                fact: single("2–1; 2–2 on aggregate, Lyon through on away goals", [
+                  "uefa-match-2027133",
+                ]),
+              },
+            ],
+          },
+          {
+            id: "2020-12-08-barcelona-juventus",
+            page: true,
+            date: cross("2020-12-08", ["uefa-match-2029466", "wiki-juventus-2020-21"]),
+            title: "Barcelona 0–3 Juventus",
+            competition: "UEFA Champions League group stage",
+            venue: "Camp Nou, Barcelona",
+            videos: [
+              {
+                youtubeId: "Aug28sXhBvY",
+                label: "Goal 1, 13' (penalty)",
+                title:
+                  "Barcelona 0-3 Juventus | Ronaldo & McKennie Seal Top spot in Camp Nou! | Champions League Highlights",
+                channel: "Juventus",
+                channelUrl: "https://www.youtube.com/@Juventus",
+                checked: "2026-11-18",
+                kind: "match-video",
+                start: 4,
+              },
+              {
+                youtubeId: "Aug28sXhBvY",
+                label: "Goal 2, 52' (penalty)",
+                title:
+                  "Barcelona 0-3 Juventus | Ronaldo & McKennie Seal Top spot in Camp Nou! | Champions League Highlights",
+                channel: "Juventus",
+                channelUrl: "https://www.youtube.com/@Juventus",
+                checked: "2026-11-18",
+                kind: "match-video",
+                start: 60,
+              },
+            ],
+            facts: [
+              {
+                label: "Goals",
+                fact: cross("Two penalties: 13', 52'", [
+                  "uefa-match-2029466",
+                  "wiki-juventus-2020-21",
+                ]),
+              },
+              {
+                label: "Result",
+                fact: cross("0–3", ["uefa-match-2029466", "wiki-juventus-2020-21"]),
+              },
+            ],
+          },
+          {
+            id: "2021-01-20-juventus-napoli",
+            page: true,
+            date: cross("2021-01-20", ["juve-superjuve-2021", "wiki-juventus-2020-21"]),
+            title: "Juventus 2–0 Napoli",
+            competition: "Supercoppa Italiana",
+            venue: "Mapei Stadium, Reggio Emilia",
+            videos: [
+              {
+                youtubeId: "9x1RtisyATQ",
+                label: "Goal, 64'",
+                title:
+                  "Ronaldo & Morata Goals Secure 9th Super Cup! | Juventus 2-0 Napoli | Supercoppa Italiana Final",
+                channel: "Juventus",
+                channelUrl: "https://www.youtube.com/@Juventus",
+                checked: "2026-11-18",
+                kind: "match-video",
+                start: 96,
+              },
+            ],
+            facts: [
+              {
+                label: "Goal",
+                fact: cross("The opener, 64'", ["juve-superjuve-2021", "wiki-juventus-2020-21"]),
+              },
+              {
+                label: "Trophy",
+                fact: single("Juventus's ninth Italian Super Cup", ["juve-superjuve-2021"]),
+              },
+            ],
+          },
+          {
+            id: "2021-05-12-sassuolo-juventus",
+            page: true,
+            date: single("2021-05-12", ["wiki-juventus-2020-21"]),
+            title: "Sassuolo 1–3 Juventus",
+            competition: "Serie A",
+            videos: [
+              {
+                youtubeId: "2A6TpecXClw",
+                label: "100th Juventus goal, 45'",
+                title:
+                  "Ronaldo scores his 100th goal with Juve! | Sassuolo 1-3 Juventus | Top Moment | Serie A TIM",
+                channel: "Serie A",
+                channelUrl: "https://www.youtube.com/@seriea",
+                checked: "2026-11-18",
+                kind: "match-video",
+                start: 44,
+              },
+            ],
+            facts: [
+              {
+                label: "Milestone",
+                fact: single("His 100th goal for Juventus", ["juve-sassuolo-2021"]),
+              },
+              {
+                label: "Goal",
+                fact: single(
+                  "Beat Marlon with a flick and finished past the keeper, on the brink of half-time",
+                  ["juve-sassuolo-2021"],
+                ),
+              },
+              { label: "Minute", fact: single("45'", ["wiki-juventus-2020-21"]) },
+              {
+                label: "Result",
+                fact: cross("3–1 to Juventus", ["juve-sassuolo-2021", "wiki-juventus-2020-21"]),
               },
             ],
           },

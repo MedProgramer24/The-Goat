@@ -21,6 +21,7 @@ export const MATCH_SCREEN: [number, number] = [1.2, 0.9];
 /** Manchester United's wall-mounted flat screen (16:9). */
 export const UNITED_SCREEN: [number, number] = [1.6, 0.9];
 const SCREENS: Record<string, [number, number]> = {
+  juventus: UNITED_SCREEN,
   "sporting-cp": MATCH_SCREEN,
   "manchester-united": UNITED_SCREEN,
   "real-madrid": UNITED_SCREEN,

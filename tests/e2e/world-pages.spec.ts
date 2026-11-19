@@ -32,12 +32,13 @@ test.describe("world panels (placeholder content)", () => {
     // Built rooms are links; the others say so instead of linking anywhere (their record
     // sections hold source links, which are not door links).
     const links = doors.locator(":scope > a.door-hotspot-body");
-    await expect(links).toHaveCount(3);
-    await expect(doors.locator(":scope > div.door-hotspot-body")).toHaveCount(2);
+    await expect(links).toHaveCount(4);
+    await expect(doors.locator(":scope > div.door-hotspot-body")).toHaveCount(1);
     expect(await links.nth(0).getAttribute("href")).toBe("/en/clubs/sporting-cp");
     expect(await links.nth(1).getAttribute("href")).toBe("/en/clubs/manchester-united");
     expect(await links.nth(2).getAttribute("href")).toBe("/en/clubs/real-madrid");
-    await expect(doors.filter({ hasText: en.World.tunnel.inPreparation })).toHaveCount(2);
+    expect(await links.nth(3).getAttribute("href")).toBe("/en/clubs/juventus");
+    await expect(doors.filter({ hasText: en.World.tunnel.inPreparation })).toHaveCount(1);
   });
 
   test("the tunnel gallery: 29 exhibits, each an approved photograph with its credit", async ({
@@ -226,17 +227,34 @@ test.describe("world panels (placeholder content)", () => {
     await expect(page.locator(".goal-player-kind")).toHaveCount(0);
   });
 
+  test("Juventus: eight featured matches, the full archive, verified goal videos", async ({
+    page,
+  }) => {
+    await page.goto("/en/clubs/juventus?3d=off");
+    const wall = page.locator("[data-station-panel=matches]");
+    await expect(wall.locator(".ticket")).toHaveCount(8);
+    await expect(wall.locator("a.archive-row")).toHaveCount(75);
+    await expect(wall.locator("a.archive-row[data-featured]")).toHaveCount(8);
+    // The hat-trick against Atlético: three goals, each from its own moment in one video.
+    await page.goto("/en/matches/2019-03-12-juventus-atletico-madrid?3d=off");
+    const credits = page.locator(".goal-credits li");
+    await expect(credits).toHaveCount(3);
+    await expect(credits.nth(0)).toContainText("Match video, from 1:48");
+    await expect(credits.nth(2)).toContainText("Match video, from 5:18");
+    await expect(page.locator("[data-station-panel=match]")).toContainText("Hat-trick");
+  });
+
   test("unknown places and rooms not yet built return 404", async ({ request }) => {
     for (const path of [
       "/en/clubs/not-a-club",
-      "/en/clubs/juventus",
+      "/en/clubs/al-nassr",
       "/en/matches/not-a-match",
       "/en/matches/placeholder-sporting-cp-1",
       // Matches without a goal of his are chapter moments, not match pages.
       "/en/matches/2002-08-14-sporting-cp-inter",
       "/en/matches/2014-ucl-final",
       // Archive matches of clubs whose room is not built yet have no address (data only).
-      "/en/matches/2019-03-12-juventus-atletico-madrid",
+      "/en/matches/2023-02-03-al-nassr-al-fateh",
     ]) {
       expect((await request.get(path)).status(), path).toBe(404);
     }

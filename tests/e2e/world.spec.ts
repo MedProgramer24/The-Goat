@@ -303,8 +303,8 @@ test.describe("the 3D world", () => {
 
   test("doors without a built room stay closed and say so", async ({ page }) => {
     await open(page, "/en");
-    for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowRight");
-    await expect.poll(async () => (await snap(page)).nearDoor, { timeout: 8000 }).toBe("juventus");
+    for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowRight");
+    await expect.poll(async () => (await snap(page)).nearDoor, { timeout: 8000 }).toBe("al-nassr");
     await page.keyboard.press("Enter");
     await page.waitForTimeout(1000);
     expect(new URL(page.url()).pathname).toBe("/en");

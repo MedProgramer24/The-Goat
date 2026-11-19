@@ -17,7 +17,9 @@ import featuredBefore from "./fixtures/featured-matches.json";
 describe("match archive", () => {
   it("keeps the 20 featured matches and their videos exactly as they were", () => {
     // Fixture: the featured matches as committed before the archive existed.
-    expect(JSON.parse(JSON.stringify(matchPages))).toEqual(featuredBefore);
+    // Rooms built later add their own featured matches; the original 20 stay as committed.
+    const original = matchPages.filter((m) => featuredBefore.some((f) => f.slug === m.slug));
+    expect(JSON.parse(JSON.stringify(original))).toEqual(featuredBefore);
     expect(featuredBefore).toHaveLength(20);
     for (const f of featuredBefore)
       expect(getAnyMatchPage(f.slug)?.moment).toBe(
@@ -175,7 +177,9 @@ describe("goal videos, batch 1 (owner approval 2026-11-18)", () => {
   });
 
   it("keeps the 21 featured videos exactly as committed", () => {
-    const now = matchPages.flatMap((m) => m.moment.videos ?? []);
+    const now = matchPages
+      .filter((m) => featuredBefore.some((f) => f.slug === m.slug))
+      .flatMap((m) => m.moment.videos ?? []);
     const before = featuredBefore.flatMap((m) => m.moment.videos ?? []);
     expect(before).toHaveLength(21);
     expect(JSON.parse(JSON.stringify(now))).toEqual(before);

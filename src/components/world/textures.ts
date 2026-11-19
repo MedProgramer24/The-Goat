@@ -198,7 +198,11 @@ export type BoardStyle =
   /** A frosted, backlit glass panel. */
   | "glass"
   /** Gold lettering on pale stone. */
-  | "stone";
+  | "stone"
+  /** Juventus: a board in blackened steel, white lettering. */
+  | "steel"
+  /** Juventus's match board: black felt with the title on a gold plate. */
+  | "felt";
 
 /**
  * Room board surfaces with text drawn in the project fonts: a painted fixtures
@@ -232,6 +236,8 @@ export function boardTexture(
     ribbon: "#07080a",
     glass: "#e9eef2",
     stone: "#ddd6c6",
+    steel: "#1c1e21",
+    felt: "#151517",
   };
   const fg: Record<BoardStyle, string> = {
     paper: "#15171a",
@@ -251,10 +257,28 @@ export function boardTexture(
     ribbon: "#f2f6ff",
     glass: "#1b2430",
     stone: "#a8843c",
+    steel: "#f1f0ec",
+    felt: "#1a1408",
   };
   g.fillStyle = bg[style];
   g.fillRect(0, 0, w, h);
   if (style === "flip") return flipBoard(c, g, w, h, title, lines, footer);
+  if (style === "steel") {
+    // Blackened steel with faint mill scale, a riveted edge (then the shared text layout).
+    const r = rng(277);
+    for (let i = 0; i < 160; i++) {
+      g.fillStyle = `rgba(255,255,255,${0.015 + r() * 0.03})`;
+      g.fillRect(0, r() * h, w, 1);
+    }
+    g.strokeStyle = "#3a3d42";
+    g.lineWidth = 14;
+    g.strokeRect(7, 7, w - 14, h - 14);
+    g.fillStyle = "#4b4f55";
+    for (let x = 30; x < w - 20; x += 64) {
+      g.fillRect(x, 20, 6, 6);
+      g.fillRect(x, h - 26, 6, 6);
+    }
+  }
   if (style === "honours") return honoursBoard(c, g, w, h, title, lines, footer);
   if (style === "ribbon") return ribbonBoard(c, g, w, h, title, lines, footer);
   if (style === "marble" || style === "stone" || style === "glass") {
@@ -302,16 +326,18 @@ export function boardTexture(
     if (style === "glass") g.fillRect(w * 0.35, 130, w * 0.3, 3);
     return toTexture(c);
   }
-  if (style === "baize" || style === "brass" || style === "timber") {
+  if (style === "baize" || style === "felt" || style === "brass" || style === "timber") {
     // Felt / brass / timber grain.
-    const r = rng(style === "baize" ? 211 : style === "brass" ? 223 : 227);
+    const r = rng(style === "baize" || style === "felt" ? 211 : style === "brass" ? 223 : 227);
     for (let i = 0; i < (w * h) / 50; i++) {
       g.fillStyle =
         style === "brass"
           ? `rgba(${r() < 0.5 ? "255,240,190" : "60,40,10"},${0.05 + r() * 0.06})`
           : style === "baize"
             ? `rgba(${r() < 0.5 ? "0,0,0" : "180,60,60"},${0.06 + r() * 0.06})`
-            : `rgba(${r() < 0.5 ? "10,5,2" : "120,80,45"},${0.06 + r() * 0.08})`;
+            : style === "felt"
+              ? `rgba(${r() < 0.5 ? "0,0,0" : "120,120,126"},${0.05 + r() * 0.05})`
+              : `rgba(${r() < 0.5 ? "10,5,2" : "120,80,45"},${0.06 + r() * 0.08})`;
       if (style === "timber") g.fillRect(0, r() * h, w, 1 + r() * 2);
       else g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2);
     }
@@ -320,14 +346,14 @@ export function boardTexture(
     g.lineWidth = style === "brass" ? 8 : 18;
     g.strokeRect(9, 9, w - 18, h - 18);
   }
-  if (style === "baize") {
+  if (style === "baize" || style === "felt") {
     // The title on a brass plate; the tickets are pinned below it.
     g.fillStyle = "#b08a46";
     g.fillRect(w * 0.22, 40, w * 0.56, 96);
     g.strokeStyle = "#6e5422";
     g.lineWidth = 4;
     g.strokeRect(w * 0.22, 40, w * 0.56, 96);
-    g.fillStyle = fg.baize;
+    g.fillStyle = fg[style];
     g.textAlign = "center";
     g.font = `800 62px "Big Shoulders", "Arial Narrow", sans-serif`;
     g.fillText(title, w / 2, 110);
@@ -796,9 +822,13 @@ export function canvasBagTexture(): THREE.CanvasTexture {
 // ---------- Manchester United, "the Home Room" (docs/m2/08 §5). No club emblems or marks. ----------
 
 /** Red brick in stretcher bond with recessed mortar. 4 courses × 2 bricks per repeat (use 0.5 m). */
-export function brickTexture(): THREE.CanvasTexture {
+export function brickTexture(
+  mortar = "#4a3a33",
+  base: [number, number, number] = [112, 58, 44],
+  vary: [number, number, number] = [34, 16, 12],
+): THREE.CanvasTexture {
   const [c, g] = canvas(256, 256);
-  g.fillStyle = "#4a3a33";
+  g.fillStyle = mortar;
   g.fillRect(0, 0, 256, 256);
   const r = rng(91);
   const course = 64;
@@ -807,8 +837,8 @@ export function brickTexture(): THREE.CanvasTexture {
     for (let i = -1; i < 3; i++) {
       const x = i * 128 + offset;
       const v = r();
-      const base = [112 + v * 34, 58 + v * 16, 44 + v * 12];
-      g.fillStyle = `rgb(${base[0] | 0},${base[1] | 0},${base[2] | 0})`;
+      const tone = [base[0] + v * vary[0], base[1] + v * vary[1], base[2] + v * vary[2]];
+      g.fillStyle = `rgb(${tone[0] | 0},${tone[1] | 0},${tone[2] | 0})`;
       g.fillRect(x + 3, row * course + 3, 122, course - 6);
       for (let k = 0; k < 40; k++) {
         g.fillStyle = `rgba(${r() < 0.5 ? "0,0,0" : "255,220,200"},${0.04 + r() * 0.06})`;
@@ -825,44 +855,53 @@ export function brickTexture(): THREE.CanvasTexture {
 }
 
 /** Dark oak panelling: tall raised panels with rails (one panel per repeat; use 0.6 m wide). */
-export function oakPanelTexture(): THREE.CanvasTexture {
+export function oakPanelTexture(
+  ground = "#5a3a22",
+  grain: [string, string] = ["20,10,4", "110,70,40"],
+  bevel = "rgba(160,110,60,0.28)",
+): THREE.CanvasTexture {
   const [c, g] = canvas(128, 256);
   const r = rng(73);
-  g.fillStyle = "#5a3a22";
+  g.fillStyle = ground;
   g.fillRect(0, 0, 128, 256);
   for (let i = 0; i < 220; i++) {
-    g.fillStyle = `rgba(${r() < 0.5 ? "20,10,4" : "110,70,40"},${0.08 + r() * 0.1})`;
+    g.fillStyle = `rgba(${r() < 0.5 ? grain[0] : grain[1]},${0.08 + r() * 0.1})`;
     g.fillRect(r() * 128, 0, 1 + r() * 2, 256);
   }
   // Raised panel with a lighter bevel, then the stile (frame) around it.
   g.strokeStyle = "rgba(0,0,0,0.5)";
   g.lineWidth = 6;
   g.strokeRect(14, 16, 100, 224);
-  g.strokeStyle = "rgba(160,110,60,0.28)";
+  g.strokeStyle = bevel;
   g.lineWidth = 2;
   g.strokeRect(19, 21, 90, 214);
   return toTexture(c, [1, 1]);
 }
 
 /** Deep red carpet: dense fibre noise. */
-export function carpetTexture(): THREE.CanvasTexture {
+export function carpetTexture(rgb: [number, number, number] = [104, 18, 22]): THREE.CanvasTexture {
   const [c, g] = canvas(128, 128);
-  noiseFill(g, 128, 128, [104, 18, 22], 26, 101);
+  noiseFill(g, 128, 128, rgb, 26, 101);
   return toTexture(c, [1, 1]);
 }
 
 /** Charcoal carpet for the border band and the floor inlay. */
-export function charcoalCarpetTexture(): THREE.CanvasTexture {
+export function charcoalCarpetTexture(
+  rgb: [number, number, number] = [40, 38, 40],
+): THREE.CanvasTexture {
   const [c, g] = canvas(128, 128);
-  noiseFill(g, 128, 128, [40, 38, 40], 18, 103);
+  noiseFill(g, 128, 128, rgb, 18, 103);
   return toTexture(c, [1, 1]);
 }
 
 /** Red leather upholstery with buttoned tufting. */
-export function leatherTexture(): THREE.CanvasTexture {
+export function leatherTexture(
+  rgb: [number, number, number] = [122, 26, 28],
+  button = "rgba(20,0,0,0.55)",
+): THREE.CanvasTexture {
   const [c, g] = canvas(128, 128);
-  noiseFill(g, 128, 128, [122, 26, 28], 14, 107);
-  g.fillStyle = "rgba(20,0,0,0.55)";
+  noiseFill(g, 128, 128, rgb, 14, 107);
+  g.fillStyle = button;
   for (const [x, y] of [
     [32, 32],
     [96, 32],
@@ -1087,4 +1126,26 @@ export function whiteLeatherTexture(): THREE.CanvasTexture {
     g.fill();
   }
   return toTexture(c, [1, 1]);
+}
+
+/** A simplified kit in Juventus's colours: black and white vertical stripes, a black collar. Blank back. */
+export function stripedShirtTexture(): THREE.CanvasTexture {
+  const [c, g] = canvas(256, 256);
+  noiseFill(g, 256, 256, [238, 237, 233], 8, 113);
+  // Seven stripes across the shirt, black on white, with a little fabric noise.
+  g.fillStyle = "#18181a";
+  for (let i = 0; i < 4; i++) g.fillRect(18 + i * 64, 0, 32, 256);
+  const r = rng(117);
+  for (let i = 0; i < 1800; i++) {
+    g.fillStyle = `rgba(${r() < 0.5 ? "0,0,0" : "255,255,255"},${0.03 + r() * 0.04})`;
+    g.fillRect(r() * 256, r() * 256, 2, 2);
+  }
+  g.fillStyle = "#18181a";
+  g.beginPath();
+  g.moveTo(102, 0);
+  g.lineTo(128, 30);
+  g.lineTo(154, 0);
+  g.closePath();
+  g.fill();
+  return toTexture(c);
 }

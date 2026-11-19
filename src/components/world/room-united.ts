@@ -10,7 +10,15 @@ import {
   roomPoint,
   type StationKind,
 } from "./layout";
-import { box, FACE_OF, RoomKit, shirtGeometry, uvMetres, wallStrip } from "./room-kit";
+import {
+  box,
+  FACE_OF,
+  RoomKit,
+  shirtGeometry,
+  uvMetres,
+  wallStrip,
+  type MatSpec,
+} from "./room-kit";
 import {
   brickTexture,
   carpetTexture,
@@ -21,6 +29,7 @@ import {
   plasterTexture,
   plateTexture,
   redShirtTexture,
+  stripedShirtTexture,
 } from "./textures";
 
 /**
@@ -67,8 +76,75 @@ function inward(g: THREE.BufferGeometry) {
   return g;
 }
 
-export function buildUnitedRoom(plaques: Record<number, [string, string]>) {
-  const spec = ROOMS["manchester-united"];
+/**
+ * The Home Room's palette: its surfaces and its light. The architecture is shared: Manchester
+ * United's room (the default) and Juventus's (owner decision, 2026-11-19: "take the United room as
+ * the design, change the colours") are the same building in different materials.
+ */
+export type HomeTheme = {
+  materials: () => Record<string, MatSpec>;
+  /** The colour of the downlights, the ring light and the cubby lamps. */
+  light: string;
+  ambient: [number, number, number];
+  /** Multiplies every light in the rig (1 = United). */
+  lightScale?: number;
+  /** A light strip under each cubby's top shelf, lighting the shirt (Juventus). */
+  cubbyLight?: boolean;
+};
+
+/** Manchester United: red brick, dark oak, red carpet and leather, warm tungsten. */
+export const UNITED_THEME: HomeTheme = {
+  materials: () => ({
+    carpet: { map: carpetTexture() },
+    border: { map: charcoalCarpetTexture() },
+    ceiling: { map: plasterTexture([62, 52, 44]) },
+    upper: { map: plasterTexture([86, 64, 52]) },
+    brick: { map: brickTexture() },
+    oak: { map: oakPanelTexture() },
+    oakDark: { color: "#2a190d" },
+    cubbyBack: { color: "#2a190d" },
+    leather: { map: leatherTexture() },
+    shirt: { map: redShirtTexture() },
+    lamp: { emissive: true, color: "#ffe2b0" },
+  }),
+  light: "#ffc98a",
+  ambient: [0.13, 0.105, 0.09],
+};
+
+/**
+ * Juventus: whitewashed brick, black-stained ash, white plaster with black coffers, a black carpet
+ * with a white border and inlay, white leather, black-and-white striped shirts (blank backs), gold
+ * kept for the brass, and a cooler, neutral white light. No crest, sponsor, maker mark or number.
+ */
+export const JUVE_THEME: HomeTheme = {
+  materials: () => ({
+    // Deep charcoal, so the white bench and inlay sit on a floor rather than float over a void.
+    carpet: { map: carpetTexture([54, 54, 58]) },
+    border: { map: charcoalCarpetTexture([220, 218, 212]) },
+    ceiling: { map: plasterTexture([214, 214, 211]) },
+    upper: { map: plasterTexture([232, 232, 228]) },
+    brick: { map: brickTexture("#b3b1ab", [224, 222, 216], [18, 18, 18]) },
+    // Matte charcoal-grey lacquer, a quiet grain: calm walls, so the shirts and gold carry detail.
+    oak: { map: oakPanelTexture("#47474c", ["58,58,62", "82,82,88"], "rgba(170,170,180,0.35)") },
+    oakDark: { color: "#26262a" },
+    // Inside the cubbies: pale grey, so the striped shirts stand out under their lights.
+    cubbyBack: { color: "#c9c9c6" },
+    leather: { map: leatherTexture([232, 230, 225], "rgba(60,60,64,0.45)") },
+    shirt: { map: stripedShirtTexture() },
+    lamp: { emissive: true, color: "#f6f4ee" },
+  }),
+  light: "#f4f1e8",
+  ambient: [0.2, 0.2, 0.205],
+  lightScale: 1.35,
+  cubbyLight: true,
+};
+
+export function buildUnitedRoom(
+  plaques: Record<number, [string, string]>,
+  theme: HomeTheme = UNITED_THEME,
+  slug = "manchester-united",
+) {
+  const spec = ROOMS[slug];
   const { door, dims } = spec;
   const { depth: D, halfWidth: HW, height: H } = dims;
   const { u: AU, r: AR } = UNITED_APSE;
@@ -203,7 +279,7 @@ export function buildUnitedRoom(plaques: Record<number, [string, string]>) {
   const shirt = (g: THREE.BufferGeometry) => L("shirt", g);
   const cubby = (u: number, v: number, du: number, dv: number, bag: boolean) => {
     const parts: [string, THREE.BufferGeometry][] = [
-      ["oakDark", box(0, 1.09, -CUBBY_D + 0.015, CUBBY_W, 1.94, 0.03)],
+      ["cubbyBack", box(0, 1.09, -CUBBY_D + 0.015, CUBBY_W, 1.94, 0.03)],
       ["oak", box(-CUBBY_W / 2 + 0.015, 1.09, -CUBBY_D / 2, 0.03, 1.94, CUBBY_D)],
       ["oak", box(CUBBY_W / 2 - 0.015, 1.09, -CUBBY_D / 2, 0.03, 1.94, CUBBY_D)],
       ["oak", box(0, CUBBY_TOP, -CUBBY_D / 2, CUBBY_W, 0.05, CUBBY_D)],
@@ -219,7 +295,16 @@ export function buildUnitedRoom(plaques: Record<number, [string, string]>) {
     if (bag) parts.push(["bag", box(0, 2.0, -0.24, CUBBY_W * 0.7, 0.14, 0.3)]);
     for (const [mat, g] of parts) L(mat, place(g, u, 0, v, du, dv));
     shirt(place(shirtGeometry(0.98).translate(0, 1.74, -0.24), u, 0, v, du, dv));
+    if (theme.cubbyLight) {
+      // A slim light strip just under the top shelf, at the front, washing down over the shirt.
+      L(
+        "lamp",
+        place(box(0, CUBBY_TOP - 0.04, -0.06, CUBBY_W - 0.1, 0.015, 0.03), u, 0, v, du, dv),
+      );
+      cubbyLamps.push([u - du * 0.25, v - dv * 0.25]);
+    }
   };
+  const cubbyLamps: [number, number][] = [];
   const step = CUBBY_W / (AR - 0.02);
   let k = 0;
   for (const sign of [1, -1]) {
@@ -305,7 +390,7 @@ export function buildUnitedRoom(plaques: Record<number, [string, string]>) {
 
   // ---------- Light: warm tungsten pools, the ring light, darker corners ----------
   const P = (u: number, y: number, v: number) => roomPoint(door, u, y, v);
-  const warm = new THREE.Color("#ffc98a");
+  const warm = new THREE.Color(theme.light);
   const lights: RigLight[] = [];
   for (const [u, v] of downlights)
     lights.push({ p: P(u, H - 0.15, v), color: warm, power: 0.11, reach: 1.2 });
@@ -343,25 +428,19 @@ export function buildUnitedRoom(plaques: Record<number, [string, string]>) {
     if (y < 0.38 && Math.abs(dWall - (CUBBY_D + 0.26)) < 0.25 && u > AU - 1.4) k *= 0.5;
     return k;
   };
-  const light = lightRig(new THREE.Color(0.13, 0.105, 0.09), lights, shade, 1.0);
+  for (const [u, v] of cubbyLamps)
+    lights.push({ p: P(u, CUBBY_TOP - 0.25, v), color: warm, power: 0.16, reach: 0.65 });
+  const scale = theme.lightScale ?? 1;
+  for (const l of lights) l.power *= scale;
+  const light = lightRig(new THREE.Color(...theme.ambient), lights, shade, 1.0);
 
-  const oak = oakPanelTexture();
   return kit.build(
     {
-      carpet: { map: carpetTexture() },
-      border: { map: charcoalCarpetTexture() },
+      ...theme.materials(),
       brass: { color: "#b08a46" },
-      ceiling: { map: plasterTexture([62, 52, 44]) },
-      upper: { map: plasterTexture([86, 64, 52]) },
-      brick: { map: brickTexture() },
-      oak: { map: oak },
-      oakDark: { color: "#2a190d" },
       steel: { color: "#3a3d42" },
-      leather: { map: leatherTexture() },
-      shirt: { map: redShirtTexture() },
       boot: { color: "#141414" },
       bag: { map: canvasBagTexture() },
-      lamp: { emissive: true, color: "#ffe2b0" },
       screenBody: { color: "#0d0e10" },
       plaque2: { map: plateTexture(...plaques[2]) },
       plaque5: { map: plateTexture(...plaques[5]) },

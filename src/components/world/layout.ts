@@ -32,7 +32,7 @@ export const DOORS: DoorSpec[] = [
   { club: club("sporting-cp"), side: -1, z: -14, hasRoom: true },
   { club: club("manchester-united"), side: 1, z: -29, hasRoom: true },
   { club: club("real-madrid"), side: -1, z: -44, hasRoom: true },
-  { club: club("juventus"), side: 1, z: -58, hasRoom: false },
+  { club: club("juventus"), side: 1, z: -58, hasRoom: true },
   { club: club("al-nassr"), side: -1, z: -72, hasRoom: false },
 ];
 
@@ -202,6 +202,13 @@ export const ROOMS: Record<string, RoomSpec> = {
     REAL_ROOM,
     ["chapter", "stats", "matches", "match", "exit"],
     realPlaces,
+  ),
+  // Juventus: the Home Room's architecture in Juventus's materials (owner decision, 2026-11-19).
+  juventus: buildRoom(
+    "juventus",
+    UNITED_ROOM,
+    ["chapter", "stats", "matches", "match", "exit"],
+    unitedPlaces,
   ),
 };
 
