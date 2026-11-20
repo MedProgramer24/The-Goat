@@ -143,8 +143,8 @@ describe("career record", () => {
       "2017-06-03-juventus-real-madrid",
       "2018-04-03-juventus-real-madrid",
     ]);
-    // Portugal: 12 featured matches (docs/research/08 §5). Their goal videos come from a video
-    // batch the owner reviews first; until then they have none rather than an unverified one.
+    // Portugal: 12 featured matches (docs/research/08 §5), 22 goals, each video seen by eye
+    // (docs/research/videos/portugal-featured.md, owner approval 2026-11-20).
     expect(wall("portugal")).toEqual([
       "2004-06-12-portugal-greece",
       "2004-06-30-portugal-netherlands",
@@ -159,11 +159,11 @@ describe("career record", () => {
       "2025-06-08-portugal-spain",
       "2026-07-02-portugal-croatia",
     ]);
+    const portugalVideos = scoring
+      .filter((m) => m.club === "portugal")
+      .reduce((n, m) => n + (m.moment.videos?.length ?? 0), 0);
+    expect(portugalVideos).toBe(22);
     for (const m of scoring) {
-      if (m.club === "portugal") {
-        expect(m.moment.videos, m.slug).toBeUndefined();
-        continue;
-      }
       expect(m.moment.videos?.length, m.slug).toBeGreaterThan(0);
       for (const v of m.moment.videos!) {
         expect(v.youtubeId).toMatch(/^[\w-]{11}$/);

@@ -85,7 +85,7 @@ Proposal: show them as disputed minutes, the same way as the club archive's 28 m
 
 **Dates:** UEFA's kick-off dates are UTC. Evening kick-offs in North America at the 2026 World Cup fall on the next UTC day. For example, Croatia played on 2 Jul local time, which UEFA lists as 3 Jul. Proposal: use local match dates, taken from Wikipedia and the match reports, and check each 2026 World Cup date when building the dataset.
 
-## 5. Proposed featured matches for the room (12 matches, 21 goals)
+## 5. Proposed featured matches for the room (12 matches, 22 goals; first written as 21, corrected 20 Nov 2026)
 Every goal is cross-checked as in section 1. **Videos are not searched yet.** After you approve this list, they go through the usual pipeline: playback check, frame-by-frame confirmation of each goal, and a report to you. A goal without a verified video keeps its place, just without a player.
 
 | # | Match | Goals | Why |

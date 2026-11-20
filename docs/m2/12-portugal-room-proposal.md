@@ -11,7 +11,7 @@ Status: **built, 19 Nov 2026, for owner review** (design and visual studies appr
   - The tickets on the match wall are drawn at 78 % size.
   - The exit sign sits above the arch to the vestibule.
 - **Brightness:** the mean luminance of the arrival view is 157 for Portugal and 24 for Manchester United, on a 0–255 scale. Both were measured from 1280 × 720 screenshots of the same framing. The target was "at least as bright".
-- **Videos:** the 12 featured matches show "no playable goal video yet" until their video batch is verified and reviewed.
+- **Videos:** all 22 goals of the 12 featured matches have a video seen by eye (`docs/research/videos/portugal-featured.md`, integrated 20 Nov 2026 after owner approval).
 
 ## 1. Intent
 This is the last door of the tunnel and the last chapter of the career. It should feel like arriving somewhere, not entering one more dressing room. The idea is **compression, then release**:

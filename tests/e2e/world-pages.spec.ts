@@ -280,12 +280,18 @@ test.describe("world panels (placeholder content)", () => {
     await expect(wall.locator("a.archive-row")).toHaveCount(96);
     await expect(wall.locator("a.archive-row[data-featured]")).toHaveCount(12);
     await expect(page.locator("[data-station-panel=stats]")).toContainText("Friendlies");
-    // A featured match without a verified video says so; it never shows an unchecked one.
+    // Goal 146: its verified video, credited to the uploader.
     await page.goto("/en/matches/2026-07-02-portugal-croatia?3d=off");
-    await expect(page.locator(".goal-credits li")).toHaveCount(0);
+    await expect(page.locator(".goal-credits li")).toHaveCount(1);
+    await expect(page.locator(".goal-credits li")).toContainText("The Football Edit");
     await expect(page.locator("[data-station-panel=match]")).toContainText(
       "Goal 146, his last for Portugal",
     );
+    // A hat-trick: one video, each goal from its own moment in it.
+    await page.goto("/en/matches/2013-09-06-portugal-northern-ireland?3d=off");
+    const credits = page.locator(".goal-credits li");
+    await expect(credits).toHaveCount(3);
+    await expect(credits.nth(2)).toContainText("Match video, from 1:48");
     // An archive match with a minute UEFA's two sources disagree on: both values shown.
     await page.goto("/en/matches/2017-08-31-portugal-faroe-islands?3d=off");
     await expect(page.locator("[data-station-panel=match]")).toContainText("64' or 65'");

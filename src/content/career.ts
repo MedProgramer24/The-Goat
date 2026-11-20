@@ -1018,7 +1018,148 @@ const intl = (
   competition,
   venue,
   facts: [...facts, { label: "Result", fact: cross(result, [um(uefa), PWIKI]) }],
+  ...(PT_VIDEOS[id] ? { videos: PT_VIDEOS[id] } : {}),
 });
+
+/** One goal video of the Portugal batch (each goal seen by eye; docs/research/videos/portugal-featured.md). */
+const ptVideo = (
+  youtubeId: string,
+  label: string,
+  title: string,
+  channel: string,
+  channelUrl: string,
+  start?: number,
+): GoalVideo => ({
+  youtubeId,
+  label,
+  title,
+  channel,
+  channelUrl,
+  checked: "2026-11-20",
+  kind: start ? "match-video" : "goal-clip",
+  ...(start ? { start } : {}),
+});
+const PT_NIR = [
+  "Q5_1M1WxUT8",
+  "Cristiano Ronaldo - Hat Trick - Northern Ireland 2 x 4 Portugal - Goals - 06/09/2013",
+  "PatrickSportX",
+  "https://www.youtube.com/@PatrickSportX",
+] as const;
+const PT_SWE = [
+  "4szhFZR9Ss4",
+  "Suecia vs Portugal 2-3 All Goals & Highlights 19/11/2013 (World Cup Qualification 2014)",
+  "Fútbol Para Todos",
+  "https://www.youtube.com/@futbolparatodos4104",
+] as const;
+const PT_HUN = [
+  "1Wwk7si_yjE",
+  "Hungary 3–3 Portugal | UEFA Euro 2016 Group Stage | Highlights & Goals | Road to Glory",
+  "TYFC HD",
+  "https://www.youtube.com/@TYFCHD",
+] as const;
+const PT_ESP = [
+  "CrN2YFQxNkg",
+  "Portugal vs Spain | 3-3 | World Cup 2018 Highlights",
+  "IU Football",
+  "https://www.youtube.com/@iufootball1",
+] as const;
+const PT_SUI = [
+  "Gn9JH8tZ5es",
+  "Portugal vs Switzerland 3 1 Highlights & Goals   Semi Finals   UEFA Nations League 2018 19",
+  "المؤمن بالله",
+  "https://www.youtube.com/@%D8%A7%D9%84%D9%85%D8%A4%D9%85%D9%86%D8%A8%D8%A7%D9%84%D9%84%D9%87-%D9%878%D9%84",
+] as const;
+const PT_IRL = [
+  "RCKuFJ9r4YU",
+  "HIGHLIGHTS | Portugal 2-1 Ireland | 2022 FIFA World Cup Qualifier",
+  "FAI TV",
+  "https://www.youtube.com/@FAITV",
+] as const;
+/** Goal videos of Portugal's featured matches, in the order the goals were scored. */
+const PT_VIDEOS: Record<string, GoalVideo[]> = {
+  "2004-06-12-portugal-greece": [
+    ptVideo(
+      "YX6s43FUF38",
+      "Header, 90+3'",
+      "Cristiano Ronaldo First Goal for Portugal | Portugal vs Greece | Euro 2004",
+      "D99 Football Prime",
+      "https://www.youtube.com/@D99.FootballPrime",
+    ),
+  ],
+  "2004-06-30-portugal-netherlands": [
+    ptVideo(
+      "qEcVeud0Bqw",
+      "Header, 26'",
+      "Cristiano Ronaldo (1-0) | Portugal 2-1 Holanda | Euro 2004 - Meias-Finais",
+      "Mário Ramos",
+      "https://www.youtube.com/@M%C3%A1rioRamos-h5x",
+    ),
+  ],
+  "2013-09-06-portugal-northern-ireland": [
+    ptVideo(PT_NIR[0], "Header, 68'", PT_NIR[1], PT_NIR[2], PT_NIR[3], 1),
+    ptVideo(PT_NIR[0], "Header, 77'", PT_NIR[1], PT_NIR[2], PT_NIR[3], 46),
+    ptVideo(PT_NIR[0], "Free kick, 83'", PT_NIR[1], PT_NIR[2], PT_NIR[3], 108),
+  ],
+  "2013-11-19-portugal-sweden": [
+    ptVideo(PT_SWE[0], "First goal, 50'", PT_SWE[1], PT_SWE[2], PT_SWE[3], 1),
+    ptVideo(PT_SWE[0], "Second goal, 77'", PT_SWE[1], PT_SWE[2], PT_SWE[3], 140),
+    ptVideo(PT_SWE[0], "Third goal, 79'", PT_SWE[1], PT_SWE[2], PT_SWE[3], 190),
+  ],
+  "2016-06-22-portugal-hungary": [
+    ptVideo(PT_HUN[0], "First goal, 50'", PT_HUN[1], PT_HUN[2], PT_HUN[3], 174),
+    ptVideo(PT_HUN[0], "Header, 62'", PT_HUN[1], PT_HUN[2], PT_HUN[3], 222),
+  ],
+  "2016-07-06-portugal-wales": [
+    ptVideo(
+      "Zo7M2J7wjFo",
+      "Header, 50'",
+      "2016 Euro France-Portugal vs Wales 2-0 Cristiano Ronaldo (C) Goal 50' (06-07-2016)",
+      "Zyriab RKA",
+      "https://www.youtube.com/@ZyriabRKA",
+    ),
+  ],
+  "2018-06-15-portugal-spain": [
+    ptVideo(PT_ESP[0], "Penalty, 4'", PT_ESP[1], PT_ESP[2], PT_ESP[3], 36),
+    ptVideo(PT_ESP[0], "Second goal, 44'", PT_ESP[1], PT_ESP[2], PT_ESP[3], 176),
+    ptVideo(PT_ESP[0], "Free kick, 88'", PT_ESP[1], PT_ESP[2], PT_ESP[3], 392),
+  ],
+  "2019-06-05-portugal-switzerland": [
+    ptVideo(PT_SUI[0], "Free kick, 25'", PT_SUI[1], PT_SUI[2], PT_SUI[3], 184),
+    ptVideo(PT_SUI[0], "Second goal, 88'", PT_SUI[1], PT_SUI[2], PT_SUI[3], 530),
+    ptVideo(PT_SUI[0], "Third goal, 90'", PT_SUI[1], PT_SUI[2], PT_SUI[3], 548),
+  ],
+  "2021-09-01-portugal-republic-of-ireland": [
+    ptVideo(PT_IRL[0], "Header, 89'", PT_IRL[1], PT_IRL[2], PT_IRL[3], 598),
+    ptVideo(PT_IRL[0], "Header, 90+6'", PT_IRL[1], PT_IRL[2], PT_IRL[3], 626),
+  ],
+  "2022-11-24-portugal-ghana": [
+    ptVideo(
+      "ysSDr1O29rs",
+      "Penalty, 65'",
+      "Cristiano Ronaldo Penalty Goal vs Ghana • World Cup 2022 • 4K 60FPS • Topaz Upscaled",
+      "ArizFi Comps",
+      "https://www.youtube.com/@ArizFiComps",
+    ),
+  ],
+  "2025-06-08-portugal-spain": [
+    ptVideo(
+      "ekslFHc_WQU",
+      "Goal, 61'",
+      "Cristiano Ronaldo Goal vs Spain | Nations League 2025 🔥🇵🇹",
+      "VLADIATOR",
+      "https://www.youtube.com/@VLADIATOR1",
+    ),
+  ],
+  "2026-07-02-portugal-croatia": [
+    ptVideo(
+      "FX_JrZY0rVs",
+      "Penalty, 68'",
+      "🐐 Cristiano Ronaldo Penalty Goal vs Croatia | Portugal 2-1 Croatia | FIFA World Cup 2026 ⚽🇵🇹",
+      "The Football Edit",
+      "https://www.youtube.com/@thefootballedit123",
+    ),
+  ],
+};
 /** A goal's minute and method, as UEFA.com lists them. */
 const goal = (label: string, value: string): Moment["facts"][number] => ({
   label,
@@ -1280,6 +1421,7 @@ const PORTUGAL: ClubCareer = {
           title: "Portugal 2–1 Croatia",
           competition: "2026 FIFA World Cup, round of 32",
           venue: "BMO Field, Toronto",
+          videos: PT_VIDEOS["2026-07-02-portugal-croatia"],
           facts: [
             {
               label: "Milestone",
