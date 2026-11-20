@@ -64,7 +64,10 @@ describe("match archive", () => {
         // Premier League, the Saudi Pro League), never Wikipedia alone.
         if (f.status === "cross-checked")
           expect(f.sources.some((id) => sources[id].official)).toBe(true);
-        if (f.status === "single") expect([...publishers]).toEqual(["Wikipedia"]);
+        // A corrected date rests on the source that corrected it (owner approval, 2026-11-20).
+        if (f.status === "single" && !f.note?.startsWith("Corrected"))
+          expect([...publishers]).toEqual(["Wikipedia"]);
+        if (f.status === "single") expect(publishers.size).toBe(1);
       }
       // Scoring matches only (the disputed 2010 goal is not one).
       const scored = p.moment.facts.find((x) => x.label === "His goals")?.fact.status !== "ongoing";
@@ -77,7 +80,8 @@ describe("match archive", () => {
     expect(single + featuredSingle).toBe(390);
   });
 
-  it("shows both values for each of the 28 disputed goal minutes", () => {
+  it("shows both values for each of the 29 disputed goal minutes", () => {
+    // 28 from the audit, plus Racing Santander 2010 (22' or 23', evidence check 2026-11-20).
     // Archive pages only: the featured matches keep their own curated facts.
     const disputed = allMatchPages
       .filter((m) => !matchPages.includes(m) && m.club !== "portugal")
@@ -87,7 +91,7 @@ describe("match archive", () => {
       .flatMap(archiveFor)
       .filter((m) => m.featured)
       .reduce((n, m) => n + m.minuteDisputes, 0);
-    expect(disputed.length + featuredDisputed).toBe(28);
+    expect(disputed.length + featuredDisputed).toBe(29);
     for (const d of disputed) {
       expect(d.fact.claims).toHaveLength(2);
       expect(new Set(d.fact.claims!.map((c) => c.value)).size).toBe(2);
@@ -123,6 +127,22 @@ describe("match archive", () => {
     expect(goalsOf("2015-06-13-portugal-armenia")[0]).toBe("29' (penalty)");
     expect(goalsOf("2021-10-12-portugal-luxembourg")[1]).toBe("13' (penalty)");
     expect(goalsOf("2022-06-05-portugal-switzerland")[0]).toBe("35'");
+  });
+
+  it("applies the evidence corrections of 20 Nov 2026 (Racing, Osasuna, Zaragoza)", () => {
+    const goals = (slug: string) =>
+      getAnyMatchPage(slug)!.moment.facts.filter((f) => /^Goal/.test(f.label));
+    // Racing Santander 2010: a penalty; 22' (Wikipedia) or 23' (UEFA, AP), both shown.
+    const racing = goals("2010-04-04-real-madrid-racing-santander")[0].fact;
+    expect(racing.value).toBe("22' or 23' (penalty)");
+    expect(racing.status).toBe("ongoing");
+    // Osasuna 2010: the 89' winner stands (UEFA: "a minute from time"); no change.
+    expect(goals("2010-05-02-real-madrid-osasuna")[1].fact.value).toBe("89'");
+    // Zaragoza: played on Saturday 19 Dec 2009 (UEFA), not 20 Dec.
+    expect(getAnyMatchPage("2009-12-20-real-madrid-zaragoza")).toBeUndefined();
+    const zaragoza = getAnyMatchPage("2009-12-19-real-madrid-zaragoza")!.moment.date;
+    expect(zaragoza.value).toBe("2009-12-19");
+    expect(zaragoza.sources).toEqual(["uefa-news-zaragoza-2009"]);
   });
 
   it("keeps the 2010 Real Sociedad goal disputed and out of the confirmed total", () => {

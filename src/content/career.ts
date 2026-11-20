@@ -828,6 +828,60 @@ const recordSources: Record<string, Source> = Object.fromEntries(
  * The Portugal chapter's sources (amendment A-004; research: docs/research/08-portugal-research.md,
  * data and hashes in docs/research/portugal/). Read on 2026-11-19.
  */
+/**
+ * Sources behind the archive corrections of 20 Nov 2026 (owner approval; open issues 1–3 in
+ * docs/research/07-open-evidence-issues.md).
+ */
+const correctionSources: Record<string, Source> = Object.fromEntries(
+  (
+    [
+      {
+        id: "uefa-news-racing-2010",
+        publisher: "UEFA",
+        title: "Usual suspects spearhead Madrid",
+        url: "https://www.uefa.com/news-media/news/01e4-0e74404502db-c6054f9a9bb1-1000--usual-suspects-spearhead-madrid",
+        date: "2010-04-04",
+        group: "org:uefa",
+        official: true,
+        contemporary: true,
+        note: "Racing Santander 0–2 Real Madrid: Ronaldo scores from the penalty spot eight minutes after a 15th-minute miss, i.e. the 23rd minute.",
+      },
+      {
+        id: "taipei-racing-2010",
+        publisher: "Taipei Times (Associated Press)",
+        title: "LFP: Ronaldo, Higuain score, Real win",
+        url: "https://www.taipeitimes.com/News/sport/archives/2010/04/06/2003469851",
+        date: "2010-04-06",
+        group: "press:ap",
+        contemporary: true,
+        note: "Ronaldo scored from the penalty spot in the 23rd minute, after being tripped by José Moratón.",
+      },
+      {
+        id: "uefa-news-osasuna-2010",
+        publisher: "UEFA",
+        title: "Timely Ronaldo maintains Madrid bid",
+        url: "https://www.uefa.com/news-media/news/01e5-0f85eddaf800-b843d008c7c8-1000--timely-ronaldo-maintains-madrid-bid",
+        date: "2010-05-02",
+        group: "org:uefa",
+        official: true,
+        contemporary: true,
+        note: "Real Madrid 3–2 Osasuna: Ronaldo's second goal, the winner, 'a minute from time'.",
+      },
+      {
+        id: "uefa-news-zaragoza-2009",
+        publisher: "UEFA",
+        title: "Rampant Madrid end year with flourish",
+        url: "https://www.uefa.com/news-media/news/01e0-0f85d5cfcc9b-f2e851d2246c-1000--rampant-madrid-end-year-with-flourish/",
+        date: "2009-12-19",
+        group: "org:uefa",
+        official: true,
+        contemporary: true,
+        note: "Published Saturday 19 Dec 2009: Madrid beat Zaragoza 'on Saturday'; Ronaldo (50') added the fifth.",
+      },
+    ] satisfies Omit<Source, "read">[]
+  ).map((s) => [s.id, { ...s, read: "2026-11-20" }]),
+);
+
 const portugalSources: Record<string, Source> = Object.fromEntries(
   (
     [
@@ -933,6 +987,7 @@ const portugalSources: Record<string, Source> = Object.fromEntries(
 export const sources: Record<string, Source> = {
   ...recordSources,
   ...portugalSources,
+  ...correctionSources,
   ...Object.fromEntries((archiveSources as Source[]).map((s) => [s.id, s])),
 };
 

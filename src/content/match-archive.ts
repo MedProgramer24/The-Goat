@@ -43,6 +43,8 @@ type ArchiveGoal = {
   freeKick?: boolean;
   status: "cross-checked" | "single" | "ongoing";
   officialMinute?: string;
+  /** Another minute from other sources than official match data (evidence corrections). */
+  altMinute?: { value: string; sources: string[]; note: string };
 };
 export type ArchiveRow = {
   slug: string;
@@ -66,6 +68,8 @@ export type ArchiveRow = {
    * UEFA.com's goal list). A minute on which UEFA's match data differs is shown both ways.
    */
   minuteSource?: string;
+  /** A date corrected against Wikipedia's, with the source that gives it and why. */
+  dateCorrection?: { sources: string[]; note: string };
   note?: string;
 };
 
@@ -161,6 +165,17 @@ function matchFact(r: ArchiveRow, value: string): Fact {
 
 function goalFact(r: ArchiveRow, g: ArchiveGoal): Fact {
   const pen = g.penalty ? " (penalty)" : g.freeKick ? " (free kick)" : "";
+  if (g.altMinute)
+    return {
+      value: `${g.minute}' or ${g.altMinute.value}'${pen}`,
+      status: "ongoing",
+      sources: [r.wiki, ...g.altMinute.sources],
+      note: g.altMinute.note,
+      claims: [
+        { value: `${g.minute}'`, sources: [r.wiki] },
+        { value: `${g.altMinute.value}'`, sources: g.altMinute.sources },
+      ],
+    };
   if (r.minuteSource) {
     // Both minute sources are UEFA's, one lineage group: never cross-checked on their own.
     if (g.status === "ongoing" && r.official && g.officialMinute)
@@ -234,7 +249,14 @@ function toMoment(r: ArchiveRow): Moment {
   return {
     id: r.slug,
     page: true,
-    date: matchFact(r, r.date),
+    date: r.dateCorrection
+      ? {
+          value: r.date,
+          status: "single",
+          sources: r.dateCorrection.sources,
+          note: r.dateCorrection.note,
+        }
+      : matchFact(r, r.date),
     title: `${r.home} ${r.score} ${r.away}${r.aet ? " (after extra time)" : ""}`,
     competition: round ? `${r.competition}, ${round}` : r.competition,
     facts,

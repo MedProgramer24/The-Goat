@@ -119,9 +119,9 @@
     "official": "uefa-match-2000457"
   },
   {
-    "slug": "2009-12-20-real-madrid-zaragoza",
+    "slug": "2009-12-19-real-madrid-zaragoza",
     "season": "2009–10",
-    "date": "2009-12-20",
+    "date": "2009-12-19",
     "competition": "La Liga",
     "round": "15",
     "home": "Real Madrid",
@@ -129,7 +129,11 @@
     "score": "6–0",
     "goals": [{ "minute": "50", "status": "single" }],
     "status": "single",
-    "wiki": "wiki-real-madrid-2009-10"
+    "wiki": "wiki-real-madrid-2009-10",
+    "dateCorrection": {
+      "sources": ["uefa-news-zaragoza-2009"],
+      "note": "Corrected on 20 Nov 2026 from 20 Dec 2009 (Wikipedia's season page): UEFA's report, published on Saturday 19 Dec 2009, says Madrid beat Zaragoza that Saturday."
+    }
   },
   {
     "slug": "2010-01-24-real-madrid-malaga",
@@ -254,7 +258,18 @@
     "home": "Racing Santander",
     "away": "Real Madrid",
     "score": "0–2",
-    "goals": [{ "minute": "22", "penalty": true, "status": "single" }],
+    "goals": [
+      {
+        "minute": "22",
+        "penalty": true,
+        "status": "ongoing",
+        "altMinute": {
+          "value": "23",
+          "sources": ["uefa-news-racing-2010", "taipei-racing-2010"],
+          "note": "Wikipedia's season page gives 22'; UEFA's report (the penalty 'eight minutes' after a 15th-minute miss) and AP (via the Taipei Times) give 23'. Both shown; not resolved. A penalty in all three (evidence check, 20 Nov 2026)."
+        }
+      }
+    ],
     "status": "single",
     "wiki": "wiki-real-madrid-2009-10"
   },
