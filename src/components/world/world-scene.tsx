@@ -550,7 +550,10 @@ export default function WorldScene({
       dpr={[0.75, Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio, DPR[tier])]}
       gl={{ antialias: tier !== "low", powerPreference: "high-performance", alpha: false }}
       camera={{ fov: 62, near: 0.1, far: 90, position: [0, CORRIDOR.eye, 0] }}
-      onCreated={({ scene }) => {
+      onCreated={({ gl, scene }) => {
+        // Checking each shader for errors makes the browser wait for it to compile (up to ~2 s
+        // per room on integrated graphics). Kept in development, where errors need reporting.
+        gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
         scene.background = new THREE.Color("#0b0c0d");
         scene.fog = new THREE.Fog("#120f0b", 5, 40);
       }}

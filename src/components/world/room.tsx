@@ -1,6 +1,6 @@
 "use client";
 
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { bake, disposeAll, metreUVs, roomLight } from "./bake";
@@ -783,7 +783,32 @@ function LegacyRoom({
   );
 }
 
-export default function Room({
+/**
+ * A room mounts while the visitor is still in the tunnel (within 14 m of its door), but its
+ * shaders would only compile when it first comes into view, stalling the walk-in. Compiling
+ * them in the background as soon as it mounts moves that work off the critical moment.
+ */
+export default function Room(props: { slug: string; labels: RoomLabels; handlers: RoomHandlers }) {
+  const ref = useRef<THREE.Group>(null);
+  const { gl, camera, scene, invalidate } = useThree();
+  useEffect(() => {
+    if (!ref.current) return;
+    let live = true;
+    gl.compileAsync(ref.current, camera, scene)
+      .then(() => live && invalidate())
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [gl, camera, scene, invalidate, props.slug]);
+  return (
+    <group ref={ref}>
+      <RoomBody {...props} />
+    </group>
+  );
+}
+
+function RoomBody({
   slug,
   labels,
   handlers,

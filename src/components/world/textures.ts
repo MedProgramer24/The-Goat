@@ -23,6 +23,31 @@ function toTexture(c: HTMLCanvasElement, repeat?: [number, number]) {
   return t;
 }
 
+/**
+ * The font size the shrink loop `size = start; while (width(size) > max && size > min) size -= step`
+ * reaches, in a handful of measurements instead of one per step. Text width grows with font size,
+ * so it estimates the size from one measurement, then checks its neighbours on the same sequence
+ * of sizes; the result is the loop's exactly. Leaves the font unset: the caller sets it.
+ */
+export function fitSize(
+  width: (size: number) => number,
+  max: number,
+  start: number,
+  min: number,
+  step: number,
+): number {
+  const w0 = width(start);
+  if (w0 <= max || start <= min) return start;
+  const at = (k: number) => start - k * step;
+  const fits = (k: number) => width(at(k)) <= max;
+  // The loop never goes past the first size at or below `min`.
+  const last = Math.ceil((start - min) / step);
+  let k = Math.min(last, Math.max(1, Math.ceil((start - (start * max) / w0) / step)));
+  while (k > 1 && fits(k - 1)) k--;
+  while (k < last && !fits(k)) k++;
+  return at(k);
+}
+
 /** Deterministic PRNG so the concrete looks identical on every visit. */
 function rng(seed: number) {
   let s = seed >>> 0;
@@ -103,12 +128,9 @@ export function stencilTexture(numerals: string, name: string): THREE.CanvasText
   g.font = `800 ${numerals.length > 2 ? 170 : 230}px "Big Shoulders", "Arial Narrow", sans-serif`;
   g.fillText(numerals, 256, 170);
   g.fillStyle = "rgba(242,239,232,0.95)";
-  let size = 120;
-  g.font = `800 ${size}px "Big Shoulders", "Arial Narrow", sans-serif`;
-  while (g.measureText(name).width > 470 && size > 40) {
-    size -= 4;
-    g.font = `800 ${size}px "Big Shoulders", "Arial Narrow", sans-serif`;
-  }
+  const nameFont = (n: number) => `800 ${n}px "Big Shoulders", "Arial Narrow", sans-serif`;
+  const size = fitSize((n) => ((g.font = nameFont(n)), g.measureText(name).width), 470, 120, 40, 4);
+  g.font = nameFont(size);
   g.fillText(name, 256, 560);
   return toTexture(c);
 }
@@ -129,8 +151,7 @@ export function plateTexture(line1: string, line2: string): THREE.CanvasTexture 
   g.textBaseline = "middle";
   const fit = (text: string, size: number, y: number) => {
     const f = (n: number) => `600 ${n}px "IBM Plex Mono", ui-monospace, monospace`;
-    g.font = f(size);
-    while (g.measureText(text).width > 470 && size > 16) g.font = f((size -= 1));
+    g.font = f(fitSize((n) => ((g.font = f(n)), g.measureText(text).width), 470, size, 16, 1));
     g.fillText(text, 256, y);
   };
   fit(line1, 40, 58);
@@ -330,10 +351,15 @@ export function boardTexture(
     // Single-line signage (exit, the match wall's title) centred; the tickets sit below on glass.
     g.fillStyle = fg[style];
     g.textAlign = "center";
-    let size = style === "stone" ? Math.min(110, h * 0.5) : 70;
     const f = (n: number) => `800 ${n}px "Big Shoulders", "Arial Narrow", sans-serif`;
+    const size = fitSize(
+      (n) => ((g.font = f(n)), g.measureText(title).width),
+      w - 90,
+      style === "stone" ? Math.min(110, h * 0.5) : 70,
+      30,
+      4,
+    );
     g.font = f(size);
-    while (g.measureText(title).width > w - 90 && size > 30) g.font = f((size -= 4));
     g.fillText(title, w / 2, style === "stone" ? h / 2 + size * 0.35 : 110);
     if (style === "glass") g.fillRect(w * 0.35, 130, w * 0.3, 3);
     return toTexture(c);
@@ -402,10 +428,15 @@ export function boardTexture(
   if (style === "brass") {
     g.fillStyle = fg.brass;
     g.textAlign = "center";
-    let size = Math.min(110, h * 0.5);
     const f = (n: number) => `800 ${n}px "Big Shoulders", "Arial Narrow", sans-serif`;
+    const size = fitSize(
+      (n) => ((g.font = f(n)), g.measureText(title).width),
+      w - 90,
+      Math.min(110, h * 0.5),
+      30,
+      4,
+    );
     g.font = f(size);
-    while (g.measureText(title).width > w - 90 && size > 30) g.font = f((size -= 4));
     g.fillText(title, w / 2, h / 2 + size * 0.35);
     return toTexture(c);
   }
@@ -443,10 +474,15 @@ export function boardTexture(
     g.stroke();
     g.fillStyle = fg.enamel;
     g.textAlign = "center";
-    let size = Math.min(120, h * 0.55);
     const f = (n: number) => `800 ${n}px "Big Shoulders", "Arial Narrow", sans-serif`;
+    const size = fitSize(
+      (n) => ((g.font = f(n)), g.measureText(title).width),
+      w - 100,
+      Math.min(120, h * 0.55),
+      30,
+      4,
+    );
     g.font = f(size);
-    while (g.measureText(title).width > w - 100 && size > 30) g.font = f((size -= 4));
     g.fillText(title, w / 2, h / 2 + size * 0.35);
     return toTexture(c);
   }
@@ -482,8 +518,8 @@ export function boardTexture(
     style === "led" || style === "screen" || style === "crt"
       ? `600 ${s}px "IBM Plex Mono", ui-monospace, monospace`
       : `800 ${s}px "Big Shoulders", "Arial Narrow", sans-serif`;
+  size = fitSize((n) => ((g.font = font(n)), g.measureText(title).width), w - pad * 2, size, 30, 4);
   g.font = font(size);
-  while (g.measureText(title).width > w - pad * 2 && size > 30) g.font = font((size -= 4));
   if (style === "sign") {
     g.textAlign = "center";
     g.fillText(title, w / 2, h / 2 + size * 0.35);
@@ -491,12 +527,16 @@ export function boardTexture(
   }
   g.fillText(title, pad, pad + size * 0.8);
   let y = pad + size + 40;
-  let lineSize = Math.min(44, (h - y - 80) / Math.max(1, lines.length) / 1.35);
   const lineFont = (n: number) => `500 ${n}px "IBM Plex Mono", ui-monospace, monospace`;
-  g.font = lineFont(lineSize);
   // Shrink until the longest line fits the board (real data varies in length).
-  const widest = () => Math.max(0, ...lines.map((l) => g.measureText(l).width));
-  while (widest() > w - pad * 2 && lineSize > 16) g.font = lineFont((lineSize -= 1));
+  const lineSize = fitSize(
+    (n) => ((g.font = lineFont(n)), Math.max(0, ...lines.map((l) => g.measureText(l).width))),
+    w - pad * 2,
+    Math.min(44, (h - y - 80) / Math.max(1, lines.length) / 1.35),
+    16,
+    1,
+  );
+  g.font = lineFont(lineSize);
   for (const line of lines) {
     g.fillText(line, pad, y + lineSize);
     y += lineSize * 1.45;
@@ -1123,10 +1163,9 @@ function ribbonBoard(
   const text = [title, ...lines.map((l) => l.replace(/\s{2,}/g, " ")), footer]
     .filter(Boolean)
     .join("   ·   ");
-  let size = h * 0.5;
   const f = (n: number) => `600 ${n}px "IBM Plex Mono", ui-monospace, monospace`;
+  const size = fitSize((n) => ((g.font = f(n)), g.measureText(text).width), w - 60, h * 0.5, 18, 1);
   g.font = f(size);
-  while (g.measureText(text).width > w - 60 && size > 18) g.font = f((size -= 1));
   g.fillStyle = "#f2f6ff";
   g.shadowColor = "rgba(160,190,255,0.8)";
   g.shadowBlur = 12;

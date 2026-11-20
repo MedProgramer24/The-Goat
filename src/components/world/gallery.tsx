@@ -8,7 +8,7 @@ import { clubs } from "@/content/placeholder";
 import { anim } from "./anim";
 import { H, W, bakedLight, disposeAll } from "./bake";
 import { world, type Tier } from "./store";
-import { glowTexture } from "./textures";
+import { fitSize, glowTexture } from "./textures";
 
 /**
  * The museum gallery on the tunnel walls: 29 framed placeholders in six draw
@@ -108,10 +108,15 @@ function buildAtlas(labels: GalleryLabels, tier: Tier) {
     const cx = x0 + fw / 2;
     const cyy = y0 + fh / 2;
     const fit = (text: string, weight: string, family: string, size: number, maxWidth: number) => {
-      let s = size;
-      g.font = `${weight} ${s}px ${family}`;
-      while (g.measureText(text).width > maxWidth && s > 6)
-        g.font = `${weight} ${(s -= 1)}px ${family}`;
+      const font = (n: number) => `${weight} ${n}px ${family}`;
+      const s = fitSize(
+        (n) => ((g.font = font(n)), g.measureText(text).width),
+        maxWidth,
+        size,
+        6,
+        1,
+      );
+      g.font = font(s);
       return s;
     };
     const tw = fw - 2 * inset - cell * 0.04;
