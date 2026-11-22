@@ -3,43 +3,37 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { bake, disposeAll, metreUVs, roomLight } from "./bake";
-import {
-  CORRIDOR,
-  DOOR_H,
-  DOOR_W,
-  ROOMS,
-  roomPoint,
-  type RoomSpec,
-  type StationKind,
-  type Vec3,
-} from "./layout";
+import { ROOMS, roomPoint, type RoomSpec, type StationKind, type Vec3 } from "./layout";
 import { MATCH_SCREEN, PORTUGAL_SCREEN, UNITED_SCREEN } from "./anchors";
-import { FACE_OF, faceAngle, type Face } from "./room-kit";
-import { buildSportingRoom } from "./room-sporting";
+import { FACE_OF, faceAngle, type BuiltRoom } from "./room-kit";
+import { roomBuilds, type Steps } from "./room-builds";
+import { sportingRoomSteps } from "./room-sporting";
 import {
-  buildUnitedRoom,
   JUVE_THEME,
   NASSR_THEME,
+  UNITED_THEME,
   UNITED_WINGS,
+  unitedRoomSteps,
   wingCentre,
-  type HomeTheme,
 } from "./room-united";
-import { buildRealRoom } from "./room-real";
-import { buildPortugalRoom } from "./room-portugal";
+import { realRoomSteps } from "./room-real";
+import { portugalRoomSteps } from "./room-portugal";
 import { world } from "./store";
 import {
   boardTexture,
-  concreteTexture,
+  boardTextureSteps,
+  glowTexture,
   ticketTexture,
   type BoardStyle,
-  glowTexture,
 } from "./textures";
 
 /**
  * A club dressing room behind its tunnel door (lazy-loaded chunk). It exists
  * in the same world coordinates as the tunnel: the camera walks in through
  * the doorway. Every station is a 3D object with an HTML panel of its own.
+ *
+ * Rooms are built incrementally (room-builds.ts): `roomSteps` makes a room's geometry, baked
+ * light, textures and boards in small pieces, and the view below only shows a finished room.
  */
 export type BoardText = { title: string; lines: string[]; footer?: string };
 export type RoomLabels = {
@@ -64,185 +58,19 @@ export type RoomHandlers = {
   canClick: () => boolean;
 };
 
-function plane(w: number, h: number, segW = 6, segH = 4) {
-  return new THREE.PlaneGeometry(w, h, segW, segH);
-}
-
-function useShell(slug: string, tint: THREE.Color) {
-  const res = useMemo(() => {
-    const door = ROOMS[slug].door;
-    const s = door.side;
-    const { depth: D, halfWidth: HW, height: Hh } = ROOMS[slug].dims;
-    const lamp = roomPoint(door, D / 2, Hh - 0.1, 0);
-    const light = roomLight(lamp, tint);
-    const at = (g: THREE.BufferGeometry, face: Face, u: number, y: number, v: number) => {
-      g.rotateY(faceAngle(face, s));
-      const p = roomPoint(door, u, y, v);
-      g.translate(p[0], p[1], p[2]);
-      return g;
-    };
-    const geoms = {
-      floor: (() => {
-        const g = plane(D, 2 * HW, 14, 10);
-        g.rotateX(-Math.PI / 2);
-        const c = roomPoint(door, D / 2, 0, 0);
-        g.translate(c[0], 0, c[2]);
-        return bake(metreUVs(g, ["x", "z"], 1.2), 0.7, light);
-      })(),
-      ceiling: (() => {
-        const g = plane(D, 2 * HW, 14, 10);
-        g.rotateX(Math.PI / 2);
-        const c = roomPoint(door, D / 2, Hh, 0);
-        g.translate(c[0], Hh, c[2]);
-        return bake(metreUVs(g, ["x", "z"]), 0.8, light);
-      })(),
-      walls: [
-        bake(metreUVs(at(plane(2 * HW, Hh, 10, 6), "back", D, Hh / 2, 0), ["z", "y"]), 1, light),
-        bake(metreUVs(at(plane(D, Hh, 14, 6), "vPlus", D / 2, Hh / 2, HW), ["x", "y"]), 1, light),
-        bake(metreUVs(at(plane(D, Hh, 14, 6), "vMinus", D / 2, Hh / 2, -HW), ["x", "y"]), 1, light),
-        // Door wall, around the opening.
-        ...[-1, 1].map((k) => {
-          const w = HW - DOOR_W / 2 - 0.06;
-          return bake(
-            metreUVs(
-              at(plane(w, Hh, 4, 6), "door", 0.001, Hh / 2, k * (DOOR_W / 2 + 0.06 + w / 2)),
-              ["z", "y"],
-            ),
-            1,
-            light,
-          );
-        }),
-        bake(
-          metreUVs(
-            at(
-              plane(DOOR_W + 0.12, Hh - DOOR_H - 0.06, 2, 2),
-              "door",
-              0.001,
-              (Hh + DOOR_H + 0.06) / 2,
-              0,
-            ),
-            ["z", "y"],
-          ),
-          1,
-          light,
-        ),
-      ],
-    };
-    const wallTex = concreteTexture(41, 150);
-    const floorTex = concreteTexture(53, 70);
-    return {
-      door,
-      lamp,
-      light,
-      geoms,
-      wallTex,
-      floorTex,
-      wallMat: new THREE.MeshBasicMaterial({ map: wallTex, vertexColors: true }),
-      floorMat: new THREE.MeshBasicMaterial({ map: floorTex, vertexColors: true }),
-    };
-  }, [slug, tint]);
-  useEffect(
-    () => () =>
-      disposeAll([
-        res.geoms.floor,
-        res.geoms.ceiling,
-        ...res.geoms.walls,
-        res.wallTex,
-        res.floorTex,
-        res.wallMat,
-        res.floorMat,
-      ]),
-    [res],
-  );
-  return res;
-}
-
-/** A lit colour for furniture: base colour × the room's light at that point. */
-function litColor(light: ReturnType<typeof roomLight>, p: Vec3, base: string, k = 1) {
-  const c = light(p[0], p[1], p[2], new THREE.Color());
-  return new THREE.Color(base).multiply(c).multiplyScalar(k);
-}
-
-function Furniture({
-  slug,
-  light,
-  tint,
-}: {
-  slug: string;
-  light: ReturnType<typeof roomLight>;
-  tint: THREE.Color;
-}) {
-  const door = ROOMS[slug].door;
-  const s = door.side;
-  const { halfWidth: HW, depth: D, height: Hh } = ROOMS[slug].dims;
-  const items = useMemo(() => {
-    const out: { pos: Vec3; size: Vec3; color: THREE.Color }[] = [];
-    const tintHex = "#" + tint.getHexString();
-    for (const v of [HW - 0.24, -HW + 0.24]) {
-      // Bench seat and its plinth along each side wall.
-      const seat = roomPoint(door, D / 2 + 0.4, 0.45, v);
-      out.push({
-        pos: seat,
-        size: [D - 2.2, 0.06, 0.42],
-        color: litColor(light, seat, "#8a6f4e", 1.1),
-      });
-      const base = roomPoint(door, D / 2 + 0.4, 0.21, v + Math.sign(v) * 0.08);
-      out.push({ pos: base, size: [D - 2.4, 0.42, 0.22], color: litColor(light, base, "#2a2d31") });
-      // Hook rail above the boards.
-      const rail = roomPoint(door, D / 2 + 0.4, 2.55, v + Math.sign(v) * 0.2);
-      out.push({
-        pos: rail,
-        size: [D - 2.2, 0.04, 0.03],
-        color: litColor(light, rail, "#b08a46", 1.2),
-      });
-    }
-    // Lockers flanking the chapter board.
-    for (const v of [1.85, -1.85]) {
-      const p = roomPoint(door, D - 0.25, 1.05, v);
-      out.push({ pos: p, size: [0.5, 2.1, 0.62], color: litColor(light, p, tintHex, 0.9) });
-    }
-    // Floor stripe in the club tint, from the door to the chapter board.
-    const stripe = roomPoint(door, D / 2, 0.004, 0);
-    out.push({
-      pos: stripe,
-      size: [D - 0.6, 0.004, 0.08],
-      color: litColor(light, stripe, tintHex, 1.4),
-    });
-    return out;
-  }, [door, light, tint, D, HW]);
-
-  return (
-    <group>
-      {items.map((it, i) => (
-        <mesh key={i} position={it.pos} rotation={[0, 0, 0]}>
-          {/* Sizes are given along the room's depth (x), height (y) and width (z). */}
-          <boxGeometry args={[it.size[0], it.size[1], it.size[2]]} />
-          <meshBasicMaterial color={it.color} />
-        </mesh>
-      ))}
-      {/* Ceiling lamp */}
-      <mesh position={roomPoint(door, D / 2, Hh - 0.04, 0)}>
-        <boxGeometry args={[1.6, 0.05, 0.3]} />
-        <meshBasicMaterial color="#fff4dc" toneMapped={false} />
-      </mesh>
-      {/* Door frame on the room side */}
-      <mesh
-        position={roomPoint(door, 0.03, DOOR_H + 0.05, 0)}
-        rotation={[0, faceAngle("door", s), 0]}
-      >
-        <boxGeometry args={[DOOR_W + 0.2, 0.1, 0.06]} />
-        <meshBasicMaterial color="#3a3f45" />
-      </mesh>
-    </group>
-  );
-}
-
+/**
+ * One station's board. Its pictures (one per era, or per match on the TV) are drawn when first
+ * needed and kept: the room's first pictures while it is built, a match's when it is opened.
+ */
 type BoardSpec = {
   id: StationKind;
   style: BoardStyle;
   size: [number, number];
-  textures: THREE.CanvasTexture[];
-  /** Picks the texture to show this frame. */
+  count: number;
+  texture: (i: number) => THREE.CanvasTexture;
+  /** Every picture drawn so far (disposed with the room). */
+  made: Map<number, THREE.CanvasTexture>;
+  /** Picks the picture to show this frame. */
   pick?: () => number;
   housing?: string;
 };
@@ -256,16 +84,6 @@ type Display = {
 };
 /** Every room shows the six common stations; only Portugal has the honours vitrine. */
 type Displays = Record<Exclude<StationKind, "honours">, Display> & { honours?: Display };
-
-/** The original displays, kept for Manchester United until its own redesign stage. */
-const LEGACY_DISPLAYS: Displays = {
-  chapter: { style: "paper", size: [2.2, 1.24] },
-  seasons: { style: "chalk", size: [1.6, 0.9] },
-  stats: { style: "led", size: [1.5, 0.84], housing: "#15171a" },
-  matches: { style: "paper", size: [1.7, 1.0] },
-  match: { style: "screen", size: [1.6, 0.9], housing: "#101214" },
-  exit: { style: "sign", size: [0.74, 0.26], px: [512, 180], housing: "#0c0d0e" },
-};
 
 /** Sporting CP's period displays (docs/m2/08 §4); their frames and cases are room geometry. */
 const SPORTING_DISPLAYS: Displays = {
@@ -317,51 +135,187 @@ const NASSR_DISPLAYS: Displays = {
   exit: { style: "brass", size: [0.74, 0.26], px: [512, 180] },
 };
 
-/** One board per station, with its texture(s) drawn from the room labels. */
-function roomBoards(spec: RoomSpec, labels: RoomLabels, displays: Displays): BoardSpec[] {
+/** Portugal's displays: green lacquer and gold, green felt for the match wall, brass plates. */
+const PORTUGAL_DISPLAYS: Displays = {
+  chapter: { style: "lacquer", size: [1.3, 0.96], px: [1024, 756] },
+  seasons: { style: "lacquer", size: [1, 1] },
+  stats: { style: "lacquer", size: [1.18, 0.98], px: [1024, 850] },
+  matches: { style: "greenfelt", size: [1.35, 1.25], px: [1024, 948] },
+  match: { style: "screen", size: PORTUGAL_SCREEN },
+  exit: { style: "brass", size: [0.74, 0.26], px: [512, 180] },
+  honours: { style: "brass", size: [0.5, 0.16], px: [512, 164] },
+};
+
+/** The two wing plaques of a single-chapter Home Room: the chapter, and the club and chapter. */
+function singleChapterPlaques(labels: RoomLabels) {
+  const ch = Object.values(labels.chapter)[0];
+  return {
+    [UNITED_WINGS[0].chapter]: [ch.title, ch.lines[1] ?? ""],
+    // The club and its chapter: no figure here, since every figure painted carries its status.
+    [UNITED_WINGS[1].chapter]: [ch.lines[0] ?? "", ch.title],
+  } as Record<number, [string, string]>;
+}
+
+/** Each room: its architecture, its displays and how its match wall is pinned. */
+type RoomKind = {
+  steps: (labels: RoomLabels) => Steps<BuiltRoom>;
+  displays: Displays;
+  pins: boolean;
+  pinColor?: string;
+  ticketScale?: number;
+  /** Manchester United's era wings (a warm pool of light per era). */
+  wings?: boolean;
+};
+const KINDS: Record<string, RoomKind> = {
+  // Sporting CP, the Academy Room (docs/m2/08 §4).
+  "sporting-cp": { steps: () => sportingRoomSteps(), displays: SPORTING_DISPLAYS, pins: true },
+  // Manchester United, the Home Room (docs/m2/08 §5).
+  "manchester-united": {
+    steps: (labels) =>
+      unitedRoomSteps(
+        Object.fromEntries(
+          UNITED_WINGS.map((w) => [
+            w.chapter,
+            [labels.chapter[w.chapter].title, labels.chapter[w.chapter].lines[1] ?? ""],
+          ]),
+        ) as Record<number, [string, string]>,
+        UNITED_THEME,
+      ),
+    displays: UNITED_DISPLAYS,
+    pins: true,
+    pinColor: "#c9a25a",
+    wings: true,
+  },
+  // Real Madrid, the Hall (docs/m2/09 §1).
+  "real-madrid": {
+    steps: (labels) => realRoomSteps(labels.niches ?? []),
+    displays: REAL_DISPLAYS,
+    pins: false,
+  },
+  // A single-chapter club in the Home Room: Manchester United's architecture in its own materials.
+  juventus: {
+    steps: (labels) => unitedRoomSteps(singleChapterPlaques(labels), JUVE_THEME, "juventus"),
+    displays: JUVE_DISPLAYS,
+    pins: true,
+    pinColor: "#c9a25a",
+  },
+  "al-nassr": {
+    steps: (labels) => unitedRoomSteps(singleChapterPlaques(labels), NASSR_THEME, "al-nassr"),
+    displays: NASSR_DISPLAYS,
+    pins: true,
+    pinColor: "#c9a25a",
+  },
+  // Portugal, the Captain's Room (docs/m2/12).
+  portugal: {
+    steps: () => portugalRoomSteps(),
+    displays: PORTUGAL_DISPLAYS,
+    pins: true,
+    pinColor: "#c49b4c",
+    ticketScale: 0.78,
+  },
+};
+
+/** One board per station, with its pictures from the room labels (first pictures drawn now). */
+function* roomBoardSteps(
+  spec: RoomSpec,
+  labels: RoomLabels,
+  displays: Displays,
+): Steps<BoardSpec[]> {
   const out: BoardSpec[] = [];
-  const tex = (id: StationKind, b: BoardText) => {
+  const args = (id: StationKind, b: BoardText) => {
     const d = displays[id]!;
-    return boardTexture(d.style, b.title, b.lines, b.footer, d.px?.[0] ?? 1024, d.px?.[1] ?? 576);
+    return [d.style, b.title, b.lines, b.footer, d.px?.[0] ?? 1024, d.px?.[1] ?? 576] as const;
   };
-  const board = (id: StationKind, textures: THREE.CanvasTexture[], pick?: () => number) =>
-    out.push({
+  const tex = (id: StationKind, b: BoardText) => boardTexture(...args(id, b));
+  const sourcesOf = new Map<BoardSpec, BoardText[]>();
+  const board = (id: StationKind, sources: BoardText[], pick?: () => number) => {
+    const made = new Map<number, THREE.CanvasTexture>();
+    const spec: BoardSpec = {
       id,
       style: displays[id]!.style,
       size: displays[id]!.size,
       housing: displays[id]!.housing,
-      textures,
+      count: sources.length,
+      made,
+      texture: (i) => {
+        let t = made.get(i);
+        if (!t) made.set(i, (t = tex(id, sources[i])));
+        return t;
+      },
       pick,
-    });
+    };
+    out.push(spec);
+    sourcesOf.set(spec, sources);
+  };
   const has = (id: StationKind) => spec.stations.some((st) => st.id === id);
   if (has("chapter")) {
     const eras = Object.keys(labels.chapter).map(Number);
     board(
       "chapter",
-      eras.map((n) => tex("chapter", labels.chapter[n])),
+      eras.map((n) => labels.chapter[n]),
       () => Math.max(0, eras.indexOf(world.get().era ?? eras[0])),
     );
   }
-  if (has("seasons") && labels.seasons) board("seasons", [tex("seasons", labels.seasons)]);
-  if (has("stats")) board("stats", [tex("stats", labels.stats)]);
+  if (has("seasons") && labels.seasons) board("seasons", [labels.seasons]);
+  if (has("stats")) board("stats", [labels.stats]);
   if (has("matches") && labels.matchWall)
-    board("matches", [tex("matches", { title: labels.matchWall.title, lines: [] })]);
+    board("matches", [{ title: labels.matchWall.title, lines: [] }]);
   if (has("match") && labels.matchIdle) {
     const open = labels.matchOpen ?? {};
     const slugs = Object.keys(open);
-    board(
-      "match",
-      [tex("match", labels.matchIdle), ...slugs.map((m) => tex("match", open[m]))],
-      () => {
-        const loc = world.get().location;
-        return loc.kind === "room" && loc.match ? slugs.indexOf(loc.match) + 1 : 0;
-      },
-    );
+    board("match", [labels.matchIdle, ...slugs.map((m) => open[m])], () => {
+      const loc = world.get().location;
+      return loc.kind === "room" && loc.match ? slugs.indexOf(loc.match) + 1 : 0;
+    });
   }
-  board("exit", [tex("exit", { title: labels.exit, lines: [] })]);
+  board("exit", [{ title: labels.exit, lines: [] }]);
   if (has("honours") && labels.honours && displays.honours)
-    board("honours", [tex("honours", { title: labels.honours, lines: [] })]);
+    board("honours", [{ title: labels.honours, lines: [] }]);
+  // Drawn now, one per step: each board's first picture, and every era of the chapter board.
+  // A match's picture on the TV is drawn when that match is opened.
+  for (const b of out)
+    for (let i = 0; i < (b.id === "chapter" ? b.count : 1); i++) {
+      b.made.set(i, yield* boardTextureSteps(...args(b.id, sourcesOf.get(b)![i])));
+      yield;
+    }
   return out;
+}
+
+/** Everything a finished room shows. */
+export type RoomAssets = {
+  slug: string;
+  built: BuiltRoom;
+  boards: BoardSpec[];
+  /** The match wall's tickets, one picture each. */
+  tickets: THREE.CanvasTexture[];
+  textures: THREE.Texture[];
+  dispose: () => void;
+};
+
+/** Builds a room in small pieces (run by the room-builds scheduler). */
+export function* roomSteps(slug: string, labels: RoomLabels): Steps<RoomAssets> {
+  const kind = KINDS[slug];
+  const spec = ROOMS[slug];
+  const built = yield* kind.steps(labels);
+  const boards = yield* roomBoardSteps(spec, labels, kind.displays);
+  const tickets: THREE.CanvasTexture[] = [];
+  if (labels.matchWall && spec.stations.some((st) => st.id === "matches"))
+    for (const t of labels.matchWall.tickets) {
+      tickets.push(ticketTexture(t.label, t.sub));
+      yield;
+    }
+  return {
+    slug,
+    built,
+    boards,
+    tickets,
+    textures: [...built.textures, ...boards.flatMap((b) => [...b.made.values()]), ...tickets],
+    dispose: () => {
+      built.dispose();
+      for (const b of boards) b.made.forEach((t) => t.dispose());
+      tickets.forEach((t) => t.dispose());
+    },
+  };
 }
 
 function Board({
@@ -390,7 +344,7 @@ function Board({
     const idx = spec.pick ? spec.pick() : 0;
     if (idx !== lastPick.current) {
       lastPick.current = idx;
-      mat.current.map = spec.textures[idx];
+      mat.current.map = spec.texture(idx);
       mat.current.needsUpdate = true;
     }
     const st = world.get().station;
@@ -427,7 +381,7 @@ function Board({
         }}
       >
         <planeGeometry args={[w, h]} />
-        <meshBasicMaterial ref={mat} map={spec.textures[0]} toneMapped={!glowing} />
+        <meshBasicMaterial ref={mat} map={spec.texture(0)} toneMapped={!glowing} />
       </mesh>
     </group>
   );
@@ -435,6 +389,7 @@ function Board({
 
 function Tickets({
   wall,
+  textures,
   pos,
   angle,
   handlers,
@@ -443,6 +398,7 @@ function Tickets({
   scale = 1,
 }: {
   wall: NonNullable<RoomLabels["matchWall"]>;
+  textures: THREE.CanvasTexture[];
   pos: Vec3;
   angle: number;
   handlers: RoomHandlers;
@@ -456,8 +412,6 @@ function Tickets({
   const tw = (cols === 4 ? 0.38 : 0.44) * scale;
   const tx = (i: number) => (-(cols - 1) / 2 + (i % cols)) * spacing;
   const ty = (i: number) => (0.12 - Math.floor(i / cols) * 0.32) * scale;
-  const tex = useMemo(() => wall.tickets.map((t) => ticketTexture(t.label, t.sub)), [wall]);
-  useEffect(() => () => disposeAll(tex), [tex]);
   return (
     <group position={pos} rotation={[0, angle, 0]}>
       {wall.tickets.map((t, i) => (
@@ -478,7 +432,7 @@ function Tickets({
           }}
         >
           <planeGeometry args={[tw, tw / 2]} />
-          <meshBasicMaterial map={tex[i]} />
+          <meshBasicMaterial map={textures[i]} />
         </mesh>
       ))}
       {pins &&
@@ -495,28 +449,22 @@ function Tickets({
 /** Shared station layer: one board per station plus the ticket wall. */
 function Stations({
   spec,
+  assets,
   labels,
   handlers,
-  displays,
-  pins,
-  pinColor,
-  ticketScale,
+  kind,
 }: {
   spec: RoomSpec;
+  assets: RoomAssets;
   labels: RoomLabels;
   handlers: RoomHandlers;
-  displays: Displays;
-  pins: boolean;
-  pinColor?: string;
-  ticketScale?: number;
+  kind: RoomKind;
 }) {
-  const boards = useMemo(() => roomBoards(spec, labels, displays), [spec, labels, displays]);
-  useEffect(() => () => disposeAll(boards.flatMap((b) => b.textures)), [boards]);
   const s = spec.door.side;
   const station = (id: StationKind) => spec.stations.find((st) => st.id === id)!;
   return (
     <>
-      {boards.map((b) => (
+      {assets.boards.map((b) => (
         <Board
           key={b.id}
           spec={b}
@@ -529,6 +477,7 @@ function Stations({
       {labels.matchWall && spec.stations.some((st) => st.id === "matches") && (
         <Tickets
           wall={labels.matchWall}
+          textures={assets.tickets}
           pos={(() => {
             const st = station("matches");
             const a = st.anchor;
@@ -538,32 +487,12 @@ function Stations({
           })()}
           angle={station("matches").angle ?? faceAngle("vMinus", s)}
           handlers={handlers}
-          pins={pins}
-          pinColor={pinColor}
-          scale={ticketScale}
+          pins={kind.pins}
+          pinColor={kind.pinColor}
+          scale={kind.ticketScale}
         />
       )}
     </>
-  );
-}
-
-/** Sporting CP, the Academy Room (docs/m2/08 §4). */
-function SportingRoom({ labels, handlers }: { labels: RoomLabels; handlers: RoomHandlers }) {
-  const built = useMemo(() => buildSportingRoom(), []);
-  useEffect(() => () => built.dispose(), [built]);
-  return (
-    <group>
-      {built.meshes.map((m, i) => (
-        <mesh key={i} geometry={m.geometry} material={m.material} />
-      ))}
-      <Stations
-        spec={ROOMS["sporting-cp"]}
-        labels={labels}
-        handlers={handlers}
-        displays={SPORTING_DISPLAYS}
-        pins
-      />
-    </group>
   );
 }
 
@@ -622,137 +551,57 @@ function EraWings({ slug }: { slug: string }) {
   );
 }
 
-/** Manchester United, the Home Room (docs/m2/08 §5). */
-function UnitedRoom({ labels, handlers }: { labels: RoomLabels; handlers: RoomHandlers }) {
-  const plaques = useMemo(
-    () =>
-      Object.fromEntries(
-        UNITED_WINGS.map((w) => [
-          w.chapter,
-          [labels.chapter[w.chapter].title, labels.chapter[w.chapter].lines[1] ?? ""],
-        ]),
-      ) as Record<number, [string, string]>,
-    [labels],
-  );
-  const built = useMemo(() => buildUnitedRoom(plaques), [plaques]);
-  useEffect(() => () => built.dispose(), [built]);
-  return (
-    <group>
-      {built.meshes.map((m, i) => (
-        <mesh key={i} geometry={m.geometry} material={m.material} />
-      ))}
-      <EraWings slug="manchester-united" />
-      <Stations
-        spec={ROOMS["manchester-united"]}
-        labels={labels}
-        handlers={handlers}
-        displays={UNITED_DISPLAYS}
-        pins
-        pinColor="#c9a25a"
-      />
-    </group>
-  );
-}
-
-/** Real Madrid, the Hall (docs/m2/09 §1). */
-function RealRoom({ labels, handlers }: { labels: RoomLabels; handlers: RoomHandlers }) {
-  const built = useMemo(() => buildRealRoom(labels.niches ?? []), [labels]);
-  useEffect(() => () => built.dispose(), [built]);
-  return (
-    <group>
-      {built.meshes.map((m, i) => (
-        <mesh key={i} geometry={m.geometry} material={m.material} />
-      ))}
-      <Stations
-        spec={ROOMS["real-madrid"]}
-        labels={labels}
-        handlers={handlers}
-        displays={REAL_DISPLAYS}
-        pins={false}
-      />
-    </group>
-  );
+/**
+ * Stand-ins for the kinds of material the stations create (plain colour; picture; picture not
+ * tone-mapped; glowing see-through picture), so their shaders are compiled with the room's.
+ * Kept for the page's lifetime: they hold their compiled shaders, which rooms then share.
+ */
+let stationKinds: THREE.Mesh[] | null = null;
+function stationKindMeshes() {
+  if (stationKinds) return stationKinds;
+  const pixel = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+  pixel.colorSpace = THREE.SRGBColorSpace;
+  pixel.needsUpdate = true;
+  const plane = new THREE.PlaneGeometry(1, 1);
+  stationKinds = [
+    new THREE.MeshBasicMaterial({ color: "#ffffff" }),
+    new THREE.MeshBasicMaterial({ map: pixel }),
+    new THREE.MeshBasicMaterial({ map: pixel, toneMapped: false }),
+    new THREE.MeshBasicMaterial({
+      map: pixel,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      toneMapped: false,
+    }),
+  ].map((m) => new THREE.Mesh(plane, m));
+  return stationKinds;
 }
 
 /**
- * A single-chapter club (Juventus, Al Nassr) in the Home Room: Manchester United's architecture in the
- * club's own materials. The two wing plaques name the chapter and the club instead of two eras.
+ * Compiles a built room's shaders in the background, before it is shown: otherwise its first
+ * frame waits (up to 1.5 s here) for the GPU driver to finish linking them.
  */
-function SingleChapterHomeRoom({
-  slug,
-  theme,
-  displays,
-  labels,
-  handlers,
-}: {
-  slug: string;
-  theme: HomeTheme;
-  displays: Displays;
-  labels: RoomLabels;
-  handlers: RoomHandlers;
-}) {
-  const plaques = useMemo(() => {
-    const ch = Object.values(labels.chapter)[0];
-    return {
-      [UNITED_WINGS[0].chapter]: [ch.title, ch.lines[1] ?? ""],
-      // The club and its chapter: no figure here, since every figure painted carries its status.
-      [UNITED_WINGS[1].chapter]: [ch.lines[0] ?? "", ch.title],
-    } as Record<number, [string, string]>;
-  }, [labels]);
-  const built = useMemo(() => buildUnitedRoom(plaques, theme, slug), [plaques, theme, slug]);
-  useEffect(() => () => built.dispose(), [built]);
-  return (
-    <group>
-      {built.meshes.map((m, i) => (
-        <mesh key={i} geometry={m.geometry} material={m.material} />
-      ))}
-      <Stations
-        spec={ROOMS[slug]}
-        labels={labels}
-        handlers={handlers}
-        displays={displays}
-        pins
-        pinColor="#c9a25a"
-      />
-    </group>
-  );
+export function precompileRoom(
+  gl: THREE.WebGLRenderer,
+  camera: THREE.Camera,
+  scene: THREE.Scene,
+  assets: RoomAssets,
+): Promise<void> {
+  const group = new THREE.Group();
+  for (const m of assets.built.meshes) group.add(new THREE.Mesh(m.geometry, m.material));
+  for (const m of stationKindMeshes()) group.add(m);
+  return gl
+    .compileAsync(group, camera, scene)
+    .then(() => undefined)
+    .finally(() => group.clear());
 }
 
-/** Portugal's displays: green lacquer and gold, green felt for the match wall, brass plates. */
-const PORTUGAL_DISPLAYS: Displays = {
-  chapter: { style: "lacquer", size: [1.3, 0.96], px: [1024, 756] },
-  seasons: { style: "lacquer", size: [1, 1] },
-  stats: { style: "lacquer", size: [1.18, 0.98], px: [1024, 850] },
-  matches: { style: "greenfelt", size: [1.35, 1.25], px: [1024, 948] },
-  match: { style: "screen", size: PORTUGAL_SCREEN },
-  exit: { style: "brass", size: [0.74, 0.26], px: [512, 180] },
-  honours: { style: "brass", size: [0.5, 0.16], px: [512, 164] },
-};
-
-/** Portugal, the Captain's Room (docs/m2/12). */
-function PortugalRoom({ labels, handlers }: { labels: RoomLabels; handlers: RoomHandlers }) {
-  const built = useMemo(() => buildPortugalRoom(), []);
-  useEffect(() => () => built.dispose(), [built]);
-  return (
-    <group>
-      {built.meshes.map((m, i) => (
-        <mesh key={i} geometry={m.geometry} material={m.material} />
-      ))}
-      <Stations
-        spec={ROOMS.portugal}
-        labels={labels}
-        handlers={handlers}
-        displays={PORTUGAL_DISPLAYS}
-        pins
-        pinColor="#c49b4c"
-        ticketScale={0.78}
-      />
-    </group>
-  );
-}
-
-/** The original room (kept for clubs whose room is not built yet). */
-function LegacyRoom({
+/**
+ * A finished room in the scene. Its resources belong to the room-builds store, which disposes
+ * them only after this view has left the scene. Shaders compile in the background on entry.
+ */
+export default function Room({
   slug,
   labels,
   handlers,
@@ -761,36 +610,13 @@ function LegacyRoom({
   labels: RoomLabels;
   handlers: RoomHandlers;
 }) {
-  const spec = ROOMS[slug];
-  const tint = useMemo(() => new THREE.Color(spec.door.club.tint), [spec.door.club.tint]);
-  const shell = useShell(slug, tint);
-  return (
-    <group>
-      <mesh geometry={shell.geoms.floor} material={shell.floorMat} />
-      <mesh geometry={shell.geoms.ceiling} material={shell.wallMat} />
-      {shell.geoms.walls.map((g, i) => (
-        <mesh key={i} geometry={g} material={shell.wallMat} />
-      ))}
-      <Furniture slug={slug} light={shell.light} tint={tint} />
-      <Stations
-        spec={spec}
-        labels={labels}
-        handlers={handlers}
-        displays={LEGACY_DISPLAYS}
-        pins={false}
-      />
-    </group>
-  );
-}
-
-/**
- * A room mounts while the visitor is still in the tunnel (within 14 m of its door), but its
- * shaders would only compile when it first comes into view, stalling the walk-in. Compiling
- * them in the background as soon as it mounts moves that work off the critical moment.
- */
-export default function Room(props: { slug: string; labels: RoomLabels; handlers: RoomHandlers }) {
   const ref = useRef<THREE.Group>(null);
   const { gl, camera, scene, invalidate } = useThree();
+  const assets = roomBuilds.assets(slug) as RoomAssets | null;
+  useEffect(() => {
+    roomBuilds.mounted(slug);
+    return () => roomBuilds.unmounted(slug);
+  }, [slug]);
   useEffect(() => {
     if (!ref.current) return;
     let live = true;
@@ -800,48 +626,22 @@ export default function Room(props: { slug: string; labels: RoomLabels; handlers
     return () => {
       live = false;
     };
-  }, [gl, camera, scene, invalidate, props.slug]);
+  }, [gl, camera, scene, invalidate, slug, assets]);
+  if (!assets) return null;
+  const kind = KINDS[slug];
   return (
     <group ref={ref}>
-      <RoomBody {...props} />
+      {assets.built.meshes.map((m, i) => (
+        <mesh key={i} geometry={m.geometry} material={m.material} />
+      ))}
+      {kind.wings && <EraWings slug={slug} />}
+      <Stations
+        spec={ROOMS[slug]}
+        assets={assets}
+        labels={labels}
+        handlers={handlers}
+        kind={kind}
+      />
     </group>
   );
 }
-
-function RoomBody({
-  slug,
-  labels,
-  handlers,
-}: {
-  slug: string;
-  labels: RoomLabels;
-  handlers: RoomHandlers;
-}) {
-  if (slug === "sporting-cp") return <SportingRoom labels={labels} handlers={handlers} />;
-  if (slug === "manchester-united") return <UnitedRoom labels={labels} handlers={handlers} />;
-  if (slug === "real-madrid") return <RealRoom labels={labels} handlers={handlers} />;
-  if (slug === "juventus")
-    return (
-      <SingleChapterHomeRoom
-        slug={slug}
-        theme={JUVE_THEME}
-        displays={JUVE_DISPLAYS}
-        labels={labels}
-        handlers={handlers}
-      />
-    );
-  if (slug === "al-nassr")
-    return (
-      <SingleChapterHomeRoom
-        slug={slug}
-        theme={NASSR_THEME}
-        displays={NASSR_DISPLAYS}
-        labels={labels}
-        handlers={handlers}
-      />
-    );
-  if (slug === "portugal") return <PortugalRoom labels={labels} handlers={handlers} />;
-  return <LegacyRoom slug={slug} labels={labels} handlers={handlers} />;
-}
-
-export const ROOM_EYE = CORRIDOR.eye;

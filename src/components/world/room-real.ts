@@ -2,7 +2,16 @@ import * as THREE from "three";
 import { UNITED_SCREEN } from "./anchors";
 import { lightRig, type RigLight } from "./bake";
 import { CORRIDOR, DOOR_H, DOOR_W, REAL_HALL, ROOMS, roomPoint, type StationKind } from "./layout";
-import { box, faceLocal, FACE_OF, RoomKit, shirtGeometry, uvMetres, wallStrip } from "./room-kit";
+import {
+  box,
+  faceLocal,
+  FACE_OF,
+  lazyTexture,
+  RoomKit,
+  shirtGeometry,
+  uvMetres,
+  wallStrip,
+} from "./room-kit";
 import {
   limestoneTexture,
   marbleTexture,
@@ -73,7 +82,7 @@ function lunette(halfWidth: number, spring: number, R: number, cy: number) {
   return new THREE.ShapeGeometry(shape, 12);
 }
 
-export function buildRealRoom(niches: [string, string][]) {
+export function* realRoomSteps(niches: [string, string][]) {
   const spec = ROOMS["real-madrid"];
   const { door, dims } = spec;
   const { depth: D, halfWidth: HW, height: H } = dims;
@@ -82,6 +91,7 @@ export function buildRealRoom(niches: [string, string][]) {
   const L = (mat: string, g: THREE.BufferGeometry) => kit.local(mat, g);
   const lastU = daisFrom - 0.1;
 
+  yield;
   // ---------- Floor: white marble, a dark border, inlaid medallions, a gold line to the dais ----
   const floorPlane = (u0: number, u1: number, v0: number, v1: number, y = 0) =>
     uvMetres(
@@ -160,6 +170,7 @@ export function buildRealRoom(niches: [string, string][]) {
   L("gold", box(daisFrom + 0.01, daisHeight / 2 - 0.01, 0, 0.02, 0.02, 2 * HW));
   L("gold", box(daisFrom + 0.36, daisHeight - 0.01, 0, 0.02, 0.02, 2 * HW));
 
+  yield;
   // ---------- Walls: limestone, a gold reveal; the violet marble feature wall behind the dais ---
   const jamb = DOOR_W / 2 + 0.06;
   L("stone", wallStrip(dims, "door", -HW, -jamb, 0, S, 1.2));
@@ -192,6 +203,7 @@ export function buildRealRoom(niches: [string, string][]) {
   L("gold", box(0.05, DOOR_H / 2 + 0.03, jamb - 0.03, 0.04, DOOR_H + 0.06, 0.04));
   L("gold", box(0.05, DOOR_H + 0.08, 0, 0.04, 0.04, 2 * jamb));
 
+  yield;
   // ---------- Stone pilasters with gold capitals, framing every bay ----------
   const pilasters: [1 | -1, number][] = [
     [-1, 0.55],
@@ -216,6 +228,7 @@ export function buildRealRoom(niches: [string, string][]) {
     sconces.push([u, s * (HW - d - 0.2)]);
   }
 
+  yield;
   // ---------- White lockers with a gold cornice, lit from below ----------
   const locker = (s: 1 | -1, u: number, w: number) => {
     const v = s * (HW - LOCKER_D / 2);
@@ -288,6 +301,7 @@ export function buildRealRoom(niches: [string, string][]) {
     );
   }
 
+  yield;
   // ---------- Tufted white leather benches on slim gold legs ----------
   for (const s of [1, -1] as const) {
     const v = s * (HW - LOCKER_D - 0.3);
@@ -299,6 +313,7 @@ export function buildRealRoom(niches: [string, string][]) {
       for (const dv of [-0.15, 0.15]) L("gold", box(u, 0.2, v + dv, 0.025, 0.38, 0.025));
   }
 
+  yield;
   // ---------- Gold pendant lanterns down the nave ----------
   const lanterns: number[] = [];
   for (let u = 1.6; u < daisFrom; u += 2.0) {
@@ -315,6 +330,7 @@ export function buildRealRoom(niches: [string, string][]) {
     );
   }
 
+  yield;
   // ---------- The four title niches beside the chapter slab ----------
   const nicheV = [-2.35, -1.62, 1.62, 2.35];
   niches.slice(0, 4).forEach((_, i) => {
@@ -337,6 +353,7 @@ export function buildRealRoom(niches: [string, string][]) {
     );
   });
 
+  yield;
   // ---------- Station furniture ----------
   const st = (id: StationKind) => spec.stations.find((x) => x.id === id)!;
   const at = (id: StationKind, mat: string, g: THREE.BufferGeometry) =>
@@ -371,6 +388,7 @@ export function buildRealRoom(niches: [string, string][]) {
   }
   at("exit", "gold", box(0, 0, -0.012, 0.86, 0.36, 0.02));
 
+  yield;
   // ---------- Light: contrast, not wash. Cove, lanterns, sconces, the dais ----------
   const P = (u: number, y: number, v: number) => roomPoint(door, u, y, v);
   const cool = new THREE.Color("#e6eeff");
@@ -402,14 +420,14 @@ export function buildRealRoom(niches: [string, string][]) {
   };
   const light = lightRig(new THREE.Color(0.2, 0.2, 0.22), lights, shade, 1.0);
 
-  const marble = marbleTexture();
-  return kit.build(
+  const marble = lazyTexture(() => marbleTexture());
+  return yield* kit.buildSteps(
     {
       marble: { map: marble },
       marbleDark: { map: marble, color: "#3d3858" },
       feature: { map: marble, color: "#3a3456" },
-      stone: { map: limestoneTexture() },
-      vault: { map: plasterTexture([236, 234, 228]) },
+      stone: { map: lazyTexture(() => limestoneTexture()) },
+      vault: { map: lazyTexture(() => plasterTexture([236, 234, 228])) },
       gold: { color: "#c9a659" },
       goldDark: { color: "#7a6232" },
       cove: { emissive: true, color: "#f2f6ff" },
@@ -418,14 +436,16 @@ export function buildRealRoom(niches: [string, string][]) {
       lantern: { emissive: true, color: "#ffe7bf" },
       sconce: { emissive: true, color: "#ffe2b0" },
       lacquer: { color: "#f2f1ec" },
-      lockerDoor: { map: whiteLockerTexture() },
+      lockerDoor: { map: lazyTexture(() => whiteLockerTexture()) },
       lockerInside: { color: "#d8d5cc" },
-      shirt: { map: whiteShirtTexture() },
-      leather: { map: whiteLeatherTexture() },
+      shirt: { map: lazyTexture(() => whiteShirtTexture()) },
+      leather: { map: lazyTexture(() => whiteLeatherTexture()) },
       steel: { color: "#8a9099" },
       screenBody: { color: "#0b0c0e" },
       ...Object.fromEntries(
-        niches.slice(0, 4).map((n, i) => [`plaque${i}`, { map: plateTexture(...n) }]),
+        niches
+          .slice(0, 4)
+          .map((n, i) => [`plaque${i}`, { map: lazyTexture(() => plateTexture(...n)) }]),
       ),
     },
     light,

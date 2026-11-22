@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { bake, type LightFn } from "./bake";
+import { bakeSteps, type LightFn } from "./bake";
 import { CORRIDOR, type DoorSpec, type RoomDims, type StationKind, type Vec3 } from "./layout";
 
 /**
@@ -131,8 +131,30 @@ export function shirtGeometry(scale = 1) {
   return mergeGeometries([front, back])!;
 }
 
+/**
+ * A texture made only when its material is built (incremental construction). The same lazy
+ * texture shared by several materials is made once. Its maker may itself yield (a long canvas
+ * drawing split into pieces).
+ */
+export type LazyTexture = {
+  get: () => Generator<void, THREE.Texture, void>;
+};
+export function lazyTexture(
+  make: () => THREE.Texture | Generator<void, THREE.Texture, void>,
+): LazyTexture {
+  let made: THREE.Texture | null = null;
+  return {
+    *get() {
+      if (made) return made;
+      const r = make();
+      made = r instanceof THREE.Texture ? r : yield* r;
+      return made;
+    },
+  };
+}
+
 export type MatSpec = {
-  map?: THREE.Texture;
+  map?: THREE.Texture | LazyTexture;
   color?: string;
   /** Emissive surfaces (lamps, glass blocks) are not lit by the rig and skip tone mapping. */
   emissive?: boolean;
@@ -144,6 +166,8 @@ export type MatSpec = {
 
 export type BuiltRoom = {
   meshes: { geometry: THREE.BufferGeometry; material: THREE.Material }[];
+  /** Every texture the room's materials use (uploaded ahead of first sight). */
+  textures: THREE.Texture[];
   dispose: () => void;
 };
 
@@ -201,10 +225,33 @@ export class RoomKit {
   }
 
   build(materials: Record<string, MatSpec>, light: LightFn): BuiltRoom {
+    const steps = this.buildSteps(materials, light);
+    for (;;) {
+      const r = steps.next();
+      if (r.done) return r.value;
+    }
+  }
+
+  /**
+   * The same build in small pieces (incremental construction): it yields after each material's
+   * merge, during its light bake (every few thousand vertices) and around each texture it makes.
+   */
+  *buildSteps(
+    materials: Record<string, MatSpec>,
+    light: LightFn,
+  ): Generator<void, BuiltRoom, void> {
     const meshes: BuiltRoom["meshes"] = [];
+    const textures = new Set<THREE.Texture>();
     for (const [key, list] of this.groups) {
       const spec = materials[key];
       if (!spec) throw new Error(`room kit: no material "${key}"`);
+      let map: THREE.Texture | null = null;
+      if (spec.map instanceof THREE.Texture) map = spec.map;
+      else if (spec.map) {
+        map = yield* spec.map.get();
+        yield;
+      }
+      if (map) textures.add(map);
       // Merging needs one layout: if any part is non-indexed (extrusions), expand the rest too.
       const mixed = list.some((g) => !g.index) && list.some((g) => g.index);
       const parts = mixed ? list.map((g) => (g.index ? g.toNonIndexed() : g)) : list;
@@ -212,9 +259,10 @@ export class RoomKit {
       if (!geometry) throw new Error(`room kit: could not merge "${key}"`);
       list.forEach((g) => g.dispose());
       if (mixed) parts.forEach((g) => g.dispose());
-      if (!spec.emissive) bake(geometry, 1, light);
+      yield;
+      if (!spec.emissive) yield* bakeSteps(geometry, 1, light);
       const material = new THREE.MeshBasicMaterial({
-        map: spec.map ?? null,
+        map,
         color: spec.color ?? "#ffffff",
         vertexColors: !spec.emissive,
         toneMapped: !spec.emissive,
@@ -224,10 +272,14 @@ export class RoomKit {
           : {}),
       });
       meshes.push({ geometry, material });
+      yield;
     }
-    const textures = new Set(Object.values(materials).flatMap((m) => (m.map ? [m.map] : [])));
+    // Textures given directly (not lazily) belong to the room too, used or not, as before.
+    for (const m of Object.values(materials))
+      if (m.map instanceof THREE.Texture) textures.add(m.map);
     return {
       meshes,
+      textures: [...textures],
       dispose: () => {
         for (const m of meshes) {
           m.geometry.dispose();

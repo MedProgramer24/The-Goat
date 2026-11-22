@@ -13,6 +13,7 @@ import {
 import {
   box,
   FACE_OF,
+  lazyTexture,
   RoomKit,
   shirtGeometry,
   uvMetres,
@@ -96,16 +97,16 @@ export type HomeTheme = {
 /** Manchester United: red brick, dark oak, red carpet and leather, warm tungsten. */
 export const UNITED_THEME: HomeTheme = {
   materials: () => ({
-    carpet: { map: carpetTexture() },
-    border: { map: charcoalCarpetTexture() },
-    ceiling: { map: plasterTexture([62, 52, 44]) },
-    upper: { map: plasterTexture([86, 64, 52]) },
-    brick: { map: brickTexture() },
-    oak: { map: oakPanelTexture() },
+    carpet: { map: lazyTexture(() => carpetTexture()) },
+    border: { map: lazyTexture(() => charcoalCarpetTexture()) },
+    ceiling: { map: lazyTexture(() => plasterTexture([62, 52, 44])) },
+    upper: { map: lazyTexture(() => plasterTexture([86, 64, 52])) },
+    brick: { map: lazyTexture(() => brickTexture()) },
+    oak: { map: lazyTexture(() => oakPanelTexture()) },
     oakDark: { color: "#2a190d" },
     cubbyBack: { color: "#2a190d" },
-    leather: { map: leatherTexture() },
-    shirt: { map: redShirtTexture() },
+    leather: { map: lazyTexture(() => leatherTexture()) },
+    shirt: { map: lazyTexture(() => redShirtTexture()) },
     lamp: { emissive: true, color: "#ffe2b0" },
   }),
   light: "#ffc98a",
@@ -120,18 +121,22 @@ export const UNITED_THEME: HomeTheme = {
 export const JUVE_THEME: HomeTheme = {
   materials: () => ({
     // Deep charcoal, so the white bench and inlay sit on a floor rather than float over a void.
-    carpet: { map: carpetTexture([54, 54, 58]) },
-    border: { map: charcoalCarpetTexture([220, 218, 212]) },
-    ceiling: { map: plasterTexture([214, 214, 211]) },
-    upper: { map: plasterTexture([232, 232, 228]) },
-    brick: { map: brickTexture("#b3b1ab", [224, 222, 216], [18, 18, 18]) },
+    carpet: { map: lazyTexture(() => carpetTexture([54, 54, 58])) },
+    border: { map: lazyTexture(() => charcoalCarpetTexture([220, 218, 212])) },
+    ceiling: { map: lazyTexture(() => plasterTexture([214, 214, 211])) },
+    upper: { map: lazyTexture(() => plasterTexture([232, 232, 228])) },
+    brick: { map: lazyTexture(() => brickTexture("#b3b1ab", [224, 222, 216], [18, 18, 18])) },
     // Matte charcoal-grey lacquer, a quiet grain: calm walls, so the shirts and gold carry detail.
-    oak: { map: oakPanelTexture("#47474c", ["58,58,62", "82,82,88"], "rgba(170,170,180,0.35)") },
+    oak: {
+      map: lazyTexture(() =>
+        oakPanelTexture("#47474c", ["58,58,62", "82,82,88"], "rgba(170,170,180,0.35)"),
+      ),
+    },
     oakDark: { color: "#26262a" },
     // Inside the cubbies: pale grey, so the striped shirts stand out under their lights.
     cubbyBack: { color: "#c9c9c6" },
-    leather: { map: leatherTexture([232, 230, 225], "rgba(60,60,64,0.45)") },
-    shirt: { map: stripedShirtTexture() },
+    leather: { map: lazyTexture(() => leatherTexture([232, 230, 225], "rgba(60,60,64,0.45)")) },
+    shirt: { map: lazyTexture(() => stripedShirtTexture()) },
     lamp: { emissive: true, color: "#f6f4ee" },
   }),
   light: "#f4f1e8",
@@ -147,16 +152,20 @@ export const JUVE_THEME: HomeTheme = {
  */
 export const NASSR_THEME: HomeTheme = {
   materials: () => ({
-    carpet: { map: carpetTexture([24, 36, 82]) },
-    border: { map: charcoalCarpetTexture([214, 168, 40]) },
-    ceiling: { map: plasterTexture([222, 214, 196]) },
-    upper: { map: plasterTexture([234, 226, 208]) },
-    brick: { map: brickTexture("#a8916a", [206, 178, 128], [24, 20, 16]) },
-    oak: { map: oakPanelTexture("#1f3270", ["16,26,64", "52,74,140"], "rgba(150,170,230,0.3)") },
+    carpet: { map: lazyTexture(() => carpetTexture([24, 36, 82])) },
+    border: { map: lazyTexture(() => charcoalCarpetTexture([214, 168, 40])) },
+    ceiling: { map: lazyTexture(() => plasterTexture([222, 214, 196])) },
+    upper: { map: lazyTexture(() => plasterTexture([234, 226, 208])) },
+    brick: { map: lazyTexture(() => brickTexture("#a8916a", [206, 178, 128], [24, 20, 16])) },
+    oak: {
+      map: lazyTexture(() =>
+        oakPanelTexture("#1f3270", ["16,26,64", "52,74,140"], "rgba(150,170,230,0.3)"),
+      ),
+    },
     oakDark: { color: "#141f48" },
     cubbyBack: { color: "#e6dcc4" },
-    leather: { map: leatherTexture([222, 176, 40], "rgba(90,60,0,0.45)") },
-    shirt: { map: yellowShirtTexture() },
+    leather: { map: lazyTexture(() => leatherTexture([222, 176, 40], "rgba(90,60,0,0.45)")) },
+    shirt: { map: lazyTexture(() => yellowShirtTexture()) },
     lamp: { emissive: true, color: "#ffe6b8" },
   }),
   light: "#ffdcaa",
@@ -165,7 +174,7 @@ export const NASSR_THEME: HomeTheme = {
   cubbyLight: true,
 };
 
-export function buildUnitedRoom(
+export function* unitedRoomSteps(
   plaques: Record<number, [string, string]>,
   theme: HomeTheme = UNITED_THEME,
   slug = "manchester-united",
@@ -177,6 +186,7 @@ export function buildUnitedRoom(
   const kit = new RoomKit(door, dims);
   const L = (mat: string, g: THREE.BufferGeometry) => kit.local(mat, g);
 
+  yield;
   // ---------- Floor: red carpet, charcoal border, a plain brass-ringed inlay ----------
   L(
     "carpet",
@@ -235,6 +245,7 @@ export function buildUnitedRoom(
   );
   L("brass", new THREE.RingGeometry(1.05, 1.17, 64).rotateX(-Math.PI / 2).translate(AU, 0.005, 0));
 
+  yield;
   // ---------- Ceiling: dark plaster, timber coffers, a painted steel beam ----------
   L(
     "ceiling",
@@ -259,6 +270,7 @@ export function buildUnitedRoom(
   L("steel", box(BRICK_TO, H - 0.17, 0, 0.24, 0.34, 2 * HW));
   L("steel", box(BRICK_TO, H - 0.33, 0, 0.3, 0.03, 2 * HW));
 
+  yield;
   // ---------- Walls: brick by the door, then oak panelling around the horseshoe ----------
   const jamb = DOOR_W / 2 + 0.06;
   L("brick", wallStrip(dims, "door", -HW, -jamb, 0, H, 0.5));
@@ -301,6 +313,7 @@ export function buildUnitedRoom(
   L("oakDark", box(0.06, DOOR_H / 2 + 0.03, jamb - 0.03, 0.06, DOOR_H + 0.06, 0.06));
   L("oakDark", box(0.06, DOOR_H + 0.09, 0, 0.06, 0.06, 2 * jamb));
 
+  yield;
   // ---------- Open cubbies with red shirts (blank backs), in two era wings ----------
   const shirt = (g: THREE.BufferGeometry) => L("shirt", g);
   const cubby = (u: number, v: number, du: number, dv: number, bag: boolean) => {
@@ -343,6 +356,7 @@ export function buildUnitedRoom(
     for (const u of [AU - 0.35, AU - 0.35 - CUBBY_W]) cubby(u, sign * HW, 0, -sign, k++ % 3 === 0);
   }
 
+  yield;
   // ---------- One continuous red leather bench following the horseshoe ----------
   const seat = (u: number, v: number, du: number, dv: number, len: number) => {
     L("leather", place(box(0, 0.44, 0, len, 0.12, 0.44), u, 0, v, du, dv));
@@ -362,6 +376,7 @@ export function buildUnitedRoom(
   }
   for (const sign of [1, -1]) seat(AU - 0.66, sign * br, 0, -sign, 1.3);
 
+  yield;
   // ---------- Era plaques above each wing ----------
   for (const w of UNITED_WINGS) {
     const a = w.sign * ((53 * Math.PI) / 180);
@@ -379,6 +394,7 @@ export function buildUnitedRoom(
     );
   }
 
+  yield;
   // ---------- Ring light over the inlay; downlights ----------
   L(
     "lamp",
@@ -393,6 +409,7 @@ export function buildUnitedRoom(
   for (const [u, v] of downlights)
     L("lamp", new THREE.CircleGeometry(0.07, 16).rotateX(Math.PI / 2).translate(u, H - 0.004, v));
 
+  yield;
   // ---------- Station furniture: timber pier and brass frame, cases, the flat screen ----------
   const st = (id: StationKind) => spec.stations.find((x) => x.id === id)!;
   const at = (id: StationKind, mat: string, g: THREE.BufferGeometry) =>
@@ -414,6 +431,7 @@ export function buildUnitedRoom(
   }
   at("exit", "oakDark", box(0, 0, -0.012, 0.86, 0.36, 0.02));
 
+  yield;
   // ---------- Light: warm tungsten pools, the ring light, darker corners ----------
   const P = (u: number, y: number, v: number) => roomPoint(door, u, y, v);
   const warm = new THREE.Color(theme.light);
@@ -460,16 +478,16 @@ export function buildUnitedRoom(
   for (const l of lights) l.power *= scale;
   const light = lightRig(new THREE.Color(...theme.ambient), lights, shade, 1.0);
 
-  return kit.build(
+  return yield* kit.buildSteps(
     {
       ...theme.materials(),
       brass: { color: "#b08a46" },
       steel: { color: "#3a3d42" },
       boot: { color: "#141414" },
-      bag: { map: canvasBagTexture() },
+      bag: { map: lazyTexture(() => canvasBagTexture()) },
       screenBody: { color: "#0d0e10" },
-      plaque2: { map: plateTexture(...plaques[2]) },
-      plaque5: { map: plateTexture(...plaques[5]) },
+      plaque2: { map: lazyTexture(() => plateTexture(...plaques[2])) },
+      plaque5: { map: lazyTexture(() => plateTexture(...plaques[5])) },
     },
     light,
   );

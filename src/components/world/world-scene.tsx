@@ -9,6 +9,7 @@ import { anim } from "./anim";
 import { depthAt } from "./bake";
 import { CORRIDOR, DOORS, ROOMS, proximity, railZ, type StationKind } from "./layout";
 import { recordFrame, recordRenderer } from "./perf";
+import { roomBuilds, roomsWanted } from "./room-builds";
 import type { RoomHandlers, RoomLabels } from "./room";
 import { setAmbience } from "./sound";
 import { world, type Tier } from "./store";
@@ -485,38 +486,89 @@ function PortalSlot({ handlers }: { handlers: SceneHandlers }) {
   );
 }
 
-/** Mounts a room while the visitor is in it, flying to it, or near its door; unmounts it far away. */
+/**
+ * Rooms are built ahead of the visitor in small pieces (room-builds.ts) and shown only once
+ * finished: the room being visited or entered, else the room behind the nearest door (within
+ * 14 m). Building never blocks the walk; at most two rooms are kept.
+ */
 function RoomSlots({ labels, handlers }: { labels: SceneLabels; handlers: RoomHandlers }) {
-  const [mounted, setMounted] = useState<string[]>(() => {
-    const loc = world.get().location;
-    return loc.kind === "room" ? [loc.club] : [];
-  });
-  const last = useRef(mounted.join());
+  const gl = useThree((s) => s.gl);
+  const invalidate = useThree((s) => s.invalidate);
+  const getThree = useThree((s) => s.get);
+  const [shown, setShown] = useState<string | null>(null);
+  const shownRef = useRef<string | null>(null);
+  const wantKey = useRef("");
+  const lastWant = useRef<string[]>([]);
+  // The latest labels, read when a room starts building. (Reading them through a ref keeps a new
+  // labels object on navigation from resetting the store and throwing away built rooms.)
+  const labelsRef = useRef(labels);
+  useEffect(() => {
+    labelsRef.current = labels;
+  }, [labels]);
+  useEffect(() => {
+    roomBuilds.setRenderer(gl);
+    let live = true;
+    import("./room")
+      .then((m) => {
+        if (!live) return;
+        roomBuilds.setFactory((slug) => m.roomSteps(slug, labelsRef.current.rooms[slug]));
+        roomBuilds.setPrecompile((_slug, assets) => {
+          const { camera, scene } = getThree();
+          return m.precompileRoom(gl, camera, scene, assets as import("./room").RoomAssets);
+        });
+        wantKey.current = ""; // re-evaluate now that rooms can be built
+        invalidate();
+      })
+      .catch(() => {});
+    // A room finishing needs a frame to be shown, even when nothing else moves.
+    const off = roomBuilds.subscribe(() => invalidate());
+    // Measurement/test hook (?perf=1 only): which rooms are held, and the longest build step.
+    if (new URLSearchParams(window.location.search).get("perf") === "1") {
+      roomBuilds.recording = true;
+      (window as unknown as { __goatRooms: () => object }).__goatRooms = () => ({
+        held: roomBuilds.held(),
+        ready: roomBuilds.held().filter((s) => roomBuilds.isReady(s)),
+        maxStepMs: +roomBuilds.maxStepMs.toFixed(1),
+        slowSteps: roomBuilds.slowSteps,
+        events: roomBuilds.events,
+      });
+    }
+    return () => {
+      live = false;
+      off();
+      roomBuilds.clear();
+      roomBuilds.setRenderer(null);
+      roomBuilds.setPrecompile(null);
+    };
+  }, [gl, invalidate, getThree]);
   useFrame(() => {
     const s = world.get();
     const z = anim.camera.pos[2];
-    const want = Object.keys(ROOMS).filter((slug) => {
-      if (s.location.kind === "room" && s.location.club === slug) return true;
-      return Math.abs(z - ROOMS[slug].door.z) < 14;
-    });
-    // At most the tunnel and one room: prefer the room being entered or the nearest.
-    want.sort((a, b) => Math.abs(z - ROOMS[a].door.z) - Math.abs(z - ROOMS[b].door.z));
-    const next = want.slice(0, 1);
-    const key = next.join();
-    if (key !== last.current) {
-      last.current = key;
-      setMounted(next);
+    const inRoom = s.location.kind === "room" ? s.location.club : null;
+    const want = roomsWanted(z, inRoom, lastWant.current);
+    lastWant.current = want;
+    const key = want.join();
+    if (key !== wantKey.current && roomBuilds.hasFactory()) {
+      wantKey.current = key;
+      if (roomBuilds.recording)
+        roomBuilds.note(
+          `want [${key}] location=${s.location.kind}${inRoom ? ":" + inRoom : ""} z=${z.toFixed(1)}`,
+        );
+      roomBuilds.want(want);
+    }
+    const nearest = inRoom ? null : want[0];
+    const target = inRoom ?? (nearest && Math.abs(z - ROOMS[nearest].door.z) < 14 ? nearest : null);
+    const next = target && roomBuilds.isReady(target) ? target : null;
+    if (next !== shownRef.current) {
+      shownRef.current = next;
+      setShown(next);
     }
   });
-  return (
-    <>
-      {mounted.map((slug) => (
-        <Suspense key={slug} fallback={null}>
-          <Room slug={slug} labels={labels.rooms[slug]} handlers={handlers} />
-        </Suspense>
-      ))}
-    </>
-  );
+  return shown ? (
+    <Suspense key={shown} fallback={null}>
+      <Room slug={shown} labels={labels.rooms[shown]} handlers={handlers} />
+    </Suspense>
+  ) : null;
 }
 
 export default function WorldScene({

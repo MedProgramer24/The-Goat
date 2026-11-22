@@ -10,7 +10,16 @@ import {
   type StationKind,
 } from "./layout";
 import { MATCH_SCREEN } from "./anchors";
-import { box, faceLocal, FACE_OF, RoomKit, shirtGeometry, uvMetres, wallStrip } from "./room-kit";
+import {
+  box,
+  faceLocal,
+  FACE_OF,
+  lazyTexture,
+  RoomKit,
+  shirtGeometry,
+  uvMetres,
+  wallStrip,
+} from "./room-kit";
 import {
   azulejoTexture,
   canvasBagTexture,
@@ -47,13 +56,14 @@ const BACK_LOCKERS: [number, number][] = [
   [2.55, 3.0],
 ];
 
-export function buildSportingRoom() {
+export function* sportingRoomSteps() {
   const spec = ROOMS["sporting-cp"];
   const { door, dims } = spec;
   const { depth: D, halfWidth: HW, height: H } = dims;
   const kit = new RoomKit(door, dims);
   const L = (mat: string, g: THREE.BufferGeometry) => kit.local(mat, g);
 
+  yield;
   // ---------- Shell ----------
   const floor = new THREE.PlaneGeometry(D, 2 * HW, 15, 12)
     .rotateX(-Math.PI / 2)
@@ -85,6 +95,7 @@ export function buildSportingRoom() {
   L("paint", box(0.06, DOOR_H / 2 + 0.03, jamb - 0.03, 0.06, DOOR_H + 0.06, 0.06));
   L("paint", box(0.06, DOOR_H + 0.09, 0, 0.06, 0.06, 2 * jamb));
 
+  yield;
   // ---------- Shower arch (an alcove: tiled reveal, dark beyond; not enterable) ----------
   const arch = { v: -2.0, w: 0.9, h: 2.0 };
   L(
@@ -98,11 +109,13 @@ export function buildSportingRoom() {
   // Drain channel from the arch into the room.
   L("steel", box(0.7, 0.003, arch.v, 1.3, 0.004, 0.12));
 
+  yield;
   // ---------- Clerestory: a strip of glass blocks high on the back wall ----------
   const glass = wallStrip(dims, "back", -2.7, 2.7, 2.45, 2.85, 0.38, 0.38, 0.006);
   L("glass", glass);
   L("steel", box(D - 0.04, 2.43, 0, 0.08, 0.04, 5.5));
 
+  yield;
   // ---------- Fluorescent fittings and an exposed pipe ----------
   for (const v of [-1.3, 1.3])
     for (const u of [1.9, 3.9, 5.9]) {
@@ -117,6 +130,7 @@ export function buildSportingRoom() {
   );
   for (const u of [0.8, 3.0, 5.2, 7.2]) L("steel", box(u, H - 0.08, -HW + 0.14, 0.04, 0.16, 0.12));
 
+  yield;
   // ---------- Lockers ----------
   /** A closed locker against a side wall (s = +1 for vPlus) centred at u, width w. */
   const sideLocker = (s: 1 | -1, u: number, w: number, bag: boolean) => {
@@ -214,6 +228,7 @@ export function buildSportingRoom() {
     L("lockerDoor", face);
   }
 
+  yield;
   // ---------- Benches, kit and shirts ----------
   for (const s of [1, -1] as const) {
     const v = s * (HW - LOCKER_D - 0.25);
@@ -246,6 +261,7 @@ export function buildSportingRoom() {
     );
   }
 
+  yield;
   // ---------- Props by the door: a kit hamper with balls, a stack of cones ----------
   L("wicker", box(0.45, 0.24, HW - 0.42, 0.55, 0.48, 0.42));
   for (const [du, dv] of [
@@ -259,6 +275,7 @@ export function buildSportingRoom() {
       new THREE.ConeGeometry(0.11, 0.2, 12, 1, true).translate(0.4, 0.1 + i * 0.045, HW - 1.05),
     );
 
+  yield;
   // ---------- Station furniture (frames, cases, the CRT and its bracket) ----------
   const st = (id: StationKind) => spec.stations.find((x) => x.id === id)!;
   const at = (id: StationKind, mat: string, g: THREE.BufferGeometry) =>
@@ -294,6 +311,7 @@ export function buildSportingRoom() {
   }
   at("exit", "paint", box(0, 0, -0.012, 0.84, 0.34, 0.02));
 
+  yield;
   // ---------- Light: tubes, clerestory daylight, a green floor bounce, soft corners ----------
   const P = (u: number, y: number, v: number) => roomPoint(door, u, y, v);
   const tube = new THREE.Color("#e3eef2");
@@ -337,38 +355,38 @@ export function buildSportingRoom() {
   };
   const light = lightRig(new THREE.Color(0.15, 0.16, 0.16), lights, shade, 1.0);
 
-  const tile = tileTexture();
-  const plaster = plasterTexture();
-  const lockerDoor = lockerDoorTexture();
-  const hoops = hoopedShirtTexture();
-  return kit.build(
+  const tile = lazyTexture(() => tileTexture());
+  const plaster = lazyTexture(() => plasterTexture());
+  const lockerDoor = lazyTexture(() => lockerDoorTexture());
+  const hoops = lazyTexture(() => hoopedShirtTexture());
+  return yield* kit.buildSteps(
     {
-      terrazzo: { map: terrazzoTexture() },
+      terrazzo: { map: lazyTexture(() => terrazzoTexture()) },
       plaster: { map: plaster },
       ceilingPlaster: { map: plaster, color: "#bdbbb4" },
       tile: { map: tile },
       tileDim: { map: tile, color: "#8a8c88" },
       skirt: { map: tile, color: "#4f8f66" },
       frameTile: { map: tile, color: "#3f845a" },
-      azulejo: { map: azulejoTexture() },
+      azulejo: { map: lazyTexture(() => azulejoTexture()) },
       paint: { color: "#2f5e43" },
       dark: { color: "#0e1210" },
       steel: { color: "#4a5056" },
       pipe: { color: "#d8d3c4" },
-      glass: { map: glassBlockTexture(), emissive: true, color: "#e8eef2" },
+      glass: { map: lazyTexture(() => glassBlockTexture()), emissive: true, color: "#e8eef2" },
       tube: { emissive: true, color: "#f4fbff" },
       locker: { color: "#2f5e43" },
       lockerDoor: { map: lockerDoor },
       lockerInside: { color: "#22362b" },
       plinth: { color: "#1c211e" },
-      bag: { map: canvasBagTexture() },
+      bag: { map: lazyTexture(() => canvasBagTexture()) },
       brass: { color: "#b08a46" },
       hanger: { color: "#7a5a32" },
       shirt: { map: hoops },
       shirtFolded: { map: hoops },
       boot: { color: "#151515" },
       towel: { color: "#ece9e0" },
-      slat: { map: slatTexture() },
+      slat: { map: lazyTexture(() => slatTexture()) },
       wicker: { color: "#8a6a3e" },
       ball: { color: "#eeeeea" },
       cone: { color: "#d9762b" },

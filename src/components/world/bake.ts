@@ -55,6 +55,18 @@ export type LightFn = (x: number, y: number, z: number, out: THREE.Color) => THR
 
 /** Writes baked light into a geometry already placed in world space. */
 export function bake(geom: THREE.BufferGeometry, scale = 1, light: LightFn = bakedLight) {
+  const steps = bakeSteps(geom, scale, light, Infinity);
+  while (!steps.next().done);
+  return geom;
+}
+
+/** The same, yielding every `chunk` vertices (incremental room construction). */
+export function* bakeSteps(
+  geom: THREE.BufferGeometry,
+  scale = 1,
+  light: LightFn = bakedLight,
+  chunk = 2500,
+): Generator<void, THREE.BufferGeometry, void> {
   const pos = geom.attributes.position;
   const colors = new Float32Array(pos.count * 3);
   const c = new THREE.Color();
@@ -63,6 +75,7 @@ export function bake(geom: THREE.BufferGeometry, scale = 1, light: LightFn = bak
     colors[i * 3] = c.r * scale;
     colors[i * 3 + 1] = c.g * scale;
     colors[i * 3 + 2] = c.b * scale;
+    if ((i + 1) % chunk === 0) yield;
   }
   geom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
   return geom;

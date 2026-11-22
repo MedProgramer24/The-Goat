@@ -30,6 +30,7 @@ import { exhibitViewZ, getExhibit } from "@/content/gallery";
 import { DOORS, ROOMS, doorBySlug, doorProgress, progressForZ, type StationKind } from "./layout";
 import { WorldLoader, type LoaderStrings } from "./loader";
 import { parseLocation, sameLocation, type WorldLocation } from "./location";
+import { roomBuilds, useRoomReady } from "./room-builds";
 import { playLatch } from "./sound";
 import { world, type WorldState } from "./store";
 import { fontsReady } from "./textures";
@@ -44,6 +45,8 @@ export type ShellStrings = {
   lostNote: string;
   announce: { tunnel: string; room: string; info: string; near: string; station: string };
   inPreparation: string;
+  /** Shown while a room entered before it was ready finishes building. */
+  preparingRoom: string;
   galleryAnnounce: string;
   /** Accessible names of the exhibits ("Exhibit 3: Chapter 1 · Sporting CP"). */
   exhibitNames: Record<string, string>;
@@ -204,6 +207,43 @@ export function WorldShell({
   const [stages, setStages] = useState({ scene: false, rooms: false, portal: false });
   const [restoring, setRestoring] = useState(false);
   const lostTimer = useRef<number | null>(null);
+  /** A room entered before it finished building: the walk-in waits for it (with a notice). */
+  const [preparing, setPreparing] = useState<string | null>(null);
+  const pendingEnter = useRef<{ club: string; cancelled: boolean } | null>(null);
+  /** Runs `go` (the walk-in) once the room is built; at once if it already is. */
+  const enterWhenReady = useCallback((club: string, go: () => void) => {
+    if (pendingEnter.current) pendingEnter.current.cancelled = true;
+    if (roomBuilds.isReady(club)) {
+      pendingEnter.current = null;
+      go();
+      return;
+    }
+    const p = { club, cancelled: false };
+    pendingEnter.current = p;
+    setPreparing(club);
+    roomBuilds.setUrgent(club);
+    // Nothing else moves while the visitor waits at the door.
+    world.set({ travelling: true });
+    roomBuilds.whenReady(club).then(() => {
+      if (p.cancelled) return;
+      pendingEnter.current = null;
+      setPreparing(null);
+      roomBuilds.setUrgent(null);
+      world.set({ travelling: false });
+      go();
+    });
+  }, []);
+  /** Cancels a walk-in still waiting for its room (e.g. Back). Returns whether one was waiting. */
+  const cancelPendingEnter = useCallback((club: string) => {
+    const p = pendingEnter.current;
+    if (!p || p.club !== club) return false;
+    p.cancelled = true;
+    pendingEnter.current = null;
+    setPreparing(null);
+    roomBuilds.setUrgent(null);
+    world.set({ travelling: false });
+    return true;
+  }, []);
 
   const location = useWorld((s) => s.location, { kind: "tunnel", info: false } as WorldLocation);
   const station = useWorld((s) => s.station, null);
@@ -333,10 +373,12 @@ export function WorldShell({
       savePose();
       world.set({ location: next, station: null, era: defaultEra(next.club) });
       const arrive = () => world.set({ station: next.match ? "match" : null });
-      if (animate) {
-        playLatch();
-        flyIntoRoom(next.club, arrive);
-      } else arrive();
+      if (animate)
+        enterWhenReady(next.club, () => {
+          playLatch();
+          flyIntoRoom(next.club, arrive);
+        });
+      else arrive();
     } else if (prev.kind === "room" && next.kind === "room" && prev.club === next.club) {
       world.set({
         location: next,
@@ -345,6 +387,8 @@ export function WorldShell({
     } else if (prev.kind === "room" && next.kind === "tunnel") {
       const door = ROOMS[prev.club].door;
       const pose = popped ? loadPose() : null;
+      // Still waiting at the door for the room to finish: the camera never went in.
+      const neverEntered = cancelPendingEnter(prev.club);
       world.set({ location: next, station: null, progress: doorProgress(door), yaw: 0 });
       const settle = () => {
         const target = pendingDoor.current ? doorBySlug(pendingDoor.current) : undefined;
@@ -352,21 +396,24 @@ export function WorldShell({
         if (target) world.set({ progress: doorProgress(target) });
         else if (pose) world.set({ progress: pose.progress, yaw: pose.yaw });
       };
-      if (animate) flyOutOfRoom(prev.club, settle);
+      if (animate && !neverEntered) flyOutOfRoom(prev.club, settle);
       else settle();
     } else if (prev.kind === "room" && next.kind === "room") {
       world.set({ location: next, station: null, era: defaultEra(next.club) });
       const arrive = () => world.set({ station: next.match ? "match" : null });
-      if (animate)
-        flyOutOfRoom(prev.club, () => {
+      const goIn = () =>
+        enterWhenReady(next.club, () => {
           playLatch();
           flyIntoRoom(next.club, arrive);
         });
+      // Still waiting at the previous room's door: go straight to the new one.
+      if (animate && cancelPendingEnter(prev.club)) goIn();
+      else if (animate) flyOutOfRoom(prev.club, goIn);
       else arrive();
     }
     if (!animate) world.set({ snap: world.get().snap + 1 });
     say(next);
-  }, [pathname, cap, say, paths.matchClub]);
+  }, [pathname, cap, say, paths.matchClub, enterWhenReady, cancelPendingEnter]);
 
   // Measurement/test hook (?perf=1 only): world state and the camera's pose.
   useEffect(() => {
@@ -650,7 +697,12 @@ export function WorldShell({
   const gate = useWorld((st) => st.enterGate, false);
   const portal = useWorld((st) => st.portal, "off" as PortalPhase);
   const portalOk = !portalActive(portal) || stages.portal;
-  const allReady = stages.scene && stages.rooms && portalOk;
+  // Opening a room's page directly: the first loader stays until that room is built (later
+  // walk-ins wait at the door instead, with their own notice).
+  const [firstLoadDone, setFirstLoadDone] = useState(false);
+  const loadingRoom = location.kind === "room" && !firstLoadDone ? location.club : null;
+  const roomOk = useRoomReady(loadingRoom);
+  const allReady = stages.scene && stages.rooms && portalOk && roomOk;
   const loaderState: "loading" | "ready" | "opening" | "done" =
     loader === "done" || loader === "opening"
       ? loader
@@ -679,6 +731,14 @@ export function WorldShell({
 
   // The loader keeps the world inert until it is dismissed.
   const loaderVisible = mode === "pending" || (mode === "world" && loaderState !== "done");
+  // Latched once (adjusting state during render, as React recommends over an effect).
+  if (mode === "world" && loaderState === "done" && !firstLoadDone) setFirstLoadDone(true);
+  // While the first loader waits for a room, that room gets the larger build budget.
+  useEffect(() => {
+    if (!loadingRoom) return;
+    roomBuilds.setUrgent(loadingRoom);
+    return () => roomBuilds.setUrgent(null);
+  }, [loadingRoom]);
   useEffect(() => {
     const main = rootRef.current?.querySelector("#main");
     const hud = rootRef.current?.querySelector(".world-hud");
@@ -1050,6 +1110,11 @@ export function WorldShell({
       {restoring && mode === "world" && (
         <p className="world-flow-note" role="status">
           {strings.loader.loading}
+        </p>
+      )}
+      {preparing && mode === "world" && !loaderVisible && (
+        <p className="world-flow-note" role="status" data-preparing={preparing}>
+          {strings.preparingRoom.replace("{club}", strings.roomNames[preparing] ?? preparing)}
         </p>
       )}
 

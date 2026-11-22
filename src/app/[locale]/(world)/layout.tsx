@@ -102,6 +102,7 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
       station: t("announce.station", { station: "{station}" }),
     },
     inPreparation: t("tunnel.inPreparation"),
+    preparingRoom: t("room.preparing", { club: "{club}" }),
     galleryAnnounce: t("gallery.announce", { exhibit: "{exhibit}" }),
     exhibitNames: Object.fromEntries(
       exhibits.map((x) => [

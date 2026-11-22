@@ -14,9 +14,17 @@ import {
   roomPoint,
   type StationKind,
 } from "./layout";
-import { box, faceLocal, RoomKit, shirtGeometry, uvMetres, wallStrip } from "./room-kit";
 import {
-  calcadaTexture,
+  box,
+  faceLocal,
+  lazyTexture,
+  RoomKit,
+  shirtGeometry,
+  uvMetres,
+  wallStrip,
+} from "./room-kit";
+import {
+  calcadaTextureSteps,
   corkTexture,
   domeTexture,
   lacquerTexture,
@@ -192,12 +200,13 @@ function cup(h: number, w: number) {
   return mergeGeometries(parts.map((g) => g.toNonIndexed()))!;
 }
 
-export function buildPortugalRoom() {
+export function* portugalRoomSteps() {
   const spec = ROOMS.portugal;
   const { door, dims } = spec;
   const kit = new RoomKit(door, dims);
   const L = (mat: string, g: THREE.BufferGeometry) => kit.local(mat, g);
 
+  yield;
   // ---------- Floor: calçada portuguesa, the wave band ringing the vitrine ----------
   {
     const rF = RC + 0.05;
@@ -206,8 +215,9 @@ export function buildPortugalRoom() {
     L("floor", g);
   }
 
+  yield;
   // ---------- The 14 bays: walls, openings, niches ----------
-  BAYS.forEach((b, k) => {
+  for (const [k, b] of BAYS.entries()) {
     const h = b.w / 2;
     const top = b.spring + h;
     const at = (mat: string, g: THREE.BufferGeometry, r = R) => L(mat, atBay(g, k, r));
@@ -285,8 +295,10 @@ export function buildPortugalRoom() {
       at("strip", box(0, top - 0.06, -0.2, 0.6, 0.016, 0.03));
     }
     if (b.kind === "station") at("strip", box(0, top - 0.07, -0.15, 0.6, 0.016, 0.03));
-  });
+    yield;
+  }
 
+  yield;
   // ---------- Pilasters at the corners, with base and capital ----------
   for (let k = 0; k < SIDES; k++) {
     const t = (k + 0.5) * BAY_ANGLE;
@@ -299,6 +311,7 @@ export function buildPortugalRoom() {
     for (const g of parts) L("lioz", atAround(g, t, r));
   }
 
+  yield;
   // ---------- Cornice (hiding the cove light), dome, ribs and oculus ----------
   L(
     "liozPlain",
@@ -381,6 +394,7 @@ export function buildPortugalRoom() {
       .translate(UC, oy + 0.46, 0),
   );
 
+  yield;
   // ---------- The vestibule: low, darker, a green lacquer coffered ceiling ----------
   const vEnd = VEST.len - ENTRY_DEPTH;
   const hw = VEST.w / 2;
@@ -468,6 +482,7 @@ export function buildPortugalRoom() {
     }
   L("gold", box(VEST.len - 0.01, 0.004, 0, 0.05, 0.008, BAYS[0].w));
 
+  yield;
   // ---------- The bench: oxblood leather on a green plinth, following the ring ----------
   for (const [a, b] of BENCH_RUNS) {
     const t0 = a * BAY_ANGLE - BAY_ANGLE * 0.42,
@@ -477,6 +492,7 @@ export function buildPortugalRoom() {
     L("gold", sector(3.706, 3.72, t0, t1, 0.282, 0.014));
   }
 
+  yield;
   // ---------- The honours vitrine ----------
   {
     const cyl = (r0: number, r1: number, hgt: number, y: number, open = false) =>
@@ -513,6 +529,7 @@ export function buildPortugalRoom() {
     place(-0.18, 0.34, 0.08, 0.5, 0.27);
   }
 
+  yield;
   // ---------- Station furniture: gold frames behind the displays ----------
   const st = (id: StationKind) => spec.stations.find((x) => x.id === id)!;
   const at = (id: StationKind, mat: string, g: THREE.BufferGeometry) =>
@@ -525,6 +542,7 @@ export function buildPortugalRoom() {
   at("exit", "gold", box(0, 0, -0.012, 0.86, 0.36, 0.02));
   at("honours", "gold", box(0, 0, -0.008, 0.56, 0.2, 0.012));
 
+  yield;
   // ---------- Light: daylight through the oculus, warm cove light on the dome ----------
   const P = (u: number, y: number, v: number) => roomPoint(door, u, y, v);
   const day = new THREE.Color("#eef3ff");
@@ -591,25 +609,25 @@ export function buildPortugalRoom() {
     t.repeat.set(1 / metres, 1 / metres);
     return t;
   };
-  const lioz = tiled(liozTexture(), 1.8);
-  const liozPlain = tiled(liozTexture(false), 1.8);
-  const lacquer = tiled(lacquerTexture(), 1);
-  return kit.build(
+  const lioz = lazyTexture(() => tiled(liozTexture(), 1.8));
+  const liozPlain = lazyTexture(() => tiled(liozTexture(false), 1.8));
+  const lacquer = lazyTexture(() => tiled(lacquerTexture(), 1));
+  return yield* kit.buildSteps(
     {
-      floor: { map: calcadaTexture(RC + 0.05, SIDES) },
+      floor: { map: lazyTexture(() => calcadaTextureSteps(RC + 0.05, SIDES)) },
       lioz: { map: lioz },
       liozDouble: { map: lioz, double: true },
       liozPlain: { map: liozPlain, double: true },
-      liozFloor: { map: tiled(liozTexture(true), 1.2), color: "#f2ece0" },
+      liozFloor: { map: lazyTexture(() => tiled(liozTexture(true), 1.2)), color: "#f2ece0" },
       lacquer: { map: lacquer },
       lacquerDouble: { map: lacquer, double: true },
       gold: { color: "#c49b4c" },
-      cork: { map: tiled(corkTexture(), 0.6) },
-      leather: { map: tiled(oxbloodTexture(), 0.4) },
-      dome: { map: domeTexture(COLS, RINGS), double: true },
+      cork: { map: lazyTexture(() => tiled(corkTexture(), 0.6)) },
+      leather: { map: lazyTexture(() => tiled(oxbloodTexture(), 0.4)) },
+      dome: { map: lazyTexture(() => domeTexture(COLS, RINGS)), double: true },
       rib: { color: "#f4efe5" },
-      silver: { map: silverTexture() },
-      shirt: { map: portugalShirtTexture(), double: true },
+      silver: { map: lazyTexture(() => silverTexture()) },
+      shirt: { map: lazyTexture(() => portugalShirtTexture()), double: true },
       red: { color: "#a3142a", double: true },
       glass: { color: "#e3eef3", opacity: 0.13 },
       sky: { emissive: true, color: "#f6f9ff" },

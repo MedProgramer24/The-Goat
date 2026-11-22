@@ -317,6 +317,40 @@ test.describe("the 3D world", () => {
     await expect(page).toHaveURL(/\/en\/clubs\/portugal$/, { timeout: 15000 });
   });
 
+  test("rooms are built ahead in pieces: at most two held; entering early waits, then walks in", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    const rooms = () =>
+      page.evaluate(
+        () =>
+          (
+            window as unknown as { __goatRooms?: () => { held: string[]; ready: string[] } }
+          ).__goatRooms?.() ?? { held: [], ready: [] },
+      );
+    await open(page, "/en");
+    // Walk to the far end and back again, then jump straight to the last door and enter it
+    // at once: its room is usually still being built, so the walk-in waits for it.
+    for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowRight");
+    for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowLeft");
+    for (let i = 0; i < 6; i++) {
+      await page.keyboard.press("ArrowRight");
+      expect((await rooms()).held.length).toBeLessThanOrEqual(2);
+    }
+    await expect.poll(async () => (await snap(page)).nearDoor, { timeout: 8000 }).toBe("portugal");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/en\/clubs\/portugal$/, { timeout: 15000 });
+    await expect.poll(async () => (await rooms()).ready, { timeout: 45000 }).toContain("portugal");
+    await settled(page);
+    const s = await snap(page);
+    expect(s.location).toMatchObject({ kind: "room", club: "portugal" });
+    expect(s.travelling).toBe(false);
+    await expect(page.locator("[data-preparing]")).toHaveCount(0);
+    expect((await rooms()).held.length).toBeLessThanOrEqual(2);
+    expect(errors).toEqual([]);
+  });
+
   test("the menu reaches every chapter; Esc closes it and returns focus", async ({ page }) => {
     await open(page, "/en");
     const button = page.getByRole("button", { name: en.World.hud.menu });

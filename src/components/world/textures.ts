@@ -244,6 +244,28 @@ export function boardTexture(
   w = 1024,
   h = 576,
 ): THREE.CanvasTexture {
+  const steps = boardTextureSteps(style, title, lines, footer, w, h);
+  for (;;) {
+    const r = steps.next();
+    if (r.done) return r.value;
+  }
+}
+
+/** Marks drawn between pauses in a board's grain (incremental room construction). */
+const MARKS_PER_STEP = 2500;
+
+/**
+ * The same board, pausing inside its long grain loops (felt, baize, brass, timber, cork):
+ * every mark is drawn exactly as before, in the same order; only the pauses are new.
+ */
+export function* boardTextureSteps(
+  style: BoardStyle,
+  title: string,
+  lines: string[] = [],
+  footer = "",
+  w = 1024,
+  h = 576,
+): Generator<void, THREE.CanvasTexture, void> {
   const [c, g] = canvas(w, h);
   const bg: Record<BoardStyle, string> = {
     paper: "#e9e4d8",
@@ -401,6 +423,7 @@ export function boardTexture(
       if (style === "timber") g.fillRect(0, r() * h, w, 1 + r() * 2);
       else if (style === "lacquer") g.fillRect(r() * w, 0, 1, h);
       else g.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2);
+      if ((i + 1) % MARKS_PER_STEP === 0) yield;
     }
     // Brass frame (baize, timber) or bevelled edge (brass).
     g.strokeStyle = style === "brass" ? "rgba(60,40,10,0.6)" : "#b08a46";
@@ -446,6 +469,7 @@ export function boardTexture(
     for (let i = 0; i < (w * h) / 60; i++) {
       g.fillStyle = r() < 0.5 ? "rgba(90,58,30,0.5)" : "rgba(214,170,118,0.45)";
       g.fillRect(r() * w, r() * h, 2 + r() * 3, 2 + r() * 3);
+      if ((i + 1) % MARKS_PER_STEP === 0) yield;
     }
     g.strokeStyle = "#5a3f22";
     g.lineWidth = 18;

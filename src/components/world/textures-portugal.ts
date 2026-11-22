@@ -158,6 +158,23 @@ export function oxbloodTexture(): THREE.CanvasTexture {
  * border at the wall. The texture spans the floor disc: `radius` metres from its centre.
  */
 export function calcadaTexture(radius: number, bays: number, px = 2048): THREE.CanvasTexture {
+  const steps = calcadaTextureSteps(radius, bays, px);
+  for (;;) {
+    const r = steps.next();
+    if (r.done) return r.value;
+  }
+}
+
+/**
+ * The same drawing, pausing every few rows of stones (incremental room construction). Every
+ * stone is drawn exactly as before, in the same order: only the pauses are new.
+ */
+export function* calcadaTextureSteps(
+  radius: number,
+  bays: number,
+  px = 2048,
+  rowsPerStep = 6,
+): Generator<void, THREE.CanvasTexture, void> {
   const N = px;
   const ppm = N / (2 * radius);
   const [c, g] = canvas(N, N);
@@ -199,6 +216,7 @@ export function calcadaTexture(radius: number, bays: number, px = 2048): THREE.C
       g.closePath();
       g.fill();
     }
+    if ((row + 1) % rowsPerStep === 0) yield;
   }
   return toTexture(c, false);
 }
