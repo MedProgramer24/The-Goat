@@ -111,7 +111,13 @@ export type RoomSpec = {
  * Station placement in room-local terms: anchor (u, y, v) and camera (u, v) at eye height.
  * `face`: room-local Y rotation of the display (round rooms); mirrored for left-hand doors.
  */
-type Place = { a: [number, number, number]; cam: [number, number]; face?: number };
+type Place = {
+  a: [number, number, number];
+  cam: [number, number];
+  face?: number;
+  /** Where the camera looks, when not at the anchor (room-local u, y, v). */
+  look?: [number, number, number];
+};
 
 function buildRoom(
   slug: string,
@@ -121,12 +127,15 @@ function buildRoom(
 ): RoomSpec {
   const door = doorBySlug(slug)!;
   const stations = kinds.map((id) => {
-    const { a, cam, face } = places[id]!;
+    const { a, cam, face, look } = places[id]!;
     const anchor = roomPoint(door, a[0], a[1], a[2]);
     return {
       id,
       anchor,
-      pose: { pos: roomPoint(door, cam[0], CORRIDOR.eye, cam[1]), look: anchor },
+      pose: {
+        pos: roomPoint(door, cam[0], CORRIDOR.eye, cam[1]),
+        look: look ? roomPoint(door, look[0], look[1], look[2]) : anchor,
+      },
       ...(face === undefined ? {} : { angle: door.side > 0 ? face : -face }),
     };
   });
@@ -246,16 +255,20 @@ const bayPlace = (k: number, y: number, back: number, cam: number): Place => {
   const [cu, cv] = bayPoint(k, cam);
   return { a: [u, y, v], cam: [cu, cv], face: bayFace(k) };
 };
+// Camera radii (owner request, 2026-11-23): close enough that each display fills the view as in
+// the Home Room (the bays' faces are at about 5 m from the centre).
 const portugalPlaces: Partial<Record<StationKind, Place>> = {
   chapter: bayPlace(PORTUGAL_BAYS.chapter, 1.55, PR.captain, 2.8),
-  stats: bayPlace(PORTUGAL_BAYS.stats, 1.6, PR.niche, 2.2),
-  matches: bayPlace(PORTUGAL_BAYS.matches, 1.55, PR.niche, 2.1),
-  match: bayPlace(PORTUGAL_BAYS.match, 1.65, PR.niche, 2.2),
-  // The engraved plate on the vitrine's drum, facing the way in; the trophies stand above it.
+  stats: bayPlace(PORTUGAL_BAYS.stats, 1.6, PR.niche, 3.4),
+  matches: bayPlace(PORTUGAL_BAYS.matches, 1.55, PR.niche, 3.25),
+  match: bayPlace(PORTUGAL_BAYS.match, 1.65, PR.niche, 3.5),
+  // The engraved plate on the vitrine's drum, facing the way in; the camera looks at the trophies
+  // above it (not down at the plate), so the view stays level.
   honours: {
     a: [PORTUGAL_CENTRE - 0.815, 0.6, 0],
-    cam: [PORTUGAL_CENTRE - 3.2, 0],
+    cam: [PORTUGAL_CENTRE - 2.7, 0],
     face: bayFace(0) + Math.PI,
+    look: [PORTUGAL_CENTRE, 1.25, 0],
   },
   // Over the arch to the vestibule, seen from inside the rotunda.
   exit: {
