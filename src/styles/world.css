@@ -1533,3 +1533,21 @@ html.js body:has(.world-root[data-mode="world"]) {
 .goal-player-choice .goal-player-kind {
   font-size: 10px;
 }
+
+/* Credit line of the photograph at the end of the tunnel (CC BY: author, licence, source). */
+.world-note-credit {
+  display: block;
+  margin-block-start: 4px;
+  color: inherit;
+  font-size: 11px;
+  opacity: 0.75;
+}
+[data-mode="world"] .world-anchored .world-note-credit {
+  pointer-events: auto;
+}
+@media (max-width: 899px) {
+  .world-note-credit {
+    max-inline-size: calc(100vw - 32px);
+    font-size: 10px;
+  }
+}

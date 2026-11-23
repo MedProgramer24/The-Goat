@@ -4,6 +4,7 @@ import { careerOf, type Era } from "@/content/career";
 import { Link } from "@/i18n/navigation";
 import { ContentReady } from "./content-ready";
 import { FactView } from "./evidence";
+import { END_PHOTO } from "@/content/gallery";
 import { GalleryContent } from "./gallery-content";
 
 /**
@@ -87,6 +88,14 @@ export async function TunnelContent() {
       </p>
       <p className="world-note world-anchored" data-anchor="portal">
         {t("portal")}
+        <a
+          className="world-note-credit"
+          href={END_PHOTO.sourceUrl}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {END_PHOTO.attribution}
+        </a>
       </p>
       <GalleryContent />
       <ContentReady />

@@ -482,3 +482,20 @@ export function exhibitNumber(x: Exhibit): number {
 export function exhibitViewZ(x: Pick<Exhibit, "z">): number {
   return x.z + 1.5;
 }
+
+/**
+ * The photograph filling the end of the tunnel, past the last door (owner request, 2026-11-23:
+ * "a picture of Ronaldo" in place of the white floodlit opening). Resized copy from Wikimedia
+ * Commons, not cropped; licence, author and source read from the file's Commons record.
+ */
+export const END_PHOTO: LicensedImage = {
+  shortlistId: "END-C",
+  src: "/gallery/end-cr7.jpg",
+  width: 1920,
+  height: 1280,
+  author: "Anish Morarji",
+  licence: "CC BY 2.0",
+  licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_-_Ballon_d%27Or.jpg",
+  attribution: "Photo: Anish Morarji · CC BY 2.0 · via Wikimedia Commons",
+};

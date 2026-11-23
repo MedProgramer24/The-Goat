@@ -1,7 +1,7 @@
 "use client";
 
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { anim } from "./anim";
 import { COOL, FIXTURES, H, W, WARM, WHITE, bake, bakedLight, disposeAll, metreUVs } from "./bake";
@@ -15,6 +15,7 @@ import {
   proximity,
   type DoorSpec,
 } from "./layout";
+import { END_PHOTO } from "@/content/gallery";
 import { portalActive } from "./portal-layout";
 import { world } from "./store";
 import {
@@ -448,6 +449,55 @@ function pitchTexture() {
   return t;
 }
 
+/** Load the end photograph once the camera is this close to the tunnel mouth (m). */
+const END_PHOTO_LOAD = 45;
+
+/**
+ * The photograph filling the tunnel mouth past the last door (END_PHOTO, licensed and credited
+ * on its label). Loaded only as the visitor nears the end, decoded off the main thread; until
+ * then the floodlit opening shows as before. Shown whole (not cropped) on a dark backing.
+ */
+function EndPhoto() {
+  const [tex, setTex] = useState<THREE.Texture | null>(null);
+  const asked = useRef(false);
+  const invalidate = useThree((st) => st.invalidate);
+  useFrame(() => {
+    if (asked.current || anim.camera.pos[2] > CORRIDOR.zEnd + END_PHOTO_LOAD) return;
+    asked.current = true;
+    const l = new THREE.ImageBitmapLoader();
+    l.setOptions({ imageOrientation: "flipY" });
+    l.load(END_PHOTO.src, (bitmap) => {
+      const t = new THREE.Texture(bitmap);
+      t.flipY = false;
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 4;
+      t.needsUpdate = true;
+      setTex(t);
+      invalidate();
+    });
+  });
+  useEffect(() => () => tex?.dispose(), [tex]);
+  // The opening between the mouth frame's posts and under its lintel.
+  const openW = W - 0.6;
+  const openH = H - 0.4;
+  const pw = openW - 0.16;
+  const ph = (pw * END_PHOTO.height) / END_PHOTO.width;
+  const z = CORRIDOR.zEnd + 0.05;
+  if (!tex) return null;
+  return (
+    <group>
+      <mesh position={[0, openH / 2, z - 0.01]}>
+        <planeGeometry args={[openW, openH]} />
+        <meshBasicMaterial color="#0b0c0d" fog={false} />
+      </mesh>
+      <mesh position={[0, openH / 2, z]}>
+        <planeGeometry args={[pw, ph]} />
+        <meshBasicMaterial map={tex} fog={false} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
 /** The floodlit pitch beyond the tunnel mouth. */
 function PitchPortal() {
   const res = useMemo(() => ({ glow: glowTexture(), grass: pitchTexture() }), []);
@@ -506,6 +556,7 @@ export function Tunnel({ labels, handlers }: { labels: DoorLabels; handlers: Doo
       <ChapterMarker z={RETURN_MARKER.z} label={String(RETURN_MARKER.chapter)} />
       <ReturnTrace />
       <PitchPortal />
+      <EndPhoto />
     </group>
   );
 }
