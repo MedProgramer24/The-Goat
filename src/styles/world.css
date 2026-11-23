@@ -782,7 +782,8 @@ html.js body:has(.world-root[data-mode="world"]) {
   display: none;
 }
 
-@media (max-width: 899px) {
+/* Phones held upright: panels are bottom sheets; the scene (and the match TV) stays above. */
+@media (max-width: 899px) and (orientation: portrait) {
   [data-mode="world"][data-station="chapter"] [data-station-panel="chapter"],
   [data-mode="world"][data-station="seasons"] [data-station-panel="seasons"],
   [data-mode="world"][data-station="stats"] [data-station-panel="stats"],
@@ -795,7 +796,26 @@ html.js body:has(.world-root[data-mode="world"]) {
     max-block-size: 58vh;
     padding: 16px;
     border-radius: 10px 10px 0 0;
+    /* Opaque: the footer line below would otherwise show through the sheet. */
+    background: rgb(19, 21, 23);
   }
+}
+/* Phones held sideways: a bottom sheet would leave a thin strip of scene, so panels sit at the
+   side as on a laptop, and the scene (the match TV included) is centred beside them. */
+@media (max-width: 899px) and (orientation: landscape) {
+  [data-mode="world"][data-station="chapter"] [data-station-panel="chapter"],
+  [data-mode="world"][data-station="seasons"] [data-station-panel="seasons"],
+  [data-mode="world"][data-station="stats"] [data-station-panel="stats"],
+  [data-mode="world"][data-station="matches"] [data-station-panel="matches"],
+  [data-mode="world"][data-station="match"] [data-station-panel="match"],
+  [data-mode="world"][data-loc="info"] .info-panel {
+    inset-block: 60px 8px;
+    inset-inline-end: 8px;
+    inline-size: min(400px, 48vw);
+    padding: 14px;
+  }
+}
+@media (max-width: 899px) {
   .hud-bar {
     flex-wrap: nowrap;
   }
@@ -996,7 +1016,15 @@ html.js body:has(.world-root[data-mode="world"]) {
   user-select: text;
   animation: world-panel-in 0.28s ease-out;
 }
-@media (max-width: 899px) {
+@media (max-width: 899px) and (orientation: landscape) {
+  [data-mode="world"] .exhibit-panel {
+    inset-block: 60px 8px;
+    inset-inline-end: 8px;
+    inline-size: min(400px, 48vw);
+    padding: 14px;
+  }
+}
+@media (max-width: 899px) and (orientation: portrait) {
   [data-mode="world"] .exhibit-panel {
     inset-block: auto 0;
     inset-inline: 0;
@@ -1004,6 +1032,8 @@ html.js body:has(.world-root[data-mode="world"]) {
     max-block-size: 58vh;
     padding: 16px;
     border-radius: 10px 10px 0 0;
+    /* Opaque: the footer line below would otherwise show through the sheet. */
+    background: rgb(19, 21, 23);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1317,21 +1347,29 @@ html.js body:has(.world-root[data-mode="world"]) {
   inset-inline-start: 0;
   inline-size: max-content;
 }
-/* On phones the panel starts right below the picture: the goal choice sits inside it, below
-   the top bar (Menu, Sound) that overlaps the picture's top edge. */
+/* On phones the goal choice stays below the picture, as on a laptop, in a compact row
+   (28px + 4px gap: CHOICE_ROW_PX in world-scene). */
 @media (max-width: 899px) {
   [data-mode="world"] .goal-player-tv .goal-player-choice {
-    inset-block-start: 22%;
-    inset-inline-start: 8px;
+    inset-block-start: calc(100% + 4px);
+    gap: 4px;
     margin-block-start: 0;
+  }
+  [data-mode="world"] .goal-player-tv .goal-player-choice button {
+    min-block-size: 28px;
+    padding: 2px 8px;
+    font-size: 11px;
+  }
+}
+/* Phones held upright: the match sheet is a little shorter, leaving room for the TV and its
+   goal choice above it. */
+@media (max-width: 899px) and (orientation: portrait) {
+  [data-mode="world"][data-station="match"] [data-station-panel="match"] {
+    max-block-size: 52vh;
   }
 }
 [data-mode="world"] .goal-videos .goal-player-inline {
   display: none;
-}
-/* The match display's picture is not in view (a panel covers it): the panel's own player. */
-[data-mode="world"][data-tv="off"] .goal-videos .goal-player-inline {
-  display: block;
 }
 
 /* The complete match archive (match wall panel, below the featured tickets). */

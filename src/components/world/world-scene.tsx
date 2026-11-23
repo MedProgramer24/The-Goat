@@ -230,6 +230,9 @@ const _corner = new THREE.Vector3();
  * The picture hangs on a side wall, so it spans the world x axis and y, unless the anchor
  * gives its own angle (a screen in a round room): then it spans that direction.
  */
+/** Height of the goal choice row below the TV picture on phones (world.css), with its gap. */
+const CHOICE_ROW_PX = 32;
+
 function placeScreen(a: Anchor, camera: THREE.Camera, w: number, h: number, rtl: boolean) {
   const s = world.get();
   const [sw, sh] = a.size ?? [0, 0];
@@ -262,21 +265,18 @@ function placeScreen(a: Anchor, camera: THREE.Camera, w: number, h: number, rtl:
     y1 = Math.max(y1, y);
   }
   const atMatch = s.location.kind === "room" && s.station === "match" && !s.travelling;
-  // On phones the open station's sheet covers the lower screen: the TV player shows only when
-  // the whole picture is in view above it (the camera frames the display there).
-  const inView = _cam.z < -0.05 && x0 >= -2 && x1 <= w + 2 && y0 >= -2 && y1 <= h - s.inset.y + 2;
+  // The open match panel (a side panel, or a bottom sheet on phones held upright) must not cover
+  // the picture: the camera centres the display in the free area, and the player shows there.
+  const freeX0 = rtl ? s.inset.x : 0;
+  const freeX1 = w - (rtl ? 0 : s.inset.x);
+  const inView =
+    _cam.z < -0.05 &&
+    x0 >= freeX0 - 2 &&
+    x1 <= freeX1 + 2 &&
+    y0 >= -2 &&
+    // Above a bottom sheet, the goal choice row (below the picture) must fit as well.
+    y1 + (s.inset.y > 0 ? CHOICE_ROW_PX : 0) <= h - s.inset.y + 2;
   const shown = atMatch && inView;
-  // When the picture is not in view (say a phone held sideways), the match panel shows its own
-  // player instead, so a goal video can always be watched.
-  const root = a.el.closest<HTMLElement>(".world-root");
-  if (root) {
-    const tv =
-      s.station !== "match" ? undefined : atMatch ? (inView ? "on" : "off") : root.dataset.tv;
-    if (root.dataset.tv !== tv) {
-      if (tv) root.dataset.tv = tv;
-      else delete root.dataset.tv;
-    }
-  }
   const width = Math.round(x1 - x0);
   const height = Math.round(y1 - y0);
   const tf = `translate3d(${Math.round(rtl ? x0 + width - w : x0)}px, ${Math.round(y0)}px, 0)`;
@@ -341,8 +341,9 @@ function project(camera: THREE.Camera, w: number, h: number, rtl: boolean) {
           : Math.min(1, Math.max(0, (5.5 - dist) / 1.5));
       } else if (a.kind === "label" && !inRoom && !behind)
         opacity = Math.min(1, Math.max(0, (16 - dist) / 6));
-      else if (a.kind === "station" && inRoom && !(s.station && s.inset.y > 0)) {
-        // (On phones an open station's sheet takes the lower screen; the others wait.)
+      else if (a.kind === "station" && inRoom && !(s.station && (s.inset.y > 0 || w < 900))) {
+        // (On phones an open station's panel takes much of the screen; the others wait, so
+        // their labels never pile up over the open display.)
         opacity = s.station ? 0.6 : 1;
         // Stations beside or behind the view stay reachable: pinned to the nearest screen edge.
         if (behind || x < leftX || x > rightX || y < myTop || y > h - myBottom - s.inset.y) {

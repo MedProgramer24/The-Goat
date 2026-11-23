@@ -681,7 +681,8 @@ export function WorldShell({
               : null;
       if (!el) return world.set({ inset: { x: 0, y: 0 } });
       const r = el.getBoundingClientRect();
-      const wide = window.innerWidth >= 900;
+      // Side panel (laptops, phones held sideways) or bottom sheet: as laid out in world.css.
+      const wide = window.matchMedia("(min-width: 900px), (orientation: landscape)").matches;
       const rtl = document.documentElement.dir === "rtl";
       world.set({
         inset: wide
