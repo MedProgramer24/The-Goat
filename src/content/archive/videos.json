@@ -43,6 +43,126 @@
       "kind": "goal-clip"
     }
   ],
+  "2005-01-19-manchester-united-exeter-city": [
+    {
+      "youtubeId": "ql5nw6U3BXI",
+      "label": "Goal 1, 9'",
+      "title": "20° gol de Cristiano Ronaldo | Exeter City 0-2 Manchester United (19/01/2005)",
+      "channel": "The Goal's Cristiano",
+      "channelUrl": "https://www.youtube.com/@thegoalscristiano7034",
+      "checked": "2026-11-23",
+      "kind": "goal-clip"
+    }
+  ],
+  "2005-01-22-manchester-united-aston-villa": [
+    {
+      "youtubeId": "WAK6moRNjZw",
+      "label": "Goal 1, 8'",
+      "title": "Goal - Aston Villa - MadiEoo [ Cristiano Ronaldo 2004/2005 ]",
+      "channel": "MadiEooo",
+      "channelUrl": "https://www.youtube.com/@MadiEooo",
+      "checked": "2026-11-23",
+      "kind": "goal-clip"
+    }
+  ],
+  "2005-02-19-manchester-united-everton": [
+    {
+      "youtubeId": "KMTyemY-lzM",
+      "label": "Goal 1, 58'",
+      "title": "RONALDO'S #24. GOALS Everton♦19.02.2005",
+      "channel": "CR7 Goal Countdown",
+      "channelUrl": "https://www.youtube.com/@CR7GoalCountdown",
+      "checked": "2026-11-23",
+      "kind": "goal-clip"
+    }
+  ],
+  "2005-03-12-manchester-united-southampton": [
+    {
+      "youtubeId": "x7SKSGJBC84",
+      "label": "Goal 1, 45'",
+      "title": "25° gol de Cristiano Ronaldo | Southampton vs Manchester U. (12/03/2005)",
+      "channel": "The Goal's Cristiano",
+      "channelUrl": "https://www.youtube.com/@thegoalscristiano7034",
+      "checked": "2026-11-23",
+      "kind": "goal-clip"
+    }
+  ],
+  "2005-03-19-manchester-united-fulham": [
+    {
+      "youtubeId": "rOQMj8y0yZk",
+      "label": "Goal 1, 21'",
+      "title": "Goal - Fulham  - MadiEoo [ Cristiano Ronaldo 2004/2005 ]",
+      "channel": "MadiEooo",
+      "channelUrl": "https://www.youtube.com/@MadiEooo",
+      "checked": "2026-11-23",
+      "kind": "goal-clip"
+    }
+  ],
+  "2005-10-29-manchester-united-middlesbrough": [
+    {
+      "youtubeId": "UgMkEq2_GN8",
+      "label": "Goal 1, 90'",
+      "title": "31° gol de Cristiano Ronaldo | Middlesbrough vs Manchester United (29/10/2005)",
+      "channel": "The Goal's Cristiano",
+      "channelUrl": "https://www.youtube.com/@thegoalscristiano7034",
+      "checked": "2026-11-23",
+      "kind": "goal-clip"
+    }
+  ],
+  "2005-12-31-manchester-united-bolton-wanderers": [
+    {
+      "youtubeId": "ij98zWk_QGo",
+      "label": "Goal 1, 68'",
+      "title": "CR7 1st Goal vs Bolton (H) 05-06 HD 720p by Omar MUCR7",
+      "channel": "OmarManUtdCR7",
+      "channelUrl": "https://www.youtube.com/@omarmanutdcr7",
+      "checked": "2026-11-23",
+      "kind": "goal-clip"
+    },
+    {
+      "youtubeId": "Cdhd4aJ0vtg",
+      "label": "Goal 2, 90'",
+      "title": "CR7 2nd Goal vs Bolton (H) 05-06 HD 720p by Omar MUCR7",
+      "channel": "OmarManUtdCR7",
+      "channelUrl": "https://www.youtube.com/@omarmanutdcr7",
+      "checked": "2026-11-23",
+      "kind": "goal-clip"
+    }
+  ],
+  "2006-02-11-manchester-united-portsmouth": [
+    {
+      "youtubeId": "BzNA9wgxvKU",
+      "label": "Goal 1, 38'",
+      "title": "CR7 1st Goal vs Portsmouth (A) 05 06 HD 720p By Omar MUCR7",
+      "channel": "OmarManUtdCR7",
+      "channelUrl": "https://www.youtube.com/@omarmanutdcr7",
+      "checked": "2026-11-23",
+      "kind": "goal-clip"
+    }
+  ],
+  "2006-02-26-manchester-united-wigan-athletic": [
+    {
+      "youtubeId": "3iPXT4cgXVY",
+      "label": "Goal 1, 59'",
+      "title": "cristiano ronaldo-goal vs. wigan",
+      "channel": "1wishcristiano",
+      "channelUrl": "https://www.youtube.com/@1wishcristiano",
+      "checked": "2026-11-23",
+      "kind": "goal-clip"
+    }
+  ],
+  "2006-05-07-manchester-united-charlton-athletic": [
+    {
+      "youtubeId": "YRbikuvDAjw",
+      "label": "Goal 1, 23'",
+      "title": "2005/06 Manchester United v Charlton Athletic (Goals)",
+      "channel": "Charlton Athletic Museum - Football Video Archive",
+      "channelUrl": "https://www.youtube.com/@charltonathleticmuseum-foo8426",
+      "checked": "2026-11-23",
+      "kind": "match-video",
+      "start": 41
+    }
+  ],
   "2009-09-15-real-madrid-zurich": [
     {
       "youtubeId": "5_QRwCL7hRw",
@@ -240,6 +360,28 @@
       "channelUrl": "https://www.youtube.com/@opdk4697",
       "checked": "2026-11-18",
       "kind": "goal-clip"
+    }
+  ],
+  "2010-10-16-real-madrid-malaga": [
+    {
+      "youtubeId": "FUQT-THGeow",
+      "label": "Goal 1, 45'",
+      "title": "Malaga 1-4 Real Madrid Full Highlights 16.10.2010",
+      "channel": "TheRealMadridR9",
+      "channelUrl": "https://www.youtube.com/@TheRealMadridR9",
+      "checked": "2026-11-23",
+      "kind": "match-video",
+      "start": 28
+    },
+    {
+      "youtubeId": "FUQT-THGeow",
+      "label": "Goal 2, 50'",
+      "title": "Malaga 1-4 Real Madrid Full Highlights 16.10.2010",
+      "channel": "TheRealMadridR9",
+      "channelUrl": "https://www.youtube.com/@TheRealMadridR9",
+      "checked": "2026-11-23",
+      "kind": "match-video",
+      "start": 41
     }
   ]
 }

@@ -1,23 +1,150 @@
 {
- "_note": "Batch 2 visual verification (20 Nov 2026). confirmed = goal seen in frames; start = seconds for a multi-goal/highlights upload.",
- "2005-01-19-manchester-united-exeter-city": [{"goal":"9'","id":"ql5nw6U3BXI","verdict":"confirmed","kind":"goal-clip","why":"scoreboard EXE 0-0 MAN at 8:3x, the finish, 'his third FA Cup goal'"}],
- "2005-01-22-manchester-united-aston-villa": [{"goal":"8'","id":"WAK6moRNjZw","verdict":"confirmed","kind":"goal-clip","why":"'he scored, what a start to the game', finish and celebration"}],
- "2005-02-19-manchester-united-everton": [{"goal":"58'","id":"KMTyemY-lzM","verdict":"confirmed","kind":"goal-clip","why":"title dated 19.02.2005; FA Cup boards at Goodison; header into the net"}],
- "2005-03-12-manchester-united-southampton": [{"goal":"45'","id":"x7SKSGJBC84","verdict":"confirmed","kind":"goal-clip","why":"run past defenders and finish; commentary 'stoppage time at the end of the first half'; FA Cup boards"}],
- "2005-03-19-manchester-united-fulham": [{"goal":"21'","id":"rOQMj8y0yZk","verdict":"confirmed","kind":"goal-clip","why":"MU 0 FUL 0 on the scoreboard, run and finish, celebration at Old Trafford"}],
- "2005-08-09-manchester-united-debrecen": [{"goal":"63'","id":"GeaEbmE9So0","verdict":"plays-unconfirmed","why":"title names the match, but heavy star overlay hides the finish; not usable as proof"}],
- "2005-10-29-manchester-united-middlesbrough": [{"goal":"90'","id":"UgMkEq2_GN8","verdict":"confirmed","kind":"goal-clip","why":"scoreboard MID 4-0 MAN U changes to MID 4-1 MAN U after his finish"}],
+ "_note": [
+  "B",
+  "Integrated 23 Nov 2026 (owner: \"resume it\"): the 13 confirmed goals are in src/content/archive/videos.json; see batch-02-report.md."
+ ],
+ "2005-01-19-manchester-united-exeter-city": [
+  {
+   "goal": "9'",
+   "id": "ql5nw6U3BXI",
+   "verdict": "confirmed",
+   "kind": "goal-clip",
+   "why": "scoreboard EXE 0-0 MAN at 8:3x, the finish, 'his third FA Cup goal'"
+  }
+ ],
+ "2005-01-22-manchester-united-aston-villa": [
+  {
+   "goal": "8'",
+   "id": "WAK6moRNjZw",
+   "verdict": "confirmed",
+   "kind": "goal-clip",
+   "why": "'he scored, what a start to the game', finish and celebration"
+  }
+ ],
+ "2005-02-19-manchester-united-everton": [
+  {
+   "goal": "58'",
+   "id": "KMTyemY-lzM",
+   "verdict": "confirmed",
+   "kind": "goal-clip",
+   "why": "title dated 19.02.2005; FA Cup boards at Goodison; header into the net"
+  }
+ ],
+ "2005-03-12-manchester-united-southampton": [
+  {
+   "goal": "45'",
+   "id": "x7SKSGJBC84",
+   "verdict": "confirmed",
+   "kind": "goal-clip",
+   "why": "run past defenders and finish; commentary 'stoppage time at the end of the first half'; FA Cup boards"
+  }
+ ],
+ "2005-03-19-manchester-united-fulham": [
+  {
+   "goal": "21'",
+   "id": "rOQMj8y0yZk",
+   "verdict": "confirmed",
+   "kind": "goal-clip",
+   "why": "MU 0 FUL 0 on the scoreboard, run and finish, celebration at Old Trafford"
+  }
+ ],
+ "2005-08-09-manchester-united-debrecen": [
+  {
+   "goal": "63'",
+   "id": "GeaEbmE9So0",
+   "verdict": "plays-unconfirmed",
+   "why": "title names the match, but heavy star overlay hides the finish; not usable as proof"
+  }
+ ],
+ "2005-10-29-manchester-united-middlesbrough": [
+  {
+   "goal": "90'",
+   "id": "UgMkEq2_GN8",
+   "verdict": "confirmed",
+   "kind": "goal-clip",
+   "why": "scoreboard MID 4-0 MAN U changes to MID 4-1 MAN U after his finish"
+  }
+ ],
  "2005-12-31-manchester-united-bolton-wanderers": [
-  {"goal":"68'","id":"ij98zWk_QGo","verdict":"confirmed","kind":"goal-clip","why":"MAN UTD 2 BOLTON 1 at 67:25, the finish, then MAN UTD 3 BOLTON 1"},
-  {"goal":"90'","id":"Cdhd4aJ0vtg","verdict":"confirmed","kind":"goal-clip","why":"MAN UTD 3 BOLTON 1 at 89:48, the finish, then MAN UTD 4 BOLTON 1"}],
+  {
+   "goal": "68'",
+   "id": "ij98zWk_QGo",
+   "verdict": "confirmed",
+   "kind": "goal-clip",
+   "why": "MAN UTD 2 BOLTON 1 at 67:25, the finish, then MAN UTD 3 BOLTON 1"
+  },
+  {
+   "goal": "90'",
+   "id": "Cdhd4aJ0vtg",
+   "verdict": "confirmed",
+   "kind": "goal-clip",
+   "why": "MAN UTD 3 BOLTON 1 at 89:48, the finish, then MAN UTD 4 BOLTON 1"
+  }
+ ],
  "2006-02-11-manchester-united-portsmouth": [
-  {"goal":"38'","id":"BzNA9wgxvKU","verdict":"confirmed","kind":"goal-clip","why":"title 'CR7 1st Goal vs Portsmouth (A) 05 06'; run and finish at Fratton Park"},
-  {"goal":"45'","id":"re56QqxOWxo","verdict":"plays-unconfirmed","why":"a long-range strike at Portsmouth; frames don't show which of his two goals"}],
- "2006-02-26-manchester-united-wigan-athletic": [{"goal":"59'","id":"3iPXT4cgXVY","verdict":"confirmed","kind":"goal-clip","why":"League Cup final at the Millennium Stadium, goal and shirt-off celebration; GOAL TIME 58:37 caption"}],
- "2006-05-07-manchester-united-charlton-athletic": [{"goal":"23'","id":"YRbikuvDAjw","verdict":"confirmed","kind":"match-video","start":41,"why":"Charlton Athletic's own archive: after Saha's opener, 'Ronaldo gets a second bite... can't give him two chances'"}],
+  {
+   "goal": "38'",
+   "id": "BzNA9wgxvKU",
+   "verdict": "confirmed",
+   "kind": "goal-clip",
+   "why": "title 'CR7 1st Goal vs Portsmouth (A) 05 06'; run and finish at Fratton Park"
+  },
+  {
+   "goal": "45'",
+   "id": "re56QqxOWxo",
+   "verdict": "plays-unconfirmed",
+   "why": "a long-range strike at Portsmouth; frames don't show which of his two goals"
+  }
+ ],
+ "2006-02-26-manchester-united-wigan-athletic": [
+  {
+   "goal": "59'",
+   "id": "3iPXT4cgXVY",
+   "verdict": "confirmed",
+   "kind": "goal-clip",
+   "why": "League Cup final at the Millennium Stadium, goal and shirt-off celebration; GOAL TIME 58:37 caption"
+  }
+ ],
+ "2006-05-07-manchester-united-charlton-athletic": [
+  {
+   "goal": "23'",
+   "id": "YRbikuvDAjw",
+   "verdict": "confirmed",
+   "kind": "match-video",
+   "start": 41,
+   "why": "Charlton Athletic's own archive: after Saha's opener, 'Ronaldo gets a second bite... can't give him two chances'"
+  }
+ ],
  "2010-10-16-real-madrid-malaga": [
-  {"goal":"45'","id":"FUQT-THGeow","verdict":"confirmed","kind":"match-video","start":28,"why":"'Cristiano Ronaldo then doubled the away side's advantage', finish at 0:31-0:38"},
-  {"goal":"50' pen","id":"FUQT-THGeow","verdict":"confirmed","kind":"match-video","start":41,"why":"'penalty and Ronaldo took it, scoring his sixth in the league'"}],
- "2010-10-19-real-madrid-milan": [{"goal":"13'","id":"NKSkIs6OfFo","verdict":"rejected","why":"wrong match: Milan 2-2 Real Madrid, 3 Nov 2010"}],
- "_rejected_other": [{"id":"T2N6gzugM0Y","why":"free kick v Portsmouth from Nov 2006 (2006-07), not Feb 2006"}]
+  {
+   "goal": "45'",
+   "id": "FUQT-THGeow",
+   "verdict": "confirmed",
+   "kind": "match-video",
+   "start": 28,
+   "why": "'Cristiano Ronaldo then doubled the away side's advantage', finish at 0:31-0:38"
+  },
+  {
+   "goal": "50' pen",
+   "id": "FUQT-THGeow",
+   "verdict": "confirmed",
+   "kind": "match-video",
+   "start": 41,
+   "why": "'penalty and Ronaldo took it, scoring his sixth in the league'"
+  }
+ ],
+ "2010-10-19-real-madrid-milan": [
+  {
+   "goal": "13'",
+   "id": "NKSkIs6OfFo",
+   "verdict": "rejected",
+   "why": "wrong match: Milan 2-2 Real Madrid, 3 Nov 2010"
+  }
+ ],
+ "_rejected_other": [
+  {
+   "id": "T2N6gzugM0Y",
+   "why": "free kick v Portsmouth from Nov 2006 (2006-07), not Feb 2006"
+  }
+ ]
 }

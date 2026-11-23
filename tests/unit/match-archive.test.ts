@@ -181,7 +181,9 @@ describe("match archive", () => {
 
 describe("goal videos, batch 1 (owner approval 2026-11-18)", () => {
   const archive = allMatchPages.filter((m) => !matchPages.includes(m));
-  const videos = archive.flatMap((m) => (m.moment.videos ?? []).map((v) => ({ slug: m.slug, v })));
+  const all = archive.flatMap((m) => (m.moment.videos ?? []).map((v) => ({ slug: m.slug, v })));
+  // Batch 1 entries were checked on 2026-11-18; later batches have their own tests below.
+  const videos = all.filter((x) => x.v.checked === "2026-11-18");
 
   it("integrates exactly the 22 verified entries (13 goal clips, 9 match videos) on 18 pages", () => {
     expect(videos).toHaveLength(22);
@@ -236,5 +238,44 @@ describe("goal videos, batch 1 (owner approval 2026-11-18)", () => {
     const before = featuredBefore.flatMap((m) => m.moment.videos ?? []);
     expect(before).toHaveLength(21);
     expect(JSON.parse(JSON.stringify(now))).toEqual(before);
+  });
+});
+
+describe("goal videos, batch 2 (owner approval 2026-11-23): Manchester United 2004–06, Real Madrid 2010–11", () => {
+  const archive = allMatchPages.filter((m) => !matchPages.includes(m));
+  const videos = archive
+    .flatMap((m) => (m.moment.videos ?? []).map((v) => ({ slug: m.slug, v })))
+    .filter((x) => x.v.checked === "2026-11-23");
+
+  it("integrates exactly the 13 goals confirmed by eye (10 goal clips, 3 match-video starts) on 11 pages", () => {
+    expect(videos).toHaveLength(13);
+    expect(new Set(videos.map((x) => x.slug)).size).toBe(11);
+    expect(videos.filter((x) => x.v.kind === "goal-clip")).toHaveLength(10);
+    expect(videos.filter((x) => x.v.kind === "match-video")).toHaveLength(3);
+  });
+
+  it("starts every match video at its verified goal; goal clips start at the beginning", () => {
+    const starts = Object.fromEntries(
+      videos
+        .filter((x) => x.v.kind === "match-video")
+        .map((x) => [`${x.slug} ${x.v.label}`, x.v.start]),
+    );
+    expect(starts).toEqual({
+      "2006-05-07-manchester-united-charlton-athletic Goal 1, 23'": 41,
+      "2010-10-16-real-madrid-malaga Goal 1, 45'": 28,
+      "2010-10-16-real-madrid-malaga Goal 2, 50'": 41,
+    });
+    for (const x of videos.filter((y) => y.v.kind === "goal-clip"))
+      expect(x.v.start, x.slug).toBeUndefined();
+  });
+
+  it("leaves out uploads that play but do not show the goal", () => {
+    const ids = new Set(videos.map((x) => x.v.youtubeId));
+    // Debrecen 2005: overlay hides the finish; Portsmouth 2006 goal 2: which goal is unclear;
+    // Milan 2010: a different match.
+    for (const id of ["GeaEbmE9So0", "re56QqxOWxo", "NKSkIs6OfFo"])
+      expect(ids.has(id), id).toBe(false);
+    const portsmouth = getAnyMatchPage("2006-02-11-manchester-united-portsmouth")!;
+    expect(portsmouth.moment.videos?.map((v) => v.label)).toEqual(["Goal 1, 38'"]);
   });
 });
