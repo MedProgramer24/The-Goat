@@ -1317,8 +1317,21 @@ html.js body:has(.world-root[data-mode="world"]) {
   inset-inline-start: 0;
   inline-size: max-content;
 }
+/* On phones the panel starts right below the picture: the goal choice sits inside it, below
+   the top bar (Menu, Sound) that overlaps the picture's top edge. */
+@media (max-width: 899px) {
+  [data-mode="world"] .goal-player-tv .goal-player-choice {
+    inset-block-start: 22%;
+    inset-inline-start: 8px;
+    margin-block-start: 0;
+  }
+}
 [data-mode="world"] .goal-videos .goal-player-inline {
   display: none;
+}
+/* The match display's picture is not in view (a panel covers it): the panel's own player. */
+[data-mode="world"][data-tv="off"] .goal-videos .goal-player-inline {
+  display: block;
 }
 
 /* The complete match archive (match wall panel, below the featured tickets). */

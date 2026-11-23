@@ -261,13 +261,22 @@ function placeScreen(a: Anchor, camera: THREE.Camera, w: number, h: number, rtl:
     y0 = Math.min(y0, y);
     y1 = Math.max(y1, y);
   }
-  const shown =
-    s.location.kind === "room" &&
-    s.station === "match" &&
-    !s.travelling &&
-    _cam.z < -0.05 &&
-    // On phones an open station's sheet covers the lower screen: the TV waits.
-    s.inset.y === 0;
+  const atMatch = s.location.kind === "room" && s.station === "match" && !s.travelling;
+  // On phones the open station's sheet covers the lower screen: the TV player shows only when
+  // the whole picture is in view above it (the camera frames the display there).
+  const inView = _cam.z < -0.05 && x0 >= -2 && x1 <= w + 2 && y0 >= -2 && y1 <= h - s.inset.y + 2;
+  const shown = atMatch && inView;
+  // When the picture is not in view (say a phone held sideways), the match panel shows its own
+  // player instead, so a goal video can always be watched.
+  const root = a.el.closest<HTMLElement>(".world-root");
+  if (root) {
+    const tv =
+      s.station !== "match" ? undefined : atMatch ? (inView ? "on" : "off") : root.dataset.tv;
+    if (root.dataset.tv !== tv) {
+      if (tv) root.dataset.tv = tv;
+      else delete root.dataset.tv;
+    }
+  }
   const width = Math.round(x1 - x0);
   const height = Math.round(y1 - y0);
   const tf = `translate3d(${Math.round(rtl ? x0 + width - w : x0)}px, ${Math.round(y0)}px, 0)`;
@@ -389,7 +398,15 @@ function project(camera: THREE.Camera, w: number, h: number, rtl: boolean) {
   }
 }
 
-const DPR: Record<Tier, number> = { high: 1.5, medium: 1, low: 0.75 };
+/**
+ * Pixels rendered per CSS pixel at each quality step. Phones and tablets have 2-3 device pixels
+ * per CSS pixel: below ~1.5 the scene looks blurred there, so touch screens get their own steps.
+ */
+const DPR: Record<"desktop" | "touch", Record<Tier, number>> = {
+  desktop: { high: 1.5, medium: 1, low: 0.75 },
+  touch: { high: 2, medium: 1.5, low: 1 },
+};
+const dprFor = (tier: Tier) => DPR[world.get().touch ? "touch" : "desktop"][tier];
 
 /** Steps the pixel ratio down if p95 frame time stays above 33 ms (never steps up). */
 function QualityGovernor() {
@@ -413,7 +430,7 @@ function QualityGovernor() {
       strikes.current = 0;
       const next: Tier = tier === "high" ? "medium" : "low";
       world.set({ tier: next });
-      setDpr(Math.min(window.devicePixelRatio, DPR[next]));
+      setDpr(Math.min(window.devicePixelRatio, dprFor(next)));
     }
   });
   return null;
@@ -599,7 +616,10 @@ export default function WorldScene({
     <Canvas
       className="world-canvas"
       frameloop="demand"
-      dpr={[0.75, Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio, DPR[tier])]}
+      dpr={[
+        0.75,
+        Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio, dprFor(tier)),
+      ]}
       gl={{ antialias: tier !== "low", powerPreference: "high-performance", alpha: false }}
       camera={{ fov: 62, near: 0.1, far: 90, position: [0, CORRIDOR.eye, 0] }}
       onCreated={({ gl, scene }) => {

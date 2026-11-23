@@ -39,7 +39,8 @@ export function detectCapability(): Capability {
 
   const coarse = window.matchMedia("(pointer: coarse)").matches;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Desktop starts at medium (the HD 520 target); touch devices start low.
+  // Desktop starts at medium (the HD 520 target). Touch devices start high: their screens have
+  // 2-3 pixels per point, and their own quality steps (world-scene DPR) keep them sharp.
   // The runtime frame monitor only ever steps down from here.
-  return { ok: true, tier: coarse ? "low" : "medium", reducedMotion, coarse, software };
+  return { ok: true, tier: coarse ? "high" : "medium", reducedMotion, coarse, software };
 }

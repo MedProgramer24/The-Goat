@@ -32,6 +32,8 @@ export type WorldState = {
   inset: { x: number; y: number };
   motion: Motion;
   tier: Tier;
+  /** Touch screen (phones, tablets): their quality steps differ from desktop's. */
+  touch: boolean;
   /** First-visit intro running. */
   intro: boolean;
   sound: boolean;
@@ -63,6 +65,7 @@ const state: WorldState = {
   inset: { x: 0, y: 0 },
   motion: "full",
   tier: "medium",
+  touch: false,
   intro: false,
   sound: false,
   announce: "",

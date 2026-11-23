@@ -89,7 +89,11 @@ function clientCap(): Capability {
   if (!cachedCap) {
     cachedCap = detectCapability();
     if (cachedCap.ok) {
-      world.poke({ tier: cachedCap.tier, motion: cachedCap.reducedMotion ? "reduced" : "full" });
+      world.poke({
+        tier: cachedCap.tier,
+        touch: cachedCap.coarse,
+        motion: cachedCap.reducedMotion ? "reduced" : "full",
+      });
     }
   }
   return cachedCap;
