@@ -1361,17 +1361,21 @@ html.js body:has(.world-root[data-mode="world"]) {
     font-size: 11px;
   }
 }
-/* Phones held upright (owner request, 2026-11-24): at a match the details sheet is small and of a
-   fixed height, so the TV keeps most of the screen; the details scroll inside the sheet. */
+/* Phones held upright (owner request, 2026-11-24): every room panel (match display, match wall,
+   statistics, chapter board, seasons, honours) and the gallery's photo panel is a small sheet of
+   fixed height, so the display it belongs to keeps most of the screen; the text scrolls inside.
+   (Panels not open are display: none, so sizing them all is harmless.) */
 @media (max-width: 899px) and (orientation: portrait) {
-  [data-mode="world"][data-station="match"] [data-station-panel="match"] {
+  [data-mode="world"] .station-panel,
+  [data-mode="world"] .exhibit-panel {
     block-size: max(180px, 34dvh);
     max-block-size: none;
     padding-block-start: 22px;
     overscroll-behavior: contain;
   }
   /* A grab bar: the sheet's content continues below. */
-  [data-mode="world"][data-station="match"] [data-station-panel="match"]::before {
+  [data-mode="world"] .station-panel::before,
+  [data-mode="world"] .exhibit-panel::before {
     content: "";
     position: absolute;
     inset-block-start: 8px;
