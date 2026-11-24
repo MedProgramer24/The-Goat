@@ -1368,10 +1368,17 @@ html.js body:has(.world-root[data-mode="world"]) {
 @media (max-width: 899px) and (orientation: portrait) {
   [data-mode="world"] .station-panel,
   [data-mode="world"] .exhibit-panel {
-    block-size: max(180px, 34dvh);
+    /* Boards (match wall, statistics, chapter board, seasons, honours): an even split, the
+       board above and its text below (owner request, 2026-11-24). */
+    block-size: 50dvh;
     max-block-size: none;
     padding-block-start: 22px;
     overscroll-behavior: contain;
+  }
+  /* The match TV and the gallery's photos keep the smaller sheet, so the picture stays large. */
+  [data-mode="world"] [data-station-panel="match"],
+  [data-mode="world"] .exhibit-panel {
+    block-size: max(180px, 34dvh);
   }
   /* A grab bar: the sheet's content continues below. */
   [data-mode="world"] .station-panel::before,
