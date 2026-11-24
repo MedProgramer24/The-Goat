@@ -173,7 +173,9 @@ test.describe("world panels (placeholder content)", () => {
     const panel = page.getByRole("region", { name: "Deportivo La Coruña 2–8 Real Madrid" });
     await expect(panel).toContainText("Single source · Wikipedia (unknown lineage)");
     await expect(panel).toContainText("79'");
-    await expect(panel).toContainText(en.World.goals.none);
+    // Since the quick pass (2026-11-24) the match has one highlights video.
+    await expect(panel.locator(".goal-credits li")).toHaveCount(1);
+    await expect(panel.locator(".goal-credits li")).toContainText("Match highlights");
   });
 
   test("a disputed goal minute shows both sources' values", async ({ page }) => {
@@ -225,9 +227,11 @@ test.describe("world panels (placeholder content)", () => {
     await expect(page.locator("[data-station-panel=match]")).toContainText(en.World.goals.partial);
     await expect(page.locator(".goal-credits li")).toHaveCount(1);
 
-    // A match whose every upload is blocked from embedding: listed, with the no-video note.
+    // A match whose goal uploads are all blocked from embedding: since the quick pass it has one
+    // match highlights video instead (labelled as such), and no goal-by-goal entries.
     await page.goto("/en/matches/2010-01-24-real-madrid-malaga?3d=off");
-    await expect(page.locator("[data-station-panel=match]")).toContainText(en.World.goals.none);
+    await expect(page.locator(".goal-credits li")).toHaveCount(1);
+    await expect(page.locator(".goal-credits li")).toContainText("Match highlights");
 
     // Featured matches keep their videos exactly as before (no kind labels).
     await page.goto("/en/matches/2018-04-03-juventus-real-madrid?3d=off");

@@ -1,0 +1,23 @@
+{
+"_note": "Batch 2 continuation, visual verification 23 Nov 2026 (frames from the embedded player). confirmed = goal seen; start = seconds for a highlights upload.",
+"2005-02-01-manchester-united-arsenal": [
+ {"goal": "54'", "id": "t3tb9zuHBNc", "verdict": "confirmed", "kind": "match-video", "start": 106, "why": "commentary 'Cristiano Ronaldo squares it up again' at 2:02; 'GOAL TIME 53:48' graphic as he celebrates at 2:18"},
+ {"goal": "58'", "id": "t3tb9zuHBNc", "verdict": "confirmed", "kind": "match-video", "start": 142, "why": "second goal 2:2x; 'GOAL TIME 57:30' graphic and 'Cristiano RONALDO … GOALS 2' stats card at 2:34"}
+],
+"2005-11-30-manchester-united-west-bromwich-albion": [
+ {"goal": "12'", "id": "SJJ93fTtdxs", "verdict": "confirmed", "kind": "match-video", "start": 44, "why": "he takes the penalty at 0:48; commentary 'scores it, his third goal of the season… his first goal in the League Cup, 11 minutes gone, United one up' 0:54–1:00"}
+],
+"2010-11-10-real-madrid-murcia": [
+ {"goal": "75'", "id": "MS49HgASahY", "verdict": "confirmed", "kind": "goal-clip", "why": "finish ~0:12–0:16; Ronaldo celebrates 0:20–0:24; scorer bar 'C. RONALDO' 0:28"}
+],
+"2010-12-08-real-madrid-auxerre": [
+ {"goal": "49'", "id": "iSvXCs0Sxms", "verdict": "confirmed", "kind": "goal-clip", "why": "UEFA boards at the Bernabéu; ball into the net ~0:06–0:07; Ronaldo celebrates with Pedro León 0:10–0:11"}
+],
+"2010-12-22-real-madrid-levante": [
+ {"goal": "72'", "id": "D0xkrkyeIg0", "verdict": "confirmed", "kind": "match-video", "start": 6, "why": "clock ~71' on the bar; Ronaldo celebrates 0:24; commentary 'easy as Ronaldo makes it look… he gets his second of the game' 0:30"},
+ {"goal": "74'", "id": "D0xkrkyeIg0", "verdict": "confirmed", "kind": "match-video", "start": 54, "why": "clock ~73'; commentary 'now Cristiano Ronaldo there' 0:54, 'Ronaldo fires it into the net' 1:06; celebration 1:12"}
+],
+"2011-04-05-real-madrid-tottenham-hotspur": [
+ {"goal": "87'", "id": "bdBHKY6wHt0", "verdict": "confirmed", "kind": "match-video", "start": 382, "why": "keeper beaten 6:30; '5 GOALS IN 9 MATCHES' graphic 6:26; commentary 'Cristiano Ronaldo who scores the killer fourth goal for Real Madrid' 6:34"}
+]
+}

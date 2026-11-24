@@ -226,7 +226,12 @@ describe("goal videos, batch 1 (owner approval 2026-11-18)", () => {
       "2010-04-18-real-madrid-valencia",
     ]) {
       const page = getAnyMatchPage(slug)!;
-      expect(page.moment.videos, slug).toBeUndefined();
+      // Since 2026-11-24 a match may carry one automatic "highlights" video; no goal video was
+      // added from the blocked candidates.
+      expect(
+        (page.moment.videos ?? []).filter((v) => v.kind !== "highlights"),
+        slug,
+      ).toEqual([]);
       expect(page.moment.facts.some((f) => /^Goal/.test(f.label))).toBe(true);
     }
   });
@@ -277,5 +282,44 @@ describe("goal videos, batch 2 (owner approval 2026-11-23): Manchester United 20
       expect(ids.has(id), id).toBe(false);
     const portsmouth = getAnyMatchPage("2006-02-11-manchester-united-portsmouth")!;
     expect(portsmouth.moment.videos?.map((v) => v.label)).toEqual(["Goal 1, 38'"]);
+  });
+});
+
+describe("goal videos, quick pass (owner request 2026-11-24: every match its own video)", () => {
+  const archive = allMatchPages.filter((m) => !matchPages.includes(m));
+  const entries = archive.flatMap((m) => (m.moment.videos ?? []).map((v) => ({ slug: m.slug, v })));
+  const highlights = entries.filter((x) => x.v.kind === "highlights");
+
+  it("adds the 8 goals verified by eye (batch 2, continued), each with its own entry", () => {
+    const eye = entries.filter((x) => x.v.checked === "2026-11-24" && x.v.kind !== "highlights");
+    expect(eye).toHaveLength(8);
+    expect(eye.filter((x) => x.v.kind === "match-video").every((x) => (x.v.start ?? 0) > 0)).toBe(
+      true,
+    );
+  });
+
+  it("gives other matches one highlights video, from the start, credited, at most one per match", () => {
+    expect(highlights.length).toBeGreaterThan(500);
+    for (const { slug, v } of highlights) {
+      expect(v.start, slug).toBeUndefined();
+      expect(v.label, slug).toBe("Match highlights");
+      expect(v.channelUrl.startsWith("https://www.youtube.com/@"), slug).toBe(true);
+    }
+    const per = new Map<string, number>();
+    for (const { slug } of highlights) per.set(slug, (per.get(slug) ?? 0) + 1);
+    expect(Math.max(...per.values())).toBe(1);
+    // A highlights video is never mixed with goal-by-goal videos on the same match.
+    for (const slug of per.keys())
+      expect(entries.filter((x) => x.slug === slug).length, slug).toBe(1);
+  });
+
+  it("marks uploads that play on YouTube only, which the TV links to instead", () => {
+    const external = highlights.filter((x) => x.v.embed === false);
+    expect(external.length).toBeLessThan(20);
+  });
+
+  it("leaves almost no archive match without a video", () => {
+    const without = archive.filter((m) => !m.moment.videos?.length);
+    expect(without.length).toBeLessThan(15);
   });
 });

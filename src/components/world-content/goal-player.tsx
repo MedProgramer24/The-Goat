@@ -11,6 +11,10 @@ export type GoalPlayerStrings = VideoKindStrings & {
   frame: string;
   /** Group label for the goal choice when a match has several. */
   choose: string;
+  /** "Watch on YouTube" */
+  watch: string;
+  /** Why an upload opens on YouTube instead of playing here. */
+  blocked: string;
 };
 
 /** A video entry is unique by upload and start (one match video can show two goals). */
@@ -93,7 +97,19 @@ export function GoalPlayer({
       data-playing={playing ? "" : undefined}
     >
       <div className="goal-player-screen">
-        {playing ? (
+        {v.embed === false ? (
+          // The uploader allows playback on YouTube only: a link there instead of the player.
+          <a
+            className="goal-player-play goal-player-external"
+            href={`https://www.youtube.com/watch?v=${v.youtubeId}`}
+            rel="noopener"
+            target="_blank"
+          >
+            <span className="goal-player-icon" aria-hidden="true" />
+            <span>{strings.watch}</span>
+            <span className="goal-player-kind">{strings.blocked}</span>
+          </a>
+        ) : playing ? (
           <iframe
             key={keyOf(v)}
             src={embed(v.youtubeId, v.start)}

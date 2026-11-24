@@ -74,9 +74,14 @@ export type GoalVideo = {
    * What the upload is (complete archive, owner decision 2026-11-18): a clip of this goal, or a
    * longer match video in which the goal was found by eye. Featured videos predate the field.
    */
-  kind?: "goal-clip" | "match-video";
+  kind?: "goal-clip" | "match-video" | "highlights";
   /** For a match video: where playback starts (seconds), just before the verified goal. */
   start?: number;
+  /**
+   * false: the uploader does not allow playback on other sites, so the match offers a link to
+   * watch it on YouTube instead of the TV.
+   */
+  embed?: false;
 };
 
 export type Moment = {
@@ -3529,12 +3534,19 @@ export function videoErrors(where: string, videos: GoalVideo[]): string[] {
       errors.push(`${where}: video channel URL must be a YouTube channel`);
     if (!v.title || !v.channel || !/^\d{4}-\d{2}-\d{2}$/.test(v.checked))
       errors.push(`${where}: video credit incomplete`);
-    if (v.kind !== undefined && v.kind !== "goal-clip" && v.kind !== "match-video")
+    if (
+      v.kind !== undefined &&
+      v.kind !== "goal-clip" &&
+      v.kind !== "match-video" &&
+      v.kind !== "highlights"
+    )
       errors.push(`${where}: unknown video kind ${v.kind}`);
     if (v.start !== undefined && !(Number.isInteger(v.start) && v.start > 0))
       errors.push(`${where}: a start time is a whole number of seconds`);
     if (v.kind === "match-video" && v.start === undefined)
       errors.push(`${where}: a match video starts at the verified goal`);
+    if (v.kind === "highlights" && v.start !== undefined)
+      errors.push(`${where}: match highlights play from the start`);
   }
   return errors;
 }

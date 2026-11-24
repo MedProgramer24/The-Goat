@@ -1551,3 +1551,8 @@ html.js body:has(.world-root[data-mode="world"]) {
     font-size: 10px;
   }
 }
+
+/* An upload that plays on YouTube only: the TV shows a link there instead of the player. */
+a.goal-player-external {
+  text-decoration: none;
+}

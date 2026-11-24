@@ -140,6 +140,8 @@ export async function RoomContent({ slug, match }: { slug: string; match: string
     choose: tg("choose"),
     clip: tg("clip"),
     matchFrom: tg("matchFrom", { time: "{time}" }),
+    watch: tg("watch"),
+    blocked: tg("blocked"),
   };
   const twoEras = career.eras.length > 1;
   const pages = career.eras.flatMap((e) => e.moments.filter((m) => m.page));
@@ -373,6 +375,7 @@ export async function RoomContent({ slug, match }: { slug: string; match: string
               {/* Archive matches: some goals can have a video while others have none yet. */}
               {!!current.videos?.length &&
                 !matchPages.some((p) => p.slug === match) &&
+                !current.videos.some((v) => v.kind === "highlights") &&
                 current.videos.length <
                   current.facts.filter((f) => /^Goal( \d+)?$/.test(f.label)).length && (
                   <p className="site-note goal-none">{tg("partial")}</p>

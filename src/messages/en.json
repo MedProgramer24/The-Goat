@@ -425,6 +425,7 @@
       "none": "No playable goal video has been found for this match yet. The match and every goal stay listed with their sources; videos are added as they are found and checked.",
       "clip": "Goal clip",
       "matchFrom": "Match video, from {time}",
+      "blocked": "The uploader allows playback on YouTube only",
       "partial": "Some of his goals in this match have no playable video yet. Every goal stays listed above with its sources; videos are added as they are found, checked and verified."
     },
     "archive": {
