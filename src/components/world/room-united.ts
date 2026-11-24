@@ -413,7 +413,7 @@ export function* unitedRoomSteps(
   // ---------- Station furniture: timber pier and brass frame, cases, the flat screen ----------
   const st = (id: StationKind) => spec.stations.find((x) => x.id === id)!;
   const at = (id: StationKind, mat: string, g: THREE.BufferGeometry) =>
-    kit.atStation(mat, g, st(id).anchor, FACE_OF[id]);
+    kit.atStation(mat, g, st(id).anchor, FACE_OF[id]!);
   at("chapter", "oakDark", box(0, 0.25, -0.1, 2.75, 2.6, 0.12));
   for (const [x, y, sw, sh] of [
     [0, 0.68, 2.36, 0.06],

@@ -10,6 +10,7 @@ import { careerOf, matchPages, type Fact, type Status } from "@/content/career";
 import { allMatchPages } from "@/content/match-archive";
 import { formatWhen } from "@/components/world-content/evidence";
 import { clubs } from "@/content/placeholder";
+import { HALL_AWARD_TOTAL, HALL_TEAMS, count } from "@/content/hall";
 import { defaultLocale, isSupportedLocale } from "@/i18n/locales";
 import { Link, getPathname } from "@/i18n/navigation";
 
@@ -21,6 +22,14 @@ const STATIONS: StationKind[] = [
   "match",
   "exit",
   "honours",
+  "statue",
+  "trophies-sporting-cp",
+  "trophies-manchester-united",
+  "trophies-real-madrid",
+  "trophies-juventus",
+  "trophies-al-nassr",
+  "trophies-portugal",
+  "awards",
 ];
 
 /**
@@ -42,7 +51,9 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
   const paths: ShellPaths = {
     home: path("/"),
     about: path("/about"),
-    club: Object.fromEntries(Object.keys(ROOMS).map((slug) => [slug, path(`/clubs/${slug}`)])),
+    club: Object.fromEntries(
+      Object.keys(ROOMS).map((slug) => [slug, path(slug === "hall" ? "/hall" : `/clubs/${slug}`)]),
+    ),
     // The physical wall's tickets (featured matches); archive rows are ordinary links.
     match: Object.fromEntries(
       roomMatches
@@ -103,6 +114,11 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
     },
     inPreparation: t("tunnel.inPreparation"),
     preparingRoom: t("room.preparing", { club: "{club}" }),
+    hall: {
+      location: t("hall.heading"),
+      announce: t("hall.announce"),
+      preparing: t("hall.preparing"),
+    },
     galleryAnnounce: t("gallery.announce", { exhibit: "{exhibit}" }),
     exhibitNames: Object.fromEntries(
       exhibits.map((x) => [
@@ -118,7 +134,10 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
       StationKind,
       string
     >,
-    roomNames: Object.fromEntries(clubs.map((c) => [c.slug, c.name])),
+    roomNames: {
+      ...Object.fromEntries(clubs.map((c) => [c.slug, c.name])),
+      hall: t("hall.heading"),
+    },
   };
 
   // Text painted onto 3D surfaces (doors and room boards), from the sourced career record.
@@ -134,89 +153,114 @@ export default async function WorldLayout({ children }: LayoutProps<"/[locale]">
     t("boards.withStatus", { text: up(text), status: status(f) });
   const rooms: Record<string, RoomLabels> = Object.fromEntries(
     await Promise.all(
-      Object.keys(ROOMS).map(async (slug) => {
-        const club = clubs.find((c) => c.slug === slug)!;
-        const career = careerOf(slug)!;
-        const twoEras = career.eras.length > 1;
-        const pages = career.eras.flatMap((e) => e.moments.filter((m) => m.page));
-        const total = career.combined ?? career.eras[0];
-        const labels: RoomLabels = {
-          chapter: Object.fromEntries(
-            career.eras.map((e, i) => [
-              e.chapter,
-              {
-                title: twoEras
-                  ? t("boards.era", { i: i + 1, n: e.chapter })
-                  : t("boards.chapter", { n: e.chapter }),
-                lines: [
-                  club.name.toUpperCase(),
-                  withStatus(e.years.value, e.years),
-                  t("boards.figures", { apps: e.apps.value, goals: e.goals.value }),
-                ],
-                footer: t("boards.statsFooter", { apps: status(e.apps), goals: status(e.goals) }),
-              },
-            ]),
-          ),
-          seasons: {
-            title: t("boards.seasons"),
-            lines: career.eras.map((e) => withStatus(e.years.value, e.years)),
-            footer: t("boards.competitionsLine"),
-          },
-          stats: {
-            title: t("boards.stats"),
-            lines: [`APPS   ${total.apps.value}`, `GOALS   ${total.goals.value}`],
-            footer: t("boards.statsFooter", {
-              apps: status(total.apps),
-              goals: status(total.goals),
-            }),
-          },
-          matchWall: {
-            title: t("boards.matchWall"),
-            tickets: await Promise.all(
-              pages.map(async (m) => ({
-                slug: m.id,
-                label: up(await formatWhen(m.date.value)),
-                sub: up(m.title),
-              })),
+      Object.keys(ROOMS)
+        .filter((slug) => slug !== "hall")
+        .map(async (slug) => {
+          const club = clubs.find((c) => c.slug === slug)!;
+          const career = careerOf(slug)!;
+          const twoEras = career.eras.length > 1;
+          const pages = career.eras.flatMap((e) => e.moments.filter((m) => m.page));
+          const total = career.combined ?? career.eras[0];
+          const labels: RoomLabels = {
+            chapter: Object.fromEntries(
+              career.eras.map((e, i) => [
+                e.chapter,
+                {
+                  title: twoEras
+                    ? t("boards.era", { i: i + 1, n: e.chapter })
+                    : t("boards.chapter", { n: e.chapter }),
+                  lines: [
+                    club.name.toUpperCase(),
+                    withStatus(e.years.value, e.years),
+                    t("boards.figures", { apps: e.apps.value, goals: e.goals.value }),
+                  ],
+                  footer: t("boards.statsFooter", { apps: status(e.apps), goals: status(e.goals) }),
+                },
+              ]),
             ),
-          },
-          matchIdle: { title: t("boards.matchDisplay"), lines: [t("boards.selectTicket")] },
-          matchOpen: Object.fromEntries(
-            await Promise.all(
-              roomMatches
-                .filter((p) => p.club === slug)
-                .map((p) => p.moment)
-                .map(async (m) => [
-                  m.id,
-                  {
-                    title: up(m.title),
-                    lines: [
-                      up(await formatWhen(m.date.value)),
-                      up(m.competition),
-                      ...m.facts
-                        .slice(0, 2)
-                        .map((f) => withStatus(`${f.label}: ${f.fact.value}`, f.fact)),
-                    ],
-                    footer: t("boards.seePanel"),
-                  },
-                ]),
+            seasons: {
+              title: t("boards.seasons"),
+              lines: career.eras.map((e) => withStatus(e.years.value, e.years)),
+              footer: t("boards.competitionsLine"),
+            },
+            stats: {
+              title: t("boards.stats"),
+              lines: [`APPS   ${total.apps.value}`, `GOALS   ${total.goals.value}`],
+              footer: t("boards.statsFooter", {
+                apps: status(total.apps),
+                goals: status(total.goals),
+              }),
+            },
+            matchWall: {
+              title: t("boards.matchWall"),
+              tickets: await Promise.all(
+                pages.map(async (m) => ({
+                  slug: m.id,
+                  label: up(await formatWhen(m.date.value)),
+                  sub: up(m.title),
+                })),
+              ),
+            },
+            matchIdle: { title: t("boards.matchDisplay"), lines: [t("boards.selectTicket")] },
+            matchOpen: Object.fromEntries(
+              await Promise.all(
+                roomMatches
+                  .filter((p) => p.club === slug)
+                  .map((p) => p.moment)
+                  .map(async (m) => [
+                    m.id,
+                    {
+                      title: up(m.title),
+                      lines: [
+                        up(await formatWhen(m.date.value)),
+                        up(m.competition),
+                        ...m.facts
+                          .slice(0, 2)
+                          .map((f) => withStatus(`${f.label}: ${f.fact.value}`, f.fact)),
+                      ],
+                      footer: t("boards.seePanel"),
+                    },
+                  ]),
+              ),
             ),
-          ),
-          exit: t("boards.exit"),
-          ...(career.eras.some((e) => e.honours?.length) ? { honours: t("boards.honours") } : {}),
-        };
-        const titles = career.eras
-          .flatMap((e) => e.moments)
-          .find((m) => m.id === "real-madrid-titles")
-          ?.facts.find((f) => f.label === "Seasons")?.fact;
-        if (titles)
-          labels.niches = titles.value
-            .split(/,\s*/)
-            .map((season) => [season, `${t("boards.championsLeague")} · ${status(titles)}`]);
-        return [slug, labels] as const;
-      }),
+            exit: t("boards.exit"),
+            ...(career.eras.some((e) => e.honours?.length) ? { honours: t("boards.honours") } : {}),
+          };
+          const titles = career.eras
+            .flatMap((e) => e.moments)
+            .find((m) => m.id === "real-madrid-titles")
+            ?.facts.find((f) => f.label === "Seasons")?.fact;
+          if (titles)
+            labels.niches = titles.value
+              .split(/,\s*/)
+              .map((season) => [season, `${t("boards.championsLeague")} · ${status(titles)}`]);
+          return [slug, labels] as const;
+        }),
     ),
   );
+  // The Hall of Trophies' plates: each vitrine's team, its titles and their evidence status.
+  const single = t("boards.status.single");
+  rooms.hall = {
+    chapter: {},
+    exit: t("boards.exit"),
+    plates: {
+      statue: { title: t("hall.plateStatue"), lines: [] },
+      awards: {
+        title: t("hall.plateAwards"),
+        lines: [t("hall.plateAwardsLine", { n: HALL_AWARD_TOTAL })],
+      },
+      ...Object.fromEntries(
+        HALL_TEAMS.map((team) => [
+          `trophies-${team.slug}`,
+          {
+            title: clubs.find((c) => c.slug === team.slug)!.name.toUpperCase(),
+            lines: team.titles.map((x) => `${up(x.competition)}  ×${x.years.length}`),
+            footer: `${t("hall.plateTitles", { n: count(team.titles) })} · ${up(single)}`,
+          },
+        ]),
+      ),
+    },
+  };
   // Door plates: the era's years and their evidence status.
   const plates = (slug: string) =>
     careerOf(slug)!.eras.map((e) => [up(e.years.value), status(e.years)] as [string, string]);

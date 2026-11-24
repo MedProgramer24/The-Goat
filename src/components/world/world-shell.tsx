@@ -47,6 +47,8 @@ export type ShellStrings = {
   inPreparation: string;
   /** Shown while a room entered before it was ready finishes building. */
   preparingRoom: string;
+  /** The Hall of Trophies is not a dressing room: its own wording in the HUD and announcements. */
+  hall: { location: string; announce: string; preparing: string };
   galleryAnnounce: string;
   /** Accessible names of the exhibits ("Exhibit 3: Chapter 1 · Sporting CP"). */
   exhibitNames: Record<string, string>;
@@ -294,7 +296,11 @@ export function WorldShell({
   const say = useCallback(
     (loc: WorldLocation) => {
       if (loc.kind === "room")
-        setAnnounce(strings.announce.room.replace("{club}", strings.roomNames[loc.club]));
+        setAnnounce(
+          loc.club === "hall"
+            ? strings.hall.announce
+            : strings.announce.room.replace("{club}", strings.roomNames[loc.club]),
+        );
       else setAnnounce(loc.info ? strings.announce.info : strings.announce.tunnel);
     },
     [strings],
@@ -1097,7 +1103,9 @@ export function WorldShell({
   const locKind = location.kind === "room" ? "room" : location.info ? "info" : "tunnel";
   const locationLabel =
     location.kind === "room"
-      ? strings.hud.locationRoom.replace("{club}", strings.roomNames[location.club])
+      ? location.club === "hall"
+        ? strings.hall.location
+        : strings.hud.locationRoom.replace("{club}", strings.roomNames[location.club])
       : location.info
         ? strings.hud.locationInfo
         : strings.hud.locationTunnel;
@@ -1171,7 +1179,9 @@ export function WorldShell({
       )}
       {preparing && mode === "world" && !loaderVisible && (
         <p className="world-flow-note" role="status" data-preparing={preparing}>
-          {strings.preparingRoom.replace("{club}", strings.roomNames[preparing] ?? preparing)}
+          {preparing === "hall"
+            ? strings.hall.preparing
+            : strings.preparingRoom.replace("{club}", strings.roomNames[preparing] ?? preparing)}
         </p>
       )}
 

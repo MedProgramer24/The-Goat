@@ -1,13 +1,14 @@
 "use client";
 
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { anim } from "./anim";
 import { COOL, FIXTURES, H, W, WARM, WHITE, bake, bakedLight, disposeAll, metreUVs } from "./bake";
 import {
   CORRIDOR,
   DOORS,
+  HALL_DOOR,
   DOOR_H,
   DOOR_W,
   RETURN_MARKER,
@@ -15,8 +16,8 @@ import {
   proximity,
   type DoorSpec,
 } from "./layout";
-import { END_PHOTO } from "@/content/gallery";
 import { portalActive } from "./portal-layout";
+import { hallGoldMaterial } from "./hall-material";
 import { world } from "./store";
 import {
   concreteTexture,
@@ -433,108 +434,133 @@ function ReturnTrace() {
   );
 }
 
-function pitchTexture() {
+/** The Hall of Trophies' name over its door: gold capitals on black marble. */
+function hallSignTexture(text: string) {
   const c = document.createElement("canvas");
-  c.width = 64;
-  c.height = 256;
+  c.width = 1024;
+  c.height = 160;
   const g = c.getContext("2d")!;
-  for (let i = 0; i < 8; i++) {
-    g.fillStyle = i % 2 ? "#3f6b3a" : "#4a7a43";
-    g.fillRect(0, i * 32, 64, 32);
-  }
+  g.fillStyle = "#121112";
+  g.fillRect(0, 0, 1024, 160);
+  g.strokeStyle = "#c9a24e";
+  g.lineWidth = 6;
+  g.strokeRect(10, 10, 1004, 140);
+  g.fillStyle = "#e3bf68";
+  g.font = "600 84px Georgia, 'Times New Roman', serif";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(text, 512, 84, 960);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(4, 2);
+  t.anisotropy = 4;
   return t;
 }
 
-/** Load the end photograph once the camera is this close to the tunnel mouth (m). */
-const END_PHOTO_LOAD = 45;
-
 /**
- * The photograph filling the tunnel mouth past the last door (END_PHOTO, licensed and credited
- * on its label). Loaded only as the visitor nears the end, decoded off the main thread; until
- * then the floodlit opening shows as before. Shown whole (not cropped) on a dark backing.
+ * The Hall of Trophies' door (owner request, 2026-11-24): a gold double door closing the tunnel's
+ * end, set in black marble under its name. Its leaves swing into the hall when the visitor enters.
  */
-function EndPhoto() {
-  const [tex, setTex] = useState<THREE.Texture | null>(null);
-  const asked = useRef(false);
-  const invalidate = useThree((st) => st.invalidate);
+function HallDoor({ handlers }: { handlers: DoorHandlers }) {
+  const gl = useThree((st) => st.gl);
+  const camera = useThree((st) => st.camera);
+  const gold = useMemo(() => hallGoldMaterial(gl), [gl]);
+  const sign = useMemo(() => hallSignTexture("HALL OF TROPHIES"), []);
+  useEffect(() => () => sign.dispose(), [sign]);
+  const left = useRef<THREE.Group>(null);
+  const right = useRef<THREE.Group>(null);
+  const glow = useRef<THREE.MeshBasicMaterial>(null);
+  const hovered = useRef(false);
+  const z = HALL_DOOR.z;
+  const LW = 1.15; // leaf width
+  const LH = 2.6;
   useFrame(() => {
-    if (asked.current || anim.camera.pos[2] > CORRIDOR.zEnd + END_PHOTO_LOAD) return;
-    asked.current = true;
-    const l = new THREE.ImageBitmapLoader();
-    l.setOptions({ imageOrientation: "flipY" });
-    l.load(END_PHOTO.src, (bitmap) => {
-      const t = new THREE.Texture(bitmap);
-      t.flipY = false;
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = 4;
-      t.needsUpdate = true;
-      setTex(t);
-      invalidate();
-    });
+    const a = anim.doors.hall;
+    const open = a.hinge * THREE.MathUtils.degToRad(95);
+    if (left.current) left.current.rotation.y = open;
+    if (right.current) right.current.rotation.y = -open;
+    if (glow.current) {
+      const prox = Math.min(
+        1,
+        proximity(camera.position.z, HALL_DOOR) + (hovered.current ? 0.4 : 0),
+      );
+      glow.current.opacity = Math.min(1, 0.25 + prox * 0.35 + a.flood);
+    }
   });
-  useEffect(() => () => tex?.dispose(), [tex]);
-  // The opening between the mouth frame's posts and under its lintel.
-  const openW = W - 0.6;
-  const openH = H - 0.4;
-  const pw = openW - 0.16;
-  const ph = (pw * END_PHOTO.height) / END_PHOTO.width;
-  const z = CORRIDOR.zEnd + 0.05;
-  if (!tex) return null;
-  return (
-    <group>
-      <mesh position={[0, openH / 2, z - 0.01]}>
-        <planeGeometry args={[openW, openH]} />
-        <meshBasicMaterial color="#0b0c0d" fog={false} />
+  const leaf = (sx: number) => (
+    <>
+      <mesh position={[(sx * LW) / 2, LH / 2, 0]} material={gold}>
+        <boxGeometry args={[LW, LH, 0.08]} />
       </mesh>
-      <mesh position={[0, openH / 2, z]}>
-        <planeGeometry args={[pw, ph]} />
-        <meshBasicMaterial map={tex} fog={false} toneMapped={false} />
-      </mesh>
-    </group>
-  );
-}
-
-/** The floodlit pitch beyond the tunnel mouth. */
-function PitchPortal() {
-  const res = useMemo(() => ({ glow: glowTexture(), grass: pitchTexture() }), []);
-  useEffect(() => () => disposeAll([res.glow, res.grass]), [res]);
-  const z = CORRIDOR.zEnd;
-  return (
-    <group>
-      {/* Mouth frame */}
-      {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * (W / 2 - 0.15), H / 2, z + 0.3]}>
-          <boxGeometry args={[0.3, H, 0.6]} />
-          <meshBasicMaterial color="#1a1c1e" />
+      {/* Raised panels on the face. */}
+      {[0.62, 1.72].map((y) => (
+        <mesh key={y} position={[(sx * LW) / 2, y, 0.05]} material={gold}>
+          <boxGeometry args={[LW * 0.68, y < 1 ? 0.8 : 1.1, 0.03]} />
         </mesh>
       ))}
-      <mesh position={[0, H - 0.2, z + 0.3]}>
-        <boxGeometry args={[W, 0.4, 0.6]} />
-        <meshBasicMaterial color="#1a1c1e" />
+      <mesh position={[sx * 0.1, 1.3, 0.08]} material={gold}>
+        <cylinderGeometry args={[0.025, 0.025, 0.5, 12]} />
       </mesh>
-      {/* Pitch */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, z - 14]}>
-        <planeGeometry args={[40, 28]} />
-        <meshBasicMaterial map={res.grass} color="#cfd8c4" fog={false} />
+    </>
+  );
+  return (
+    <group
+      onClick={(e) => {
+        e.stopPropagation();
+        if (handlers.canClick()) handlers.onDoor("hall");
+      }}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        hovered.current = true;
+        document.body.style.cursor = "pointer";
+        world.invalidate();
+      }}
+      onPointerOut={() => {
+        hovered.current = false;
+        document.body.style.cursor = "";
+        world.invalidate();
+      }}
+    >
+      {/* Black marble surround closing the mouth, double-sided (it is the hall's door wall too). */}
+      {[-1, 1].map((sx) => (
+        <mesh key={sx} position={[(sx * (W / 2 + LW)) / 2, H / 2, z]}>
+          <planeGeometry args={[W / 2 - LW, H]} />
+          <meshBasicMaterial color="#141213" side={THREE.DoubleSide} />
+        </mesh>
+      ))}
+      <mesh position={[0, (LH + H) / 2, z]}>
+        <planeGeometry args={[2 * LW, H - LH]} />
+        <meshBasicMaterial color="#141213" side={THREE.DoubleSide} />
       </mesh>
-      {/* Floodlight haze */}
-      <mesh position={[0, 3.5, z - 18]}>
-        <planeGeometry args={[46, 20]} />
-        <meshBasicMaterial color="#e9e4d2" fog={false} />
+      {/* Gold architrave and the name above. */}
+      {[-1, 1].map((sx) => (
+        <mesh key={`a${sx}`} position={[sx * (LW + 0.07), LH / 2, z + 0.03]} material={gold}>
+          <boxGeometry args={[0.12, LH + 0.1, 0.06]} />
+        </mesh>
+      ))}
+      <mesh position={[0, LH + 0.08, z + 0.03]} material={gold}>
+        <boxGeometry args={[2 * LW + 0.26, 0.12, 0.06]} />
       </mesh>
-      <mesh position={[0, H / 2, z - 0.5]}>
-        <planeGeometry args={[W * 2.4, H * 2]} />
+      <mesh position={[0, LH + 0.24, z + 0.02]}>
+        <planeGeometry args={[1.7, 0.27]} />
+        <meshBasicMaterial map={sign} toneMapped={false} />
+      </mesh>
+      {/* The leaves, hinged at the jambs, swinging into the hall (−z). */}
+      <group ref={left} position={[-LW, 0, z]}>
+        {leaf(1)}
+      </group>
+      <group ref={right} position={[LW, 0, z]}>
+        {leaf(-1)}
+      </group>
+      {/* Warm light on the floor before the door. */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, z + 1.2]}>
+        <planeGeometry args={[3.2, 2.2]} />
         <meshBasicMaterial
-          map={res.glow}
-          color="#fff1d6"
+          ref={glow}
+          color="#ffcf7a"
           transparent
+          opacity={0.3}
           blending={THREE.AdditiveBlending}
           depthWrite={false}
-          fog={false}
           toneMapped={false}
         />
       </mesh>
@@ -555,8 +581,7 @@ export function Tunnel({ labels, handlers }: { labels: DoorLabels; handlers: Doo
       ))}
       <ChapterMarker z={RETURN_MARKER.z} label={String(RETURN_MARKER.chapter)} />
       <ReturnTrace />
-      <PitchPortal />
-      <EndPhoto />
+      <HallDoor handlers={handlers} />
     </group>
   );
 }

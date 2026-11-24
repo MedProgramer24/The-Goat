@@ -357,7 +357,7 @@ export function* realRoomSteps(niches: [string, string][]) {
   // ---------- Station furniture ----------
   const st = (id: StationKind) => spec.stations.find((x) => x.id === id)!;
   const at = (id: StationKind, mat: string, g: THREE.BufferGeometry) =>
-    kit.atStation(mat, g, st(id).anchor, FACE_OF[id]);
+    kit.atStation(mat, g, st(id).anchor, FACE_OF[id]!);
   // The chapter slab: a standing block of white marble on the dais, framed in gold.
   {
     const a = st("chapter").anchor;

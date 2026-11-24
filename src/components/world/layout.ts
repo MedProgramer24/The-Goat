@@ -18,11 +18,19 @@ export const CORRIDOR = {
 } as const;
 
 export type DoorSpec = {
-  club: PlaceholderClub;
+  /** The chapter's club, or (the Hall of Trophies) a place that is not a club. */
+  club: Omit<PlaceholderClub, "slug"> & { slug: string };
   side: -1 | 1;
   z: number;
   /** Whether this door leads into a built room (slice: Sporting CP + Manchester United). */
   hasRoom: boolean;
+  /**
+   * The Hall of Trophies' door closes the tunnel's end (it faces the visitor, on the tunnel's
+   * axis) instead of standing in a side wall. Its room runs on along the tunnel (-z).
+   */
+  end?: true;
+  /** How far before the door the camera stands "at" it (default DOOR_APPROACH). */
+  approach?: number;
 };
 
 const club = (slug: string) => clubs.find((c) => c.slug === slug)!;
@@ -54,14 +62,28 @@ export function progressForZ(z: number): number {
   return Math.min(1, Math.max(0, p));
 }
 export function doorProgress(door: DoorSpec): number {
-  return progressForZ(door.z + DOOR_APPROACH);
+  return progressForZ(door.z + (door.approach ?? DOOR_APPROACH));
 }
 export function proximity(cameraZ: number, door: DoorSpec): number {
-  const d = Math.abs(cameraZ - (door.z + DOOR_APPROACH));
+  const d = Math.abs(cameraZ - (door.z + (door.approach ?? DOOR_APPROACH)));
   return Math.max(0, 1 - d / 7);
 }
+
+/**
+ * The Hall of Trophies (owner request, 2026-11-24): a gold double door closing the tunnel's end,
+ * where the floodlit pitch was. Its room holds every title and award, and the gold statue.
+ */
+export const HALL_DOOR: DoorSpec = {
+  club: { slug: "hall", name: "Hall of Trophies", chapters: [], tint: "#b8923f" },
+  side: 1,
+  z: CORRIDOR.zEnd,
+  hasRoom: true,
+  end: true,
+  // The walk ends at railEnd: the door is "near" from there.
+  approach: CORRIDOR.railEnd - CORRIDOR.zEnd - 0.5,
+};
 export function doorBySlug(slug: string): DoorSpec | undefined {
-  return DOORS.find((d) => d.club.slug === slug);
+  return slug === "hall" ? HALL_DOOR : DOORS.find((d) => d.club.slug === slug);
 }
 
 // ---------- Rooms ----------
@@ -74,7 +96,15 @@ export const ROOM: RoomDims = { depth: 7, halfWidth: 2.5, height: 3.0 };
 
 /** Room-local coordinates → world: u = metres into the room from the door wall, v = along the tunnel axis. */
 export function roomPoint(door: DoorSpec, u: number, y: number, v: number): Vec3 {
+  // The end door: u runs on along the tunnel (-z), v across it (+x). A rotation, not a mirror.
+  if (door.end) return [v, y, door.z - u];
   return [door.side * (CORRIDOR.width / 2 + u), y, door.z + v];
+}
+
+/** World Y angle of a room-local Y angle (room-local plane rotations into world space). */
+export function worldAngle(door: DoorSpec, local: number) {
+  if (door.end) return local + Math.PI / 2;
+  return door.side > 0 ? local : -local;
 }
 
 export type StationKind =
@@ -85,7 +115,16 @@ export type StationKind =
   | "match"
   | "exit"
   /** The national team's honours vitrine (Portugal). */
-  | "honours";
+  | "honours"
+  /** The Hall of Trophies: the statue, one vitrine per team, and the individual awards. */
+  | "statue"
+  | "trophies-sporting-cp"
+  | "trophies-manchester-united"
+  | "trophies-real-madrid"
+  | "trophies-juventus"
+  | "trophies-al-nassr"
+  | "trophies-portugal"
+  | "awards";
 
 export type StationSpec = {
   id: StationKind;
@@ -117,6 +156,8 @@ type Place = {
   face?: number;
   /** Where the camera looks, when not at the anchor (room-local u, y, v). */
   look?: [number, number, number];
+  /** The camera's height, when not at eye level. */
+  camY?: number;
 };
 
 function buildRoom(
@@ -127,16 +168,16 @@ function buildRoom(
 ): RoomSpec {
   const door = doorBySlug(slug)!;
   const stations = kinds.map((id) => {
-    const { a, cam, face, look } = places[id]!;
+    const { a, cam, face, look, camY } = places[id]!;
     const anchor = roomPoint(door, a[0], a[1], a[2]);
     return {
       id,
       anchor,
       pose: {
-        pos: roomPoint(door, cam[0], CORRIDOR.eye, cam[1]),
+        pos: roomPoint(door, cam[0], camY ?? CORRIDOR.eye, cam[1]),
         look: look ? roomPoint(door, look[0], look[1], look[2]) : anchor,
       },
-      ...(face === undefined ? {} : { angle: door.side > 0 ? face : -face }),
+      ...(face === undefined ? {} : { angle: worldAngle(door, face) }),
     };
   });
   return {
@@ -278,6 +319,72 @@ const portugalPlaces: Partial<Record<StationKind, Place>> = {
   },
 };
 
+/**
+ * The Hall of Trophies (owner request, 2026-11-24): a black marble and walnut hall past the
+ * tunnel's end. The gold statue stands at its centre; one lit vitrine per team along the side
+ * walls, in career order (left from the door, then right from the far end); the individual
+ * awards on the back wall.
+ */
+export const HALL_ROOM: RoomDims = { depth: 16, halfWidth: 6.5, height: 6 };
+export const HALL = {
+  /** The statue's centre (u) and its plinth's height. */
+  statueU: 8.4,
+  plinth: 1.05,
+  /** Vitrines: centres along the walls (u), width, height, depth out from the wall. */
+  vitrineU: [3.9, 8.4, 12.9],
+  vitrine: { w: 2.6, h: 2.15, base: 0.55, depth: 0.6 },
+  /** The title plate above each vitrine (the station's board). */
+  plateY: 3.2,
+} as const;
+const HR = HALL_ROOM;
+/** Which vitrine holds which team: [side of the hall (−1 left, +1 right), index along it]. */
+export const HALL_VITRINES: Record<string, [-1 | 1, number]> = {
+  "sporting-cp": [-1, 0],
+  "manchester-united": [-1, 1],
+  "real-madrid": [-1, 2],
+  juventus: [1, 2],
+  "al-nassr": [1, 1],
+  portugal: [1, 0],
+};
+const vitrinePlace = (slug: string): Place => {
+  const [side, i] = HALL_VITRINES[slug];
+  const u = HALL.vitrineU[i];
+  const front = side * (HR.halfWidth - HALL.vitrine.depth - 0.01);
+  return {
+    a: [u, HALL.plateY, front],
+    cam: [u, side * (HR.halfWidth - HALL.vitrine.depth - 2.9)],
+    look: [u, 2.0, front],
+    // A left-wall (v−) vitrine faces +v; a right-wall one faces −v.
+    face: side < 0 ? 0 : Math.PI,
+  };
+};
+const hallPlaces: Partial<Record<StationKind, Place>> = {
+  // The name plate on the plinth's front; the camera looks up at the statue above it.
+  statue: {
+    a: [HALL.statueU - 0.66, 0.62, 0],
+    cam: [HALL.statueU - 4.6, 0],
+    look: [HALL.statueU, 2.15, 0],
+    face: -Math.PI / 2,
+  },
+  "trophies-sporting-cp": vitrinePlace("sporting-cp"),
+  "trophies-manchester-united": vitrinePlace("manchester-united"),
+  "trophies-real-madrid": vitrinePlace("real-madrid"),
+  "trophies-juventus": vitrinePlace("juventus"),
+  "trophies-al-nassr": vitrinePlace("al-nassr"),
+  "trophies-portugal": vitrinePlace("portugal"),
+  // The awards wall: its title plate high on the back wall, the gold balls and boots below.
+  awards: {
+    // In front of its walnut backing board (whose face is 6 cm from the wall).
+    a: [HR.depth - 0.07, 3.55, 0],
+    cam: [HR.depth - 5.9, 0],
+    camY: 1.9,
+    look: [HR.depth, 2.1, 0],
+    face: -Math.PI / 2,
+  },
+  // Over the doorway, seen from inside.
+  exit: { a: [0.04, 3.55, 0], cam: [5.2, 0], face: Math.PI / 2 },
+};
+
 export const ROOMS: Record<string, RoomSpec> = {
   "sporting-cp": buildRoom(
     "sporting-cp",
@@ -317,11 +424,34 @@ export const ROOMS: Record<string, RoomSpec> = {
     ["chapter", "honours", "stats", "matches", "match", "exit"],
     portugalPlaces,
   ),
+  hall: buildRoom(
+    "hall",
+    HALL_ROOM,
+    [
+      "statue",
+      "trophies-sporting-cp",
+      "trophies-manchester-united",
+      "trophies-real-madrid",
+      "trophies-juventus",
+      "trophies-al-nassr",
+      "trophies-portugal",
+      "awards",
+      "exit",
+    ],
+    hallPlaces,
+  ),
 };
 
 /** Camera path from the tunnel rail through a door into the room (for the walk-in flight). */
 export function doorwayPath(door: DoorSpec): Vec3[] {
   const W = CORRIDOR.width;
+  if (door.end)
+    return [
+      [0, CORRIDOR.eye, door.z + (door.approach ?? DOOR_APPROACH)],
+      [0, CORRIDOR.eye, door.z + 1.4],
+      [0, CORRIDOR.eye, door.z - 0.6],
+      ROOMS[door.club.slug]?.idle.pos ?? [0, CORRIDOR.eye, door.z - 2],
+    ];
   return [
     [0, CORRIDOR.eye, door.z + DOOR_APPROACH],
     [door.side * (W / 2 - 1.2), CORRIDOR.eye, door.z + 0.4],
@@ -332,5 +462,6 @@ export function doorwayPath(door: DoorSpec): Vec3[] {
 
 /** World-space anchor for a door's HTML hotspot (above the door, on the corridor side). */
 export function doorAnchor(door: DoorSpec): Vec3 {
+  if (door.end) return [0, DOOR_H + 0.75, door.z + 0.1];
   return [door.side * (CORRIDOR.width / 2 - 0.05), 2.45, door.z];
 }

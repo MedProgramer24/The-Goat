@@ -162,7 +162,7 @@ function sector(r0: number, r1: number, t0: number, t1: number, y0: number, h: n
 }
 
 /** A generic cup (not a replica of any trophy): foot, knop, slender bowl, lid and two handles. */
-function cup(h: number, w: number) {
+export function cup(h: number, w: number) {
   const p = [
     [0.001, 0],
     [0.42, 0],

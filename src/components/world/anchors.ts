@@ -1,5 +1,5 @@
 import { frameCentreY, frameSize, getExhibit } from "@/content/gallery";
-import { CORRIDOR, DOORS, RETURN_MARKER, ROOMS, doorAnchor, type Vec3 } from "./layout";
+import { CORRIDOR, RETURN_MARKER, ROOMS, doorAnchor, doorBySlug, type Vec3 } from "./layout";
 
 /**
  * HTML elements pinned to points in the 3D world (door labels, station
@@ -48,7 +48,7 @@ export function anchorPoint(
       : null;
   }
   if (type === "door") {
-    const door = DOORS.find((d) => d.club.slug === a);
+    const door = doorBySlug(a);
     return door ? { point: doorAnchor(door), kind: "door" } : null;
   }
   if (type === "station") {

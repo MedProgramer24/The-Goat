@@ -18,6 +18,8 @@ import {
 } from "./room-united";
 import { realRoomSteps } from "./room-real";
 import { portugalRoomSteps } from "./room-portugal";
+import { hallRoomSteps } from "./room-hall";
+import { HallGold, hallGoldMaterial } from "./hall-gold";
 import { world } from "./store";
 import {
   boardTexture,
@@ -40,7 +42,7 @@ export type RoomLabels = {
   /** Chapter board text per chapter number (two entries for a two-era room). */
   chapter: Record<number, BoardText>;
   seasons?: BoardText;
-  stats: BoardText;
+  stats?: BoardText;
   matchWall?: { title: string; tickets: { slug: string; label: string; sub: string }[] };
   matchIdle?: BoardText;
   matchOpen?: Record<string, BoardText>;
@@ -49,6 +51,8 @@ export type RoomLabels = {
   honours?: string;
   /** Real Madrid's title niches: [season, status line] for each, from the sourced record. */
   niches?: [string, string][];
+  /** Other stations' plates (the Hall of Trophies: statue, vitrines, awards wall). */
+  plates?: Partial<Record<StationKind, BoardText>>;
 };
 
 export type RoomHandlers = {
@@ -83,7 +87,7 @@ type Display = {
   housing?: string;
 };
 /** Every room shows the six common stations; only Portugal has the honours vitrine. */
-type Displays = Record<Exclude<StationKind, "honours">, Display> & { honours?: Display };
+type Displays = Partial<Record<StationKind, Display>>;
 
 /** Sporting CP's period displays (docs/m2/08 §4); their frames and cases are room geometry. */
 const SPORTING_DISPLAYS: Displays = {
@@ -146,6 +150,19 @@ const PORTUGAL_DISPLAYS: Displays = {
   honours: { style: "brass", size: [0.5, 0.16], px: [512, 164] },
 };
 
+/** The Hall of Trophies: gold-leaf plates over the vitrines and the awards, a brass name plate. */
+const HALL_DISPLAYS: Displays = {
+  statue: { style: "brass", size: [1.0, 0.3], px: [640, 192] },
+  "trophies-sporting-cp": { style: "honours", size: [2.4, 0.95], px: [1024, 405] },
+  "trophies-manchester-united": { style: "honours", size: [2.4, 0.95], px: [1024, 405] },
+  "trophies-real-madrid": { style: "honours", size: [2.4, 0.95], px: [1024, 405] },
+  "trophies-juventus": { style: "honours", size: [2.4, 0.95], px: [1024, 405] },
+  "trophies-al-nassr": { style: "honours", size: [2.4, 0.95], px: [1024, 405] },
+  "trophies-portugal": { style: "honours", size: [2.4, 0.95], px: [1024, 405] },
+  awards: { style: "honours", size: [3.6, 0.9], px: [1280, 320] },
+  exit: { style: "brass", size: [0.74, 0.26], px: [512, 180] },
+};
+
 /** The two wing plaques of a single-chapter Home Room: the chapter, and the club and chapter. */
 function singleChapterPlaques(labels: RoomLabels) {
   const ch = Object.values(labels.chapter)[0];
@@ -205,6 +222,8 @@ const KINDS: Record<string, RoomKind> = {
     pins: true,
     pinColor: "#c9a25a",
   },
+  // The Hall of Trophies (owner request, 2026-11-24), past the tunnel's end.
+  hall: { steps: () => hallRoomSteps(), displays: HALL_DISPLAYS, pins: false },
   // Portugal, the Captain's Room (docs/m2/12).
   portugal: {
     steps: () => portugalRoomSteps(),
@@ -257,7 +276,7 @@ function* roomBoardSteps(
     );
   }
   if (has("seasons") && labels.seasons) board("seasons", [labels.seasons]);
-  if (has("stats")) board("stats", [labels.stats]);
+  if (has("stats") && labels.stats) board("stats", [labels.stats]);
   if (has("matches") && labels.matchWall)
     board("matches", [{ title: labels.matchWall.title, lines: [] }]);
   if (has("match") && labels.matchIdle) {
@@ -271,6 +290,10 @@ function* roomBoardSteps(
   board("exit", [{ title: labels.exit, lines: [] }]);
   if (has("honours") && labels.honours && displays.honours)
     board("honours", [{ title: labels.honours, lines: [] }]);
+  for (const st of spec.stations) {
+    const plate = labels.plates?.[st.id];
+    if (plate && displays[st.id]) board(st.id, [plate]);
+  }
   // Drawn now, one per step: each board's first picture, and every era of the chapter board.
   // A match's picture on the TV is drawn when that match is opened.
   for (const b of out)
@@ -469,7 +492,7 @@ function Stations({
           key={b.id}
           spec={b}
           pos={station(b.id).anchor}
-          angle={station(b.id).angle ?? faceAngle(FACE_OF[b.id], s)}
+          angle={station(b.id).angle ?? faceAngle(FACE_OF[b.id] ?? "back", s)}
           handlers={handlers}
           housing={b.housing}
         />
@@ -591,6 +614,8 @@ export function precompileRoom(
   const group = new THREE.Group();
   for (const m of assets.built.meshes) group.add(new THREE.Mesh(m.geometry, m.material));
   for (const m of stationKindMeshes()) group.add(m);
+  // The Hall of Trophies' reflective gold (its own shader).
+  if (assets.slug === "hall") group.add(new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), hallGoldMaterial(gl)));
   return gl
     .compileAsync(group, camera, scene)
     .then(() => undefined)
@@ -635,6 +660,7 @@ export default function Room({
         <mesh key={i} geometry={m.geometry} material={m.material} />
       ))}
       {kind.wings && <EraWings slug={slug} />}
+      {slug === "hall" && <HallGold />}
       <Stations
         spec={ROOMS[slug]}
         assets={assets}

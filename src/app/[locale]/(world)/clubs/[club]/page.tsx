@@ -10,7 +10,10 @@ import { defaultLocale, isSupportedLocale } from "@/i18n/locales";
 
 /** Only clubs with a built room have an address; the others show "Room in preparation". */
 export function generateStaticParams() {
-  return Object.keys(ROOMS).map((club) => ({ club }));
+  // The Hall of Trophies has its own address (/hall).
+  return Object.keys(ROOMS)
+    .filter((club) => club !== "hall")
+    .map((club) => ({ club }));
 }
 
 export async function generateMetadata({

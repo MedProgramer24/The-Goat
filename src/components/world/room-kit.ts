@@ -13,7 +13,7 @@ import { CORRIDOR, type DoorSpec, type RoomDims, type StationKind, type Vec3 } f
 export type Face = "back" | "door" | "vPlus" | "vMinus";
 
 /** Which wall each station's display hangs on. */
-export const FACE_OF: Record<StationKind, Face> = {
+export const FACE_OF: Partial<Record<StationKind, Face>> = {
   chapter: "back",
   seasons: "vPlus",
   stats: "vMinus",
@@ -178,9 +178,14 @@ export class RoomKit {
     readonly door: DoorSpec,
     readonly dims: RoomDims,
   ) {
-    this.toWorld = new THREE.Matrix4()
-      .makeTranslation(door.side * (CORRIDOR.width / 2), 0, door.z)
-      .multiply(new THREE.Matrix4().makeScale(door.side, 1, 1));
+    // The end door (Hall of Trophies): a quarter turn, so u runs on along the tunnel (−z).
+    this.toWorld = door.end
+      ? new THREE.Matrix4()
+          .makeTranslation(0, 0, door.z)
+          .multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2))
+      : new THREE.Matrix4()
+          .makeTranslation(door.side * (CORRIDOR.width / 2), 0, door.z)
+          .multiply(new THREE.Matrix4().makeScale(door.side, 1, 1));
   }
 
   private push(mat: string, g: THREE.BufferGeometry) {
@@ -195,7 +200,7 @@ export class RoomKit {
   local(mat: string, g: THREE.BufferGeometry) {
     g.applyMatrix4(this.toWorld);
     // A mirrored room (door on the left) reverses triangle winding: restore it.
-    if (this.door.side < 0 && g.index) {
+    if (this.door.side < 0 && !this.door.end && g.index) {
       const idx = g.index.array as Uint16Array | Uint32Array;
       for (let i = 0; i < idx.length; i += 3) {
         const t = idx[i + 1];

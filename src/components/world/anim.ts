@@ -1,5 +1,5 @@
 import { gsap } from "gsap";
-import { CORRIDOR, DOORS, ROOMS, doorBySlug, doorwayPath, type Vec3 } from "./layout";
+import { CORRIDOR, DOORS, HALL_DOOR, ROOMS, doorBySlug, doorwayPath, type Vec3 } from "./layout";
 import { world } from "./store";
 
 /**
@@ -7,7 +7,9 @@ import { world } from "./store";
  * objects; each update requests a frame (frameloop="demand").
  */
 export const anim = {
-  doors: Object.fromEntries(DOORS.map((d) => [d.club.slug, { hinge: 0, flood: 0 }])) as Record<
+  doors: Object.fromEntries(
+    [...DOORS, HALL_DOOR].map((d) => [d.club.slug, { hinge: 0, flood: 0 }]),
+  ) as Record<
     string,
     { hinge: number; flood: number }
   >,
@@ -45,7 +47,13 @@ const tick = () => world.invalidate();
 
 function doorCentre(slug: string): Vec3 {
   const d = doorBySlug(slug)!;
+  if (d.end) return [0, 1.5, d.z];
   return [d.side * (CORRIDOR.width / 2), 1.25, d.z];
+}
+/** A point inside the room, just past the door (where the camera turns to look). */
+function pastDoor(door: NonNullable<ReturnType<typeof doorBySlug>>): Vec3 {
+  if (door.end) return [0, 1.6, door.z - 3];
+  return [door.side * (CORRIDOR.width / 2 + 3), 1.5, door.z];
 }
 
 const dist = (a: Vec3, b: Vec3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -76,13 +84,13 @@ export function flyIntoRoom(slug: string, onDone: () => void) {
           [...anim.camera.look],
           c,
           c,
-          [door.side * (CORRIDOR.width / 2 + 3), 1.5, door.z],
+          pastDoor(door),
           room.idle.look,
         ]
       : [
           [...anim.camera.look],
           c,
-          [door.side * (CORRIDOR.width / 2 + 3), 1.5, door.z],
+          pastDoor(door),
           room.idle.look,
         ];
   start(path, look);
@@ -120,7 +128,10 @@ export function flyOutOfRoom(slug: string, onDone: () => void) {
   const c = doorCentre(slug);
   const end = way[way.length - 1];
   const ahead: Vec3 = [0, CORRIDOR.eye - 0.05, end[2] - 6];
-  start(way, [[...anim.camera.look], c, [-door.side * 1.2, 1.5, door.z - 2], ahead]);
+  // Leaving the hall (end door): the camera steps back out facing the door, as the tunnel then
+  // faces it too (the rail always looks down the tunnel), so there is no turn at the end.
+  const out: Vec3 = door.end ? [0, 1.5, door.z - 1] : [-door.side * 1.2, 1.5, door.z - 2];
+  start(way, [[...anim.camera.look], c, out, ahead]);
   world.set({ travelling: true, station: null });
   const done = () => {
     anim.flight.active = false;

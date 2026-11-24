@@ -4,7 +4,6 @@ import { careerOf, type Era } from "@/content/career";
 import { Link } from "@/i18n/navigation";
 import { ContentReady } from "./content-ready";
 import { FactView } from "./evidence";
-import { END_PHOTO } from "@/content/gallery";
 import { GalleryContent } from "./gallery-content";
 
 /**
@@ -80,22 +79,22 @@ export async function TunnelContent() {
               </li>
             );
           })}
+          {/* The Hall of Trophies' gold door, closing the tunnel's end. */}
+          <li
+            className="hotspot door-hotspot"
+            data-anchor="door:hall"
+            style={{ "--club-tint": "#c9a24e" } as React.CSSProperties}
+          >
+            <Link href="/hall" className="door-hotspot-body" data-door-link="hall">
+              <strong className="door-hotspot-name">{th("hallDoor")}</strong>
+              <span className="door-hotspot-cta">{t("enter")}</span>
+            </Link>
+          </li>
         </ol>
       </nav>
 
       <p className="world-note world-anchored" data-anchor="return">
         {t("returnNote")}
-      </p>
-      <p className="world-note world-anchored" data-anchor="portal">
-        {t("portal")}
-        <a
-          className="world-note-credit"
-          href={END_PHOTO.sourceUrl}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          {END_PHOTO.attribution}
-        </a>
       </p>
       <GalleryContent />
       <ContentReady />

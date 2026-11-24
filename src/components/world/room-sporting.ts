@@ -279,7 +279,7 @@ export function* sportingRoomSteps() {
   // ---------- Station furniture (frames, cases, the CRT and its bracket) ----------
   const st = (id: StationKind) => spec.stations.find((x) => x.id === id)!;
   const at = (id: StationKind, mat: string, g: THREE.BufferGeometry) =>
-    kit.atStation(mat, g, st(id).anchor, FACE_OF[id]);
+    kit.atStation(mat, g, st(id).anchor, FACE_OF[id]!);
   // Chapter board: a frame of green glazed tile around the board.
   {
     const [w, h, t] = [2.2 + 0.28, 1.24 + 0.28, 0.14];

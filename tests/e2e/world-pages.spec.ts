@@ -15,13 +15,15 @@ const PAGES = [
 ];
 
 test.describe("world panels (placeholder content)", () => {
-  test("the tunnel lists all six doors in career order, Portugal last", async ({ page }) => {
+  test("the tunnel lists all six chapter doors in career order, then the Hall of Trophies", async ({
+    page,
+  }) => {
     await page.goto("/en?3d=off");
     // The doors themselves (their records contain lists of their own).
     const doors = page
       .getByRole("navigation", { name: en.World.tunnel.doorsLabel })
       .locator(":scope > ol > li");
-    await expect(doors).toHaveCount(6);
+    await expect(doors).toHaveCount(7);
     await expect(doors.locator(".door-hotspot-name")).toHaveText([
       "Sporting CP",
       "Manchester United",
@@ -29,12 +31,14 @@ test.describe("world panels (placeholder content)", () => {
       "Juventus",
       "Al Nassr",
       "Portugal",
+      en.Home.hallDoor,
     ]);
     // Built rooms are links; the others say so instead of linking anywhere (their record
     // sections hold source links, which are not door links).
     const links = doors.locator(":scope > a.door-hotspot-body");
-    await expect(links).toHaveCount(6);
+    await expect(links).toHaveCount(7);
     expect(await links.nth(5).getAttribute("href")).toBe("/en/clubs/portugal");
+    expect(await links.nth(6).getAttribute("href")).toBe("/en/hall");
     await expect(doors.locator(":scope > div.door-hotspot-body")).toHaveCount(0);
     expect(await links.nth(0).getAttribute("href")).toBe("/en/clubs/sporting-cp");
     expect(await links.nth(1).getAttribute("href")).toBe("/en/clubs/manchester-united");
@@ -86,17 +90,42 @@ test.describe("world panels (placeholder content)", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sporting CP dressing room");
   });
 
+  test("the Hall of Trophies: the statue, six vitrines and the awards, each with its panel", async ({
+    page,
+  }) => {
+    await page.goto("/en/hall?3d=off");
+    await expect(page.locator("h1")).toHaveText(en.World.hall.heading);
+    const s = en.World.room.stations;
+    await expect(
+      page.getByRole("list", { name: en.World.room.stationsLabel }).getByRole("link"),
+    ).toHaveText([
+      s.statue,
+      s["trophies-sporting-cp"],
+      s["trophies-manchester-united"],
+      s["trophies-real-madrid"],
+      s["trophies-juventus"],
+      s["trophies-al-nassr"],
+      s["trophies-portugal"],
+      s.awards,
+      s.exit,
+    ]);
+    await expect(page.locator(".world-lead").first()).toContainText("35 team titles");
+    const real = page.locator('[data-station-panel="trophies-real-madrid"]');
+    await expect(real).toContainText("15 titles");
+    await expect(real).toContainText("2013–14, 2015–16, 2016–17, 2017–18");
+    await expect(page.locator('[data-station-panel="awards"]')).toContainText(
+      "2008, 2013, 2014, 2016, 2017",
+    );
+  });
+
   test("the Sporting room has six stations with panels", async ({ page }) => {
     await page.goto("/en/clubs/sporting-cp?3d=off");
     const stations = page
       .getByRole("list", { name: en.World.room.stationsLabel })
       .getByRole("link");
-    // Every station but the honours vitrine, which only Portugal's room has.
-    await expect(stations).toHaveText(
-      Object.entries(en.World.room.stations)
-        .filter(([id]) => id !== "honours")
-        .map(([, name]) => name),
-    );
+    // The six common stations (Portugal's honours vitrine and the Hall of Trophies' own are elsewhere).
+    const s = en.World.room.stations;
+    await expect(stations).toHaveText([s.chapter, s.seasons, s.stats, s.matches, s.match, s.exit]);
     for (const id of ["chapter", "seasons", "stats", "matches", "match"]) {
       await expect(page.locator(`[data-station-panel="${id}"]`)).toBeVisible();
     }

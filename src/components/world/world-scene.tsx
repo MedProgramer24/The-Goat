@@ -7,7 +7,7 @@ import { MATCH_SCREEN, SCREENS, getAnchors, type Anchor } from "./anchors";
 import { PORTAL, portalActive, portalDistance } from "./portal-layout";
 import { anim } from "./anim";
 import { depthAt } from "./bake";
-import { CORRIDOR, DOORS, ROOMS, proximity, railZ, type StationKind } from "./layout";
+import { CORRIDOR, DOORS, HALL_DOOR, ROOMS, proximity, railZ, type StationKind } from "./layout";
 import { recordFrame, recordRenderer } from "./perf";
 import { roomBuilds, roomsWanted } from "./room-builds";
 import type { RoomHandlers, RoomLabels } from "./room";
@@ -203,7 +203,7 @@ function Director() {
     let near: string | null = null;
     if (s.location.kind === "tunnel" && !s.travelling) {
       let best = 0.35;
-      for (const d of DOORS) {
+      for (const d of [...DOORS, HALL_DOOR]) {
         const p = proximity(_pos.z, d);
         if (p > best) {
           best = p;
@@ -338,7 +338,8 @@ function project(camera: THREE.Camera, w: number, h: number, rtl: boolean) {
     let edge: Placed["edge"] = "";
     if (!s.travelling) {
       if (a.kind === "door" && !inRoom && !behind)
-        opacity = Math.min(1, Math.max(0, (12 - dist) / 4));
+        // The hall's door closes the tunnel's end, past where the walk stops: seen from further.
+        opacity = Math.min(1, Math.max(0, ((a.key === "door:hall" ? 22 : 12) - dist) / 4));
       else if (
         a.kind === "exhibit" &&
         s.location.kind === "tunnel" &&
