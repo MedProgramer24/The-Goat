@@ -1361,11 +1361,26 @@ html.js body:has(.world-root[data-mode="world"]) {
     font-size: 11px;
   }
 }
-/* Phones held upright: the match sheet is a little shorter, leaving room for the TV and its
-   goal choice above it. */
+/* Phones held upright (owner request, 2026-11-24): at a match the details sheet is small and of a
+   fixed height, so the TV keeps most of the screen; the details scroll inside the sheet. */
 @media (max-width: 899px) and (orientation: portrait) {
   [data-mode="world"][data-station="match"] [data-station-panel="match"] {
-    max-block-size: 52vh;
+    block-size: max(180px, 34dvh);
+    max-block-size: none;
+    padding-block-start: 22px;
+    overscroll-behavior: contain;
+  }
+  /* A grab bar: the sheet's content continues below. */
+  [data-mode="world"][data-station="match"] [data-station-panel="match"]::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-start: 50%;
+    inline-size: 40px;
+    block-size: 4px;
+    margin-inline-start: -20px;
+    border-radius: 2px;
+    background: rgba(242, 239, 232, 0.35);
   }
 }
 [data-mode="world"] .goal-videos .goal-player-inline {

@@ -24,7 +24,7 @@ export const MATCH_SCREEN: [number, number] = [1.2, 0.9];
 export const UNITED_SCREEN: [number, number] = [1.6, 0.9];
 /** Portugal's screen, set in a 1.5 m arched bay (16:9). */
 export const PORTUGAL_SCREEN: [number, number] = [1.28, 0.72];
-const SCREENS: Record<string, [number, number]> = {
+export const SCREENS: Record<string, [number, number]> = {
   juventus: UNITED_SCREEN,
   "al-nassr": UNITED_SCREEN,
   "sporting-cp": MATCH_SCREEN,

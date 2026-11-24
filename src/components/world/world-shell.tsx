@@ -11,7 +11,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { CONTENT_READY } from "@/components/world-content/content-ready";
+import { CONTENT_READY, contentHydrated } from "@/components/world-content/content-ready";
 import { clearAnchors, scanAnchors } from "./anchors";
 import {
   anim,
@@ -641,29 +641,53 @@ export function WorldShell({
   // Hotspot registry follows the DOM.
   const contentReady = useRef(false);
   useEffect(() => {
-    const root = rootRef.current?.querySelector("#main");
-    if (mode !== "world" || !root) {
+    const shell = rootRef.current;
+    if (mode !== "world" || !shell?.querySelector("#main")) {
       clearAnchors();
       return;
     }
     let raf = 0;
+    // The live #main each time: while a slow page streams in, React can replace that element,
+    // and scanning the old (detached) one registered nothing, not even the room's labels.
     const rescan = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        scanAnchors(root);
+        const root = shell.querySelector("#main");
+        if (root) scanAnchors(root);
         world.invalidate();
       });
     };
-    // Scan only after the page's panels have hydrated (see ContentReady).
+    // Scan only after the page's panels have hydrated (see ContentReady), including when that
+    // happened before this effect attached its listener.
+    if (contentHydrated()) contentReady.current = true;
     if (contentReady.current) rescan();
     const onReady = () => {
       contentReady.current = true;
       rescan();
     };
     window.addEventListener(CONTENT_READY, onReady);
+    // Content that streams in later (slow connections: the match TV's goal player arrives after
+    // the page) is registered too: rescan when elements are added or removed, and a few times
+    // while a navigation settles (pages the router hides or shows change visibility, not nodes).
+    const mo = new MutationObserver((list) => {
+      if (contentReady.current && list.some((m) => m.addedNodes.length || m.removedNodes.length))
+        rescan();
+    });
+    mo.observe(shell, { childList: true, subtree: true });
+    // Fallback: on slow phones the ready signal can arrive late or be missed, which left every
+    // hotspot (and the match TV's goal player) unregistered. After a short wait the world goes
+    // ahead; the panels have long been on screen by then.
+    const timers = [400, 1500, 4000].map((ms) =>
+      setTimeout(() => {
+        if (ms >= 1500) contentReady.current = true;
+        if (contentReady.current) rescan();
+      }, ms),
+    );
     return () => {
       window.removeEventListener(CONTENT_READY, onReady);
       cancelAnimationFrame(raf);
+      mo.disconnect();
+      timers.forEach(clearTimeout);
     };
   }, [mode, pathname]);
 
@@ -679,22 +703,50 @@ export function WorldShell({
             : location.kind === "tunnel" && location.info
               ? findShown(rootRef.current, "[data-info-panel]")
               : null;
+      watch(el);
       if (!el) return world.set({ inset: { x: 0, y: 0 } });
       const r = el.getBoundingClientRect();
+      // Measured against the 3D canvas itself (not the window): on phones the browser's toolbar
+      // makes the window and the canvas differ, which left the sheet covering the TV.
+      const c = rootRef.current?.querySelector("canvas")?.getBoundingClientRect() ?? {
+        left: 0,
+        right: window.innerWidth,
+        bottom: window.innerHeight,
+      };
       // Side panel (laptops, phones held sideways) or bottom sheet: as laid out in world.css.
       const wide = window.matchMedia("(min-width: 900px), (orientation: landscape)").matches;
       const rtl = document.documentElement.dir === "rtl";
-      world.set({
-        inset: wide
-          ? { x: Math.max(0, rtl ? r.right : window.innerWidth - r.left), y: 0 }
-          : { x: 0, y: Math.max(0, window.innerHeight - r.top) },
-      });
+      const inset = wide
+        ? { x: Math.round(Math.max(0, rtl ? r.right - c.left : c.right - r.left)), y: 0 }
+        : { x: 0, y: Math.round(Math.max(0, c.bottom - r.top)) };
+      const cur = world.get().inset;
+      if (cur.x !== inset.x || cur.y !== inset.y) world.set({ inset });
+    };
+    // Re-measure whenever the panel changes size (its content arrives after it opens, on slow
+    // connections), when its entry animation ends, and when the visible area changes.
+    let watched: Element | null = null;
+    const ro = new ResizeObserver(() => measure());
+    const watch = (el: Element | null) => {
+      if (el === watched) return;
+      if (watched) {
+        ro.unobserve(watched);
+        watched.removeEventListener("animationend", measure);
+      }
+      watched = el;
+      if (el) {
+        ro.observe(el);
+        el.addEventListener("animationend", measure);
+      }
     };
     const raf = requestAnimationFrame(measure);
     window.addEventListener("resize", measure);
+    window.visualViewport?.addEventListener("resize", measure);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", measure);
+      window.visualViewport?.removeEventListener("resize", measure);
+      watch(null);
+      ro.disconnect();
     };
   }, [mode, location, station, exhibit, pathname]);
 

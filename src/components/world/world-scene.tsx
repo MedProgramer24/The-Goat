@@ -3,7 +3,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Component, Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
-import { getAnchors, type Anchor } from "./anchors";
+import { MATCH_SCREEN, SCREENS, getAnchors, type Anchor } from "./anchors";
 import { PORTAL, portalActive, portalDistance } from "./portal-layout";
 import { anim } from "./anim";
 import { depthAt } from "./bake";
@@ -54,6 +54,7 @@ function yawAround(pos: THREE.Vector3, look: THREE.Vector3, yaw: number) {
 }
 
 /** Where the camera wants to be for the current location (no flight). */
+const _back = new THREE.Vector3();
 function targetPose(look: { x: number; y: number }, camera: THREE.PerspectiveCamera) {
   const s = world.get();
   // Arrival portal: in the chamber, facing the airlock, with a little head movement.
@@ -71,6 +72,17 @@ function targetPose(look: { x: number; y: number }, camera: THREE.PerspectiveCam
     const pose = st ? st.pose : room.idle;
     _tPos.set(...pose.pos);
     _tLook.set(...pose.look);
+    // At the match TV on a narrow screen (tall phones), step back until the whole picture fits
+    // across the view: the goal player shows only when the picture is entirely in view.
+    if (st?.id === "match") {
+      const [sw] = SCREENS[s.location.club] ?? MATCH_SCREEN;
+      const vfov = THREE.MathUtils.degToRad(camera.aspect < 0.8 ? 80 : 62);
+      const half = Math.atan(Math.tan(vfov / 2) * camera.aspect);
+      const need = ((sw / 2) * 1.1) / Math.tan(half);
+      _back.subVectors(_tPos, _tLook);
+      const d = _back.length();
+      if (d > 0 && d < need) _tPos.copy(_tLook).addScaledVector(_back, need / d);
+    }
     yawAround(_tPos, _tLook, s.yaw + THREE.MathUtils.degToRad(-5) * look.x);
     _tLook.y += Math.sin(THREE.MathUtils.degToRad(3) * look.y) * 3;
     return;
