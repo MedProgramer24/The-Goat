@@ -94,9 +94,6 @@ export async function TunnelContent() {
         </ol>
       </nav>
 
-      <p className="world-note world-anchored" data-anchor="return">
-        {t("returnNote")}
-      </p>
       <p className="world-note world-anchored" data-anchor="portal">
         {t("portal")}
         <a

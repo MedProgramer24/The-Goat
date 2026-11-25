@@ -100,12 +100,14 @@ export function* sportingRoomSteps() {
   const arch = { v: -2.0, w: 0.9, h: 2.0 };
   L(
     "dark",
-    faceLocal(new THREE.PlaneGeometry(arch.w, arch.h), "door").translate(0.006, arch.h / 2, arch.v),
+    faceLocal(new THREE.PlaneGeometry(arch.w, arch.h), "door").translate(0.04, arch.h / 2, arch.v),
   );
   const reveal = (g: THREE.BufferGeometry) => L("tileDim", uvMetres(g, ["z", "y"], 0.6));
-  reveal(box(0.1, arch.h / 2, arch.v - arch.w / 2 - 0.04, 0.2, arch.h, 0.08));
-  reveal(box(0.1, arch.h / 2, arch.v + arch.w / 2 + 0.04, 0.2, arch.h, 0.08));
-  reveal(box(0.1, arch.h + 0.04, arch.v, 0.2, 0.08, arch.w + 0.16));
+  // Kept clear of the wall's plane, which the tunnel shares: flush, they showed through it as
+  // a second door beside the Sporting door (owner report, 2026-11-25).
+  reveal(box(0.12, arch.h / 2, arch.v - arch.w / 2 - 0.04, 0.16, arch.h, 0.08));
+  reveal(box(0.12, arch.h / 2, arch.v + arch.w / 2 + 0.04, 0.16, arch.h, 0.08));
+  reveal(box(0.12, arch.h + 0.04, arch.v, 0.16, 0.08, arch.w + 0.16));
   // Drain channel from the arch into the room.
   L("steel", box(0.7, 0.003, arch.v, 1.3, 0.004, 0.12));
 

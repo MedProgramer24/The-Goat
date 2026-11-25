@@ -1394,9 +1394,9 @@ html.js body:has(.world-root[data-mode="world"]) {
     padding-block-start: 22px;
     overscroll-behavior: contain;
   }
-  /* The match TV and the gallery's photos keep the smaller sheet, so the picture stays large. */
-  [data-mode="world"] [data-station-panel="match"],
-  [data-mode="world"] .exhibit-panel {
+  /* The match TV keeps the smaller sheet, so the picture stays large. The gallery's photos
+     split the screen evenly like the boards (owner request, 2026-11-25). */
+  [data-mode="world"] [data-station-panel="match"] {
     block-size: max(180px, 34dvh);
   }
   /* A grab bar: the sheet's content continues below. */
