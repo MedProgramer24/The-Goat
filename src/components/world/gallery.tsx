@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { exhibitViewZ, exhibits, frameCentreY, frameSize, type Exhibit } from "@/content/gallery";
 import { clubs } from "@/content/placeholder";
 import { anim } from "./anim";
-import { H, W, bakedLight, disposeAll } from "./bake";
+import { W, bakedLight, disposeAll, vaultY } from "./bake";
 import { world, type Tier } from "./store";
 import { fitSize, glowTexture } from "./textures";
 
@@ -230,7 +230,8 @@ export function Gallery({
       // Kept tight to limit blended overdraw on integrated GPUs.
       washes.current!.setMatrixAt(i, _m.compose(_p, _q, _s.set(p.w * 1.6, p.h * 1.6, 1)));
       // Ceiling spot above the frame
-      _p.set(p.x.side * (W / 2 - 0.45), H - 0.07, p.x.z);
+      // Ceiling spot above the frame, on the vault.
+      _p.set(p.x.side * (W / 2 - 0.45), vaultY(W / 2 - 0.45) - 0.07, p.x.z);
       spots.current!.setMatrixAt(i, _m.compose(_p, _q.identity(), _s.set(1, 1, 1)));
     });
     centres.forEach((p, i) => {

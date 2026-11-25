@@ -13,7 +13,6 @@ import {
   progressForZ,
   proximity,
   railZ,
-  roomPoint,
 } from "@/components/world/layout";
 import { parseLocation as parseWith, sameLocation } from "@/components/world/location";
 import { allMatchPages } from "@/content/match-archive";
@@ -68,7 +67,6 @@ describe("the world map", () => {
       "juventus",
       "al-nassr",
       "portugal",
-      "hall",
     ]);
     expect(ROOMS.portugal.stations.map((s) => s.id)).toEqual([
       "chapter",
@@ -115,9 +113,8 @@ describe("the world map", () => {
     for (const room of Object.values(ROOMS)) {
       const { door, dims } = room;
       const inside = ([x, y, z]: number[], margin = 0) => {
-        // The hall's end door: u runs on along the tunnel (−z), v across it.
-        const u = door.end ? door.z - z : door.side * x - CORRIDOR.width / 2;
-        const v = door.end ? x : z - door.z;
+        const u = door.side * x - CORRIDOR.width / 2;
+        const v = z - door.z;
         return (
           u >= -margin &&
           u <= dims.depth + margin &&
@@ -198,40 +195,18 @@ describe("URL → world location", () => {
   });
 });
 
-describe("the Hall of Trophies (owner request, 2026-11-24)", () => {
-  it("closes the tunnel's end with its door, on the tunnel's axis", () => {
-    const door = doorBySlug("hall")!;
+describe("the end door (owner request, 2026-11-25)", () => {
+  it("closes the tunnel's end on its axis, near from the end of the walk", () => {
+    const door = doorBySlug("end")!;
     expect(door.end).toBe(true);
+    expect(door.hasRoom).toBe(false);
     expect(door.z).toBe(CORRIDOR.zEnd);
-    // Near from the end of the walk, so the door is the next stop after Portugal.
     expect(proximity(CORRIDOR.railEnd, door)).toBeGreaterThan(0.35);
     expect(doorAnchor(door)[0]).toBe(0);
   });
 
-  it("runs on along the tunnel: room-local u maps to −z, v to +x (a rotation, not a mirror)", () => {
-    const door = doorBySlug("hall")!;
-    expect(roomPoint(door, 2, 1, 0.5)).toEqual([0.5, 1, CORRIDOR.zEnd - 2]);
-  });
-
-  it("walks straight in from the end of the rail, through the doorway, to the hall's first view", () => {
-    const door = doorBySlug("hall")!;
-    const path = doorwayPath(door);
-    for (const p of path.slice(0, -1)) expect(p[0]).toBe(0);
-    for (let i = 1; i < path.length; i++) expect(path[i][2]).toBeLessThan(path[i - 1][2]);
-    expect(path[path.length - 1]).toEqual(ROOMS.hall.idle.pos);
-  });
-
-  it("has the statue, a vitrine for each of his six teams, the awards wall and the exit", () => {
-    expect(ROOMS.hall.stations.map((s) => s.id)).toEqual([
-      "statue",
-      "trophies-sporting-cp",
-      "trophies-manchester-united",
-      "trophies-real-madrid",
-      "trophies-juventus",
-      "trophies-al-nassr",
-      "trophies-portugal",
-      "awards",
-      "exit",
-    ]);
+  it("is not a room: no room, no address", () => {
+    expect(ROOMS.end).toBeUndefined();
+    expect(parseLocation("/en/hall")).toEqual({ kind: "tunnel", info: false });
   });
 });

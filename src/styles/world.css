@@ -738,17 +738,9 @@ html.js body:has(.world-root[data-mode="world"]) {
 [data-mode="world"][data-station="matches"] [data-station-panel="matches"],
 [data-mode="world"][data-station="match"] [data-station-panel="match"],
 [data-mode="world"][data-station="honours"] [data-station-panel="honours"],
-[data-mode="world"][data-station="statue"] [data-station-panel="statue"],
-[data-mode="world"][data-station="trophies-sporting-cp"]
-  [data-station-panel="trophies-sporting-cp"],
-[data-mode="world"][data-station="trophies-manchester-united"]
-  [data-station-panel="trophies-manchester-united"],
-[data-mode="world"][data-station="trophies-real-madrid"]
-  [data-station-panel="trophies-real-madrid"],
-[data-mode="world"][data-station="trophies-juventus"] [data-station-panel="trophies-juventus"],
-[data-mode="world"][data-station="trophies-al-nassr"] [data-station-panel="trophies-al-nassr"],
-[data-mode="world"][data-station="trophies-portugal"] [data-station-panel="trophies-portugal"],
-[data-mode="world"][data-station="awards"] [data-station-panel="awards"],
+[data-station-panel="trophies-sporting-cp"],
+[data-station-panel="trophies-manchester-united"],
+[data-station-panel="trophies-real-madrid"],
 [data-mode="world"][data-loc="info"] .info-panel {
   position: fixed;
   inset-block: 72px 48px;
@@ -779,26 +771,12 @@ html.js body:has(.world-root[data-mode="world"]) {
 [data-mode="world"][data-station="stats"] [data-anchor$=":stats"] .hotspot-btn,
 [data-mode="world"][data-station="matches"] [data-anchor$=":matches"] .hotspot-btn,
 [data-mode="world"][data-station="honours"] [data-anchor$=":honours"] .hotspot-btn,
-[data-mode="world"][data-station="statue"] [data-anchor$=":statue"] .hotspot-btn,
-[data-mode="world"][data-station="trophies-sporting-cp"]
-  [data-anchor$=":trophies-sporting-cp"]
-  .hotspot-btn,
-[data-mode="world"][data-station="trophies-manchester-united"]
-  [data-anchor$=":trophies-manchester-united"]
-  .hotspot-btn,
-[data-mode="world"][data-station="trophies-real-madrid"]
-  [data-anchor$=":trophies-real-madrid"]
-  .hotspot-btn,
-[data-mode="world"][data-station="trophies-juventus"]
-  [data-anchor$=":trophies-juventus"]
-  .hotspot-btn,
-[data-mode="world"][data-station="trophies-al-nassr"]
-  [data-anchor$=":trophies-al-nassr"]
-  .hotspot-btn,
-[data-mode="world"][data-station="trophies-portugal"]
-  [data-anchor$=":trophies-portugal"]
-  .hotspot-btn,
-[data-mode="world"][data-station="awards"] [data-anchor$=":awards"] .hotspot-btn,
+[data-anchor$=":trophies-sporting-cp"] .hotspot-btn,
+[data-anchor$=":trophies-manchester-united"] .hotspot-btn,
+[data-anchor$=":trophies-real-madrid"] .hotspot-btn,
+[data-anchor$=":trophies-juventus"] .hotspot-btn,
+[data-anchor$=":trophies-al-nassr"] .hotspot-btn,
+[data-anchor$=":trophies-portugal"] .hotspot-btn,
 [data-mode="world"][data-station="match"] [data-anchor$=":match"] .hotspot-btn {
   border-color: var(--sodium);
   color: var(--sodium);
@@ -823,17 +801,9 @@ html.js body:has(.world-root[data-mode="world"]) {
   [data-mode="world"][data-station="matches"] [data-station-panel="matches"],
   [data-mode="world"][data-station="match"] [data-station-panel="match"],
   [data-mode="world"][data-station="honours"] [data-station-panel="honours"],
-  [data-mode="world"][data-station="statue"] [data-station-panel="statue"],
-  [data-mode="world"][data-station="trophies-sporting-cp"]
-    [data-station-panel="trophies-sporting-cp"],
-  [data-mode="world"][data-station="trophies-manchester-united"]
-    [data-station-panel="trophies-manchester-united"],
-  [data-mode="world"][data-station="trophies-real-madrid"]
-    [data-station-panel="trophies-real-madrid"],
-  [data-mode="world"][data-station="trophies-juventus"] [data-station-panel="trophies-juventus"],
-  [data-mode="world"][data-station="trophies-al-nassr"] [data-station-panel="trophies-al-nassr"],
-  [data-mode="world"][data-station="trophies-portugal"] [data-station-panel="trophies-portugal"],
-  [data-mode="world"][data-station="awards"] [data-station-panel="awards"],
+  [data-station-panel="trophies-sporting-cp"],
+  [data-station-panel="trophies-manchester-united"],
+  [data-station-panel="trophies-real-madrid"],
   [data-mode="world"][data-loc="info"] .info-panel {
     inset-block: auto 0;
     inset-inline: 0;
@@ -854,17 +824,9 @@ html.js body:has(.world-root[data-mode="world"]) {
   [data-mode="world"][data-station="matches"] [data-station-panel="matches"],
   [data-mode="world"][data-station="match"] [data-station-panel="match"],
   [data-mode="world"][data-station="honours"] [data-station-panel="honours"],
-  [data-mode="world"][data-station="statue"] [data-station-panel="statue"],
-  [data-mode="world"][data-station="trophies-sporting-cp"]
-    [data-station-panel="trophies-sporting-cp"],
-  [data-mode="world"][data-station="trophies-manchester-united"]
-    [data-station-panel="trophies-manchester-united"],
-  [data-mode="world"][data-station="trophies-real-madrid"]
-    [data-station-panel="trophies-real-madrid"],
-  [data-mode="world"][data-station="trophies-juventus"] [data-station-panel="trophies-juventus"],
-  [data-mode="world"][data-station="trophies-al-nassr"] [data-station-panel="trophies-al-nassr"],
-  [data-mode="world"][data-station="trophies-portugal"] [data-station-panel="trophies-portugal"],
-  [data-mode="world"][data-station="awards"] [data-station-panel="awards"],
+  [data-station-panel="trophies-sporting-cp"],
+  [data-station-panel="trophies-manchester-united"],
+  [data-station-panel="trophies-real-madrid"],
   [data-mode="world"][data-loc="info"] .info-panel {
     inset-block: 60px 8px;
     inset-inline-end: 8px;
@@ -1622,10 +1584,20 @@ a.goal-player-external {
   text-decoration: none;
 }
 
-/* The Hall of Trophies' title lists: how many times, under the name. */
-.hall-count {
+/* Credit line of the photograph at the end of the tunnel (CC BY: author, licence, source). */
+.world-note-credit {
   display: block;
-  margin-block-start: 2px;
-  color: var(--sodium);
-  letter-spacing: 0.04em;
+  margin-block-start: 4px;
+  color: inherit;
+  font-size: 11px;
+  opacity: 0.75;
+}
+[data-mode="world"] .world-anchored .world-note-credit {
+  pointer-events: auto;
+}
+@media (max-width: 899px) {
+  .world-note-credit {
+    max-inline-size: calc(100vw - 32px);
+    font-size: 10px;
+  }
 }

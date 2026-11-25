@@ -70,8 +70,8 @@ export function anchorPoint(
   }
   if (type === "title") return { point: [0, 2.05, -7], kind: "label" };
   if (type === "return") return { point: [0, 0.6, RETURN_MARKER.z], kind: "label" };
-  // Above the photograph in the tunnel mouth, so its label and credit never cover it.
-  if (type === "portal") return { point: [0, 2.4, CORRIDOR.zEnd + 3], kind: "label" };
+  // The photograph above the end door: its caption and credit just above its frame.
+  if (type === "portal") return { point: [0, 4.62, CORRIDOR.zEnd + 0.2], kind: "label" };
   return null;
 }
 

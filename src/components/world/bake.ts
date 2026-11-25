@@ -12,6 +12,25 @@ export const WHITE = new THREE.Color("#ffffff");
 export const COOL = new THREE.Color("#c9cdd2");
 export const WARM = new THREE.Color("#e8b968");
 
+/**
+ * The tunnel's section (owner-approved redesign, 2026-11-25): walls rise to SPRING, then a
+ * shallow elliptical vault reaches the crown H (3.8 m). The last stretch, the finale before the
+ * end door, opens taller.
+ */
+export const SPRING = 3.25;
+/** Height of the lower wall panelling and its brass rail. */
+export const WAINSCOT = 1.1;
+/** The finale: from z0 to the end door, walls to its spring, a higher vault to its crown. */
+export const FINALE = { z0: -89.6, spring: 4.2, crown: 5.0 } as const;
+/** The vault's height at x across the tunnel (elliptical, vertical at the walls). */
+export function vaultY(x: number, spring: number = SPRING, crown: number = H) {
+  const t = Math.min(1, Math.abs(x) / (W / 2));
+  return spring + (crown - spring) * Math.sqrt(1 - t * t);
+}
+/** The ceiling height above a point (the finale's vault past FINALE.z0). */
+export const ceilingAt = (x: number, z: number) =>
+  z < FINALE.z0 ? vaultY(x, FINALE.spring, FINALE.crown) : vaultY(x);
+
 const FIXTURE_STEP_NEAR = 4;
 
 /** Ceiling fixture positions: spacing tightens toward the far end ("earned light"). */
@@ -33,20 +52,30 @@ export const depthAt = (z: number) => Math.min(1, Math.max(0, -z / -CORRIDOR.zEn
 export function bakedLight(x: number, y: number, z: number, out: THREE.Color) {
   const depth = depthAt(z);
   // Low ambient so the tunnel has dark stretches between pools of light.
-  let l = 0.035 + depth * 0.05;
+  let l = 0.03 + depth * 0.04;
   for (const fz of FIXTURES) {
     const dz = z - fz;
     if (Math.abs(dz) > 5) continue;
     const dy = H - y;
-    const dist2 = dz * dz * 1.4 + x * x * 0.3 + dy * dy * 0.45;
-    l += 0.95 / (1 + dist2 * 0.9);
+    const dist2 = dz * dz * 1.4 + x * x * 0.3 + dy * dy * 0.42;
+    l += 1.05 / (1 + dist2 * 0.85);
   }
-  // Brighter wash at the pitch end.
-  const toPitch = z - CORRIDOR.zEnd;
-  if (toPitch < 10) l += (1 - toPitch / 10) * 0.6;
+  // The cove light along both springs: a soft wash on the upper walls and the vault's edge.
+  const fromWall = W / 2 - Math.abs(x);
+  const spring = z < FINALE.z0 ? FINALE.spring : SPRING;
+  l += 0.16 * Math.exp(-((y - spring) ** 2) / 0.35) * Math.exp(-fromWall / 0.9);
+  // The finale: warm light gathering toward the end door.
+  const toEnd = z - CORRIDOR.zEnd;
+  if (toEnd < 10) l += (1 - toEnd / 10) * 0.42;
+  // Painted shadows: the floor's edges and the wall's foot, the vault's edge, between the ribs.
+  if (y < 0.3 && fromWall < 0.35) l *= 0.7 + 0.3 * (fromWall / 0.35);
+  if (y > spring - 0.05) {
+    const rib = Math.abs((((z % 2) + 2) % 2) - 1); // 1 on a rib (every 2 m), 0 between
+    l *= 0.86 + 0.14 * rib;
+  }
   out
     .copy(COOL)
-    .lerp(WARM, 0.15 + depth * 0.6)
+    .lerp(WARM, 0.2 + depth * 0.55)
     .multiplyScalar(Math.min(1.1, l));
   return out;
 }

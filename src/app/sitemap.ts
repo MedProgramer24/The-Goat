@@ -9,11 +9,7 @@ import { siteUrl } from "@/lib/site-url";
  * deliberately excluded (they are layout scaffolding, not content); the style
  * lab is excluded (internal). Clubs appear once their room is built.
  */
-const paths = [
-  "/",
-  "/about",
-  ...Object.keys(ROOMS).map((slug) => (slug === "hall" ? "/hall" : `/clubs/${slug}`)),
-];
+const paths = ["/", "/about", ...Object.keys(ROOMS).map((slug) => `/clubs/${slug}`)];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const abs = (p: string) => new URL(p, siteUrl).toString();

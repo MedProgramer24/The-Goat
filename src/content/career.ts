@@ -989,23 +989,8 @@ const portugalSources: Record<string, Source> = Object.fromEntries(
  * scoring-match archive (Wikipedia season pages at pinned revisions; UEFA and Premier League
  * match data), generated with the archive (docs/research/05-complete-archive-audit.md).
  */
-/** The Hall of Trophies' honours list (owner request, 2026-11-24; docs/research/trophies). */
-const hallSources: Record<string, Source> = {
-  "wiki-cr-honours": {
-    id: "wiki-cr-honours",
-    publisher: "Wikipedia",
-    title: "Cristiano Ronaldo, section Honours (revision 1387620804)",
-    url: "https://en.wikipedia.org/w/index.php?title=Cristiano_Ronaldo&oldid=1387620804#Honours",
-    date: "2026-11-24",
-    read: "2026-11-24",
-    group: "unknown-secondary",
-    note: "Team titles by club and national team, and individual awards (league and federation-sanctioned only). Read at this revision; not yet cross-checked against each competition's records.",
-  },
-};
-
 export const sources: Record<string, Source> = {
   ...recordSources,
-  ...hallSources,
   ...portugalSources,
   ...correctionSources,
   ...Object.fromEntries((archiveSources as Source[]).map((s) => [s.id, s])),

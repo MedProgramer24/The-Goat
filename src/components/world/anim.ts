@@ -1,5 +1,5 @@
 import { gsap } from "gsap";
-import { CORRIDOR, DOORS, HALL_DOOR, ROOMS, doorBySlug, doorwayPath, type Vec3 } from "./layout";
+import { CORRIDOR, DOORS, END_DOOR, ROOMS, doorBySlug, doorwayPath, type Vec3 } from "./layout";
 import { world } from "./store";
 
 /**
@@ -8,11 +8,8 @@ import { world } from "./store";
  */
 export const anim = {
   doors: Object.fromEntries(
-    [...DOORS, HALL_DOOR].map((d) => [d.club.slug, { hinge: 0, flood: 0 }]),
-  ) as Record<
-    string,
-    { hinge: number; flood: number }
-  >,
+    [...DOORS, END_DOOR].map((d) => [d.club.slug, { hinge: 0, flood: 0 }]),
+  ) as Record<string, { hinge: number; flood: number }>,
   /** Camera flight through a doorway. While active, the director follows it exactly. */
   flight: { active: false, t: 0, path: [] as Vec3[], look: [] as Vec3[] },
   /** The camera's current pose, written by the director every frame (flights start here). */
@@ -47,12 +44,10 @@ const tick = () => world.invalidate();
 
 function doorCentre(slug: string): Vec3 {
   const d = doorBySlug(slug)!;
-  if (d.end) return [0, 1.5, d.z];
   return [d.side * (CORRIDOR.width / 2), 1.25, d.z];
 }
 /** A point inside the room, just past the door (where the camera turns to look). */
 function pastDoor(door: NonNullable<ReturnType<typeof doorBySlug>>): Vec3 {
-  if (door.end) return [0, 1.6, door.z - 3];
   return [door.side * (CORRIDOR.width / 2 + 3), 1.5, door.z];
 }
 
@@ -80,19 +75,8 @@ export function flyIntoRoom(slug: string, onDone: () => void) {
   const path: Vec3[] = approach > 1 ? [[...from], ...way] : [[...from], ...way.slice(1)];
   const look: Vec3[] =
     approach > 1
-      ? [
-          [...anim.camera.look],
-          c,
-          c,
-          pastDoor(door),
-          room.idle.look,
-        ]
-      : [
-          [...anim.camera.look],
-          c,
-          pastDoor(door),
-          room.idle.look,
-        ];
+      ? [[...anim.camera.look], c, c, pastDoor(door), room.idle.look]
+      : [[...anim.camera.look], c, pastDoor(door), room.idle.look];
   start(path, look);
   world.set({ travelling: true, station: null, yaw: 0 });
   const done = () => {
@@ -128,10 +112,7 @@ export function flyOutOfRoom(slug: string, onDone: () => void) {
   const c = doorCentre(slug);
   const end = way[way.length - 1];
   const ahead: Vec3 = [0, CORRIDOR.eye - 0.05, end[2] - 6];
-  // Leaving the hall (end door): the camera steps back out facing the door, as the tunnel then
-  // faces it too (the rail always looks down the tunnel), so there is no turn at the end.
-  const out: Vec3 = door.end ? [0, 1.5, door.z - 1] : [-door.side * 1.2, 1.5, door.z - 2];
-  start(way, [[...anim.camera.look], c, out, ahead]);
+  start(way, [[...anim.camera.look], c, [-door.side * 1.2, 1.5, door.z - 2], ahead]);
   world.set({ travelling: true, station: null });
   const done = () => {
     anim.flight.active = false;
@@ -149,6 +130,39 @@ export function flyOutOfRoom(slug: string, onDone: () => void) {
     .to(d, { hinge: 1, duration: 0.5, ease: "power3.out" }, 0)
     .to(anim.flight, { t: 1, duration: 1.6, ease: "power2.inOut" }, 0.15)
     .to(d, { hinge: 0, duration: 0.6, ease: "power2.inOut" }, 1.25);
+}
+
+/**
+ * The end door (owner request, 2026-11-25): its leaves swing open, light floods in, and the camera
+ * walks through, from wherever it is on the rail to just past the threshold. Then onThrough runs
+ * (the journey starts again from the entrance), and the door is left closed behind.
+ */
+export function throughEndDoor(onThrough: () => void) {
+  current?.kill();
+  const d = anim.doors.end;
+  const from: Vec3 = [...anim.camera.pos];
+  const z = END_DOOR.z;
+  start(
+    // Up to the open doorway; the entrance door of the arrival chamber comes next.
+    [from, [0, CORRIDOR.eye, z + 2.4], [0, CORRIDOR.eye, z + 0.6]],
+    [[...anim.camera.look], [0, 1.5, z], [0, 1.5, z - 4]],
+  );
+  world.set({ travelling: true, station: null, yaw: 0 });
+  const done = () => {
+    anim.flight.active = false;
+    d.hinge = 0;
+    d.flood = 0;
+    world.set({ travelling: false });
+    onThrough();
+  };
+  if (world.get().motion === "reduced") {
+    done();
+    return;
+  }
+  current = gsap
+    .timeline({ onUpdate: tick, onComplete: done })
+    .to(d, { hinge: 1, duration: 0.8, ease: "power3.out" }, 0)
+    .to(anim.flight, { t: 1, duration: 1.3, ease: "power2.inOut" }, 0.25);
 }
 
 /** A tunnel door without a built room: it rattles slightly instead of opening. */

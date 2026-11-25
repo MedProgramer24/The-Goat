@@ -48,7 +48,7 @@
     "evidenceHeading": "Evidence first",
     "evidenceBody": "No records are published yet. When they are, every figure will carry its evidence state, and every disputed fact will show both versions with their sources.",
     "endPortal": "The pitch: end of the tunnel",
-    "hallDoor": "Hall of Trophies"
+    "endDoor": "Start again"
   },
   "Club": {
     "metaTitle": "{club} · GOAT",
@@ -115,7 +115,12 @@
       "textLabel": "Text · IBM Plex Sans",
       "textSample": "The walk from the dressing room to the pitch, taken once per chapter of a career. Equipa, jogo, golo; señor Muñoz, ¿qué tal?",
       "dataLabel": "Data · IBM Plex Mono",
-      "dataLines": ["00'", "14'", "3–0", "10–1"],
+      "dataLines": [
+        "00'",
+        "14'",
+        "3–0",
+        "10–1"
+      ],
       "dataNote": "Tabular figures, so columns line up. Values are placeholders.",
       "arabicLabel": "Arabic · Noto Kufi Arabic / IBM Plex Sans Arabic",
       "arabicDisplay": "الفصل الأول",
@@ -251,8 +256,9 @@
       "doorsLabel": "Chapter doors",
       "enter": "Enter",
       "inPreparation": "Room in preparation",
-      "portal": "The pitch: end of the tunnel",
-      "returnNote": "Chapter 5 is a return: its light leads back to the Manchester United door."
+      "portal": "With the Ballon d'Or",
+      "returnNote": "Chapter 5 is a return: its light leads back to the Manchester United door.",
+      "endDoorCta": "Back to the entrance"
     },
     "room": {
       "heading": "{club} dressing room",
@@ -266,15 +272,7 @@
         "matches": "Match wall",
         "match": "Match display",
         "exit": "Back to the tunnel",
-        "honours": "Honours",
-        "statue": "The statue",
-        "trophies-sporting-cp": "Sporting CP vitrine",
-        "trophies-manchester-united": "Manchester United vitrine",
-        "trophies-real-madrid": "Real Madrid vitrine",
-        "trophies-juventus": "Juventus vitrine",
-        "trophies-al-nassr": "Al Nassr vitrine",
-        "trophies-portugal": "Portugal vitrine",
-        "awards": "Individual awards"
+        "honours": "Honours"
       },
       "preparing": "Preparing the {club} dressing room…",
       "chapterBody": "The story of this chapter will be written from audited sources. Until then, every detail is pending verification.",
@@ -451,30 +449,6 @@
       "minutesDisputed": "minutes disputed",
       "evidenceNote": "Cross-checked: the competition organiser's match data and Wikipedia agree on his goals in that match. Single source · Wikipedia: only Wikipedia's season page has been read for that match so far. Research ongoing: the sources disagree, and every value is shown.",
       "notHis": "own goal, not his (corrected)"
-    },
-    "hall": {
-      "metaTitle": "Hall of Trophies",
-      "eyebrow": "Past the tunnel's end",
-      "heading": "Hall of Trophies",
-      "lead": "{titles} team titles · {awards} individual awards",
-      "door": "Hall of Trophies",
-      "doorCta": "Enter the hall",
-      "statueTitle": "Cristiano Ronaldo",
-      "statueText": "A gold statue in his arms-out celebration, at the centre of every title and award of his career. A stylized figure, not a likeness.",
-      "teamTitles": "Team titles",
-      "individualAwards": "Individual awards",
-      "teamTitle": "{team}: {n, plural, one {# title} other {# titles}}",
-      "awardsTitle": "Individual awards: {n}",
-      "awardsNote": "League- and federation-sanctioned awards only. The five golden balls and four golden boots on the console are his Ballon d'Or and European Golden Shoe wins.",
-      "sourceNote": "Every title and award comes from one source so far (Wikipedia's honours list, at a pinned revision); each will be checked against the competitions' own records.",
-      "times": "{n, plural, one {once} other {# times}}",
-      "plateStatue": "CRISTIANO RONALDO",
-      "plateTeam": "{team}",
-      "plateTitles": "{n, plural, one {# TITLE} other {# TITLES}}",
-      "plateAwards": "INDIVIDUAL AWARDS",
-      "plateAwardsLine": "{n} AWARDS · SINGLE SOURCE",
-      "announce": "Entered the Hall of Trophies",
-      "preparing": "Preparing the Hall of Trophies…"
     }
   }
 }

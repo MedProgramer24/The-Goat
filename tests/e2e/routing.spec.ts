@@ -98,8 +98,6 @@ test.describe("canonical, hreflang and sitemap", () => {
       "/en/clubs/juventus",
       "/en/clubs/al-nassr",
       "/en/clubs/portugal",
-      // The Hall of Trophies, past the tunnel's end (its own address).
-      "/en/hall",
     ]);
     expect(locs.some((p) => p.includes("placeholder") || p.includes("style-lab"))).toBe(false);
     expect(xml).toMatch(/hreflang="en"[^>]*href="[^"]*\/en"/);

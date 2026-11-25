@@ -11,9 +11,7 @@ export type WorldLocation =
  */
 export function parseLocation(pathname: string, matchClub: Record<string, string>): WorldLocation {
   const parts = pathname.split("/").filter(Boolean).slice(1); // drop locale
-  // The Hall of Trophies, past the tunnel's end.
-  if (parts[0] === "hall") return { kind: "room", club: "hall", match: null };
-  if (parts[0] === "clubs" && parts[1] && ROOMS[parts[1]] && parts[1] !== "hall") {
+  if (parts[0] === "clubs" && parts[1] && ROOMS[parts[1]]) {
     return { kind: "room", club: parts[1], match: null };
   }
   if (parts[0] === "matches" && parts[1]) {

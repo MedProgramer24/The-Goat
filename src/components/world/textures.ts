@@ -160,21 +160,32 @@ export function plateTexture(line1: string, line2: string): THREE.CanvasTexture 
 }
 
 /** Floor inlay marker: chapter numeral on a brass disc (transparent around). */
-export function markerTexture(label: string): THREE.CanvasTexture {
+export function markerTexture(label: string, sub?: string): THREE.CanvasTexture {
   const [c, g] = canvas(256, 256);
   g.clearRect(0, 0, 256, 256);
-  g.fillStyle = "#8a6a2c";
+  // A brass medallion: a dark centre within a brass ring, the chapter in raised brass.
+  g.fillStyle = "#6e5424";
   g.beginPath();
-  g.arc(128, 128, 120, 0, Math.PI * 2);
+  g.arc(128, 128, 122, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = "#2a2216";
+  g.beginPath();
+  g.arc(128, 128, 100, 0, Math.PI * 2);
   g.fill();
   g.strokeStyle = "#c9a25a";
-  g.lineWidth = 8;
+  g.lineWidth = 5;
+  g.beginPath();
+  g.arc(128, 128, 112, 0, Math.PI * 2);
   g.stroke();
-  g.fillStyle = "#f6e7c4";
+  g.fillStyle = "#e3c886";
   g.textAlign = "center";
   g.textBaseline = "middle";
-  g.font = `800 ${label.length > 2 ? 96 : 140}px "Big Shoulders", "Arial Narrow", sans-serif`;
-  g.fillText(label, 128, 136);
+  g.font = `800 ${label.length > 2 ? 86 : sub ? 112 : 140}px "Big Shoulders", "Arial Narrow", sans-serif`;
+  g.fillText(label, 128, sub ? 112 : 136);
+  if (sub) {
+    g.font = `600 ${sub.length > 9 ? 22 : 26}px "IBM Plex Mono", monospace`;
+    g.fillText(sub, 128, 186, 170);
+  }
   return toTexture(c);
 }
 

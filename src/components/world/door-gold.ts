@@ -2,13 +2,13 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 /**
- * The Hall of Trophies' gold (statue, cups, door): a metallic material reflecting a soft studio
- * environment, unlike the rooms' baked surfaces. Small on purpose: the tunnel's door uses it too.
+ * The end door's gold: a metallic material reflecting a soft studio environment, unlike the
+ * tunnel's baked surfaces.
  */
 let gold: THREE.MeshStandardMaterial | null = null;
 let envTarget: THREE.WebGLRenderTarget | null = null;
-/** The hall's gold, shared (and kept for the page's lifetime: its shader is compiled once). */
-export function hallGoldMaterial(gl: THREE.WebGLRenderer) {
+/** The door's gold, shared (and kept for the page's lifetime: its shader is compiled once). */
+export function doorGoldMaterial(gl: THREE.WebGLRenderer) {
   if (gold) return gold;
   const pmrem = new THREE.PMREMGenerator(gl);
   envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);

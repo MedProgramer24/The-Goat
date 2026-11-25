@@ -22,6 +22,7 @@ import {
   playPortalArrival,
   rattleDoor,
   skipIntro,
+  throughEndDoor,
 } from "./anim";
 import { portalActive, type PortalPhase } from "./portal-layout";
 import { detectCapability, type Capability } from "./capability";
@@ -47,8 +48,6 @@ export type ShellStrings = {
   inPreparation: string;
   /** Shown while a room entered before it was ready finishes building. */
   preparingRoom: string;
-  /** The Hall of Trophies is not a dressing room: its own wording in the HUD and announcements. */
-  hall: { location: string; announce: string; preparing: string };
   galleryAnnounce: string;
   /** Accessible names of the exhibits ("Exhibit 3: Chapter 1 · Sporting CP"). */
   exhibitNames: Record<string, string>;
@@ -296,11 +295,7 @@ export function WorldShell({
   const say = useCallback(
     (loc: WorldLocation) => {
       if (loc.kind === "room")
-        setAnnounce(
-          loc.club === "hall"
-            ? strings.hall.announce
-            : strings.announce.room.replace("{club}", strings.roomNames[loc.club]),
-        );
+        setAnnounce(strings.announce.room.replace("{club}", strings.roomNames[loc.club]));
       else setAnnounce(loc.info ? strings.announce.info : strings.announce.tunnel);
     },
     [strings],
@@ -481,10 +476,16 @@ export function WorldShell({
     [followReturn, openStation, paths, strings],
   );
 
+  /** The end door's restart (defined below; doors and keys reach it through this). */
+  const restartJourneyRef = useRef<() => void>(() => {});
   const enterDoor = useCallback(
     (slug: string) => {
       const door = doorBySlug(slug);
       if (!door || world.get().travelling) return;
+      if (door.end) {
+        restartJourneyRef.current();
+        return;
+      }
       if (door.hasRoom) router.push(paths.club[slug]);
       else {
         rattleDoor(slug);
@@ -582,6 +583,97 @@ export function WorldShell({
     world.set({ portal: "off", snap: world.get().snap + 1 });
     setStages((st) => ({ ...st, portal: true }));
   }, []);
+  // ---------- The end door: the journey starts again (owner request, 2026-11-25) ----------
+  /** Set while a restart waits for the arrival portal, which then opens by itself. */
+  const autoOpen = useRef(false);
+  /** How far the visitor has pushed on past the end of the walk (metres). */
+  const endPush = useRef(0);
+  const restartJourney = useCallback(() => {
+    const s = world.get();
+    if (s.location.kind !== "tunnel" || s.location.info || s.travelling) return;
+    if (portalActive(s.portal)) return;
+    endPush.current = 0;
+    if (s.exhibit) world.set({ exhibit: null, exhibitReturn: null });
+    // Through the end door straight to the entrance door of the arrival chamber (owner request,
+    // 2026-11-25: no light in between).
+    throughEndDoor(() => {
+      const forced = new URLSearchParams(window.location.search).get("portal");
+      const c = clientCap();
+      const gpu = c.ok && (!c.software || forced === "on") && forced !== "off";
+      const full = world.get().motion === "full";
+      const snap = world.get().snap + 1;
+      if (gpu && full) {
+        // Back to the arrival chamber; its doors open by themselves once it is on screen.
+        anim.intro.lights = 0;
+        autoOpen.current = true;
+        world.set({ portal: "arrival", progress: 0, yaw: 0, snap });
+        // The chamber failed to appear: enter the tunnel the plain way.
+        window.setTimeout(() => {
+          if (autoOpen.current && world.get().portal === "arrival") {
+            autoOpen.current = false;
+            portalFallback();
+          }
+        }, 12000);
+      } else {
+        world.set({ progress: 0, yaw: 0, snap });
+        if (full) {
+          anim.intro.lights = 0;
+          world.set({ intro: true });
+          playIntro(() => world.set({ intro: false }));
+        }
+      }
+      setAnnounce(strings.announce.tunnel);
+    });
+  }, [strings, portalFallback]);
+  /** The arrival chamber is on screen after a restart: open its doors after a moment. */
+  const openPortalAuto = useCallback(() => {
+    if (!autoOpen.current) return;
+    window.setTimeout(() => {
+      autoOpen.current = false;
+      if (world.get().portal !== "arrival") return;
+      const full = world.get().motion === "full";
+      world.set({ portal: "opening" });
+      openPortal(
+        () => world.set({ portal: "done", snap: full ? world.get().snap : world.get().snap + 1 }),
+        () => {
+          if (full) {
+            world.set({ intro: true });
+            playIntro(() => world.set({ intro: false }));
+          } else anim.intro.lights = 1;
+        },
+      );
+    }, 3200);
+  }, []);
+  /**
+   * Walking on past the end of the tunnel (wheel, keys, swipe) opens the end door. Returns true
+   * when the movement was taken for that.
+   */
+  const pushPastEnd = useCallback(
+    (forward: number) => {
+      const s = world.get();
+      if (s.location.kind !== "tunnel" || s.location.info || forward <= 0 || s.progress < 0.999) {
+        if (forward < 0) endPush.current = 0;
+        return false;
+      }
+      endPush.current += forward;
+      if (endPush.current > 2.5) restartJourney();
+      return true;
+    },
+    [restartJourney],
+  );
+
+  useEffect(() => {
+    restartJourneyRef.current = restartJourney;
+  }, [restartJourney]);
+  const autoOpenRef = useRef(openPortalAuto);
+  useEffect(() => {
+    autoOpenRef.current = openPortalAuto;
+  }, [openPortalAuto]);
+  const pushPastEndRef = useRef(pushPastEnd);
+  useEffect(() => {
+    pushPastEndRef.current = pushPastEnd;
+  }, [pushPastEnd]);
+
   const actions = useRef({
     enterDoor,
     openStation,
@@ -619,6 +711,8 @@ export function WorldShell({
     onPortalReady: () => {
       setStages((st) => ({ ...st, portal: true }));
       playPortalArrival();
+      // After the end door: the chamber's doors open by themselves.
+      autoOpenRef.current();
     },
     onPortalFailed: () => actions.current.portalFallback(),
     onContextLost: () => {
@@ -852,6 +946,7 @@ export function WorldShell({
     const root = rootRef.current!;
     const walk = (metres: number) => {
       closeExhibit(false);
+      if (pushPastEndRef.current(metres)) return;
       const s = world.get();
       world.poke({ progress: clamp(s.progress + metres / 82, 0, 1) });
     };
@@ -995,7 +1090,8 @@ export function WorldShell({
           closeExhibit(false);
           return;
         }
-        // Drag/swipe up walks forward.
+        // Drag/swipe up walks forward; on past the end, it opens the end door.
+        if (pushPastEndRef.current((-dy * (e.pointerType === "mouse" ? 0.03 : 0.045)) / 1)) return;
         patch.progress = clamp(
           s.progress - (dy * (e.pointerType === "mouse" ? 0.03 : 0.045)) / 82,
           0,
@@ -1065,6 +1161,11 @@ export function WorldShell({
       return;
     }
     if (mode !== "world") return; // readable layout: ordinary in-page links
+    if (a.dataset.restart !== undefined) {
+      e.preventDefault();
+      restartJourneyRef.current();
+      return;
+    }
     if (a.dataset.stationLink) {
       e.preventDefault();
       openStation(a.dataset.stationLink as StationKind);
@@ -1103,9 +1204,7 @@ export function WorldShell({
   const locKind = location.kind === "room" ? "room" : location.info ? "info" : "tunnel";
   const locationLabel =
     location.kind === "room"
-      ? location.club === "hall"
-        ? strings.hall.location
-        : strings.hud.locationRoom.replace("{club}", strings.roomNames[location.club])
+      ? strings.hud.locationRoom.replace("{club}", strings.roomNames[location.club])
       : location.info
         ? strings.hud.locationInfo
         : strings.hud.locationTunnel;
@@ -1179,9 +1278,7 @@ export function WorldShell({
       )}
       {preparing && mode === "world" && !loaderVisible && (
         <p className="world-flow-note" role="status" data-preparing={preparing}>
-          {preparing === "hall"
-            ? strings.hall.preparing
-            : strings.preparingRoom.replace("{club}", strings.roomNames[preparing] ?? preparing)}
+          {strings.preparingRoom.replace("{club}", strings.roomNames[preparing] ?? preparing)}
         </p>
       )}
 
